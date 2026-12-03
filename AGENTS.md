@@ -18,3 +18,10 @@ Before changing project files, consult `MASTER_BLUEPRINT.md`, `PROJECT_STATUS.md
 - Version output directories and never overwrite final figures or fitted artifacts. Keep `reports/figures/FIGURE_INDEX.csv` current when plots are rendered.
 - For every future training run, save enough configuration, split/artifact IDs, seeds, software versions, history, metrics, curves, timing and resource data to reproduce figures without retraining.
 - Do not claim HPC compatibility until the target environment has run the synthetic verification and compatibility probe.
+
+## GitHub version-control workflow
+
+- The project remote is `https://github.com/ayushdhiman320/ddos_detection_v2.git` on branch `main`.
+- Commit and push each completed project change, including new code, documentation, reports and figures, so the GitHub copy stays current for collaborators and ChatGPT.
+- Never commit source dataset files, credentials, local virtual environments, caches or unrelated projects. Keep generated research outputs versioned and preserve provenance/phase guardrails.
+- If authentication or network access prevents a push, retain the local commit, report the exact blocker, and push it once access is restored. Never ask the user to paste a password, token, or device code into chat.
