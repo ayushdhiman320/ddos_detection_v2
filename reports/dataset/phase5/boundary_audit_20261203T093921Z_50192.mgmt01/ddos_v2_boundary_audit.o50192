@@ -1,0 +1,19 @@
+Job ID: 50192.mgmt01
+Host: gpu01
+Started: 2026-12-03T15:09:21+05:30
+Working directory: /home/richa.kumari/ayushminor/ddos_detection_v2
+Python: /home/soft/anaconda3/envs/pandas1.5.3/bin/python
+Python 3.11.11
+pandas 1.5.3
+sqlite 3.45.3
+[1/7] scanning all rows, four columns only: LDAP.csv
+[2/7] scanning all rows, four columns only: MSSQL.csv
+[3/7] scanning all rows, four columns only: NetBIOS.csv
+[4/7] scanning all rows, four columns only: Portmap.csv
+[5/7] scanning all rows, four columns only: Syn.csv
+[6/7] scanning all rows, four columns only: UDP.csv
+[7/7] scanning all rows, four columns only: UDPLag.csv
+Rows scanned: 20364525; max duration: 119997515 us; runtime: 78.196 s
+Wrote versioned boundary evidence under: /home/richa.kumari/ayushminor/ddos_detection_v2/reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01
+Exit status: 0
+Finished: 2026-12-03T15:10:42+05:30

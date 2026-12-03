@@ -1,0 +1,3160 @@
+{
+  "audit_id": "boundary_20261203T093923Z",
+  "status": "boundary_evidence_only_not_split_approval",
+  "candidate_id": "coverage_priority_3fold",
+  "candidate_status": "provisional_not_frozen",
+  "source_group": "CSV-03-11/03-11/*.csv",
+  "files_scanned": [
+    {
+      "file": "LDAP.csv",
+      "rows_scanned": 2113234,
+      "timestamp_parse_failures": 0,
+      "missing_or_nonfinite_duration_rows": 0
+    },
+    {
+      "file": "MSSQL.csv",
+      "rows_scanned": 5775786,
+      "timestamp_parse_failures": 0,
+      "missing_or_nonfinite_duration_rows": 0
+    },
+    {
+      "file": "NetBIOS.csv",
+      "rows_scanned": 3455899,
+      "timestamp_parse_failures": 0,
+      "missing_or_nonfinite_duration_rows": 0
+    },
+    {
+      "file": "Portmap.csv",
+      "rows_scanned": 191694,
+      "timestamp_parse_failures": 0,
+      "missing_or_nonfinite_duration_rows": 0
+    },
+    {
+      "file": "Syn.csv",
+      "rows_scanned": 4320541,
+      "timestamp_parse_failures": 0,
+      "missing_or_nonfinite_duration_rows": 0
+    },
+    {
+      "file": "UDP.csv",
+      "rows_scanned": 3782206,
+      "timestamp_parse_failures": 0,
+      "missing_or_nonfinite_duration_rows": 0
+    },
+    {
+      "file": "UDPLag.csv",
+      "rows_scanned": 725165,
+      "timestamp_parse_failures": 0,
+      "missing_or_nonfinite_duration_rows": 0
+    }
+  ],
+  "rows_scanned": 20364525,
+  "columns_read": [
+    "Flow ID",
+    "Timestamp",
+    "Flow Duration",
+    "Label"
+  ],
+  "chunksize": 20000,
+  "duration_units": "microseconds (existing CICFlowMeter report convention)",
+  "id_neighborhood_reference_us": 120000000,
+  "id_neighborhood_reference_provenance": "prior Phase 3 EDA training max 119,997,515 us, rounded up to 120,000,000; used only for bounded identifier-recurrence screening",
+  "duration_evidence": {
+    "maximum_observed_valid_duration_us": 119997515,
+    "valid_rows_above_id_neighborhood_reference": 0,
+    "maximum_duration_above_reference_us": 0,
+    "missing_or_nonfinite_duration_rows": 0,
+    "negative_duration_rows": 0,
+    "timestamp_parse_failures_all_scanned_rows": 0,
+    "longer_durations_are_still_checked_for_boundary_crossing": true
+  },
+  "timestamp_semantics": "Exact duration-span checks use both [Timestamp, Timestamp+Duration] and [Timestamp-Duration, Timestamp]. Neither convention is assumed correct.",
+  "source_timezone_note": "Existing reports parse naive source timestamps as UTC; source timezone metadata remains unconfirmed.",
+  "boundary_counts": [
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "roles": [
+        "coverage_priority_3fold-fold-1:fit_end"
+      ],
+      "rows_in_id_neighborhood": 591,
+      "benign_rows_in_id_neighborhood": 546,
+      "attack_rows_in_id_neighborhood": 45,
+      "invalid_duration_rows_in_id_neighborhood": 0,
+      "negative_duration_rows_in_id_neighborhood": 0,
+      "duration_crossing_timestamp_is_start_rows": 23,
+      "duration_crossing_timestamp_is_completion_rows": 29,
+      "long_duration_crossing_start_rows": 0,
+      "long_duration_crossing_completion_rows": 0,
+      "max_crossing_duration_us": 119657359,
+      "crossing_start_raw_label_counts": {
+        "BENIGN": 21,
+        "Portmap": 2
+      },
+      "crossing_completion_raw_label_counts": {
+        "BENIGN": 28,
+        "Portmap": 1
+      },
+      "flow_id_groups_seen_on_both_sides": 29,
+      "flow_id_groups_with_duration_crossing_rows": 26
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "roles": [
+        "coverage_priority_3fold-fold-1:validation_start"
+      ],
+      "rows_in_id_neighborhood": 275588,
+      "benign_rows_in_id_neighborhood": 404,
+      "attack_rows_in_id_neighborhood": 275184,
+      "invalid_duration_rows_in_id_neighborhood": 0,
+      "negative_duration_rows_in_id_neighborhood": 0,
+      "duration_crossing_timestamp_is_start_rows": 18,
+      "duration_crossing_timestamp_is_completion_rows": 1,
+      "long_duration_crossing_start_rows": 0,
+      "long_duration_crossing_completion_rows": 0,
+      "max_crossing_duration_us": 118796704,
+      "crossing_start_raw_label_counts": {
+        "BENIGN": 17,
+        "Portmap": 1
+      },
+      "crossing_completion_raw_label_counts": {
+        "Portmap": 1
+      },
+      "flow_id_groups_seen_on_both_sides": 16,
+      "flow_id_groups_with_duration_crossing_rows": 16
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "roles": [
+        "coverage_priority_3fold-fold-1:validation_end"
+      ],
+      "rows_in_id_neighborhood": 451059,
+      "benign_rows_in_id_neighborhood": 1021,
+      "attack_rows_in_id_neighborhood": 450038,
+      "invalid_duration_rows_in_id_neighborhood": 0,
+      "negative_duration_rows_in_id_neighborhood": 0,
+      "duration_crossing_timestamp_is_start_rows": 9,
+      "duration_crossing_timestamp_is_completion_rows": 54,
+      "long_duration_crossing_start_rows": 0,
+      "long_duration_crossing_completion_rows": 0,
+      "max_crossing_duration_us": 118926815,
+      "crossing_start_raw_label_counts": {
+        "BENIGN": 8,
+        "LDAP": 1
+      },
+      "crossing_completion_raw_label_counts": {
+        "BENIGN": 47,
+        "LDAP": 7
+      },
+      "flow_id_groups_seen_on_both_sides": 83,
+      "flow_id_groups_with_duration_crossing_rows": 42
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "roles": [
+        "coverage_priority_3fold-fold-2:fit_end"
+      ],
+      "rows_in_id_neighborhood": 2188520,
+      "benign_rows_in_id_neighborhood": 1190,
+      "attack_rows_in_id_neighborhood": 2187330,
+      "invalid_duration_rows_in_id_neighborhood": 0,
+      "negative_duration_rows_in_id_neighborhood": 0,
+      "duration_crossing_timestamp_is_start_rows": 25,
+      "duration_crossing_timestamp_is_completion_rows": 89,
+      "long_duration_crossing_start_rows": 0,
+      "long_duration_crossing_completion_rows": 0,
+      "max_crossing_duration_us": 12373347,
+      "crossing_start_raw_label_counts": {
+        "BENIGN": 6,
+        "MSSQL": 19
+      },
+      "crossing_completion_raw_label_counts": {
+        "BENIGN": 33,
+        "MSSQL": 56
+      },
+      "flow_id_groups_seen_on_both_sides": 9741,
+      "flow_id_groups_with_duration_crossing_rows": 42
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "roles": [
+        "coverage_priority_3fold-fold-2:validation_start"
+      ],
+      "rows_in_id_neighborhood": 2166434,
+      "benign_rows_in_id_neighborhood": 620,
+      "attack_rows_in_id_neighborhood": 2165814,
+      "invalid_duration_rows_in_id_neighborhood": 0,
+      "negative_duration_rows_in_id_neighborhood": 0,
+      "duration_crossing_timestamp_is_start_rows": 69,
+      "duration_crossing_timestamp_is_completion_rows": 30,
+      "long_duration_crossing_start_rows": 0,
+      "long_duration_crossing_completion_rows": 0,
+      "max_crossing_duration_us": 68706757,
+      "crossing_start_raw_label_counts": {
+        "BENIGN": 9,
+        "MSSQL": 60
+      },
+      "crossing_completion_raw_label_counts": {
+        "BENIGN": 2,
+        "MSSQL": 28
+      },
+      "flow_id_groups_seen_on_both_sides": 64908,
+      "flow_id_groups_with_duration_crossing_rows": 21
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "roles": [
+        "coverage_priority_3fold-fold-2:validation_end",
+        "coverage_priority_3fold-fold-3:fit_end"
+      ],
+      "rows_in_id_neighborhood": 1835310,
+      "benign_rows_in_id_neighborhood": 914,
+      "attack_rows_in_id_neighborhood": 1834396,
+      "invalid_duration_rows_in_id_neighborhood": 0,
+      "negative_duration_rows_in_id_neighborhood": 0,
+      "duration_crossing_timestamp_is_start_rows": 633,
+      "duration_crossing_timestamp_is_completion_rows": 674,
+      "long_duration_crossing_start_rows": 0,
+      "long_duration_crossing_completion_rows": 0,
+      "max_crossing_duration_us": 114137566,
+      "crossing_start_raw_label_counts": {
+        "BENIGN": 11,
+        "UDP": 622
+      },
+      "crossing_completion_raw_label_counts": {
+        "BENIGN": 8,
+        "UDP": 666
+      },
+      "flow_id_groups_seen_on_both_sides": 264,
+      "flow_id_groups_with_duration_crossing_rows": 16
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "roles": [
+        "coverage_priority_3fold-fold-3:validation_start"
+      ],
+      "rows_in_id_neighborhood": 2127,
+      "benign_rows_in_id_neighborhood": 526,
+      "attack_rows_in_id_neighborhood": 1601,
+      "invalid_duration_rows_in_id_neighborhood": 0,
+      "negative_duration_rows_in_id_neighborhood": 0,
+      "duration_crossing_timestamp_is_start_rows": 16,
+      "duration_crossing_timestamp_is_completion_rows": 35,
+      "long_duration_crossing_start_rows": 0,
+      "long_duration_crossing_completion_rows": 0,
+      "max_crossing_duration_us": 119932246,
+      "crossing_start_raw_label_counts": {
+        "BENIGN": 15,
+        "UDP": 1
+      },
+      "crossing_completion_raw_label_counts": {
+        "BENIGN": 34,
+        "UDP": 1
+      },
+      "flow_id_groups_seen_on_both_sides": 18,
+      "flow_id_groups_with_duration_crossing_rows": 16
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "roles": [
+        "coverage_priority_3fold-fold-3:validation_end"
+      ],
+      "rows_in_id_neighborhood": 1140,
+      "benign_rows_in_id_neighborhood": 730,
+      "attack_rows_in_id_neighborhood": 410,
+      "invalid_duration_rows_in_id_neighborhood": 0,
+      "negative_duration_rows_in_id_neighborhood": 0,
+      "duration_crossing_timestamp_is_start_rows": 58,
+      "duration_crossing_timestamp_is_completion_rows": 30,
+      "long_duration_crossing_start_rows": 0,
+      "long_duration_crossing_completion_rows": 0,
+      "max_crossing_duration_us": 119513004,
+      "crossing_start_raw_label_counts": {
+        "BENIGN": 52,
+        "Syn": 6
+      },
+      "crossing_completion_raw_label_counts": {
+        "BENIGN": 28,
+        "Syn": 2
+      },
+      "flow_id_groups_seen_on_both_sides": 13,
+      "flow_id_groups_with_duration_crossing_rows": 13
+    }
+  ],
+  "gap_overlap_findings": [
+    {
+      "gap_id": "coverage_priority_3fold-fold-1:fit_to_validation",
+      "gap_type": "fit_to_validation",
+      "fold_id": "coverage_priority_3fold-fold-1",
+      "start_utc": "2018-11-03T09:55:00+00:00",
+      "end_utc": "2018-11-03T10:00:00+00:00",
+      "gap_minutes": 5.0,
+      "rows_spanning_gap_timestamp_is_start": 0,
+      "rows_spanning_gap_timestamp_is_completion": 0,
+      "long_rows_spanning_gap_start": 0,
+      "long_rows_spanning_gap_completion": 0,
+      "max_spanning_duration_us": 0,
+      "suggested_minimum_embargo_minutes": 5,
+      "recommendation": "no measured event spans both edges under either timestamp interpretation; retain only as a provisional 5-minute gap, not an independence guarantee",
+      "duration_evidence_exceeds_120s_reference": false
+    },
+    {
+      "gap_id": "coverage_priority_3fold-fold-2:fit_to_validation",
+      "gap_type": "fit_to_validation",
+      "fold_id": "coverage_priority_3fold-fold-2",
+      "start_utc": "2018-11-03T10:35:00+00:00",
+      "end_utc": "2018-11-03T10:40:00+00:00",
+      "gap_minutes": 5.0,
+      "rows_spanning_gap_timestamp_is_start": 0,
+      "rows_spanning_gap_timestamp_is_completion": 0,
+      "long_rows_spanning_gap_start": 0,
+      "long_rows_spanning_gap_completion": 0,
+      "max_spanning_duration_us": 0,
+      "suggested_minimum_embargo_minutes": 5,
+      "recommendation": "no measured event spans both edges under either timestamp interpretation; retain only as a provisional 5-minute gap, not an independence guarantee",
+      "duration_evidence_exceeds_120s_reference": false
+    },
+    {
+      "gap_id": "coverage_priority_3fold-fold-3:fit_to_validation",
+      "gap_type": "fit_to_validation",
+      "fold_id": "coverage_priority_3fold-fold-3",
+      "start_utc": "2018-11-03T11:00:00+00:00",
+      "end_utc": "2018-11-03T11:05:00+00:00",
+      "gap_minutes": 5.0,
+      "rows_spanning_gap_timestamp_is_start": 0,
+      "rows_spanning_gap_timestamp_is_completion": 0,
+      "long_rows_spanning_gap_start": 0,
+      "long_rows_spanning_gap_completion": 0,
+      "max_spanning_duration_us": 0,
+      "suggested_minimum_embargo_minutes": 5,
+      "recommendation": "no measured event spans both edges under either timestamp interpretation; retain only as a provisional 5-minute gap, not an independence guarantee",
+      "duration_evidence_exceeds_120s_reference": false
+    },
+    {
+      "gap_id": "coverage_priority_3fold-fold-1:validation_to:coverage_priority_3fold-fold-2",
+      "gap_type": "between_validation_intervals",
+      "fold_id": "coverage_priority_3fold-fold-1->coverage_priority_3fold-fold-2",
+      "start_utc": "2018-11-03T10:30:00+00:00",
+      "end_utc": "2018-11-03T10:40:00+00:00",
+      "gap_minutes": 10.0,
+      "rows_spanning_gap_timestamp_is_start": 0,
+      "rows_spanning_gap_timestamp_is_completion": 0,
+      "long_rows_spanning_gap_start": 0,
+      "long_rows_spanning_gap_completion": 0,
+      "max_spanning_duration_us": 0,
+      "suggested_minimum_embargo_minutes": 5,
+      "recommendation": "no measured event spans both edges under either timestamp interpretation; retain only as a provisional 5-minute gap, not an independence guarantee",
+      "duration_evidence_exceeds_120s_reference": false
+    },
+    {
+      "gap_id": "coverage_priority_3fold-fold-2:validation_to:coverage_priority_3fold-fold-3",
+      "gap_type": "between_validation_intervals",
+      "fold_id": "coverage_priority_3fold-fold-2->coverage_priority_3fold-fold-3",
+      "start_utc": "2018-11-03T11:00:00+00:00",
+      "end_utc": "2018-11-03T11:05:00+00:00",
+      "gap_minutes": 5.0,
+      "rows_spanning_gap_timestamp_is_start": 0,
+      "rows_spanning_gap_timestamp_is_completion": 0,
+      "long_rows_spanning_gap_start": 0,
+      "long_rows_spanning_gap_completion": 0,
+      "max_spanning_duration_us": 0,
+      "suggested_minimum_embargo_minutes": 5,
+      "recommendation": "no measured event spans both edges under either timestamp interpretation; retain only as a provisional 5-minute gap, not an independence guarantee",
+      "duration_evidence_exceeds_120s_reference": false
+    }
+  ],
+  "flow_id_recurrence_examples": [
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "0c92ed1af911a8d92ea5cc02ec1362e60e9a8373246021d01bb0ae4c8df22d08",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "0df507cccb35a099f505307969230a5c5ae25dfea2de275ba9c8c926807b855e",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "2631d55e1e761eb4ae7124b2de9dad1d18f4d730b8d8e80ed9a7a6e0f816e829",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "2f9ceb502214c70bced9e2df56595d5ab79541ed846e39c0598a93fe0a139f2a",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "3a2a0ba9968af83a3c8e4fc0d52b7f8518b4aa10045637e830411cf7eb35f9bf",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "5200ca85c76b6fe9e82f039c1a06db2494e4fe5da7b6ed00f252c99f1f4076d5",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "53815b10f155369347f01dd7bf2d58ce423fd7777a7753f36ceaf5f40ddd115a",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "5d25e6fe677810190d5b35a3a9e96816cf95515759f7b86026d48de3b923400e",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "6a50d2f87f77c29ae1e53a2a5b7d080aa290d378d31db53b41278c629c5a64e6",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "6e1211cbe90e677ba31c917c544d67d36531bd301dbf09b932ffb807dcff152f",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "7b5e8a9d9878dfcdc833346906cf8df93d9e1d39894c7e5fe803ffb958552a06",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "7e17a91fcd4f560be80e1885d44f223f39185b24c07786d823497ff796fd1c2f",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "82d5436cd145133aa7ad1aa6f3fdc37a10161d16e5520511e676a6a15eb4390c",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "8dc5f91fb6c3b57e5f8f410949ffd2c5e09aa43682ad28e0f3d759b9317fc95d",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "9378fc10e78213091caadd480f6df5cdf4b635e2e0117f50718933ce3146d5a2",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "ad62e93967b64157721eb5b96bea385b1e6037c2afbf0907e20697a6232f3b81",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "b1ad1feed4c0bb9600a8ccb98c776be20f8db2842819f6338ddf7b09fd9ab558",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "b1f42b51bf0485915707c3c8daa3177dc9f81678bc6807eafb815c1d1331602d",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "b5ca7bb8e649a1d19724150488bffd6f1ca0ed9e00e16e06edf889962976c85f",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "b83efd6a00fa36c5f773a726873bcf3e61600f0a8062fdbab61a7436d69b344b",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "de694221bcb6fc804dbd6f4ff8a5b63e834530f0a6ff0593924b25a3cbebc9d5",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "dffd28d3d56db93aea9f95dfd81a217137eff17e26598d90c987f7b82a8530c1",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "f06857084bfef7d650fa84975c492098cd0bbd6fb025b283e123978159877fb5",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "f12da10c92b409327cb34e01710b4ebde81a33dfda19842c45dd0bb77de4ae78",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "f50ed549231635d327ed3c0afe6da0d79c8d423a5d57d544f874b6bb669d0ea3",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "f6f53ccbefbdb612fe7cd6c7dda5ac659f0c57551f50e479bb6c6df72e0579bf",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "f80e7ba311294d07446ffa56574bc14a49a89ac34dfd11a068acec8f4b4f1a4d",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "fc528efc56a6862f55ce484782374008240004b3600e801cb5c19a97acd353b6",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T09:55:00+00:00",
+      "flow_id_sha256": "fc9673d431567d54a84f423addf8db3ab9865fe3a72ae9323c8f5f076067f07e",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "123a34ec89a329577af15e253ae5687a410ec42e0848ad940edd1d013381b520",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "2631d55e1e761eb4ae7124b2de9dad1d18f4d730b8d8e80ed9a7a6e0f816e829",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "2aaf40a4e32cf5c07fd7199cc69bcd1e8c9cc038f914d5c74316afefd3ebf67b",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "3f5be682d6102cccd9c341558a00c767f3a132d14aff92fb5dbaa1fd43352b82",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "4202b4bc0bdac90060492af0b4b457c6386bc2a9997262eec34999a104536e63",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "47823fcfb1b7171ccef124bac3f30dced768ed0e4f8cea90c6908874bab66651",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "6e1211cbe90e677ba31c917c544d67d36531bd301dbf09b932ffb807dcff152f",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "a107a4c335c8bf28b344e58f00b85a928ab45d64b450f8e5bcbe559a74627211",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "b5ca7bb8e649a1d19724150488bffd6f1ca0ed9e00e16e06edf889962976c85f",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "d885c3ed25149b4cb4ec916f50effd8f009bbc12faa4b7b8825eaee8ec4f2563",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "de694221bcb6fc804dbd6f4ff8a5b63e834530f0a6ff0593924b25a3cbebc9d5",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "ecb64b9c00d2eeb8bfea0b8430c2ee32a2675b8e6d69825855bbd18c2acea025",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "f06857084bfef7d650fa84975c492098cd0bbd6fb025b283e123978159877fb5",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "f6f53ccbefbdb612fe7cd6c7dda5ac659f0c57551f50e479bb6c6df72e0579bf",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "fc528efc56a6862f55ce484782374008240004b3600e801cb5c19a97acd353b6",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:00:00+00:00",
+      "flow_id_sha256": "fc9673d431567d54a84f423addf8db3ab9865fe3a72ae9323c8f5f076067f07e",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "01c861f28486d240cac05b5c295f0e6bfada63b3aede5d2ac1560ccd819faa30",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "0288c8e6c3bdf9fbd5cde4c0d7ed17d45af5c08fd769a8bead3d13230d7b9583",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "03a95f3af51a6e09df34fcbebcb70adb9e22e81e26bcaa8c0ac9b8ff97800578",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "07c4a6fa59506f16ff122819eae968f49b01c89a60a231f371f9bfe1ebfe9fe5",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "0aa119bb54c3b6f9d3ebb0c23e46d1608c945ca361b8872c6440f937aac00b6a",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "0db166baf6c6ff9d8730e589e645eede438fa1afc60d7e6a8b23d63ba1cf8ff3",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "0f5c7aef4f6994c9d4256cbedcb9c7d769a7271c6e75356b6fe51a43d3ee4f50",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "11e53126ebcb33c7a0a937876e56c156cc48f2d2e9e4fd4da859cd2168a86186",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "170e31f6d1495d1f0e1b7b6258e3e3e378b9e1fb01cf5634ed1f8c45c4707853",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "182cfc636d55bc4c2057908454b7fc6156a939180ff3525988d6ec2851f7a34f",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "1d901f3916c10bf6094dac4f185f2b464ccd75c2957932653db7d90dbb16b280",
+      "occurrences_in_bounded_neighborhood": 15,
+      "occurrences_before": 11,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "1f468c377c03253f0112ffcc37a12fb9996ff2f0b96704e7fd963371aadb20f4",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "1f8713f879798da734c4bf8d3b28669fdafea947740def37c72d13436b59aec5",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "20c72e1b8f81f79c874bb54527a488bb9962cb681a1f9fc384acf1a90b766269",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "20f01b947a527994593ed465e502aa5bb48c73fa492184a8f0a4fa61558b63e0",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "27a96fd1dfb8477d67291e35f6442fa5c41b148b60cc04228d1ebfcf5225bb49",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "27f7a4a9ba198f0b9bc42e225b8f451530e05fb87b5fcfc8cdd06f753e052523",
+      "occurrences_in_bounded_neighborhood": 10,
+      "occurrences_before": 9,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "27f9545bc8fbf3c25925e08eb88bacbef0f40c6432b936b630adfb74aab31194",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "2ce815143a129813d0860931b37e6869bf1005e4039991501af5fa908faccf65",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "326aec1e30381434cd5b7a1d905cf035551837d355e8e851505752097db14f83",
+      "occurrences_in_bounded_neighborhood": 7,
+      "occurrences_before": 3,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "34229ec4d9cf33f89d2cd5f945ccfe082494fc9518ad9f7b6b53f8a7e0178f90",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "3483ec3687d0f94996bcbb68bb04a0169018fe449d664a596a59b726f32e7d74",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 4,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "34b0385673aeed4bc9449800fb4b0b34c994a012ce4de0f21fbb6ce9d7b569e4",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "3e7b66b50ffc684f224c1cbe73bc06613725dd8271a0b09d79a5a97fa3db2601",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "417e7399b131621f135ea6a25511766cf8a9b430f2c8d899a9259013e719a1aa",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "4284ff52edcb07faf6ac30ce80b050d09d86f8e1a6c5ee1aa4a08532502876c0",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "4bcfe0d03521d53a61d50ab6eb20c522464400fa72066b304971e36c65afb24f",
+      "occurrences_in_bounded_neighborhood": 14,
+      "occurrences_before": 11,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "4c634ad38dd61121b10bac85787623836c51b0f662e32576ad64bd95874e765c",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 4,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "4e236ccb5cdee5451e11810ed2ce26987da8f9c97aad32fe140b4f103c931bd5",
+      "occurrences_in_bounded_neighborhood": 15,
+      "occurrences_before": 12,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "545ea3b29005a012e7725f97e5075286820fffd5cc9e22aced3b645dccdbce0c",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "55adcaaec9a8d535fdef35763e89b8b8a37bb118c1626ffc98bb7d7cab004ffc",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "57fa4e4b4f0f24c46daf159bc1eae6331072af9445c6c3fb89a31c456736ec9b",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "59851ef5d12597d71f7f74322639d324bb5798e8d4cd8e91139cefca8121d7c2",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "5d6b8817d2f8b4cea0e6fa73411dd7e0609583a5ebba67727c7620dd3ba8a1ce",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "627dd3fda939aab337197833b292f6941fd7a973593ba2b9e38b077e8e9852e7",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "644ce79540f9199932dc3b6a70a10d7c61233949f2745ef0864a02f7e2fcd057",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "652ade0e5791808b086ccee47bdf926633f2067edae0222e4ea09fe59924af6d",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "6cc09f9c40568eb8c450aed37e459b148cd6b443c6ef1f750c18aae2e5f4bf3d",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "6cec3e74cca824e560767ef8c5504e19f02a0611dbef9764f1c4c14b67811965",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "6d572b49c47074d2b569433d21b041cfb9497ba28acbfba9b1572878bd5b2745",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "6d95c8008bd5cc49dd60cc4080e3b4e9c9b418248259dd0e1a62723411be256d",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "6d992251ec6ed6258d62fd7a2435009a1871ce4524f0e4e1cf5e2228f015b558",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "6e1211cbe90e677ba31c917c544d67d36531bd301dbf09b932ffb807dcff152f",
+      "occurrences_in_bounded_neighborhood": 13,
+      "occurrences_before": 12,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "78c9d5852467c66a016edb07b4a4b1672eeab15731904a3911c72099ed603635",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "7a4e755c81bc59ded7c58cd23dec6768677ba9e23e23b3016dc325c7a2927a97",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 3,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "7bc9c1941fd7e69b1c0258e6123eaa281677dd16ddda1a939e94f61db1215a8f",
+      "occurrences_in_bounded_neighborhood": 14,
+      "occurrences_before": 11,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "7d0eebc2492dce08eb4e1a58f03e8fbe92a4f33cdd81382eda011fdde4e06109",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "7d5678558635fbc67f3f13b42fcc0368e0f834356001d81249fe39a1bb18e1a8",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "8621036c0cac3de1126d6f4d1620eb996773337f55b39295057d9313ad25ae3c",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:30:00+00:00",
+      "flow_id_sha256": "8858a6a1dd47acfad61938c04d17693695960609a962d99f74b65713045cd989",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00023722441ac29723b8142953a9e7553feddb35b5ab23672b05b6f3f80536e2",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0007044459bc7e8ef2f614867da8c32b2ad3c5c088046a62f2fd96c0546ac9d1",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "001022aacbdcff6ba84246f3f16cfae83cd14c8fdb7de46310112dae7a8734fc",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00122c6a3355ae5f11a5271ae1dd29c46cbb295922521c3973882cd70ac3f07d",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "001a730643642f00e2d2970517468c38f247ec9a155920419ff47fa2ef90495f",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0030d43c31046c88ea6509b3041dd3f9cc7df849362c8438f89b68b3b9e067eb",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0031bc22e166b8aebc2cd323b6358e9e11d11af4cd1251d274cb1439f7ae14ea",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0036ea1d02a3c7914f26a213c1d595750fb73666cc3f3b0463647b81450e02af",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "003ac1a0a38db8b882a7c34f257e6c5e153f7c005f7d74e94632c6738ca14d6d",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "003da8ab925ccf9eb2617411f8195519e8c10c6c03251b2768d95a729aae3fde",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0046a3e0304e253de53df0821ec262c6f5706f8ab28f83bea72532e63ea3d502",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00592a0443711224d9b5a9af0102c19c9bc8f33f00ed1ce575dc8ebc0ada0418",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "006807f11e375f25f06f4004cb139c312e677ec16ec01ccb57cd68d84ac07841",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "006c91e5e5fb7abe42bedc62cded6aaa27c4a282fd707f2ef4cf123b7c26be49",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "006cdb29202e79d5f3de39fd00368f679f80bd01b1b640a836f30640f61a4b91",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "007a7fe9d9135c1aaa6240b4dafe56af021a586668c7cdb10704faea237c852b",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "007c96960ef807de32b5d622a17691fa61415005ece07c7d6552cd501c8e04ec",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "007f6f30a8f64dc6214bc69510fb76f40058ae21179663a367bfc97f95ccb4e2",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0085e70d8da436461f48ca66d65c34813828f81e5fbcae664a0899bb9a090e13",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "008d9e5db03b3e529a4cfe9729f76944dc7a0e7c6d68b242d7b1894a248af132",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "008e145b69e8ff501a8bb124e2cce92a53b2f50d4988141e77839a6445ee68ae",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "008f4fd70a59afe646297454f54d27ad8ce4fea2ebe4e8a7ae36a3eb04efd40c",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "008fe9e5f7c0b634c37a3c342417c0f80478ab4b5642a423f5180f6e5be33e9c",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0095e9dad26bef2835c4b87b46cba7a571c39bc18ee1a70e6c5ea53f1153d20d",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "009637daabf6471b5c3c3b17d8bc9aea473b4d04cd947efe1a7036120b6c7ddf",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0099bc8cac90f97e28c038b4042e67b61485a3aa452ad49f5c145ff641c0f5be",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00a470e09f6d7aa10931f017f5ff061bbf4b79f3b0839098d3bb8a4d78224f5d",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00a6819f484b3f6a292b6f930119237e508103178928d0fa5fba896dfa07fa2e",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00ae8ca5a3b303b3d637708645eba190d5c590c6f5d19346deaa5fafcd4a532d",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00af937e89ede5913c64a99104b30988c7a71e8278f2739d9f53b1591a3b4227",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00b365d99fba789b2bf314ff01ba2046bf8e21e502f9a7e85e6f83148a1831a0",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00b77098be2c0496b4a00ae18269c8aeb2e76b87ea52b71418887ea06b74560e",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00bcdeb4f30fad0f62aa66031108dc040169518541ea1ffb25db314a154b5a97",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00cf9314f752c80ad1b835fd5ae83c536bf518ce51fac5f0c2a44f779e91e671",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00d36c4008d8ed129e2f876895d07717f534be29c69c0507ee7a80ce61bd9e8c",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00d821a3a59b3cabe9c7dbb5169713e8c7202997a33354ef5e1e5adf8fbd2c58",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00e1d6553958d68ac9b8c54e0faf4060b930588b0b235a3edecc3cf3bc165287",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00e3698d915a37d4fc5c676f08c9c2695a61828368d2a5a41694deea9de7af86",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00e5edac52a3d49ed23ae49ba6aaed6c23b2c40b3c2f04ca85e2694a9df46a0f",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00ecc37e48fffd56e7afdc60469ebeb635422d9a782263c08f3798769714acd6",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00f273bde0d1e7e5e11e695ccc427cbd7031073804f4864cb1de2f9240d23934",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "00fa4c4e58c69f3fb8e3efd5d5bf8a92b56d7dab3ef752614569d1c255123a88",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0105be2859fae4bd52bc1bfe2edbf28ec09d64cd41045ecebc3a4ac879f9c141",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "01173ff76e42ecab1321b6490aa67b03d2fc90742d14b4fbf63079d9dfbe3d02",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "011892cd9a3fad3f0601d74587fcaaa85704fb9a86afb3d0170f6705aa8bf598",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0123ba3060220666bdd851d083a7895d7e0d8503c0be492205bf3cc8e57c84df",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "012e90589edd68322152b07cd37a753020f44950e252bc7a9fe3ad39561a450b",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "0132694567126c2a80cfe15df9245b696fb934fa205e1b092f42b435b741a21b",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "01326aa3869e6682a55eb1f1786915a613acf1c4ec8c58c2b0cc2d6e8882d365",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:35:00+00:00",
+      "flow_id_sha256": "013531b53db4c8b6dbdba3f24daaea29993b5cde1ce1dff7ed0786aff33057cb",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0001a349aeb81237ce49c81e5a14c28d35b211295995d64cf66b11bc9a7d4e7d",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0002b87209362fca7b2f3cff5c08b330997cda52504d7fd36b0447e17b8a71a0",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0004cca074e1867745fd7b0e15c7122e9705ed1e26dcd7f1dda0783be75a4537",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 3,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "00055424aa7a590c6b48860637cb597eb964483e8c545f899cf43be3c599c9a4",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0005dfea25b7fcd7cbb3c94980272a340959c6de6638cdc7ae8d5179a64ba410",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0007044459bc7e8ef2f614867da8c32b2ad3c5c088046a62f2fd96c0546ac9d1",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "00078fde0af0038c66bb6acf72853d250b4ff93c87f6c8a065c6adad2f262f67",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0009b9d23f2cbd35898f634705a786378cda6a7a9e9cf5b1060f88146d5739d8",
+      "occurrences_in_bounded_neighborhood": 7,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 5,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "000a60dac8e6abb6d6e77067479a4d99de1b12089ad3816c20b3d286f1c8578b",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "000b04136ff6262fcca98b878d0d35b43dd50fbbf02f2024a816c0c840aab9f4",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "000bc56f7e29b87bcc29cce4059bcc47687afd3d469075973f1919200a887062",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "000c5b400340967c1a62e4bcfa6fcf7aa5c3ae870b634a9ab3ffdb3bb2173637",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "000e555c1100749f1079ea073714eef836318f9637d825a1b744b7a95c50ac71",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "000e5fb6bb56a9140636be5ba542fb5a9ffee6db70f748380d92feae16e76f7d",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "000e7abbdf0513db2892ad2da57bb8905262b74083aa1cd03ab2dfd994bca355",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "000efe5e4f9d34560b1e3dc4d3b317d6dd56345141a36a034c204ed29d6ea40e",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001022aacbdcff6ba84246f3f16cfae83cd14c8fdb7de46310112dae7a8734fc",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0011335568d9f30318221b531ce6275920d556fedf429934dbca1f66e7120de2",
+      "occurrences_in_bounded_neighborhood": 7,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 5,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0011e13ea4703d1df69c37a330da1bae23ec3356fb4adb2b679f81daceac733c",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001203d3d9115d3686933cd1e21fa8ac86ef8c1b2e9df95573342023226a3dbf",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "00122c6a3355ae5f11a5271ae1dd29c46cbb295922521c3973882cd70ac3f07d",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0012880464342a0bfc75f9b5ecce5043707291e1fc8fe288a3da349f723ff4cd",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "00130b7b391560b0917abce7ce3a6d5bcf452921ef78ecb2d279256b1ccaf927",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "00137a160397c3ddf3b9daa1a518544e72a60e42df18939df01bdeae88b8a1eb",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "00149ebc4682ffd12413c85228230e51f1d4b0288c956d33c9ef46dafa2db8ac",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001533d82aa5d631379eeca4ee6baf2c60ac1d7be7241f30fe63d724369d5c6b",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0018a5e62fb6d50bdd88eec5f36a01b8261a6cce3430d8f6c3743af2d0849c0f",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0019179ec7325efc8cd69eb9c77144ddecef65e80c0f3f53488191a9d0c96593",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0019a83763b0a4a73456ff473525f8c5668af8cb649ce370f7323b03d12d735d",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001a19ab122666c2bd279cc66b225e0122a72fe936b6acb8b5772396208a2b54",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001a730643642f00e2d2970517468c38f247ec9a155920419ff47fa2ef90495f",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001aaeafd1ef62e516f4c3df36792ab6dd228d8c68e6e1714bb48cf6c8693f08",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001b4d211fe7a887144138676999018d7914e5cf30b2b6a01a01ecaa4fb71f9b",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001d6d6c3aeb32558fa04e6c3a157c47bd9e47d826f13d1ca56927dc8e11a9f8",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "001edac00bfb3980bf976101e045910d63248bea73d67d9f887e5ceaf8c6770a",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "00202df69422620e5e74e6f9bb2dde4b0c5ce656f9aac19bffa0a76d4d093b03",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "00237e23c97fc2e6dc30c4b2e15d3d6a284e96f39b9788b48ef9886b89b467d7",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0023ca6d23d042f72f9b4cc6f4ae1379a942e9d227ce463f63805457daf42c80",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "002792363dcdf96e4d2316046391e95cdacd4f5a9c9616064c48a8311e26ec7c",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0027a92f01aa108f842c8a467f52ce95dcca71c8d0527d9e4e39176c91477ec6",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0028de656b34b90d105aa2cf689917ddc844c8f44513cf00c9ec77335a23589b",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0029bad5939eea6a716a402a6fb3d5284a086115b16d614bfa50c971746633d6",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 3,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0029d3b36e6e1854eb0b2edcbd08f851f78dde7fe9aa1c0b08ef2d5f25fc92f9",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "002a187aea6d47151d4f8da94772b2b1d728cd760cfd9fb98e3aafc3b6eeaf78",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "002ab42cacbe6a91c6fc79edfa8491a0ab2454a5d1bbda598c07ef2b0dfec7aa",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "002bd3c45e6baeffea73a8147b16c7709da51d509741208dc8b49d458a4a2fe4",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "002cb94cd54a1a0bdd8d2262cc9ae8c5d059a371bef1373244f82632aeed5221",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "002cd3ee067b27a478c3e7102c4f27c90cb1db73df4f5d435d29e369dbb5426e",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "002e9e59a33b880fe5c5f5795a830c38532ffcac95639af401781d05e7aa3c21",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T10:40:00+00:00",
+      "flow_id_sha256": "0030d43c31046c88ea6509b3041dd3f9cc7df849362c8438f89b68b3b9e067eb",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "002a6ab822b081a62b55b38d5cb146dcf50099aa147a3a97c72f8a171600facb",
+      "occurrences_in_bounded_neighborhood": 7,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 5,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "018d7d0885f211a6b6433d028c7dd5934abe3cb3f105606c24dc8c764357d323",
+      "occurrences_in_bounded_neighborhood": 7,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 5,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "023459565f82697e78f7b43ba698aaa48e02ba0dde06af1f7fa9d694ec94fc09",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "024d34f5d6a99bb258ebce58fa077e1e23f1a3f6120fec1f910955a1a63b9672",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "04320de8e223896dd0007adda6d248c4d403f905d6057caa772205d2aa2f48b4",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "04a51260086db951c0a2a7af62fa2eceffa42ec596fb7f7a13efa47a3ed64d9a",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "04a5f7cddec34630e314d2f76cf35b7622b08a5226d28fb1082dd53e4b787688",
+      "occurrences_in_bounded_neighborhood": 7,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 5,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "076cdd6a6540bc5772e12c59d8f462e54ca056ba47770dcb113ed31dd37d31ea",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "0975a9fe7dd142967888a719af0651058ea66dc1b5ee3f87d61a563168dd0026",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "0bdb9b5158d6c2a290ece1c134a566dfba83424279215809c5b050cc5a481722",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "0d7ed4e7b8569e26671ab1ddfacd791bb806482b4e0be9b8ee018adebcd3f6e4",
+      "occurrences_in_bounded_neighborhood": 15,
+      "occurrences_before": 8,
+      "occurrences_at_or_after": 7,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "0db1a507359b609eb3cd6deec03fc8b0a6aa87b851f6013817a9dc5f30f571c5",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "0ddc3f1eb9bf0f7b4e64b2526e0589751135dcf02c9579d08b68b5f3adb9ee70",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "0f57b4e7f54540f2bf6ebca7efe82ff1cd1eb7da4d2ab3dec36b692d5ef68f97",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "104023ab036a2588c1672ac9fe853c1360ac7656ba37b2d7bc30ed988fe54026",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "117306b4df04977c96865c15771c7158862e193df3880a4e2ba9b8ff3fb79f01",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "11ccf41d749485a67e8ad7c185147166cbb4fe891de2dedf30e03edeecc94e95",
+      "occurrences_in_bounded_neighborhood": 7,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 5,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "1213003230cd82f80ef6c4898e8ca6efcbaaed235a35dad38f03579867f6cb4a",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "13332ce98d6c05ee58a8aa5452636c946cc8a33ea252c878af44714cd547d081",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "13834b5093c874e9c5723f3af1bb733999c6828d31b633b3a2b5a073d2e68645",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "13dcc0d4b91404bdc1650968e591743fa52f51946f6463345edcb1bfcaf16dfa",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "15322820656cc4834046df239dad0c5c7076df1b82237592b2f8cdcfc55db224",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "157081ad56b9717d276a9d81d67e002be9add982215b3e7b48fcf6a6b46b96a8",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "1573b6498e76708d9567d3c7fb69e0c80449abe0505a64600b6c0b25db82c7ee",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "15a1c1533250bbee607b6422561af076155ed8f9e0dc24376f106c1894fa4637",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "15e85d2d1dc487afbab834fa64f41b603be331d09e13a7a065ca42b15fbc9427",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "15f8490cfa98ee13b94f68561ebb30e8419b56c9d0bd44a1a136a9619f59faa2",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "163da30d77c3db42fea24f41ca4c9bc1ea9d9b0d9a53ec9c0b9dd3eeb8354e9f",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "17f15f1442ee4747e2ff82675557f796b6552aac05418d89c6a4cbbf289afd4d",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "18453785f98d11ae3cc6f9c429d0b1179aa2b83f14482b01efd5f12398436233",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "18fdf6a4760c6778925efb1f5f72895fc4a77c77243dcbd8179d4020d75557fd",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "19367649e4f9cea7e2169db35292378ef4d402067b578a34ba435981b88594ae",
+      "occurrences_in_bounded_neighborhood": 13,
+      "occurrences_before": 5,
+      "occurrences_at_or_after": 8,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "1d3040de5260ddb6b971fcc59e54c26c7a5fb5811722646fe601e25da5a2a005",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "1da0ba91482971d43c5d6439ace41277e403b7bf3b68b33b6ea7da3d4eee6351",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "2022ef0c6b5a7983ff2f5afa43d7d7513f146691ad8a76aff1663dde1c1b7eeb",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "2143d678ee46b6a0ee6413a340edf445ef5c3507725ad19bc68432b955fd7bb7",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "225c2f9501262c915aeaeb0ccffc90bf579ee4baa471ef5d0aba46613cbf2f74",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "260e8feab5935d4ce8a20732b92d63d7a5e9b10b752bf3dff4a49f668167971c",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "2631d55e1e761eb4ae7124b2de9dad1d18f4d730b8d8e80ed9a7a6e0f816e829",
+      "occurrences_in_bounded_neighborhood": 15,
+      "occurrences_before": 8,
+      "occurrences_at_or_after": 7,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 2,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "284acb95591e1a38589a8e6c76b943513273ce32f61d51985c5e6caecca3d96c",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "28891c608e93657db845b96dd758d74cd5e47e0e8b1371b7e366282c871c7ef1",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 5,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "293160b10b893c382ee06785e2a3225e10653e79bae8c8408e9cc5ddb5cc4f4d",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "29ec879876bcf81ed67eeb2162e5b150f805292f2e7ea8504fd52cce12501f1b",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "29fc5729e659d7f9bd6db12f9d667612cc13bd58d21de214360c6d4eb4a3d600",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "2a51622fd53811981bc61ab37943dccba97a0ef0401f7c78e37cc7cbc0ee8763",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "2aafc79256a36c61c19d7aa02b401fbfb7e09a5618e8ef0620e17f35aa604650",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "2d15993b20d30c0c6c7953730f53f4b4207de40044914a6bbf0df822ee55c93a",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "2e73a696b05f9a5c88fd6c645c1450de258b4badbd802f8f3328dcf7be137727",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "2fa44899797982d5cf48fe21a692000f74adf5b61592cb9a8ddde73023a93d6e",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:00:00+00:00",
+      "flow_id_sha256": "301af3d1188b639d41542a32c953cd7bf51d4b62bd5394f8e0db30c05765b706",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "19bdfbcbf767797f54410b563c34652709dc608760d5fb9f218659684b16fc36",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "2631d55e1e761eb4ae7124b2de9dad1d18f4d730b8d8e80ed9a7a6e0f816e829",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "2aa059bbd89021debeb4360144e63870816c18223283c71d46d991c91921bc28",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "3854919851497388ee4f2240c870d208c746d2d74d7b5901e6fd3e5c7842f4fd",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 0,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "6b785a373fbdb31271641df25ae458abf4f64eb2dee973639654f12c0fe48927",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "6e1211cbe90e677ba31c917c544d67d36531bd301dbf09b932ffb807dcff152f",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "76112b0add3eff5d3ce51616628a2d90039ad8cd240a31231f8617b649fe6c9e",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 3,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "7934e2edd2d16e1ebc710f069f47b32b83223ce0c5f719a7fb3d9374c5fdfcb3",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "82d5436cd145133aa7ad1aa6f3fdc37a10161d16e5520511e676a6a15eb4390c",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "90bf43ace2c2a7e312d80d15ad3c24d875942a9876ea9531a22bbaa5b19d4fe9",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "92297b98cc3c68a73b3bd0b09fe3e58dcfe828dd82a296a219d72ddd01858924",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "ae01a5d9bef297dd6967273bf97811b2b2c53dec05192ea817acd3aba8d6b607",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "c6d71a1dfdd520cca7fbbaabaaf1cf7a903b78765c49be48652106af78d3652c",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "c9114ae9856a71c60fe7966e2c1bd5f453ee691d1d1b8c94652a2f984eb572d8",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "dddb41179ba9a5fd650172065cc696391899a6bc4cf1ebb6ce570ab831419b7f",
+      "occurrences_in_bounded_neighborhood": 3,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "e0fa1a64859f7b0e4b5723f98277db3efcd12a068ff831d95b6bf6318426b7e8",
+      "occurrences_in_bounded_neighborhood": 5,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "f06857084bfef7d650fa84975c492098cd0bbd6fb025b283e123978159877fb5",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:05:00+00:00",
+      "flow_id_sha256": "f4db7872a7f690c13c064e25134ad1f77ab9e34f822e84e9cd64eaa871bfaf7a",
+      "occurrences_in_bounded_neighborhood": 2,
+      "occurrences_before": 1,
+      "occurrences_at_or_after": 1,
+      "duration_crossing_timestamp_is_start_occurrences": 1,
+      "duration_crossing_timestamp_is_completion_occurrences": 1,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "2631d55e1e761eb4ae7124b2de9dad1d18f4d730b8d8e80ed9a7a6e0f816e829",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 2,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "272a1aa76172dfa4dd584203e5097ce811d2930cb410d3732180d585d923428f",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "2815d21776011451d503ac4b20e589e8c74fcd8e31bbc85e67309b7da6c86587",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "475fa092ca2f7d243f297b453d61dc3f05dae40f65936ffd82b56400b204453a",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "5361ab651df7d48e27da41dc76b54aeba571575203b73e21d0fb4dfeff950491",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "53733f9c2be8b6a03c26cc0ae9e0512973224a8f2dc1b099a94831bb765788d2",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "6e1211cbe90e677ba31c917c544d67d36531bd301dbf09b932ffb807dcff152f",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 2,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "7b0ebdef56db55eb4d2886d37f22ba3b0fe3d85b61656829d7dce41457ea1bb3",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "82d5436cd145133aa7ad1aa6f3fdc37a10161d16e5520511e676a6a15eb4390c",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "a745d2ed3d218c839dff15facdaf54bd858bb86b4e2d38cb841cbd3af2d0eff6",
+      "occurrences_in_bounded_neighborhood": 6,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 4,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "b72f5c20ec0fddc67afb51ea1e3de7e91d71bb6a2d03520a0c3eb3de01ca6c6a",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 0,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "eb85e55170470a85fbfc3ae95636d599765627a19492c3d5174fd76e620d02f8",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 2,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    },
+    {
+      "boundary_utc": "2018-11-03T11:40:00+00:00",
+      "flow_id_sha256": "f06857084bfef7d650fa84975c492098cd0bbd6fb025b283e123978159877fb5",
+      "occurrences_in_bounded_neighborhood": 4,
+      "occurrences_before": 2,
+      "occurrences_at_or_after": 2,
+      "duration_crossing_timestamp_is_start_occurrences": 2,
+      "duration_crossing_timestamp_is_completion_occurrences": 2,
+      "interpretation": "sampled bounded-window identifier recurrence; not proof of duplicate event or same-flow identity"
+    }
+  ],
+  "flow_id_recurrence_note": "Flow ID is treated as a reusable identifier/tuple. Recurrence, including recurrence with a duration-crossing row, is not proof of duplicate event or leakage.",
+  "scope_guarantees": {
+    "only_resolved_csv_03_11_03_11_files": true,
+    "expected_november_file_count": 7,
+    "symlinks_outside_november_group_rejected": true,
+    "december_source_accessed": false,
+    "only_four_named_columns_loaded": true,
+    "source_modified": false,
+    "output_inside_dataset_rejected": true,
+    "source_scan_passes": 1,
+    "source_csvs_are_never_write_targets": true
+  },
+  "temporary_index": {
+    "storage": "system temporary/scratch directory",
+    "free_bytes_before_scan": 7331586048,
+    "bytes_before_cleanup": 1492271104,
+    "deleted_after_summary": true
+  },
+  "runtime": {
+    "started_utc": "2026-12-03T09:39:23.753332+00:00",
+    "finished_utc": "2026-12-03T09:40:41.949515+00:00",
+    "seconds": 78.196,
+    "python": "3.11.11 (main, Dec 11 2024, 16:28:39) [GCC 11.2.0]",
+    "host": "gpu01",
+    "pbs_job_id": "50192.mgmt01"
+  },
+  "limitations": [
+    "Rows with invalid timestamps cannot be assigned to a particular boundary; total parse failures are reported.",
+    "Boundary duration-span counts are row occurrences, not deduplicated events; repeated Flow IDs may represent tuple reuse.",
+    "An event spanning a gap under either timestamp convention is a potential overlap finding until capture timestamp semantics are verified.",
+    "A five-minute gap does not establish statistical independence or eliminate capture-specific correlation.",
+    "Causal sequence-window construction is not present in this audit and must be partitioned before windows are formed; no window may cross fit, embargo or validation boundaries."
+  ]
+}

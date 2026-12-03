@@ -125,4 +125,11 @@ Chronological log. Entries distinguish verified reports from proposed work; no r
 - Added `PHASE5_HPC_RUNBOOK.md` with PowerShell upload/download and HPC compatibility, submit, monitoring and output review commands. Job remains unsubmitted; the reported HPC Python environment is not yet verified.
 - Local synthetic suite: 29 tests passed; compileall passed. No real-data preprocessing or training, December source access, or Protocol B execution.
 
+## 2026-12-03 — HPC boundary audit completed and reviewed
 
+- Downloaded and checked PBS job `50192.mgmt01`; its log records exit status 0, runtime 78.196 seconds, host `gpu01`, Python 3.11.11, pandas 1.5.3 and SQLite 3.45.3.
+- The audit read four columns from each of the seven November 3 source files in one pass (20,364,525 rows total). It recorded zero timestamp parse failures, missing/nonfinite durations, negative durations, source writes, or December access. Maximum valid duration was 119,997,515 µs. The 1.49 GB temporary SQLite index was deleted after summarization.
+- Every candidate complete gap (5, 5, 5, 10 and 5 minutes) had zero duration intervals spanning both edges under both possible Timestamp/Duration conventions. Boundary-local crossings were nonzero; the largest was 633/674 rows at 11:00. Hashed Flow ID groups on both sides peaked at 64,908 at 10:40 and 9,741 at 10:35. Recurrence does not establish duplicate events or leakage.
+- Decision D037 records evidence only. `coverage_priority_3fold` remains provisional; no exact manifest was frozen. Source timezone/timestamp semantics and statistical independence remain unresolved. The successful audit is not the separate synthetic compatibility probe.
+- Added the shareable interpretation report and three exploratory figures with numeric inputs/provenance. Run `20261203_boundary_001` is superseded because one inter-fold gap label was malformed; corrected run `20261203_boundary_002` is current.
+- No source-data fit/transform, feature selection, December access, Protocol B work, or model training was performed.

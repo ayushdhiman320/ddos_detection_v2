@@ -1,0 +1,9 @@
+boundary_utc,roles,rows_in_id_neighborhood,duration_crossing_timestamp_is_start_rows,duration_crossing_timestamp_is_completion_rows,max_crossing_duration_us,flow_id_groups_seen_on_both_sides,flow_id_groups_with_duration_crossing_rows,crossing_start_raw_label_counts,crossing_completion_raw_label_counts
+2018-11-03T09:55:00+00:00,coverage_priority_3fold-fold-1:fit_end,591,23,29,119657359,29,26,"{""BENIGN"": 21, ""Portmap"": 2}","{""BENIGN"": 28, ""Portmap"": 1}"
+2018-11-03T10:00:00+00:00,coverage_priority_3fold-fold-1:validation_start,275588,18,1,118796704,16,16,"{""BENIGN"": 17, ""Portmap"": 1}","{""Portmap"": 1}"
+2018-11-03T10:30:00+00:00,coverage_priority_3fold-fold-1:validation_end,451059,9,54,118926815,83,42,"{""BENIGN"": 8, ""LDAP"": 1}","{""BENIGN"": 47, ""LDAP"": 7}"
+2018-11-03T10:35:00+00:00,coverage_priority_3fold-fold-2:fit_end,2188520,25,89,12373347,9741,42,"{""BENIGN"": 6, ""MSSQL"": 19}","{""BENIGN"": 33, ""MSSQL"": 56}"
+2018-11-03T10:40:00+00:00,coverage_priority_3fold-fold-2:validation_start,2166434,69,30,68706757,64908,21,"{""BENIGN"": 9, ""MSSQL"": 60}","{""BENIGN"": 2, ""MSSQL"": 28}"
+2018-11-03T11:00:00+00:00,coverage_priority_3fold-fold-2:validation_end;coverage_priority_3fold-fold-3:fit_end,1835310,633,674,114137566,264,16,"{""BENIGN"": 11, ""UDP"": 622}","{""BENIGN"": 8, ""UDP"": 666}"
+2018-11-03T11:05:00+00:00,coverage_priority_3fold-fold-3:validation_start,2127,16,35,119932246,18,16,"{""BENIGN"": 15, ""UDP"": 1}","{""BENIGN"": 34, ""UDP"": 1}"
+2018-11-03T11:40:00+00:00,coverage_priority_3fold-fold-3:validation_end,1140,58,30,119513004,13,13,"{""BENIGN"": 52, ""Syn"": 6}","{""BENIGN"": 28, ""Syn"": 2}"

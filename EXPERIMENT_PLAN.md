@@ -110,5 +110,10 @@ For a first bounded pilot, the current sampling proposal fits preprocessing arti
 
 ## HPC handoff
 
-`PHASE5_HPC_RUNBOOK.md` contains the exact PowerShell upload/download commands and the HPC compatibility, submit, monitor and output-verification commands. The operator runs the compatibility checker before submission. No audit job is currently running or submitted, no actual boundary evidence exists, and no source data was read locally.
+`PHASE5_HPC_RUNBOOK.md` contains the exact PowerShell upload/download commands and the HPC compatibility, submit, monitor and output-verification commands. The operator runs the compatibility checker before any fit. At the time this handoff text was written, no audit job had run. The audit completed on 2026-12-03; see the dated actual-results section below. No source data was read locally.
 
+## Actual boundary audit result — 2026-12-03
+
+Downloaded PBS job `50192.mgmt01` succeeded (exit status 0; 78.196 seconds) on the reported HPC Python 3.11.11/pandas 1.5.3 environment. It scanned 20,364,525 rows across the seven November 3 CSVs, with four columns and one pass. All five candidate gaps (three fit-to-validation gaps of 5 minutes, one validation-to-validation gap of 10 minutes, and one of 5 minutes) had zero complete-gap crossings under both timestamp conventions. The maximum observed duration was 119,997,515 µs; no timestamp parse or duration validity failures were reported.
+
+Boundary-local duration crossings and hashed Flow ID groups occur near the boundaries; the largest groups-on-both-sides counts are 64,908 at 10:40 and 9,741 at 10:35. They are screening evidence only and do not establish same-event identity or leakage. The audit reports `boundary_evidence_only_not_split_approval`; the candidate remains `provisional_not_frozen`. Timestamp timezone/semantics remain unknown. This audit job's successful execution does not replace the separate synthetic HPC compatibility probe. See `reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/boundary_audit_interpretation.md`. No manifest was frozen, no source-data fit/transform was run, and no model training occurred.

@@ -1,10 +1,10 @@
 # Project Status
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. The reusable partition-aware prototype and 29 synthetic tests are implemented; no source-data fit or transform has been run. Protocol A's outer split is unchanged. The single-cutoff 11:35 candidate is rejected. A three-fold coverage-priority rolling-origin candidate covers all seven November attack labels in its validation union, but exact boundaries remain provisional pending the boundary audit. Fold-specific artifacts and a gated `final_refit` manifest mode are supported. Follow [VISUALIZATION_PLAN.md](VISUALIZATION_PLAN.md) for permanent reproducible figures/results. Protocol B remains pending. No December source files were opened.
+Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. The reusable partition-aware prototype and 29 synthetic tests are implemented; no source-data fit or transform has been run. Protocol A's outer split is unchanged. The single-cutoff 11:35 candidate is rejected. The three-fold coverage-priority candidate has passed a November-only boundary audit for complete-gap duration crossings under both timestamp conventions. Exact boundaries remain provisional; no frozen manifest or split approval exists. HPC compatibility is not yet established because the separate synthetic compatibility probe has not run. Protocol B remains pending, and no December source files were opened.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -55,17 +55,21 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Real-data preprocessing fit/transform, feature selection, sequences, model implementation/training, evaluation and deployment are not done. The preprocessing prototype alone is implemented.
 
 ## Immediate next action
-Review both candidates in `reports/dataset/phase5/rolling_origin_candidates_20261202/fold_candidates.json`, especially the 5,167-row first fit in the coverage-priority design. Review the prepared one-pass boundary audit scope and then inspect its results before freezing exact fold manifests. Run the HPC compatibility probe and synthetic suite before considering the November-only smoke fit, which is approved in principle but still gated on split and audit review. Do not access December, create a full cleaned dataset or train models.
+Review `reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/boundary_audit_interpretation.md`, especially Flow ID recurrence near 10:35–10:40, timestamp provenance, and the low-data Fold 1 role. Then explicitly freeze or revise the exact fold manifest and score rules. Run the synthetic HPC compatibility probe before any real-data fit. Do not access December, create a full cleaned dataset or train models.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
 - Phase 1: source inventory/profile reviewed and limitations recorded.
 - Phase 2: assignment audit reconciled; no row-level data is implied by count audit.
 - Phase 3: verified training-only EDA and focused quality investigation; 16 binary exclusions and cleaning method owner-approved.
-- Phase 5 prototype: implemented and 29 synthetic tests pass; candidate folds generated from aggregate reports; split approval, boundary audit and dataset-level fit/transform remain pending.
+- Phase 5 prototype: implemented and 29 synthetic tests pass; candidate folds generated from aggregate reports; boundary evidence collected, but split approval/frozen manifest and dataset-level fit/transform remain pending.
 - Later phases: complete only after their approved artifacts, validation and reports exist.
 
 No preprocessing, feature selection or model training has been completed.
+
+## Phase 5 boundary audit update — 2026-12-03
+
+PBS job `50192.mgmt01` completed with exit status 0 in 78.196 seconds on `gpu01` using Python 3.11.11, pandas 1.5.3 and SQLite 3.45.3. It scanned 20,364,525 rows in the seven November 3 capture files, using four columns in one pass. No parse failures, invalid durations, source writes or December access were reported. All five candidate gaps had zero duration intervals spanning both edges under both timestamp conventions; maximum observed duration was 119,997,515 µs. This is boundary evidence only: timestamp timezone/semantics and statistical independence remain unresolved, Flow ID recurrence is not proof of duplicates/leakage, and the exact candidate remains unfrozen. Full report: `reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/boundary_audit_interpretation.md`. Figures are exploratory under run `20261203_boundary_002`.
 
 ## Phase 5 status update — 2026-12-02
 

@@ -1,0 +1,28 @@
+{
+  "run_id": "20261203_boundary_001",
+  "audit_id": "boundary_20261203T093923Z",
+  "pbs_job_id": "50192.mgmt01",
+  "candidate_id": "coverage_priority_3fold",
+  "candidate_status": "provisional_not_frozen",
+  "rows_scanned": 20364525,
+  "files_scanned": 7,
+  "duration_evidence": {
+    "maximum_observed_valid_duration_us": 119997515,
+    "valid_rows_above_id_neighborhood_reference": 0,
+    "maximum_duration_above_reference_us": 0,
+    "missing_or_nonfinite_duration_rows": 0,
+    "negative_duration_rows": 0,
+    "timestamp_parse_failures_all_scanned_rows": 0,
+    "longer_durations_are_still_checked_for_boundary_crossing": true
+  },
+  "temporary_index": {
+    "storage": "system temporary/scratch directory",
+    "free_bytes_before_scan": 7331586048,
+    "bytes_before_cleanup": 1492271104,
+    "deleted_after_summary": true
+  },
+  "all_gaps_have_zero_full_gap_crossings_under_both_timestamp_conventions": true,
+  "maximum_flow_id_groups_seen_on_both_sides": 64908,
+  "boundary_with_maximum_flow_id_recurrence": "2018-11-03T10:40:00+00:00",
+  "source_data_csvs_read_by_renderer": false
+}

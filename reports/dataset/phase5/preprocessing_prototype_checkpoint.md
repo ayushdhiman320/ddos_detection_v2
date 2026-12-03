@@ -115,7 +115,6 @@ See `PHASE5_HPC_RUNBOOK.md` for exact Windows PowerShell upload/download command
 
 `reports/figures/phase*/20261202_005/` contains 15 report-derived figures, each PNG (300 DPI), PDF and SVG, plus a versioned numerical-data bundle and provenance. Figure inputs came from existing reports only; no source CSVs were opened. Rendering used isolated `.venv-plot` (Python 3.14.6, Matplotlib 3.11.2, Seaborn 0.13.2). `requirements-plotting.txt` pins the desktop plotting environment; do not install these pins into the HPC pandas 1.5.3 environment. Fold-role labels appear in the timeline and class-support figures. The plots are exploratory/candidate evidence, not final research results. Earlier rendered bundles (`20261202_002`, `20261202_003`, and `20261202_004`) are marked superseded in the figure index after role-label and layout refinements.
 
+## Newest checkpoint — 2026-12-03 boundary evidence
 
-
-
-
+The actual HPC boundary audit was downloaded and reviewed. PBS job `50192.mgmt01` succeeded with exit status 0 and scanned 20,364,525 rows from seven November files in one pass. It reported zero complete-gap duration crossings under both timestamp conventions for all five candidate gaps and a maximum observed duration of 119,997,515 µs. It also found boundary-local duration crossings and bounded Flow ID recurrence, which are not proof of leakage or same-event identity. The source timezone and timestamp semantics remain unconfirmed. `coverage_priority_3fold` is still provisional; exact intervals are not frozen. See `boundary_audit_interpretation.md` in the downloaded output directory for full counts and limitations. No source-data fit/transform or training occurred. The successful real-data audit is not the separate synthetic compatibility probe.

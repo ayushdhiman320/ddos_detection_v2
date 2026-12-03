@@ -1,0 +1,8 @@
+file,rows_scanned,timestamp_parse_failures,missing_or_nonfinite_duration_rows
+LDAP.csv,2113234,0,0
+MSSQL.csv,5775786,0,0
+NetBIOS.csv,3455899,0,0
+Portmap.csv,191694,0,0
+Syn.csv,4320541,0,0
+UDP.csv,3782206,0,0
+UDPLag.csv,725165,0,0

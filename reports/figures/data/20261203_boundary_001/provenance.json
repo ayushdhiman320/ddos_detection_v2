@@ -1,0 +1,39 @@
+{
+  "run_id": "20261203_boundary_001",
+  "created_at_local": "2026-12-03T15:31:25.326202+05:30",
+  "python_version": "3.14.6",
+  "plotting_library_versions": {
+    "matplotlib": "3.11.2"
+  },
+  "source_audit_json": "reports\\dataset\\phase5\\boundary_audit_20261203T093921Z_50192.mgmt01\\boundary_audit.json",
+  "pbs_job_id": "50192.mgmt01",
+  "audit_runtime_seconds": 78.196,
+  "candidate_id": "coverage_priority_3fold",
+  "candidate_status": "provisional_not_frozen",
+  "source_data_csvs_read_by_renderer": false,
+  "december_source_accessed_by_renderer": false,
+  "random_seeds": "not applicable; deterministic audit-report summaries",
+  "render_settings": {
+    "backend": "Agg",
+    "formats": [
+      "png",
+      "pdf",
+      "svg"
+    ],
+    "png_dpi": 300,
+    "palette": {
+      "start": "#0072B2",
+      "completion": "#D55E00",
+      "recurrence": "#009E73",
+      "crossing_id": "#CC79A7",
+      "gap": "#56B4E9"
+    }
+  },
+  "render_settings_sha256": "3dcca35dc9f9884adb42c0a72d1177d208bc7870de673eb8939a62ca69748f9f",
+  "limitations": [
+    "Audit report is boundary evidence only, not approval to freeze the split.",
+    "Flow ID recurrence is screening evidence only.",
+    "Source timestamps have no confirmed timezone/semantic convention.",
+    "No full statistical independence claim is possible from this audit."
+  ]
+}

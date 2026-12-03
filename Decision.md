@@ -796,4 +796,24 @@ Open gates: inspect the HPC compatibility output; review actual boundary finding
 
 Status: Approved roles; implementation/read-only preparation complete; audit and model execution pending.
 
+## Decision ID: D037
 
+Date: 2026-12-03
+
+Phase: Phase 5 — rolling-origin boundary evidence
+
+Component: HPC boundary audit for `coverage_priority_3fold`
+
+Decision: Record the completed audit as evidence that no measured flow-duration interval spans both edges of any of the five provisional gaps, under either tested timestamp convention. Keep `coverage_priority_3fold` provisional and do not freeze or approve exact split intervals based on this audit alone.
+
+Reason: The audit completed successfully and scanned all 20,364,525 rows of the seven November capture files. It found a maximum valid duration of 119,997,515 µs, zero parse/invalid-duration failures, and zero complete-gap crossings in both `[Timestamp, Timestamp + Duration]` and `[Timestamp - Duration, Timestamp]` checks. Boundary-local crossings and substantial bounded Flow ID recurrence around 10:35–10:40 remain inconclusive. Source timestamp timezone/semantics are unconfirmed, and Flow ID recurrence does not prove same-event identity or leakage.
+
+Alternatives Considered: Treat no complete-gap crossings as proof of statistical independence or automatically freeze the candidate; reject the candidate based only on recurring Flow IDs. Both are rejected because neither inference is supported by this audit.
+
+Impact: Preserve the current outer Protocol A assignment and keep the inner-fold manifest unfrozen. Review exact intervals, class/label support, timestamp provenance, Fold 1 low-data role, and Fold 2–3 scoring rules. Run the separate synthetic HPC compatibility probe before any source-data fit. No December access, real-data preprocessing fit, or model training is authorized by this evidence record.
+
+Files Affected: `reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/`, `reports/figures/`, `PROJECT_STATUS.md`, `EXPERIMENT_PLAN.md`, `MASTER_BLUEPRINT.md`, `RESEARCH_LOG.md`.
+
+Validation / Evidence: PBS log `ddos_v2_boundary_audit.o50192` records exit status 0. Downloaded `boundary_audit.json` has status `boundary_evidence_only_not_split_approval` and candidate status `provisional_not_frozen`. Interpretation is in `boundary_audit_interpretation.md`.
+
+Status: Evidence recorded; split freeze pending owner review
