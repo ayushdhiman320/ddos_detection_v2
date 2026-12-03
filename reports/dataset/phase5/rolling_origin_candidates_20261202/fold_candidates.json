@@ -1,0 +1,458 @@
+{
+  "generated_at_local_date": "2026-12-02",
+  "planning_only": true,
+  "source_csvs_opened": false,
+  "december_source_accessed": false,
+  "all_counts_are_aggregates_from_existing_report": true,
+  "timestamp_convention": "naive source times were interpreted as UTC by existing reports; confirm metadata",
+  "outer_validation_tail_preserved": "2018-11-03T15:55:00+00:00 onward remains a separate Syn-focused diagnostic",
+  "bucket_minutes": 5,
+  "candidates": [
+    {
+      "candidate_id": "coverage_priority_3fold",
+      "status": "provisional_not_frozen",
+      "description": "Three rolling-origin folds maximize validation raw-label coverage; fold 1 has only 5,167 fit rows, so it is a deliberate low-data, early-event generalization check.",
+      "source": "reports/dataset/phase1/temporal_labels_nov03_20261128_001/temporal_label_blocks.csv; scope=ALL only",
+      "outer_protocol_a_training_window_utc": {
+        "start_inclusive": "2018-11-03T09:15:00+00:00",
+        "end_exclusive": "2018-11-03T15:55:00+00:00"
+      },
+      "original_november_training_rows": 20356746,
+      "fold_count": 3,
+      "all_intervals_half_open": true,
+      "embargo_note": "At least one complete 5-minute block; not an independence guarantee.",
+      "folds": [
+        {
+          "fold_id": "coverage_priority_3fold-fold-1",
+          "fit_interval_utc": {
+            "start_inclusive": "2018-11-03T09:15:00+00:00",
+            "end_exclusive": "2018-11-03T09:55:00+00:00"
+          },
+          "embargo_interval_utc": {
+            "start_inclusive": "2018-11-03T09:55:00+00:00",
+            "end_exclusive": "2018-11-03T10:00:00+00:00"
+          },
+          "validation_interval_utc": {
+            "start_inclusive": "2018-11-03T10:00:00+00:00",
+            "end_exclusive": "2018-11-03T10:30:00+00:00"
+          },
+          "embargo_minutes": 5,
+          "fit": {
+            "rows": 5167,
+            "benign": 3867,
+            "attack": 1300,
+            "raw_label_counts": {
+              "BENIGN": 3867,
+              "Portmap": 1300
+            },
+            "pct_of_original_november_train": 0.025382
+          },
+          "embargo": {
+            "rows": 642,
+            "benign": 604,
+            "attack": 38,
+            "raw_label_counts": {
+              "BENIGN": 604,
+              "Portmap": 38
+            }
+          },
+          "validation": {
+            "rows": 5764656,
+            "benign": 6725,
+            "attack": 5757931,
+            "raw_label_counts": {
+              "BENIGN": 6725,
+              "LDAP": 1914812,
+              "NetBIOS": 3657497,
+              "Portmap": 185622
+            },
+            "pct_of_original_november_train": 28.31816
+          },
+          "validation_only_attack_types": [
+            "LDAP",
+            "NetBIOS"
+          ],
+          "attack_types_absent_from_validation": [
+            "MSSQL",
+            "Syn",
+            "UDP",
+            "UDPLag"
+          ]
+        },
+        {
+          "fold_id": "coverage_priority_3fold-fold-2",
+          "fit_interval_utc": {
+            "start_inclusive": "2018-11-03T09:15:00+00:00",
+            "end_exclusive": "2018-11-03T10:35:00+00:00"
+          },
+          "embargo_interval_utc": {
+            "start_inclusive": "2018-11-03T10:35:00+00:00",
+            "end_exclusive": "2018-11-03T10:40:00+00:00"
+          },
+          "validation_interval_utc": {
+            "start_inclusive": "2018-11-03T10:40:00+00:00",
+            "end_exclusive": "2018-11-03T11:00:00+00:00"
+          },
+          "embargo_minutes": 5,
+          "fit": {
+            "rows": 6473835,
+            "benign": 12053,
+            "attack": 6461782,
+            "raw_label_counts": {
+              "BENIGN": 12053,
+              "LDAP": 1915122,
+              "MSSQL": 702203,
+              "NetBIOS": 3657497,
+              "Portmap": 186960
+            },
+            "pct_of_original_november_train": 31.801915
+          },
+          "embargo": {
+            "rows": 2989932,
+            "benign": 1500,
+            "attack": 2988432,
+            "raw_label_counts": {
+              "BENIGN": 1500,
+              "MSSQL": 2988432
+            }
+          },
+          "validation": {
+            "rows": 5092330,
+            "benign": 3288,
+            "attack": 5089042,
+            "raw_label_counts": {
+              "BENIGN": 3288,
+              "MSSQL": 2096818,
+              "UDP": 2992224
+            },
+            "pct_of_original_november_train": 25.015442
+          },
+          "validation_only_attack_types": [
+            "UDP"
+          ],
+          "attack_types_absent_from_validation": [
+            "LDAP",
+            "NetBIOS",
+            "Portmap",
+            "Syn",
+            "UDPLag"
+          ]
+        },
+        {
+          "fold_id": "coverage_priority_3fold-fold-3",
+          "fit_interval_utc": {
+            "start_inclusive": "2018-11-03T09:15:00+00:00",
+            "end_exclusive": "2018-11-03T11:00:00+00:00"
+          },
+          "embargo_interval_utc": {
+            "start_inclusive": "2018-11-03T11:00:00+00:00",
+            "end_exclusive": "2018-11-03T11:05:00+00:00"
+          },
+          "validation_interval_utc": {
+            "start_inclusive": "2018-11-03T11:05:00+00:00",
+            "end_exclusive": "2018-11-03T11:40:00+00:00"
+          },
+          "embargo_minutes": 5,
+          "fit": {
+            "rows": 14556097,
+            "benign": 16841,
+            "attack": 14539256,
+            "raw_label_counts": {
+              "BENIGN": 16841,
+              "LDAP": 1915122,
+              "MSSQL": 5787453,
+              "NetBIOS": 3657497,
+              "Portmap": 186960,
+              "UDP": 2992224
+            },
+            "pct_of_original_november_train": 71.505028
+          },
+          "embargo": {
+            "rows": 875240,
+            "benign": 860,
+            "attack": 874380,
+            "raw_label_counts": {
+              "BENIGN": 860,
+              "UDP": 874380
+            }
+          },
+          "validation": {
+            "rows": 4890238,
+            "benign": 5008,
+            "attack": 4885230,
+            "raw_label_counts": {
+              "BENIGN": 5008,
+              "Syn": 4882806,
+              "UDP": 551,
+              "UDPLag": 1873
+            },
+            "pct_of_original_november_train": 24.02269
+          },
+          "validation_only_attack_types": [
+            "Syn",
+            "UDPLag"
+          ],
+          "attack_types_absent_from_validation": [
+            "LDAP",
+            "MSSQL",
+            "NetBIOS",
+            "Portmap"
+          ]
+        }
+      ],
+      "validation_union": {
+        "rows": 15747224,
+        "pct_of_original_november_train": 77.356293,
+        "raw_label_counts": {
+          "BENIGN": 15021,
+          "LDAP": 1914812,
+          "MSSQL": 2096818,
+          "NetBIOS": 3657497,
+          "Portmap": 185622,
+          "Syn": 4882806,
+          "UDP": 2992775,
+          "UDPLag": 1873
+        },
+        "attack_types_covered": [
+          "LDAP",
+          "MSSQL",
+          "NetBIOS",
+          "Portmap",
+          "Syn",
+          "UDP",
+          "UDPLag"
+        ],
+        "attack_types_absent": [],
+        "validation_intervals_non_overlapping": true
+      }
+    },
+    {
+      "candidate_id": "larger_initial_fit_3fold",
+      "status": "provisional_not_frozen",
+      "description": "Three later-starting folds increase initial fitting support but omit Portmap from the validation union and provide only 96 NetBIOS validation rows.",
+      "source": "reports/dataset/phase1/temporal_labels_nov03_20261128_001/temporal_label_blocks.csv; scope=ALL only",
+      "outer_protocol_a_training_window_utc": {
+        "start_inclusive": "2018-11-03T09:15:00+00:00",
+        "end_exclusive": "2018-11-03T15:55:00+00:00"
+      },
+      "original_november_training_rows": 20356746,
+      "fold_count": 3,
+      "all_intervals_half_open": true,
+      "embargo_note": "At least one complete 5-minute block; not an independence guarantee.",
+      "folds": [
+        {
+          "fold_id": "larger_initial_fit_3fold-fold-1",
+          "fit_interval_utc": {
+            "start_inclusive": "2018-11-03T09:15:00+00:00",
+            "end_exclusive": "2018-11-03T10:05:00+00:00"
+          },
+          "embargo_interval_utc": {
+            "start_inclusive": "2018-11-03T10:05:00+00:00",
+            "end_exclusive": "2018-11-03T10:10:00+00:00"
+          },
+          "validation_interval_utc": {
+            "start_inclusive": "2018-11-03T10:10:00+00:00",
+            "end_exclusive": "2018-11-03T10:40:00+00:00"
+          },
+          "embargo_minutes": 5,
+          "fit": {
+            "rows": 1734559,
+            "benign": 5026,
+            "attack": 1729533,
+            "raw_label_counts": {
+              "BENIGN": 5026,
+              "NetBIOS": 1542573,
+              "Portmap": 186960
+            },
+            "pct_of_original_november_train": 8.520807
+          },
+          "embargo": {
+            "rows": 2116127,
+            "benign": 1299,
+            "attack": 2114828,
+            "raw_label_counts": {
+              "BENIGN": 1299,
+              "NetBIOS": 2114828
+            }
+          },
+          "validation": {
+            "rows": 5613081,
+            "benign": 7228,
+            "attack": 5605853,
+            "raw_label_counts": {
+              "BENIGN": 7228,
+              "LDAP": 1915122,
+              "MSSQL": 3690635,
+              "NetBIOS": 96
+            },
+            "pct_of_original_november_train": 27.573567
+          },
+          "validation_only_attack_types": [
+            "LDAP",
+            "MSSQL"
+          ],
+          "attack_types_absent_from_validation": [
+            "Portmap",
+            "Syn",
+            "UDP",
+            "UDPLag"
+          ]
+        },
+        {
+          "fold_id": "larger_initial_fit_3fold-fold-2",
+          "fit_interval_utc": {
+            "start_inclusive": "2018-11-03T09:15:00+00:00",
+            "end_exclusive": "2018-11-03T10:45:00+00:00"
+          },
+          "embargo_interval_utc": {
+            "start_inclusive": "2018-11-03T10:45:00+00:00",
+            "end_exclusive": "2018-11-03T10:50:00+00:00"
+          },
+          "validation_interval_utc": {
+            "start_inclusive": "2018-11-03T10:50:00+00:00",
+            "end_exclusive": "2018-11-03T11:15:00+00:00"
+          },
+          "embargo_minutes": 5,
+          "fit": {
+            "rows": 11557820,
+            "benign": 14165,
+            "attack": 11543655,
+            "raw_label_counts": {
+              "BENIGN": 14165,
+              "LDAP": 1915122,
+              "MSSQL": 5784076,
+              "NetBIOS": 3657497,
+              "Portmap": 186960
+            },
+            "pct_of_original_november_train": 56.776363
+          },
+          "embargo": {
+            "rows": 3444,
+            "benign": 776,
+            "attack": 2668,
+            "raw_label_counts": {
+              "BENIGN": 776,
+              "MSSQL": 2668
+            }
+          },
+          "validation": {
+            "rows": 3871885,
+            "benign": 3846,
+            "attack": 3868039,
+            "raw_label_counts": {
+              "BENIGN": 3846,
+              "MSSQL": 709,
+              "UDP": 3867155,
+              "UDPLag": 175
+            },
+            "pct_of_original_november_train": 19.020157
+          },
+          "validation_only_attack_types": [
+            "UDP",
+            "UDPLag"
+          ],
+          "attack_types_absent_from_validation": [
+            "LDAP",
+            "NetBIOS",
+            "Portmap",
+            "Syn"
+          ]
+        },
+        {
+          "fold_id": "larger_initial_fit_3fold-fold-3",
+          "fit_interval_utc": {
+            "start_inclusive": "2018-11-03T09:15:00+00:00",
+            "end_exclusive": "2018-11-03T11:25:00+00:00"
+          },
+          "embargo_interval_utc": {
+            "start_inclusive": "2018-11-03T11:25:00+00:00",
+            "end_exclusive": "2018-11-03T11:30:00+00:00"
+          },
+          "validation_interval_utc": {
+            "start_inclusive": "2018-11-03T11:30:00+00:00",
+            "end_exclusive": "2018-11-03T12:00:00+00:00"
+          },
+          "embargo_minutes": 5,
+          "fit": {
+            "rows": 15436409,
+            "benign": 20568,
+            "attack": 15415841,
+            "raw_label_counts": {
+              "BENIGN": 20568,
+              "LDAP": 1915122,
+              "MSSQL": 5787453,
+              "NetBIOS": 3657497,
+              "Portmap": 186960,
+              "UDP": 3867155,
+              "UDPLag": 1654
+            },
+            "pct_of_original_november_train": 75.829452
+          },
+          "embargo": {
+            "rows": 383551,
+            "benign": 561,
+            "attack": 382990,
+            "raw_label_counts": {
+              "BENIGN": 561,
+              "Syn": 382771,
+              "UDPLag": 219
+            }
+          },
+          "validation": {
+            "rows": 4507849,
+            "benign": 5864,
+            "attack": 4501985,
+            "raw_label_counts": {
+              "BENIGN": 5864,
+              "Syn": 4501985
+            },
+            "pct_of_original_november_train": 22.144251
+          },
+          "validation_only_attack_types": [
+            "Syn"
+          ],
+          "attack_types_absent_from_validation": [
+            "LDAP",
+            "MSSQL",
+            "NetBIOS",
+            "Portmap",
+            "UDP",
+            "UDPLag"
+          ]
+        }
+      ],
+      "validation_union": {
+        "rows": 13992815,
+        "pct_of_original_november_train": 68.737975,
+        "raw_label_counts": {
+          "BENIGN": 16938,
+          "LDAP": 1915122,
+          "MSSQL": 3691344,
+          "NetBIOS": 96,
+          "Syn": 4501985,
+          "UDP": 3867155,
+          "UDPLag": 175
+        },
+        "attack_types_covered": [
+          "LDAP",
+          "MSSQL",
+          "NetBIOS",
+          "Syn",
+          "UDP",
+          "UDPLag"
+        ],
+        "attack_types_absent": [
+          "Portmap"
+        ],
+        "validation_intervals_non_overlapping": true
+      }
+    }
+  ],
+  "selection_recommendation": "coverage_priority_3fold, subject to boundary audit; it covers all seven raw November attack labels in validation while each fold retains BENIGN and ATTACK. Fold 1 is intentionally small and should be pilot-screened as a low-data fold, not treated as representative of full-scale model training.",
+  "not_frozen_reasons": [
+    "no boundary Flow ID/flow-duration audit",
+    "capture timestamp semantics need confirmation",
+    "sequence-window and completed-flow causality review pending",
+    "owner approval of exact intervals pending"
+  ]
+}

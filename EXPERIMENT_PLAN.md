@@ -1,0 +1,114 @@
+# Experiment Plan
+
+Status: Protocol A preprocessing prototype implemented; 29 synthetic tests pass; no training experiment has run. Phase 3 is accepted complete and Protocol A cleaning is approved. The 14 core configurations and two optional variants below are configurations, not individual classifier jobs. Protocol B taxonomy/split and any December source access remain gated by explicit approval. Follow the permanent [VISUALIZATION_PLAN.md](VISUALIZATION_PLAN.md) at every phase.
+
+## Evaluation protocols
+
+**Protocol A (approved direction):** November-only development, the existing December temporal-generalization test, binary detection. Do not silently change the existing outer assignment. Freeze preprocessing, feature selection, model selection and evaluation decisions before opening December. The existing November validation tail remains intact (7,779 rows; all attack positives are Syn). The proposed 85/15 inner target was evaluated against existing five-minute blocks; the closest cutoff is 11:35 and leaves validation with only BENIGN and Syn. It is not frozen. Review a grouped temporal-block alternative before any dataset fit. The outer late validation tail remains a separate diagnostic, not the tuning set.
+
+**Protocol B (pending approval):** main BAH-CNN-BiLSTM hierarchy experiment with separate capture-aware or temporal-block train/validation/test partitions across both groups, full supervised label hierarchy, and independent preprocessing artifacts. Do not use December sources or build this split until approved. If December is later used for development, its holdout status is consumed and a replacement final holdout is required.
+
+## Preprocessing prototype status
+
+Implemented reusable config-driven chunk pipeline: schema normalization, raw-label retention, 66-feature allowlist/16 exclusions, fixed feature ordering, partition assignment, target construction, metadata sidecar, invalid-value treatment, training-only imputation, optional scaling, quality assertions, and versioned artifacts. See `src/ddos_detection_v2/data/` and `scripts/prepare_dataset.py`. Protocol B is an inactive template; protocol configs and fitted artifacts will be separate.
+
+For Protocol A, an approved frozen fold manifest is required before fitting. Each fold receives an independent preprocessing artifact; median imputation (and selected scaler) fits on that fold's inner-fit rows only and transforms validation using saved parameters. Fold IDs are stored in artifacts; cross-fold reuse is rejected. No source data fit, full cleaned dataset or model fitting has occurred.
+
+**Scaling remains configurable.** The implementation supports `none`, standard and robust scaling; tests use all three. Choose and freeze a model-specific profile before training, then fit it only on inner-fit rows. Proposed baseline profiles in the Protocol A config do not add mandatory model experiments.
+
+## Artifact versioning and storage
+
+The immutable artifact writer stores resolved config and split manifest, schema fingerprint, feature order, cleaning policy, imputer/scaler parameters, fit class/label counts, software versions, method/seed metadata and quality checks under `artifacts/preprocessing/protocol_a/<config-version>/<run-id>/`. It refuses overwrites. No fitted real-data artifact exists yet; transform-preview saves metadata separately and is capped at 5,000 November rows.
+
+## Tests and HPC use
+
+- Synthetic fixtures: whitespace-normalized headers and schema errors; raw-label preservation and target mapping; inclusive/exclusive partition boundaries; deterministic ordering; invalid ±Inf/missing rate and negative backward-header handling; retained zero-duration rows; imputer fitted only on the fit partition; validation transform consistency; no metadata/target leakage; scaler behavior; artifact round-trip/version/config fingerprint; chunk-size invariance.
+- Twenty-nine synthetic tests passed locally under Python 3.14.6 using only the standard library; `py_compile` passed. Fold artifacts are bound to their own manifest IDs; a guarded `final_refit` role can fit the original November training interval only after explicit model-selection-lock and final-refit approvals, while routing the existing outer tail to a separate partition. No HPC job was submitted. The actual HPC environment has not yet rerun this expanded suite. If the separately approved-in-principle November-only smoke is later run after split/audit review, begin with one CPU/no GPU and 20,000-row chunks; record PBS logs, job ID, environment, runtime, output bytes and exit status. December remains inaccessible.
+
+## Rolling-origin fold candidates (provisional)
+
+The report `reports/dataset/phase5/rolling_origin_candidates_20261202/fold_candidates.json` was computed only from the already verified five-minute temporal-label report. It does not read source CSVs. The single-cutoff 11:35 candidate remains rejected: 91.38% fit / 8.62% validation, with only BENIGN and Syn in validation.
+
+The preferred provisional `coverage_priority_3fold` uses half-open UTC intervals and five-minute embargoes:
+
+| Fold | Fit interval | Embargo | Validation interval | Fit rows (BENIGN / ATTACK) | Embargo rows | Validation rows (BENIGN / ATTACK) | Validation-only attacks |
+|---|---|---|---|---:|---:|---:|---|
+| 1 | 09:15–09:55 | 09:55–10:00 | 10:00–10:30 | 5,167 (3,867 / 1,300) | 642 | 5,764,656 (6,725 / 5,757,931) | LDAP, NetBIOS |
+| 2 | 09:15–10:35 | 10:35–10:40 | 10:40–11:00 | 6,473,835 (12,053 / 6,461,782) | 2,989,932 | 5,092,330 (3,288 / 5,089,042) | UDP |
+| 3 | 09:15–11:00 | 11:00–11:05 | 11:05–11:40 | 14,556,097 (16,841 / 14,539,256) | 875,240 | 4,890,238 (5,008 / 4,885,230) | Syn, UDPLag |
+
+The three non-overlapping validation intervals cover **15,747,224 unique rows (77.356% of the original 20,356,746-row November training partition)** and all seven raw attack labels. Fold 1 has only 5,167 fit rows (0.025% of the original training partition), a deliberate early low-data generalization case; binary classes are present, but it is not representative of full-scale model training. Fold 2/3 fit 31.802%/71.505% of the original training partition. Full per-label counts, absent labels and intervals are in the JSON/CSV candidate report.
+
+The `larger_initial_fit_3fold` alternative has 1,734,559 rows in Fold 1 (8.521%), but only 6/7 attack labels appear in its validation union: Portmap is absent and NetBIOS has only 96 validation rows. The coverage-priority candidate is recommended for boundary review; exact boundaries are not frozen. An optional fourth fold adds no union-label coverage beyond the preferred three and is not recommended.
+
+The five-minute embargo is only a starting gap, not evidence of independence. The boundary audit script and PBS wrapper are prepared, not run/submitted. They inspect four columns in one pass over November CSVs, use the existing Phase 3 maximum duration as a 120-second bound, evaluate both possible Timestamp conventions, and report Flow ID recurrence only as a screening signal. Source timestamp timezone and CICFlowMeter start/completion semantics still need confirmation. Causal sequence boundaries require separate review.
+
+## Bounded model pilot proposal (not authorized to run yet)
+
+After split and audit approval, use one CPU-friendly representative classifier, one documented seed and the same three folds for any compared candidate. Limit fit materialization by deterministic class-stratified caps (up to 50,000 fit rows/fold; Fold 1 uses all 5,167) and use a fixed, stratified validation sample for pilot runtime/sanity metrics, clearly labeled pilot-only. Do not multiply the 14 core configurations by fold count; do not treat pilot results as final comparative performance. Select an estimator only after checking installed packages in the actual HPC environment. No training is authorized now.
+
+## HPC compatibility and smoke plan
+
+Local Python 3.14.6 passed the 29-test synthetic suite and compile checks, but Matplotlib is absent locally and the HPC environment has not yet run the expanded code. The user-reported environment is Python 3.11.11 with pandas 1.5.3; code compatibility is not yet verified. After the preferred split and boundary audit are reviewed, run a compatibility probe and synthetic suite in that Python environment, verify pandas/numpy/matplotlib/scikit-learn versions, and only then consider the separately approved-in-principle November smoke fit. Do not submit its PBS job until boundaries and boundary evidence are reviewed. No full cleaned dataset or model training.
+
+## Core configurations (14)
+
+| ID | Configuration |
+|---|---|
+| E01 | Logistic Regression binary baseline |
+| E02 | Random Forest binary baseline |
+| E03 | XGBoost binary baseline |
+| E04 | Flat BiLSTM binary/attack classification baseline |
+| E05 | Flat CNN-BiLSTM baseline |
+| E06 | Mechanism-based hierarchical ML |
+| E07 | Mechanism-based hierarchical CNN-BiLSTM |
+| E08 | Manual service-based asymmetric hierarchical CNN-BiLSTM comparison |
+| E09 | Behavior-driven BAH-CNN-BiLSTM, candidate 2 reflection groups |
+| E10 | Behavior-driven BAH-CNN-BiLSTM, candidate 3 reflection groups |
+| E11 | Behavior-driven BAH-CNN-BiLSTM, candidate 4 reflection groups |
+| E12 | Selected behavior-driven hierarchy, end-to-end routed evaluation |
+| E13 | Selected hierarchy with per-stage specialist performance analysis |
+| E14 | Selected hierarchy with robustness/generalization evaluation under approved protocol |
+
+Exact definitions and comparators must be reconciled with the complete blueprint before execution; rows E09-E14 are provisional decomposition to track the stated 14-configuration ceiling, not approval to train or access test data.
+
+## Optional configurations (2)
+
+- O01: stage-specific feature selection.
+- O02: confidence-aware routing.
+
+## Budgets and pilot strategy
+
+Follow the blueprint's training sample budget and pilot rules. Start with small pilots after preprocessing and sequence validation. Scale only when runtime, memory, stability and metrics justify it. Never assume all rows or all models should be trained by default. Exact budget values must be copied from the reviewed authoritative specification before implementation.
+
+## Evaluation and fairness
+
+- Report macro-F1, per-class precision/recall/F1, confusion matrices, false-positive/false-negative rates, PR-AUC where appropriate, calibration/routing coverage, per-stage and end-to-end results, latency and resource use.
+- Compare conditional specialist metrics separately from actual routed end-to-end performance; no oracle routing as headline result.
+- Keep December 1 sealed for final testing unless the user explicitly approves a revised protocol.
+- Fit transformations and feature selection on training data only; preserve natural validation/test prevalence.
+- Use identical split, feature budget, tuning discipline and compute accounting for fair baselines.
+
+## Reproducibility
+
+Record experiment ID/configuration, data/label mapping version, split protocol, feature list, preprocessing artifacts, random seeds, software/hardware, PBS resources, job ID, logs, checkpoints, metrics and failures. No completed experiment is currently recorded.
+
+## Decisions still open
+
+- Exact internal November temporal cutoff for the 85/15 inner fit/validation proposal, after checking existing temporal-block counts and freezing the config.
+- Scaling profile for the model experiments (`none`, standard or robust).
+- Final canonical attack taxonomy, Protocol B grouping/split and treatment of low-support WebDDoS.
+- Approved project-owned artifact/scratch path and production output-retention policy before any full transformed data is written.
+
+## Primary model-selection score and sampling (pre-training proposals)
+
+The owner approved Fold 1 as a low-data/unseen-attack stress check and Folds 2–3 as primary model-selection folds. Publish individual results for all folds; exclude Fold 1 from the primary aggregate; do not add Fold 4. Exact boundaries remain unapproved until boundary review and a frozen manifest.
+
+Before training, freeze metric, threshold/decision rule and aggregation. The proposed aggregation is the arithmetic mean of the same selected metric measured separately on Folds 2 and 3; show both fold scores next to the mean. Fold 1 remains a separate stress result. The metric and threshold policy are unresolved; do not train until recorded and approved.
+
+For a first bounded pilot, the current sampling proposal fits preprocessing artifacts over every eligible inner-fit row, then samples the model input deterministically with a cap of 50,000 rows per fold (Fold 1 uses all 5,167). Protect up to 10,000 BENIGN examples and at least 500 examples for each available raw ATTACK label; allocate remaining capacity using a deterministic, pre-registered rule. Save source row keys, seed, available/selected counts and resulting binary/raw-label ratios. This is intended to retain meaningful benign support and attack diversity; exact allocation is not yet frozen. Score primary validation on every natural-prevalence row in Folds 2 and 3, streaming predictions by chunks. A sampled validation subset is permitted only for a pilot runtime check and must never replace the primary metric.
+
+## HPC handoff
+
+`PHASE5_HPC_RUNBOOK.md` contains the exact PowerShell upload/download commands and the HPC compatibility, submit, monitor and output-verification commands. The operator runs the compatibility checker before submission. No audit job is currently running or submitted, no actual boundary evidence exists, and no source data was read locally.
+

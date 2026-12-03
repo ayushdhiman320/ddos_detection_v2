@@ -1,0 +1,43 @@
+feature,class,negative_finite_count,rows
+Flow Bytes/s,BENIGN,0,50358
+Flow Bytes/s,ATTACK,0,20306388
+Flow Packets/s,BENIGN,0,50358
+Flow Packets/s,ATTACK,0,20306388
+Fwd Header Length,BENIGN,44,50358
+Fwd Header Length,ATTACK,1436104,20306388
+Bwd Header Length,BENIGN,46,50358
+Bwd Header Length,ATTACK,0,20306388
+Fwd Header Length.1,BENIGN,44,50358
+Fwd Header Length.1,ATTACK,1436104,20306388
+Init_Win_bytes_forward,BENIGN,14547,50358
+Init_Win_bytes_forward,ATTACK,15419807,20306388
+Init_Win_bytes_backward,BENIGN,27321,50358
+Init_Win_bytes_backward,ATTACK,18285616,20306388
+min_seg_size_forward,BENIGN,46,50358
+min_seg_size_forward,ATTACK,1456288,20306388
+Bwd PSH Flags,BENIGN,0,50358
+Bwd PSH Flags,ATTACK,0,20306388
+Fwd URG Flags,BENIGN,0,50358
+Fwd URG Flags,ATTACK,0,20306388
+Bwd URG Flags,BENIGN,0,50358
+Bwd URG Flags,ATTACK,0,20306388
+FIN Flag Count,BENIGN,0,50358
+FIN Flag Count,ATTACK,0,20306388
+PSH Flag Count,BENIGN,0,50358
+PSH Flag Count,ATTACK,0,20306388
+ECE Flag Count,BENIGN,0,50358
+ECE Flag Count,ATTACK,0,20306388
+Fwd Avg Bytes/Bulk,BENIGN,0,50358
+Fwd Avg Bytes/Bulk,ATTACK,0,20306388
+Fwd Avg Packets/Bulk,BENIGN,0,50358
+Fwd Avg Packets/Bulk,ATTACK,0,20306388
+Fwd Avg Bulk Rate,BENIGN,0,50358
+Fwd Avg Bulk Rate,ATTACK,0,20306388
+Bwd Avg Bytes/Bulk,BENIGN,0,50358
+Bwd Avg Bytes/Bulk,ATTACK,0,20306388
+Bwd Avg Packets/Bulk,BENIGN,0,50358
+Bwd Avg Packets/Bulk,ATTACK,0,20306388
+Bwd Avg Bulk Rate,BENIGN,0,50358
+Bwd Avg Bulk Rate,ATTACK,0,20306388
+SimillarHTTP,BENIGN,0,50358
+SimillarHTTP,ATTACK,0,20306388

@@ -1,0 +1,52 @@
+{
+  "actual_fit_fraction": 0.9138238989669567,
+  "assessment": "insufficient raw attack-type coverage for a single-cutoff model-selection partition; evaluate grouped temporal-block alternative before freezing",
+  "attack_labels_in_fit": [
+    "LDAP",
+    "MSSQL",
+    "NetBIOS",
+    "Portmap",
+    "Syn",
+    "UDP",
+    "UDPLag"
+  ],
+  "attack_labels_in_validation": [
+    "Syn"
+  ],
+  "attack_labels_missing_from_fit": [],
+  "attack_labels_missing_from_validation": [
+    "LDAP",
+    "MSSQL",
+    "NetBIOS",
+    "Portmap",
+    "UDP",
+    "UDPLag"
+  ],
+  "candidate_inner_validation_start_utc": "2018-11-03T11:35:00+00:00",
+  "fit_fraction_target": 0.85,
+  "generated_utc": "2026-12-02T09:56:14.614785+00:00",
+  "inner_fit_raw_label_counts": {
+    "BENIGN": 21747,
+    "LDAP": 1915122,
+    "MSSQL": 5787453,
+    "NetBIOS": 3657497,
+    "Portmap": 186960,
+    "Syn": 3164674,
+    "UDP": 3867155,
+    "UDPLag": 1873
+  },
+  "inner_fit_rows": 18602481,
+  "inner_validation_raw_label_counts": {
+    "BENIGN": 28611,
+    "Syn": 1725654
+  },
+  "inner_validation_rows": 1754265,
+  "near_boundary_flow_id_audit": "not performed; candidate boundary is not frozen",
+  "outer_cutoff_utc": "2018-11-03T15:55:00+00:00",
+  "report_source": "reports\\dataset\\phase1\\temporal_labels_nov03_20261128_001\\temporal_label_blocks.csv",
+  "sequence_note": "boundary aligns to a 5-minute block; causal windows must be built after split and must not cross partitions",
+  "status": "candidate_not_frozen",
+  "strategy": "single_chronological_5min_block_boundary",
+  "target_fit_rows": 17303234.099999998,
+  "total_rows_in_current_outer_training_interval": 20356746
+}

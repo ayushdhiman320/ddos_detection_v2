@@ -1,0 +1,24 @@
+split,raw_label,rows,role
+train,BENIGN,50358,Protocol A development
+train,LDAP,1915122,Protocol A development
+train,MSSQL,5787453,Protocol A development
+train,NetBIOS,3657497,Protocol A development
+train,Portmap,186960,Protocol A development
+train,Syn,4890328,Protocol A development
+train,UDP,3867155,Protocol A development
+train,UDPLag,1873,Protocol A development
+validation,BENIGN,6607,Protocol A development
+validation,Syn,1172,Protocol A development
+test,BENIGN,56863,descriptive locked holdout; never tuning
+test,DrDoS_DNS,5071011,descriptive locked holdout; never tuning
+test,DrDoS_LDAP,2179930,descriptive locked holdout; never tuning
+test,DrDoS_MSSQL,4522492,descriptive locked holdout; never tuning
+test,DrDoS_NTP,1202642,descriptive locked holdout; never tuning
+test,DrDoS_NetBIOS,4093279,descriptive locked holdout; never tuning
+test,DrDoS_SNMP,5159870,descriptive locked holdout; never tuning
+test,DrDoS_SSDP,2610611,descriptive locked holdout; never tuning
+test,DrDoS_UDP,3134645,descriptive locked holdout; never tuning
+test,Syn,1582289,descriptive locked holdout; never tuning
+test,TFTP,20082580,descriptive locked holdout; never tuning
+test,UDP-lag,366461,descriptive locked holdout; never tuning
+test,WebDDoS,439,descriptive locked holdout; never tuning

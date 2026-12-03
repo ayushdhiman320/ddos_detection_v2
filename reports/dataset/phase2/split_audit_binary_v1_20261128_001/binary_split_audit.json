@@ -1,0 +1,809 @@
+{
+  "generated_at_utc": "2026-11-28T09:32:21.953521+00:00",
+  "dataset_root": "/home/richa.kumari/ayushminor/dataset",
+  "files_discovered": 18,
+  "files_successfully_scanned": 18,
+  "chunksize_rows": 50000,
+  "validation_start_utc_inclusive": "2018-11-03T15:55:00+00:00",
+  "split_rules": {
+    "train": "CSV-03-11/03-11 rows with parsed timestamp date 2018-11-03 and timestamp < validation_start",
+    "validation": "CSV-03-11/03-11 rows with parsed timestamp date 2018-11-03 and timestamp >= validation_start",
+    "test": "CSV-01-12/01-12 rows with parsed timestamp date 2018-12-01",
+    "unassigned": "unknown path group, missing/unparseable timestamp, or timestamp date mismatch"
+  },
+  "binary_mapping": "observed trimmed BENIGN -> BENIGN; known observed non-empty labels -> ATTACK; missing/unrecognized labels -> unresolved",
+  "source_timestamp_timezone_note": "Source timestamps have no explicit offset; current profile parses naive values as UTC. Confirm timezone metadata before interpreting wall-clock time.",
+  "source_files_modified": false,
+  "split_datasets_written": false,
+  "splits": {
+    "train": {
+      "assigned_rows": 20356746,
+      "benign_rows": 50358,
+      "attack_rows": 20306388,
+      "unresolved_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 50358,
+        "LDAP": 1915122,
+        "MSSQL": 5787453,
+        "NetBIOS": 3657497,
+        "Portmap": 186960,
+        "Syn": 4890328,
+        "UDP": 3867155,
+        "UDPLag": 1873
+      }
+    },
+    "validation": {
+      "assigned_rows": 7779,
+      "benign_rows": 6607,
+      "attack_rows": 1172,
+      "unresolved_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 6607,
+        "Syn": 1172
+      }
+    },
+    "test": {
+      "assigned_rows": 50063112,
+      "benign_rows": 56863,
+      "attack_rows": 50006249,
+      "unresolved_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 56863,
+        "DrDoS_DNS": 5071011,
+        "DrDoS_LDAP": 2179930,
+        "DrDoS_MSSQL": 4522492,
+        "DrDoS_NTP": 1202642,
+        "DrDoS_NetBIOS": 4093279,
+        "DrDoS_SNMP": 5159870,
+        "DrDoS_SSDP": 2610611,
+        "DrDoS_UDP": 3134645,
+        "Syn": 1582289,
+        "TFTP": 20082580,
+        "UDP-lag": 366461,
+        "WebDDoS": 439
+      }
+    }
+  },
+  "unassigned_rows": {
+    "date_mismatch_rows": 0,
+    "missing_or_invalid_timestamp_rows": 0
+  },
+  "files": [
+    {
+      "relative_path": "CSV-01-12/01-12/DrDoS_DNS.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 5074413,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 5074413,
+          "benign_rows": 3402,
+          "attack_rows": 5071011,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 3402,
+            "DrDoS_DNS": 5071011
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/DrDoS_LDAP.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 2181542,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 2181542,
+          "benign_rows": 1612,
+          "attack_rows": 2179930,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 1612,
+            "DrDoS_LDAP": 2179930
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/DrDoS_MSSQL.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 4524498,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 4524498,
+          "benign_rows": 2006,
+          "attack_rows": 4522492,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 2006,
+            "DrDoS_MSSQL": 4522492
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/DrDoS_NTP.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 1217007,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 1217007,
+          "benign_rows": 14365,
+          "attack_rows": 1202642,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 14365,
+            "DrDoS_NTP": 1202642
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/DrDoS_NetBIOS.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 4094986,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 4094986,
+          "benign_rows": 1707,
+          "attack_rows": 4093279,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 1707,
+            "DrDoS_NetBIOS": 4093279
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/DrDoS_SNMP.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 5161377,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 5161377,
+          "benign_rows": 1507,
+          "attack_rows": 5159870,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 1507,
+            "DrDoS_SNMP": 5159870
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/DrDoS_SSDP.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 2611374,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 2611374,
+          "benign_rows": 763,
+          "attack_rows": 2610611,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 763,
+            "DrDoS_SSDP": 2610611
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/DrDoS_UDP.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 3136802,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 3136802,
+          "benign_rows": 2157,
+          "attack_rows": 3134645,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 2157,
+            "DrDoS_UDP": 3134645
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/Syn.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 1582681,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 1582681,
+          "benign_rows": 392,
+          "attack_rows": 1582289,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 392,
+            "Syn": 1582289
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/TFTP.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 20107827,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 20107827,
+          "benign_rows": 25247,
+          "attack_rows": 20082580,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 25247,
+            "TFTP": 20082580
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-01-12/01-12/UDPLag.csv",
+      "status": "ok",
+      "date_group": "CSV-01-12/01-12",
+      "expected_timestamp_date": "2018-12-01",
+      "rows": 370605,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 370605,
+          "benign_rows": 3705,
+          "attack_rows": 366900,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 3705,
+            "UDP-lag": 366461,
+            "WebDDoS": 439
+          }
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/LDAP.csv",
+      "status": "ok",
+      "date_group": "CSV-03-11/03-11",
+      "expected_timestamp_date": "2018-11-03",
+      "rows": 2113234,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 2113234,
+          "benign_rows": 5124,
+          "attack_rows": 2108110,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 5124,
+            "LDAP": 1905191,
+            "NetBIOS": 202919
+          }
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/MSSQL.csv",
+      "status": "ok",
+      "date_group": "CSV-03-11/03-11",
+      "expected_timestamp_date": "2018-11-03",
+      "rows": 5775786,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 5775786,
+          "benign_rows": 2794,
+          "attack_rows": 5772992,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 2794,
+            "LDAP": 9931,
+            "MSSQL": 5763061
+          }
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/NetBIOS.csv",
+      "status": "ok",
+      "date_group": "CSV-03-11/03-11",
+      "expected_timestamp_date": "2018-11-03",
+      "rows": 3455899,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 3455899,
+          "benign_rows": 1321,
+          "attack_rows": 3454578,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 1321,
+            "NetBIOS": 3454578
+          }
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/Portmap.csv",
+      "status": "ok",
+      "date_group": "CSV-03-11/03-11",
+      "expected_timestamp_date": "2018-11-03",
+      "rows": 191694,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 191694,
+          "benign_rows": 4734,
+          "attack_rows": 186960,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 4734,
+            "Portmap": 186960
+          }
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/Syn.csv",
+      "status": "ok",
+      "date_group": "CSV-03-11/03-11",
+      "expected_timestamp_date": "2018-11-03",
+      "rows": 4320541,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 4312762,
+          "benign_rows": 29183,
+          "attack_rows": 4283579,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 29183,
+            "Syn": 4283579
+          }
+        },
+        "validation": {
+          "assigned_rows": 7779,
+          "benign_rows": 6607,
+          "attack_rows": 1172,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 6607,
+            "Syn": 1172
+          }
+        },
+        "test": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/UDP.csv",
+      "status": "ok",
+      "date_group": "CSV-03-11/03-11",
+      "expected_timestamp_date": "2018-11-03",
+      "rows": 3782206,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 3782206,
+          "benign_rows": 3134,
+          "attack_rows": 3779072,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 3134,
+            "MSSQL": 24392,
+            "UDP": 3754680
+          }
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        }
+      }
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/UDPLag.csv",
+      "status": "ok",
+      "date_group": "CSV-03-11/03-11",
+      "expected_timestamp_date": "2018-11-03",
+      "rows": 725165,
+      "timestamp_missing_rows": 0,
+      "timestamp_parse_failures": 0,
+      "timestamp_date_mismatch_rows": 0,
+      "unknown_group_rows": 0,
+      "unassigned_missing_or_invalid_timestamp_rows": 0,
+      "unassigned_date_mismatch_rows": 0,
+      "unresolved_label_rows": 0,
+      "splits": {
+        "train": {
+          "assigned_rows": 725165,
+          "benign_rows": 4068,
+          "attack_rows": 721097,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {
+            "BENIGN": 4068,
+            "Syn": 606749,
+            "UDP": 112475,
+            "UDPLag": 1873
+          }
+        },
+        "validation": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        },
+        "test": {
+          "assigned_rows": 0,
+          "benign_rows": 0,
+          "attack_rows": 0,
+          "unresolved_label_rows": 0,
+          "raw_label_counts": {}
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "This is a count and assignment audit only; no row data or split datasets are written.",
+    "The validation tail has different natural class prevalence from training; validation/test are not rebalanced.",
+    "The timestamp timezone is not explicit in the source files.",
+    "Flow ID semantics and endpoint feature leakage remain separate preprocessing decisions."
+  ]
+}

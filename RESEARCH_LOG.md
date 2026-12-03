@@ -1,0 +1,128 @@
+# Research Log
+
+Chronological log. Entries distinguish verified reports from proposed work; no results are invented.
+
+## 2026-11-25 — Phase 1 profile completed
+
+- Objective: profile CIC-DDoS CSVs read-only on HPC.
+- Script/job: `scripts/profile_dataset.py`; job `48670.mgmt01` (from user-provided log).
+- Evidence: 18 files, 70,427,637 rows, 31,055,543,940 bytes, 88 columns, 113,828 BENIGN, 249,152 rows with any blank cell, zero timestamp parse failures.
+- Limitations: chunk-local duplicate counts are lower bounds; no global duplicate or capture identity proof.
+- Reports: `reports/dataset/phase1/run_20261125_001/`.
+
+## 2026-11-26 — Approximate Flow ID overlap
+
+- Objective: compare Flow ID values across files and timestamp ranges.
+- Script/job: `scripts/inspect_capture_overlap.py`; job `48829.mgmt01` per user log.
+- Findings: 63/153 pairs had shared bottom-k hashes; largest estimate DNS/SNMP about 588,634, Jaccard 0.0742. Approximate only.
+- Source CSVs were not modified.
+- Report: `reports/dataset/phase1/flow_overlap_20261126_001/`.
+
+## 2026-11-26 — Exact sample audit, DNS/SNMP
+
+- Objective: verify exact shared strings in bounded deterministic samples.
+- Findings: 2,723 exact shared Flow ID strings among 20,000-ID samples; sampled matches occurred at separate times, median gap 66.49 minutes. Not a full-file intersection.
+- Report: `reports/dataset/phase1/exact_flow_sample_dns_snmp_20261126_001/`.
+
+## 2026-11-28 — Temporal label profile
+
+- Objective: inspect 5-minute labels for November 3.
+- Findings: 20,364,525 rows; 56,965 BENIGN and 20,307,560 ATTACK; all 101 buckets had both classes. Candidate late window from 15:55 UTC had 7,779 rows: 6,607 BENIGN and 1,172 ATTACK.
+- Caveat: source timestamps lack offsets; UTC is parser convention.
+- Report: `reports/dataset/phase1/temporal_labels_nov03_20261128_001/`.
+
+## 2026-11-28 — Split assignment audit
+
+- Objective: verify proposed date/cutoff row assignments without writing split datasets.
+- Findings: train 20,356,746; validation 7,779; December 1 test 50,063,112; zero unassigned rows, timestamp errors, date mismatches or unresolved labels. Validation attack positives are Syn only.
+- Source files unchanged; no split data created.
+- Report: `reports/dataset/phase2/split_audit_binary_v1_20261128_001/`.
+
+## 2026-11-30 — Revised blueprint and continuity docs
+
+- Objective: synchronize project documentation to revised BAH-CNN-BiLSTM specification.
+- Method: inspect existing docs/reports; create MASTER_BLUEPRINT.md, PROJECT_STATUS.md, EXPERIMENT_PLAN.md and this log; update Decision.md, flow.md and important_paper.md.
+- No code execution, preprocessing or training performed.
+- EDA status: revised specification says currently processing, but job state/output were not verified during this documentation task. Verify before acting; do not resubmit if running.
+
+## 2026-12-01 — Phase 3 EDA verified and interpreted
+
+- Objective: verify downloaded training-only EDA artifacts, prepare a complete feature-quality decision table, and identify only the evidence gaps that could change preprocessing decisions.
+- Evidence: `reports/dataset/phase3/eda_binary_train_20261128_001/training_eda.json` and `training_feature_summary.csv`; 7/7 November-group CSVs scanned, 20,356,746 training rows (50,358 BENIGN; 20,306,388 ATTACK), 82 candidate features, counts exactly match Phase 2 split audit. Zero invalid/missing timestamps, date mismatches, or unresolved labels in scanned files. Validation not included in feature statistics; December test not read; sources unchanged; no transformed dataset written.
+- Findings: 128 missing values in `Flow Bytes/s`; total rate infinities 1,614,782 across `Flow Bytes/s` and `Flow Packets/s` (sign/rowwise overlap not retained). `SimillarHTTP` has 1,530 nonnumeric values (1,521 BENIGN, 9 ATTACK); numeric values are 0. Six feature columns have negative values: forward/backward header length, `Fwd Header Length.1`, both initial-window byte features, and minimum forward segment size. Exact `-1` counts are unavailable; header/min-segment extreme negatives require investigation. Thirteen features are constant at numeric zero in each class; `SimillarHTTP` raw tokens are not constant due to nonnumeric entries. No features were constant in one class only or at different class constants.
+- Limitations: infinity sign and unique affected-row overlap, duration-zero association, exact `-1` frequency, raw `SimillarHTTP` token distribution, and exact rowwise equality of duplicate-name candidate columns are not available in the existing report. Quantiles are sampled estimates. No cleaning or feature exclusion decision is final.
+- Artifacts: `reports/dataset/phase3/eda_binary_train_20261128_001/EDA_INTERPRETATION.md`; complete 82-row `feature_decision_table.csv` with per-class counts/extrema and unavailable fields explicitly marked.
+- Additional work at this checkpoint: proposed one targeted chunked read-only audit over the existing November training partition only; at that point it had not been created/submitted and awaited approval. This is superseded by the later same-day entry below, which records approval and local preparation. December remains a locked holdout.
+- Taxonomy checkpoint: official CIC page describes reflection-based vs exploitation-based attack families and distinguishes dates/attack lists; reconcile this taxonomy with the project's manifests before label mapping. Candidate label normalization, `DrDoS_UDP` vs `UDP`, WebDDoS support, hierarchical split constraints and December restriction remain decisions, not implementation facts.
+- Core target unchanged: BAH-CNN-BiLSTM, 14 core experimental configurations and two optional enhancements. No preprocessing, hierarchical split, or model training performed.
+
+## 2026-12-01 — Focused binary feature-quality audit approved and prepared
+
+- Authorization: the project owner approved one final focused data-quality audit, subject to training-only, read-only, single-pass constraints.
+- Deliverables: `scripts/audit_training_feature_quality.py` and `hpc/jobs/phase3_feature_quality_audit.pbs`.
+- Plan: enumerate only `CSV-03-11/03-11/*.csv`; read only timestamp, label, protocol, the two rates, flow duration and rate numerators, six suspicious negative fields, 13 constant candidates, and `SimillarHTTP`. Apply the existing 2018-11-03 15:55 UTC parser-convention cutoff; stream 20,000-row chunks; collect feature statistics only for rows earlier than the cutoff. One CPU, `workq`, no GPU, same Pandas 1.5.3 environment as earlier jobs. No unverified walltime/memory request added.
+- Outputs planned: `reports/dataset/phase3/feature_quality_audit_v1_20261201_001/feature_quality_audit.json` and `feature_quality_summary.csv`.
+- Scope controls: no December enumeration/open, no validation-tail feature statistics, no source writes, cleaned data, feature selection, or model training. `SimillarHTTP` raw tokens/hashes are never written; only safe aggregate categories and exact distinct-token count are reported.
+- Focus: signed infinities/missing/nonnumeric values and unique row overlaps; zero/nonzero duration relations; formula reconstruction against finite rates using CICFlowMeter’s documented microsecond duration semantics and a stated tolerance; exact negative and -1 counts with protocol/packet-count context; exact paired-header comparison; constant-feature verification; aggregate-only `SimillarHTTP` review; reconcile attack-only vs all-class infinity field counts.
+- Status: prepared locally, not uploaded/submitted/run. User will upload and submit. Final cleaning decisions remain pending until actual reports/logs are reviewed.
+- Taxonomy correction: `PortScan` was mentioned only because the official CIC page includes it in the testing-day narrative; the verified local label inventory has `Portmap` and does not establish `PortScan` as an observed class. Do not introduce it as a project class without source evidence. Official page prose and its day table also disagree on which day contains the 12 vs 7 attack list, so preserve raw labels and resolve before hierarchical mapping.
+- Research scope remains BAH-CNN-BiLSTM, 14 core experiment configurations and two optional enhancements. No training has begun.
+
+## 2026-12-01 — Focused binary feature-quality audit results reviewed
+
+- Evidence: downloaded `reports/dataset/phase3/feature_quality_audit_v1_20261201_001/feature_quality_audit.json` and `feature_quality_summary.csv`. Seven November-group files scanned in 690.3 seconds; 20,356,746 training rows, 50,358 BENIGN and 20,306,388 ATTACK; counts reconcile exactly; no timestamp errors/date mismatches/unresolved labels. Validation excluded from feature statistics; December not accessed; no source modifications, cleaned data, feature selection, or model training.
+- Rates: 1,614,782 infinite field values total (all +Inf, zero -Inf): 1,613,624 attack-class + 1,158 benign-class. Distinct rows with any infinite rate: 807,455, all exactly zero-duration; 807,327 rows had both rates +Inf and 128 had only `Flow Packets/s` +Inf with `Flow Bytes/s` missing. The 128 byte-rate missing rows (42 benign; 86 attack) were all zero-duration; no rate nonfinites/missing values occurred at nonzero duration. The 128 byte numerators were not separately cross-tabulated; 0/0 remains plausible, not verified.
+- Finite rate reconstruction: 19,549,291 positive-duration rows compared across both rates, 100% within rtol=1e-6/atol=1e-9; errors at floating-point noise scale. No correction/imputation performed.
+- Duplicate: `Fwd Header Length` and `.1` raw tokens and numeric values match across all 20,356,746 training rows; zero mismatches/missingness mismatches, maximum difference 0. Recommend dropping `.1` from binary model inputs.
+- Constants: 13 candidates verified numeric zero in both classes; 12 have no missing/nonnumeric/infinite variation. Recommend excluding those 12 from binary inputs, then revisit for hierarchical task. `SimillarHTTP` has all numeric zeros and 1,530 nonnumeric tokens (1,521 benign, 9 attack; 212 vs 3 distinct tokens); recommend excluding it and any missingness indicator from binary inputs, retaining only for audit.
+- Negatives: forward header length 1,436,148 negative (824,804 <= -1e6); backward header length 46 negative (42 <= -1e6); duplicate forward header same; forward/backward initial-window features have 15,434,354 and 18,312,937 exact -1 values respectively; `min_seg_size_forward` has 1,456,334 negatives (631,530 exact -1; 824,804 <= -1e6). Header and min-segment negatives are concentrated on Protocol 17. Upstream CICFlowMeter history makes -1 a plausible old initial-window sentinel, but exact generation version is unknown.
+- Audit limitation discovered: script attached backward-packet-count buckets to `min_seg_size_forward`; that packet-context result is invalid. Negative counts, extrema, and protocol counts are valid. No repeat scan was made because this feature is already proposed for binary exclusion and the missing relationship does not change that recommendation. Missing rate byte numerator cross-tab is also not available; no additional pass is currently justified.
+- Corrected the local audit helper’s direction mapping for future use; the downloaded JSON remains an immutable record of the executed run and still carries the invalid `min_seg_size_forward` packet-context breakdown. No rerun was performed.
+- Interpretation and the 82-row feature decision table were updated. Cleaning recommendations remain proposed; no preprocessing or training has occurred. December remains a locked final holdout.
+
+## 2026-12-01 — Phase 3 closure and Phase 4 research checkpoint
+
+- Phase 3 data-quality investigation closed based on the reviewed focused audit; no additional full scan. The 82-row feature inventory was checked directly: 16 proposed Protocol A exclusions leave 66 eligible binary candidates. Proposed rates, negative Bwd Header Length, initial-window -1, metadata and ports/protocol handling are recorded in the EDA interpretation and feature table; owner approval remains pending.
+- Explicitly documented the invalid backward-packet context for `min_seg_size_forward`, preservation of the corrected local script, unchanged downloaded report, and missing PBS stdout/exit code. No rerun.
+- Created `reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md` and `taxonomy_label_inventory.csv` from official CIC references and existing Phase 2 per-split raw-label aggregates, with a November EDA cross-check. No December source CSV was accessed. Counts are grouped by dataset; raw labels remain preserved and mappings are candidates only.
+- Compared Protocol A binary November train/validation plus locked December test against a proposed Protocol B full-label block split. Documented class-coverage gaps, Flow ID/capture correlation, sequence-boundary rules, holdout invalidation if December is used for development, and compute scope (at least another comparable 14-core matrix, with hierarchy/seed multipliers).
+- Recommended next implementation after approvals: partition-aware Protocol A preprocessing/data-loader prototype on November training only; no model fitting.
+- No preprocessing, feature selection, split creation, model training or additional HPC audit performed. Architecture remains BAH-CNN-BiLSTM, 14 core and two optional configurations.
+
+## 2026-12-02 — Protocol A cleaning accepted; reusable pipeline design prepared
+
+- The owner accepted Phase 3 as complete and approved the Protocol A binary cleaning policy: 16 exclusions from 82 candidates leave 66; undefined flow rates become NaN; preserve rows and valid zero durations; fit median imputation only on the training-fit partition; mask negative Bwd Header Length; preserve initial-window -1 provisionally; exclude metadata; ports/protocol remain provisional; no arbitrary clipping. Reassess all feature rules for Protocol B.
+- Evaluation direction: Protocol A is November-only binary development with its existing outer split unchanged and December reserved for temporal generalization. Add an inner chronological validation block inside existing November training for model selection because the outer tail has only Syn attack positives. Protocol B remains pending approval; no December source access.
+- Prepared a reusable config-driven preprocessing/data-loader design in `MASTER_BLUEPRINT.md` §13.4/§24 and `EXPERIMENT_PLAN.md`. Proposed inner split starts at approximately 85/15 chronological blocks; exact boundary remains to be frozen before fitting. Imputers and any selected scaler fit on inner-fit only. Scaling options remain configurable and experiment scaling is not decided.
+- Proposed modules/configs, synthetic test fixtures, versioned artifact storage, metadata sidecar, small November-only smoke verification and conservative PBS requirements are documented. No implementation code, transformed full dataset, split file, additional EDA scan or model training was created.
+- Status: waiting for owner review/approval of the implementation design before coding.
+
+## 2026-12-02 — Protocol A preprocessing prototype implemented
+
+- The owner approved implementation and confirmed that the current Protocol A outer split must remain unchanged, December remains locked, Protocol B stays pending, and no model training/HPC submission/full cleaned dataset is authorized.
+- Added an 88-column strict schema and 66-input Protocol A JSON config; created reusable standard-library modules for chunked reading, label mapping, partitions/embargo, value cleaning, imputation/scaling, artifact persistence, split planning and source-row preparation. Added a CLI with candidate planning, fit gated on `approved_frozen` split manifests, bounded November transform preview and synthetic verification. Protocol B template is inactive.
+- Fitting is inner-fit-only. Per-feature medians are exact when there are at most 25,000 valid fit values; otherwise the deterministic uniform row reservoir approximates them and records method/sample/seed. StandardScaler uses incremental float64 Welford on the cleaned/imputed fit representation. RobustScaler uses deterministic reservoir quantiles on that same representation. Zero variance/IQR uses scale 1.0. Artifacts are immutable and include the split definition, config, feature order, counts, statistics, versions and quality checks.
+- Existing aggregate temporal blocks identify 2018-11-03 11:35 as the nearest 5-minute single-cutoff candidate to an 85% row-fit target. Actual split is 91.38% fit / 8.62% validation. Validation has 28,611 BENIGN and 1,725,654 Syn; six attack labels are missing. No flow-ID audit or split freeze; fit command blocks until an approved grouped/chronological manifest is supplied.
+- Proposed rolling-origin contiguous 5-minute grouped folds with a one-block embargo, per-fold and union coverage reporting, and no event splitting solely to force label presence. Review this alternative; audit Flow ID overlap near boundaries before freezing.
+- Verification: 25 synthetic tests passed locally with Python 3.14.6 and standard library only; compileall passed. Tests cover schema/labels, partition edges and embargo, grouped intervals, bounded Flow ID overlap screening, cleaning and zero-duration preservation, fit-only statistics and validation/test invariance, scaling, artifacts/no-overwrite and chunk independence. No source CSV contents were read, no December data accessed, no transformed dataset/artifact fitted, and no HPC job submitted.
+- Updated PROJECT_STATUS, EXPERIMENT_PLAN, MASTER_BLUEPRINT and EDA feature table statuses. No model training or Protocol B processing.
+
+## 2026-12-02 — Rolling-origin candidates and permanent visualization workflow
+
+- The owner approved three rolling-origin folds as the initial direction, at least one five-minute embargo, non-overlapping chronological validation intervals where practical, binary support per fold, and maximum raw-label coverage across their union. Exact intervals remain unapproved and unfrozen.
+- Added `scripts/plan_temporal_folds.py`; it uses only the existing `temporal_label_blocks.csv`. The preferred provisional candidate covers all seven November attack types across 15,747,224 unique validation rows (77.356% of the 20,356,746-row original November training partition). Fit rows are 5,167 / 6,473,835 / 14,556,097; first fold contains 3,867 BENIGN and 1,300 ATTACK rows. The 5-minute embargo buckets contain 642 / 2,989,932 / 875,240 rows. The first fold is a low-data generalization case. Larger-fit alternative lacks Portmap validation and has only 96 NetBIOS validation rows. Three folds already cover all seven labels; no fourth proposed.
+- Added one-pass bounded boundary audit script and PBS wrapper, not run/submitted. It reads four selected fields from seven November sources; evaluates both possible timestamp semantics with a 120-second neighborhood based on the existing Phase 3 max duration; treats hashed Flow ID recurrence as screening only. No December source access.
+- Added fold-collection validation, minimum embargo enforcement, explicit fold IDs in preprocessing artifacts, and tests for disjoint fold validation, independent artifacts, cross-fold reuse rejection, embargo enforcement, validation/test fit isolation and a gated final-refit manifest role. **29 synthetic tests pass** locally; `py_compile` passes. HPC compatibility remains unverified.
+- Adopted the permanent `VISUALIZATION_PLAN.md` and `AGENTS.md` workflow. Added `scripts/generate_research_figures.py` and exported 13 numerical CSVs plus provenance from existing reports to `reports/figures/data/20261202_001/`. Matplotlib and Seaborn are not installed locally; no figures are claimed as rendered. No source CSV, dataset preprocessing, feature selection, model training or HPC job was run.
+
+## 2026-12-02 — Fold-role decision, audit compatibility, and plotted evidence
+
+- The owner assigned Fold 1 the low-data/unseen-attack stress role and Folds 2–3 primary model-selection roles for the coverage-priority three-fold candidate. Results must be reported per fold; Fold 1 is excluded from the primary aggregate; no fourth fold is planned. Exact intervals are still provisional.
+- Recorded the pre-training score gate: freeze metric, threshold/decision rule, and aggregation before training. Proposed aggregation is the arithmetic mean of the same metric computed separately on Folds 2 and 3, with both shown individually; Fold 1 is reported separately. Metric and threshold remain unresolved.
+- Proposed a deterministic model-sample strategy: fit imputation/scaling on the full fit partition, then cap pilot model-fit materialization at 50,000 rows/fold (all 5,167 rows in Fold 1); retain up to 10,000 benign and a minimum 500 examples per available raw attack label, then allocate remaining slots iteratively by square-root stratum counts with capacity redistribution and stable hash row selection. Exact quota policy remains to be frozen. Folds 2–3 primary validation remains full and naturally distributed with chunked scoring.
+- Boundary-audit review fixed gap-count multiplication, pandas microsecond-versus-nanosecond assumptions, floating-point UTC cutoff construction, and an unsupported PBS option. Synthetic seven-file fixture passed for long events spanning both sides of the full Fold 1 gap, repeated Flow ID recurrence around 09:55, and exact max duration; source CSVs were not read.
+- Added a local isolated plotting environment (`.venv-plot`) with pinned `requirements-plotting.txt`. Rendered and inspected 15 exploratory report-derived figures as PNG/PDF/SVG under runs `20261202_004` and `20261202_005`; the final current input bundle and provenance are under `reports/figures/data/20261202_005/`. Run 004 is superseded after a legend layout adjustment. Existing reports supplied all values; no source data files were scanned. Updated the permanent figure index.
+- Added `PHASE5_HPC_RUNBOOK.md` with PowerShell upload/download and HPC compatibility, submit, monitoring and output review commands. Job remains unsubmitted; the reported HPC Python environment is not yet verified.
+- Local synthetic suite: 29 tests passed; compileall passed. No real-data preprocessing or training, December source access, or Protocol B execution.
+
+

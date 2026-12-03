@@ -1,0 +1,87 @@
+{
+  "protocol_id": "protocol_a_binary",
+  "config_version": "1.0.0",
+  "status": "active_design_inner_split_unresolved",
+  "source": {
+    "dataset_group": "CSV-03-11/03-11",
+    "relative_glob": "CSV-03-11/03-11/*.csv",
+    "expected_timestamp_date": "2018-11-03",
+    "timestamp_column": "Timestamp",
+    "timestamp_naive_timezone": "UTC"
+  },
+  "outer_split": {
+    "train_validation_cutoff_utc": "2018-11-03T15:55:00+00:00",
+    "cutoff_semantics": "inclusive_validation",
+    "preserve_existing_assignment": true
+  },
+  "inner_split": {
+    "status": "candidate_not_frozen",
+    "target_fit_fraction": 0.85,
+    "candidate_chronological_cutoff_utc": "2018-11-03T11:35:00+00:00",
+    "candidate_note": "This is the closest 5-minute boundary to the 85% row target (actual fit fraction 91.38%) and leaves only BENIGN and Syn in validation. Candidate only; do not fit without an explicitly reviewed grouped alternative.",
+    "split_manifest_required_for_fit": true
+  },
+  "labels": {
+    "column": "Label",
+    "benign_raw_label": "BENIGN",
+    "target_values": {"BENIGN": 0, "ATTACK": 1},
+    "known_attack_labels": [
+      "DrDoS_DNS", "DrDoS_LDAP", "DrDoS_MSSQL", "DrDoS_NetBIOS", "DrDoS_NTP",
+      "DrDoS_SNMP", "DrDoS_SSDP", "DrDoS_UDP", "LDAP", "MSSQL", "NetBIOS",
+      "Portmap", "Syn", "TFTP", "UDP", "UDP-lag", "UDPLag", "WebDDoS"
+    ]
+  },
+  "metadata_columns": ["Flow ID", "Source IP", "Destination IP", "Timestamp", "Unnamed: 0", "Label"],
+  "excluded_features": [
+    "Bwd PSH Flags", "Fwd URG Flags", "Bwd URG Flags", "FIN Flag Count", "PSH Flag Count",
+    "ECE Flag Count", "Fwd Avg Bytes/Bulk", "Fwd Avg Packets/Bulk", "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk", "Bwd Avg Packets/Bulk", "Bwd Avg Bulk Rate", "SimillarHTTP",
+    "Fwd Header Length", "Fwd Header Length.1", "min_seg_size_forward"
+  ],
+  "feature_allowlist": [
+    "Source Port", "Destination Port", "Protocol", "Flow Duration", "Total Fwd Packets",
+    "Total Backward Packets", "Total Length of Fwd Packets", "Total Length of Bwd Packets",
+    "Fwd Packet Length Max", "Fwd Packet Length Min", "Fwd Packet Length Mean", "Fwd Packet Length Std",
+    "Bwd Packet Length Max", "Bwd Packet Length Min", "Bwd Packet Length Mean", "Bwd Packet Length Std",
+    "Flow Bytes/s", "Flow Packets/s", "Flow IAT Mean", "Flow IAT Std", "Flow IAT Max", "Flow IAT Min",
+    "Fwd IAT Total", "Fwd IAT Mean", "Fwd IAT Std", "Fwd IAT Max", "Fwd IAT Min",
+    "Bwd IAT Total", "Bwd IAT Mean", "Bwd IAT Std", "Bwd IAT Max", "Bwd IAT Min",
+    "Fwd PSH Flags", "Bwd Header Length", "Fwd Packets/s", "Bwd Packets/s", "Min Packet Length",
+    "Max Packet Length", "Packet Length Mean", "Packet Length Std", "Packet Length Variance",
+    "SYN Flag Count", "RST Flag Count", "ACK Flag Count", "URG Flag Count", "CWE Flag Count",
+    "Down/Up Ratio", "Average Packet Size", "Avg Fwd Segment Size", "Avg Bwd Segment Size",
+    "Subflow Fwd Packets", "Subflow Fwd Bytes", "Subflow Bwd Packets", "Subflow Bwd Bytes",
+    "Init_Win_bytes_forward", "Init_Win_bytes_backward", "act_data_pkt_fwd", "Active Mean", "Active Std",
+    "Active Max", "Active Min", "Idle Mean", "Idle Std", "Idle Max", "Idle Min", "Inbound"
+  ],
+  "cleaning": {
+    "nonfinite_numeric": "missing",
+    "nonnumeric_numeric_feature": "missing_and_count",
+    "flow_rate_features": ["Flow Bytes/s", "Flow Packets/s"],
+    "undefined_rate_values": "missing_keep_row_and_zero_duration",
+    "negative_to_missing_features": ["Bwd Header Length"],
+    "preserve_values": {"Init_Win_bytes_forward": [-1], "Init_Win_bytes_backward": [-1]},
+    "clip_outliers": false,
+    "drop_rows_for_undefined_rates": false
+  },
+  "imputation": {
+    "method": "median",
+    "fit_partition": "inner_fit_only",
+    "max_exact_values_per_feature": 25000,
+    "reservoir_rows": 25000,
+    "seed": 20261202
+  },
+  "scaling_profiles": {
+    "none": {"kind": "none"},
+    "standard": {"kind": "standard", "variance_convention": "population", "zero_variance_scale": 1.0},
+    "robust": {"kind": "robust", "quantiles": [0.25, 0.5, 0.75], "zero_iqr_scale": 1.0}
+  },
+  "baseline_scalers": {
+    "Logistic Regression": "standard",
+    "Random Forest": "none",
+    "XGBoost": "none",
+    "BiLSTM": "standard",
+    "CNN-BiLSTM": "standard",
+    "BAH-CNN-BiLSTM": "standard"
+  }
+}

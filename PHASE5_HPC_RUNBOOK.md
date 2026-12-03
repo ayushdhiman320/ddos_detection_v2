@@ -1,0 +1,90 @@
+# Phase 5 boundary audit: HPC handoff
+
+This is an operator runbook. Nothing here submits a job automatically. The audit remains gated on reviewing the candidate boundaries and a passing compatibility check.
+
+## Scope
+
+The prepared PBS job scans the seven November 3 CSV files under `/home/richa.kumari/ayushminor/dataset/CSV-03-11/03-11`, loading only `Flow ID`, `Timestamp`, `Flow Duration`, and `Label`. It uses one CPU and 20,000-row chunks, writes compact reports under the project’s `reports/dataset/phase5/`, and keeps its temporary SQLite index in system temporary storage. It never writes to the dataset. Both possible Timestamp conventions are checked; every nonnegative duration, including durations longer than the former 120-second reference, is checked for spanning the complete gap. The 120-second value limits only Flow ID recurrence screening.
+
+## 1. Upload from Windows PowerShell
+
+Run these commands in **Windows PowerShell on your computer**, not in the HPC terminal. They upload only the files needed for this audit and the aggregate-only candidate report.
+
+```powershell
+$Hpc = 'richa.kumari@10.16.1.50'
+$RemoteBase = '/home/richa.kumari/ayushminor/ddos_detection_v2'
+ssh $Hpc "mkdir -p $RemoteBase/scripts $RemoteBase/hpc/jobs $RemoteBase/reports/dataset/phase5/rolling_origin_candidates_20261202"
+scp 'E:\ddos_detection_v2\scripts\audit_temporal_fold_boundaries.py' "${Hpc}:$RemoteBase/scripts/"
+scp 'E:\ddos_detection_v2\scripts\check_hpc_compatibility.py' "${Hpc}:$RemoteBase/scripts/"
+scp 'E:\ddos_detection_v2\hpc\jobs\phase5_boundary_flow_audit.pbs' "${Hpc}:$RemoteBase/hpc/jobs/"
+scp 'E:\ddos_detection_v2\reports\dataset\phase5\rolling_origin_candidates_20261202\fold_candidates.json' "${Hpc}:$RemoteBase/reports/dataset/phase5/rolling_origin_candidates_20261202/"
+```
+
+## 2. Verify on HPC before submitting
+
+Run in the HPC shell:
+
+```bash
+cd /home/richa.kumari/ayushminor/ddos_detection_v2
+/home/soft/anaconda3/envs/pandas1.5.3/bin/python --version
+/home/soft/anaconda3/envs/pandas1.5.3/bin/python -c 'import pandas, numpy, sqlite3; print("pandas", pandas.__version__, "numpy", numpy.__version__, "sqlite", sqlite3.sqlite_version)'
+/home/soft/anaconda3/envs/pandas1.5.3/bin/python scripts/check_hpc_compatibility.py
+```
+
+The checker prints optional plotting/model library versions and runs the synthetic-only project verification. Continue only if it ends with `COMPATIBILITY: preprocessing prototype passed synthetic verification in this environment`. It does not read the source CSVs.
+
+## 3. Submit and monitor only after review
+
+From the HPC project root, submit when you are ready to run the reviewed audit:
+
+```bash
+qsub hpc/jobs/phase5_boundary_flow_audit.pbs
+qstat -ans | grep ddos_v2_boundary_audit
+```
+
+Use the job number returned by `qsub` to follow its combined PBS log (replace `JOBNUM` with the numeric part, for example `49201`):
+
+```bash
+tail -f ddos_v2_boundary_audit.oJOBNUM
+```
+
+Press `Ctrl+C` to stop following the log; this does not cancel the job. Check completion and the final exit status in the same log:
+
+```bash
+cat ddos_v2_boundary_audit.oJOBNUM
+find reports/dataset/phase5 -maxdepth 1 -type f -name boundary_audit.json -printf '%T@ %h\n' | sort -nr | head -1
+```
+
+The audit prints the exact output directory after the versioned files are written. Expected files are `boundary_audit.json`, `boundary_counts.csv`, `gap_overlap_findings.csv`, `flow_id_recurrence_examples.csv`, and `file_scan_summary.csv`. Confirm the log says `Exit status: 0` and that the audit JSON status is `boundary_evidence_only_not_split_approval`.
+
+## 4. Download from HPC to Windows
+
+`New-Item` and the download `scp` belong in **Windows PowerShell**, not in the HPC shell. First create the local parent directory:
+
+```powershell
+$Hpc = 'richa.kumari@10.16.1.50'
+$LocalParent = 'E:\ddos_detection_v2\reports\dataset\phase5'
+New-Item -ItemType Directory -Force -Path $LocalParent | Out-Null
+```
+
+Copy the exact remote run directory printed by the audit log. Replace `<RUN_DIRECTORY>` with its full path, such as `/home/richa.kumari/ayushminor/ddos_detection_v2/reports/dataset/phase5/boundary_audit_20261202T120000Z_49201.mgmt01`:
+
+```powershell
+scp -r "${Hpc}:/home/richa.kumari/ayushminor/ddos_detection_v2/reports/dataset/phase5/<RUN_DIRECTORY>" (Join-Path $LocalParent '<RUN_DIRECTORY>')
+```
+
+To download the PBS log too, replace `JOBNUM` with the numeric job number:
+
+```powershell
+scp "${Hpc}:/home/richa.kumari/ayushminor/ddos_detection_v2/ddos_v2_boundary_audit.oJOBNUM" $LocalParent
+```
+
+After download, the JSON/CSV reports will be under `E:\ddos_detection_v2\reports\dataset\phase5\<RUN_DIRECTORY>`. Review the JSON and gap CSV before freezing any fold manifest. The audit is boundary evidence, not split approval.
+
+## Follow-up interpretation
+
+- Any event spanning both edges of a fit/validation gap under either timestamp convention is a potential overlap; resolve source timestamp semantics before deciding whether the gap must widen.
+- The script reports the maximum observed duration, counts above 120 seconds, and exact longest crossing duration. It checks observed duration crossings beyond 120 seconds; it does not assume the previous EDA maximum is a hard bound.
+- Flow ID recurrence is hashed and bounded to a 120-second neighborhood. It is only a screening signal, not proof of duplicates or leakage.
+- No audit evidence can establish statistical independence. Sequence generation must later keep windows within their assigned partition.
+- No dataset preprocessing, fitted artifact, model training, December source access, or Protocol B run is part of this job.

@@ -1,0 +1,15 @@
+feature_name,global_constancy,decision_status,duplicate_rows_compared,duplicate_exact_match_rows,duplicate_mismatch_rows
+Bwd PSH Flags,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+Fwd URG Flags,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+Bwd URG Flags,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+FIN Flag Count,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+PSH Flag Count,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+ECE Flag Count,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+Fwd Header Length.1,No,Approved Protocol A exclusion; prototype implemented; dataset transform pending,20356746,20356746,0
+Fwd Avg Bytes/Bulk,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+Fwd Avg Packets/Bulk,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+Fwd Avg Bulk Rate,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+Bwd Avg Bytes/Bulk,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+Bwd Avg Packets/Bulk,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+Bwd Avg Bulk Rate,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit
+SimillarHTTP,Yes (same finite numeric value across classes),Approved Protocol A exclusion; prototype implemented; dataset transform pending,Not in focused audit,Not in focused audit,Not in focused audit

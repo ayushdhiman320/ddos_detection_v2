@@ -1,0 +1,12 @@
+{
+  "protocol_id": "protocol_b_hierarchical",
+  "config_version": "0.0.0",
+  "status": "inactive_requires_explicit_approval",
+  "note": "Template only. Do not load, fit, transform, enumerate, or access December data until Protocol B taxonomy, split and holdout decisions are approved.",
+  "source": null,
+  "partition_manifest": null,
+  "label_mapping_version": null,
+  "feature_allowlist": null,
+  "imputation": null,
+  "scaling": null
+}

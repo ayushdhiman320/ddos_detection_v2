@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Read-only Phase 1 capture/time and approximate Flow ID overlap inspection.
+# Submit from the project root on HPC; no GPU is requested.
+# The job scans each source CSV again and hashes distinct Flow IDs per chunk.
+# Site walltime/memory defaults were not provided; verify they support this scan.
+#PBS -N ddos_v2_overlap
+#PBS -q workq
+#PBS -l select=1:ncpus=1
+#PBS -j oe
+
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+
+PYTHON="/home/soft/anaconda3/envs/pandas1.5.3/bin/python"
+DATASET_ROOT="$HOME/ayushminor/dataset"
+OUTPUT_DIR="$HOME/ayushminor/ddos_detection_v2/reports/dataset/phase1/flow_overlap_20261126_001"
+
+printf 'Job ID: %s\n' "${PBS_JOBID:-unknown}"
+printf 'Host: %s\n' "$(hostname)"
+printf 'Started: %s\n' "$(date -Is)"
+printf 'Working directory: %s\n' "$PWD"
+printf 'Python: %s\n' "$PYTHON"
+"$PYTHON" --version
+
+"$PYTHON" scripts/inspect_capture_overlap.py \
+  --dataset-root "$DATASET_ROOT" \
+  --output-dir "$OUTPUT_DIR" \
+  --chunksize 50000 \
+  --sketch-size 20000
+
+printf 'Finished: %s\n' "$(date -Is)"

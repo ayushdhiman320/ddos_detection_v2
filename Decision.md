@@ -1,0 +1,799 @@
+# Decision Log
+
+This file records project decisions chronologically. Proposed items are not implementation facts; update status only when supported by evidence.
+
+## Decision ID: D001
+
+Date: 2026-11-04
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: Workspace initialization
+
+Decision: Use the existing, empty `E:\ddos_detection_v2` directory as the new V2 workspace. Do not reuse or modify any older project directory. The directory is not currently a Git repository.
+
+Reason: The requested workspace exists and inspection found no files or existing project content to overwrite.
+
+Alternatives Considered: Creating a differently named sibling directory; using an existing project. Neither is justified by current inspection.
+
+Impact: Initial Phase 0 documents can be created here. Repository version-control initialization remains a separate action.
+
+Files Affected: `Decision.md`, `flow.md`, `important_paper.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: `Get-ChildItem -Force` returned no children; `git status --short --branch` reported that this directory is not a Git repository.
+
+Status: Validated
+
+## Decision ID: D002
+
+Date: 2026-11-04
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: Dataset protection and discovery boundary
+
+Decision: Treat `E:\ayushminor\dataset` as a local candidate copy only. Preserve it as read-only. Do not infer that it is the authoritative HPC dataset or inspect CSV contents in Phase 0.
+
+Reason: The local directory exists and contains 18 CSVs in the two expected relative directory trees. The authoritative path in the specification is remote (`~/ayushminor/dataset/`), and this session cannot reach the HPC endpoint.
+
+Alternatives Considered: Assume the local copy is identical to the HPC copy; begin profiling its CSVs now. Both would exceed available evidence or Phase 0 scope.
+
+Impact: Phase 1 must verify the remote inventory, labels, schemas, benign traffic, and content-level details before data preparation decisions. File metadata can guide storage planning only.
+
+Files Affected: `Decision.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: Recursive metadata-only enumeration found 18 CSV files under `CSV-01-12/01-12/` and `CSV-03-11/03-11/`; no contents were read or written.
+
+Status: Validated (local inventory only)
+
+## Decision ID: D003
+
+Date: 2026-11-04
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: HPC environment
+
+Decision: Mark all HPC configuration and remote filesystem details as unverified until an authorized SSH session or administrator-provided inspection is available. Do not create a remote project directory or submit jobs from this session.
+
+Reason: A read-only SSH probe to the specification's host `10.16.1.50` failed with `Permission denied`; no SSH config file or alias is present. A failed connection cannot establish the remote state.
+
+Alternatives Considered: Assume the guide's queue, environment, or paths remain current; retry using guessed credentials or hosts. Rejected because these are not verified and credentials/host guesses are unavailable.
+
+Impact: Obtain working authorized access or a current HPC inspection transcript before finalizing job resources and the remote directory plan. No login-node workloads are authorized by this decision.
+
+Files Affected: `Decision.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: `ssh -o BatchMode=yes -o ConnectTimeout=8 10.16.1.50 ...` returned `connect to host 10.16.1.50 port 22: Permission denied`.
+
+Status: Validated (access failure); remote facts unresolved
+
+## Decision ID: D004
+
+Date: 2026-11-04
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: Sequence and modeling assumptions
+
+Decision: Keep the specified shared CNN-BiLSTM and staged classification design as the research target, while leaving sequence construction, preprocessing, training settings, attention use, and HPC resource requests undecided pending data and environment evidence.
+
+Reason: The specification requires temporal integrity and empirical comparisons; no CSV profiling, capture analysis, model work, or cluster verification has occurred.
+
+Alternatives Considered: Choose specific windows, feature lists, split ratios, hyperparameters, or PBS resources now. These would be unsupported assumptions.
+
+Impact: Phase 1 and later evidence gates must resolve these choices before implementation or training.
+
+Files Affected: `Decision.md`, `flow.md`, `important_paper.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: These choices depend on source contents, capture provenance, system versions, queue policies, and available compute resources, none of which are verified yet.
+
+Status: Proposed
+
+## Decision ID: D005
+
+Date: 2026-11-17
+
+Phase: 0 — Environment and Repository Inspection (refresh)
+
+Component: Revalidation of local and HPC inspection evidence
+
+Decision: Keep the local candidate inventory as metadata-only evidence and continue to treat HPC state as unknown. Refresh the workstation report with the current tool and GPU output. Do not start Phase 1 or create remote paths until remote access and the user's approval are in place.
+
+Reason: The local candidate still contains the same 18 CSV paths and totals 31,055,543,940 bytes. Python is still 3.14.6 without PyTorch, pandas, Polars, or NumPy; Conda and `qsub` are unavailable locally. `nvidia-smi` now reports a GTX 1650 with 4 GiB, driver 610.91 and CUDA UMD 13.3. A second SSH probe to the documented endpoint again failed with permission denied, and the official HPC resources page could not be opened through the available web tool.
+
+Alternatives Considered: Infer cluster settings from local hardware or the blueprint; profile the local CSV contents as though they were the authoritative HPC data. Neither is supported by current evidence.
+
+Impact: Phase 0 is locally refreshed but the required live HPC inspection remains incomplete. Phase 1 dataset profiling and any HPC resource configuration remain gated.
+
+Files Affected: `Decision.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: Read-only PowerShell metadata inventory, Python module-availability checks, `nvidia-smi`, and a batch-mode SSH probe performed on 2026-11-17. No CSV content was opened and no PBS command was run.
+
+Status: Validated (local facts); remote environment unresolved
+
+## Decision ID: D006
+
+Date: 2026-11-17
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: HPC transfer and environment verification
+
+Decision: The project owner will upload the local project to HPC. Provide a project-owned, read-only inspection script for the owner to run there; do not attempt to upload files or connect remotely from this session.
+
+Reason: The owner stated they will handle transfer, while this session still cannot reach the documented host. A read-only script lets the owner capture actual cluster facts without sharing credentials.
+
+Alternatives Considered: Ask the owner to share cluster credentials; keep retrying SSH; assume the guide's environment details are current. These are unnecessary or unsupported.
+
+Impact: The live Phase 0 environment evidence remains pending until the script output is reviewed. Phase 1 still requires the user's explicit approval.
+
+Files Affected: `Decision.md`, `hpc/README.md`, `hpc/phase0_inspect.sh`.
+
+Validation / Evidence: Script contents reviewed for metadata-only discovery and stdout-only commands; it does not call dataset readers or write to files.
+
+Status: Implemented (inspection helper); cluster facts pending
+
+## Decision ID: D007
+
+Date: 2026-11-17
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: HPC inspection results and GPU verification
+
+Decision: Treat the pasted inspection output as verified login-node and filesystem metadata only. Record the 18-file cluster inventory and PBS software/queue presence, but do not mark GPU availability or per-job resources as verified until checked on a compute node and against queue policy.
+
+Reason: The script ran on `mgmt01` under `/home/richa.kumari`. Both installed PyTorch environments reported no available CUDA devices, and `nvidia-smi` could not communicate with a driver. PBS client/server and enabled queue state were visible, but queue listings do not show complete limits.
+
+Alternatives Considered: Treat the CUDA-enabled PyTorch build or the `gpu` queue name as proof that GPU training is available. Rejected because login-node runtime checks found no GPU and queue-specific limits were not inspected.
+
+Impact: Do not run training on `mgmt01` or choose PBS resource requests yet. A brief approved compute-node check and policy/quota inspection are still needed in Phase 0. The remote `ddos_detection_v2` directory already exists and must be inspected before any further upload.
+
+Files Affected: `Decision.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: User-provided stdout from `hpc/phase0_inspect.sh` on 2026-11-17; source data file contents were not read.
+
+Status: Validated (login-node/PBS/dataset metadata); compute GPU and limits unresolved
+
+## Decision ID: D008
+
+Date: 2026-11-17
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: Queue and storage-limit inspection
+
+Decision: Extend the read-only inspection helper to query `qstat -Qf gpu`, `qstat -Qf workq`, and `quota -s` when available. Do not submit a PBS job until the returned constraints are reviewed.
+
+Reason: The pasted output listed queue state and server defaults but not queue-specific resource policies, walltime, GPU request constraints, or the account quota.
+
+Alternatives Considered: Infer limits from the queue summary or submit the guide's illustrative GPU job request immediately. Those would be unverified.
+
+Impact: The owner can rerun the helper from the repository root or `hpc` directory to gather remaining read-only constraints. A compute-node GPU check remains pending.
+
+Files Affected: `Decision.md`, `hpc/README.md`, `hpc/phase0_inspect.sh`.
+
+Validation / Evidence: Script changes only add read-only PBS queue queries and quota reporting; no job submission or filesystem modification was added.
+
+Status: Implemented; results pending
+
+## Decision ID: D009
+
+Date: 2026-11-17
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: Queue configuration interpretation
+
+Decision: Record `max_user_run = 2` for the enabled/started `gpu` and `workq` queues as the only queue-specific policy shown so far. Treat `resources_assigned` values as aggregate current usage, not capacity or per-job limits.
+
+Reason: The user's rerun included `qstat -Qf gpu` and `qstat -Qf workq`. It reported both queues active and a max running job count per user, but did not show a walltime, per-job memory/GPU limit, or account quota.
+
+Alternatives Considered: Infer GPU capacity or per-job resource limits from live aggregate assigned resources. Rejected because those values describe changing usage, not limits.
+
+Impact: PBS availability is confirmed, but resource requests remain undecided. A compute-node GPU check and user quota check remain outstanding.
+
+Files Affected: `Decision.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: User-provided `qstat -Qf` output from `mgmt01`, 2026-11-17.
+
+Status: Validated (visible queue settings only); resource limits unresolved
+
+## Decision ID: D010
+
+Date: 2026-11-25
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: Remote project staging and quota evidence
+
+Decision: Treat the remote project tree as not fully staged based on the latest listing, and treat quota as unknown. Do not infer no quota from blank `quota -s` output.
+
+Reason: The user-provided listing from the remote project root showed only `hpc/phase0_inspect.sh` within depth 2. The subsequent quota command produced no visible output and no exit status.
+
+Alternatives Considered: Assume the documentation exists deeper in the tree or that empty quota output means no quota. Neither conclusion is supported by the shown commands.
+
+Impact: Verify/upload the Phase 0 documents in the remote project if HPC staging is intended. Check `command -v quota`, capture the command exit status, and consult cluster quota guidance if needed. No dataset contents were read and no remote files were changed by this session.
+
+Files Affected: `Decision.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: User-provided terminal output from 2026-11-25; the project listing shows one file and no visible quota report.
+
+Status: Validated (listing/output); remote staging and quota unresolved
+
+## Decision ID: D011
+
+Date: 2026-11-25
+
+Phase: 0 — Environment and Repository Inspection
+
+Component: Home storage quota and documentation location
+
+Decision: Keep `Decision.md`, `flow.md`, and `important_paper.md` maintained in the local project repository; the user may upload only selected runtime code to HPC. Treat HPC home storage as nearly full and do not place large generated data/checkpoints there until an approved storage area is identified.
+
+Reason: The user prefers to upload code files rather than research documents. The reported Lustre quota is 199,886,276 KiB used against a 209,715,200 KiB hard limit, with the 104,857,600 KiB soft quota exceeded.
+
+Alternatives Considered: Require all research docs to be copied into HPC immediately; treat the 79T filesystem free space as the user's available capacity. Neither is necessary or supported.
+
+Impact: Preserve research traceability locally. Remote training must save its exact configuration and outputs in an approved location with enough quota; avoid copying the raw dataset or materializing large intermediate files into home.
+
+Files Affected: `Decision.md`, `reports/phase0_environment_report.md`, `hpc/README.md`.
+
+Validation / Evidence: User-provided `quota -s` exit status and `lfs quota -u "$USER" /home` output, 2026-11-25.
+
+Status: Validated (quota figures); storage destination unresolved
+
+## Decision ID: D012
+
+Date: 2026-11-25
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Read-only source profiling
+
+Decision: Implement a chunked Pandas profiler that discovers CSVs recursively under an explicit dataset root, records raw labels and schemas, computes streaming numeric/timestamp summaries, and writes compact reports outside the source tree. Report within-chunk duplicates as lower bounds, not dataset-wide exact counts.
+
+Reason: The 18 source CSVs total about 31 GB, so full in-memory reads are inappropriate. The source must remain untouched, and the account home is close to its hard quota. Exact cross-chunk/cross-file duplicate indexing could require substantial resources and storage that are not yet approved.
+
+Alternatives Considered: Load all files at once; write a full duplicate index into home; silently present chunk-local duplicate counts as global counts. Rejected for memory, storage, or accuracy reasons.
+
+Impact: The first Phase 1 run can produce row/label/schema/quality/timestamp reports with bounded memory and small outputs. Duplicate overlap, capture provenance, and benign discovery outside the dataset root still need separate evidence.
+
+Files Affected: `scripts/profile_dataset.py`, `flow.md`, `important_paper.md`, `hpc/README.md`.
+
+Validation / Evidence: Implementation reviewed against the approved Phase 1 scope and 18-file metadata inventory. It has not been executed on the source data; no test suite was run.
+
+Status: Implemented locally; HPC run pending
+
+## Decision ID: D013
+
+Date: 2026-11-25
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Profiler staging
+
+Decision: Record the user's report that `scripts/profile_dataset.py` has been uploaded to the HPC project. Verify the interpreter and script entry point before starting a full dataset scan.
+
+Reason: The script has not yet been run against source data, and the execution environment and resource policy must be confirmed first.
+
+Alternatives Considered: Start scanning all 18 large files immediately on the management node. Rejected because it is a large workload and the management node has no visible GPU and is not the approved compute path.
+
+Impact: Next action is a lightweight `--help` invocation under the listed `pandas1.5.3` Python environment. Full profiling remains pending PBS resource/storage guidance.
+
+Files Affected: `Decision.md`, `flow.md`, `hpc/README.md`, `reports/phase0_environment_report.md`.
+
+Validation / Evidence: User statement that the script upload is complete; remote file listing and runtime check are pending.
+
+Status: User-reported upload; runtime unverified
+
+## Decision ID: D014
+
+Date: 2026-11-25
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: PBS profile job
+
+Decision: Prepare a CPU-only PBS job using the guide's `select` syntax, one CPU in `workq`, and the verified `pandas1.5.3` Python path. Do not request a GPU for dataset profiling.
+
+Reason: The user confirmed the profiler launches with `--help` in that environment. The attached guide confirms `qsub`, `qstat -ans`, and `select` syntax and says both queues can access GPUs. This scan is CPU and storage I/O work. No site walltime/memory defaults were provided.
+
+Alternatives Considered: Run the 31 GB scan on `mgmt01`; use the guide's 5-CPU/1-GPU example unchanged; guess a walltime. Rejected because the login node is not the compute path, profiling does not need a GPU, and the guide gives no walltime limit.
+
+Impact: A PBS wrapper is available at `hpc/jobs/phase1_profile.pbs`. The user can submit it from the project root; if PBS rejects the request or applies an insufficient default walltime, share that scheduler output before retrying. The job writes compact reports in a unique project-owned directory and does not copy source data.
+
+Files Affected: `hpc/jobs/phase1_profile.pbs`, `hpc/README.md`, `flow.md`, `reports/phase0_environment_report.md`.
+
+Validation / Evidence: User-provided successful `--help` output and attached HPC User Guide. The job script has not been run or submitted.
+
+Status: Prepared locally; HPC submission pending
+
+## Decision ID: D015
+
+Date: 2026-11-25
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Profiling job status
+
+Decision: Record that the user submitted the Phase 1 profiling PBS job and it is currently queued. Do not submit a duplicate while it is pending.
+
+Reason: The user reported that the job is in the queue.
+
+Alternatives Considered: Submit another copy or start a parallel scan. Rejected to avoid duplicate source reads and competing resource use.
+
+Impact: Wait for this job to run and complete. Then review its PBS log and generated reports before further dataset decisions.
+
+Files Affected: `Decision.md`, `hpc/README.md`, `reports/phase0_environment_report.md`.
+
+Validation / Evidence: User status update; job ID and scheduler details were not provided.
+
+Status: User-reported queued
+
+## Decision ID: D016
+
+Date: 2026-11-25
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Profiling job runtime status
+
+Decision: Record the profiler job as running and allow the existing job to finish; do not resubmit it.
+
+Reason: User-provided `qstat -ans` shows job `48670.mgmt01`, queue `workq`, state `R`, one CPU, running on compute node `gpu01` since 15:42 on 2026-11-25.
+
+Alternatives Considered: Submit a duplicate or interrupt the scan. Rejected because the current job is executing on a compute node and no failure was reported.
+
+Impact: Wait for completion, then review its PBS log and generated reports before further dataset decisions.
+
+Files Affected: `Decision.md`, `hpc/README.md`, `reports/phase0_environment_report.md`.
+
+Validation / Evidence: User-provided `qstat -ans` output, 2026-11-25.
+
+Status: User-provided scheduler evidence; running
+
+## Decision ID: D017
+
+Date: 2026-11-26
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Initial binary target and leakage-aware partition plan
+
+Decision: For the first binary detection experiment, preserve the source `Label` value and derive a separate target as `BENIGN` when the trimmed source label equals `BENIGN`, otherwise `ATTACK`. Do not perform a row-wise random split. Before selecting partitions, verify capture/session provenance and cross-file flow overlap; prefer grouping records from the same capture/session or flow together. If provenance is insufficient, compare a chronological block split within verified capture boundaries and document its limitations. Keep the evaluation partitions at their natural class prevalence; any undersampling or weighting applies to training only.
+
+Reason: Phase 1 reports show 70,427,637 rows across 18 source CSVs, including 113,828 `BENIGN` rows (0.1616%). Labels are already present, but some files contain multiple attack labels, label variants (`UDP-lag`/`UDPLag`), and 439 `WebDDoS` rows. A binary target can use the existing label column without collapsing or overwriting its raw values. Random row splitting risks putting related flows or adjacent capture traffic in both training and evaluation partitions.
+
+Alternatives Considered: Relabel from filenames; discard mixed-label rows; merge attack-family spellings now; use a stratified random row split; balance validation/test to match training. Rejected because filenames do not consistently match row labels, raw labels should remain auditable, family mappings need separate evidence, random splitting can leak related traffic, and altered evaluation prevalence would hide operational false-positive behavior.
+
+Impact: This establishes a target mapping and a split-design rule, not a processed dataset or training run. Exact grouping keys, split boundaries/percentages, feature exclusions, and training-only imbalance treatment remain pending capture/provenance and leakage analysis. Treat any previously unseen non-empty label as unresolved until its mapping is reviewed; do not silently map future labels.
+
+Files Affected: `Decision.md`, `flow.md`, `important_paper.md`.
+
+Validation / Evidence: User-reviewed Phase 1 reports in `reports/dataset/phase1/run_20261125_001`: all 18 files read successfully; 88 ordered columns per file; zero timestamp parse failures; 70,427,637 row total; 113,828 `BENIGN`; mixed attack labels occur in `LDAP.csv`, `MSSQL.csv`, `UDP.csv`, and both `UDPLag.csv` files. Within-chunk duplicate flow-ID counts are lower bounds and do not establish global uniqueness or overlap.
+
+Status: Proposed and documented; dataset preparation and model training not started
+
+## Decision ID: D018
+
+Date: 2026-11-26
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Capture/time and cross-file Flow ID overlap inspection
+
+Decision: Prepare a second read-only, chunked HPC scan that records per-file timestamp ranges and estimates pairwise overlap of trimmed Flow ID values with deterministic bounded-memory bottom-k/KMV sketches. It writes only project-owned JSON/CSV reports outside the dataset root. Treat estimates and zero sketch intersections as inconclusive; use results to guide exact follow-up or conservative split grouping.
+
+Reason: The first profile has per-file timestamps and within-chunk duplicate flow-ID lower bounds, but no global cross-file comparison or capture/session key. Exact cross-file indexing across approximately 70 million records could require substantial temporary storage, which is not established as available under the nearly full home quota.
+
+Alternatives Considered: Assume filenames identify captures; infer no cross-file overlap from non-overlapping timestamp ranges; build a full exact index in home. Rejected because the first two are not proof of grouping boundaries and the latter may exceed available storage.
+
+Impact: `scripts/inspect_capture_overlap.py` and `hpc/jobs/phase1_overlap.pbs` are prepared locally for the user to upload and submit through PBS. The scan is CPU and I/O work, requests one CPU with no GPU, and performs another full source read. Verify the current queue walltime before submission. No data split or model training is authorized by this inspection plan.
+
+Files Affected: `scripts/inspect_capture_overlap.py`, `hpc/jobs/phase1_overlap.pbs`, `flow.md`, `hpc/README.md`, `Decision.md`.
+
+Validation / Evidence: Static review of paths, read-only Pandas CSV access, bounded per-file sketch design, output paths outside dataset root, and overwrite refusal. The helper has not been run against HPC data; approximate estimates remain subject to statistical error and cannot rule out small overlaps.
+
+Status: Prepared locally; HPC upload and run pending
+
+## Decision ID: D028
+
+Date: 2026-12-01
+
+Phase: 3 — Exploratory Data Analysis
+
+Component: Training-only EDA completion and interpretation
+
+Decision: Mark the Phase 3 EDA execution complete based on the downloaded reports. Record the verified counts and limitations; keep all final cleaning and feature allowlist decisions pending. Do not modify the source dataset or write a transformed dataset.
+
+Reason: The report scan covers 7/7 November-group files and 20,356,746 rows (50,358 BENIGN; 20,306,388 ATTACK), matching the Phase 2 assignment audit. It reports zero missing/invalid timestamps, date mismatches, and unresolved training labels. Validation rows were excluded from feature statistics; December test rows were not read; source files were not modified.
+
+Alternatives Considered: Treat Phase 3 as still processing; infer cleaning behavior directly from aggregate profiles; use December statistics to resolve development feature decisions. Rejected because the reports exist and reconcile, aggregate statistics do not establish row-level causes, and the December holdout restriction remains active.
+
+Impact: `EDA_INTERPRETATION.md` and the full 82-row `feature_decision_table.csv` are available beside the raw EDA reports under `reports/dataset/phase3/eda_binary_train_20261128_001/`. A focused read-only audit was proposed for remaining ambiguities; the project owner later approved it under D029 and the script/PBS wrapper are now prepared locally. It has not been uploaded, submitted, or executed. No preprocessing or feature selection has been implemented.
+
+Files Affected: `PROJECT_STATUS.md`, `RESEARCH_LOG.md`, `Decision.md`, `reports/dataset/phase3/eda_binary_train_20261128_001/EDA_INTERPRETATION.md`, `reports/dataset/phase3/eda_binary_train_20261128_001/feature_decision_table.csv`.
+
+Validation / Evidence: `training_eda.json` states that counts match the split audit, test rows were not read, source files were not modified, and no transformed dataset was written. `training_feature_summary.csv` provides class-conditional feature summaries. The EDA quantiles are deterministic sample estimates; infinity signs and rowwise relationships are absent.
+
+Status: EDA execution validated; interpretation recorded; cleaning decisions pending
+
+## Decision ID: D029
+
+Date: 2026-12-01
+
+Phase: 3 — Exploratory Data Analysis / quality investigation
+
+Component: Proposed focused feature-quality audit
+
+Decision: The project owner approved the focused chunked, read-only audit restricted to November-group training rows before the existing cutoff. The user submitted the prepared HPC job and returned the output reports; results are recorded under D030.
+
+Reason: Existing aggregates do not report positive versus negative infinity counts, unique rowwise overlap of the two rate features, association with zero flow duration, exact `-1` counts, exact rowwise equality of `Fwd Header Length` and `Fwd Header Length.1`, or the raw token categories behind 1,530 nonnumeric `SimillarHTTP` observations. These details determine whether values are invalid, sentinel-coded, duplicate exports, or reconstructable rates.
+
+Alternatives Considered: Rerun complete EDA; begin replacing infinities/negatives; drop affected rows or columns. Rejected because none supplies missing causal relationships without unnecessary scans or irreversible assumptions.
+
+Impact: `scripts/audit_training_feature_quality.py` and `hpc/jobs/phase3_feature_quality_audit.pbs` were prepared for one pass over only timestamp, label, duration, rates, packet/byte totals, suspicious negative fields, paired header columns, constant candidates, and `SimillarHTTP`. The user uploaded/submitted the job and returned reports. No December access, source writes, cleaned data, feature selection, or model training occurred.
+
+Files Affected: `scripts/audit_training_feature_quality.py`, `hpc/jobs/phase3_feature_quality_audit.pbs`, `PROJECT_STATUS.md`, `RESEARCH_LOG.md`, `Decision.md`, `reports/dataset/phase3/eda_binary_train_20261128_001/EDA_INTERPRETATION.md`, `reports/dataset/phase3/eda_binary_train_20261128_001/feature_decision_table.csv`.
+
+Validation / Evidence: The pre-audit EDA report lacked the targeted details; the downloaded focused-audit outputs are reviewed and summarized under D030.
+
+Status: Approved and executed; results reviewed under D030.
+
+## Decision ID: D030
+
+Date: 2026-12-01
+
+Phase: 3 — Exploratory Data Analysis / quality investigation
+
+Component: Focused audit results and binary cleaning recommendations
+
+Decision: Mark the focused audit complete based on the downloaded JSON/CSV reports. Record evidence-based binary cleaning recommendations, but do not implement preprocessing until the owner reviews/approves them. Preserve the December holdout restriction and retain all original source data.
+
+Reason: Seven November-group files were scanned in 690.3 seconds. The 20,356,746 training rows (50,358 BENIGN; 20,306,388 ATTACK) reconcile with the split audit. Validation feature statistics and December data were excluded. Rate infinities and unique affected rows reconcile; positive-duration finite rates reconstruct with 100% agreement at the documented tolerance. The duplicate forward-header column is exactly equal on every training row; all 13 constant candidates were verified. The report also quantifies negative and sentinel-like observations.
+
+Alternatives Considered: Repeat a full scan to correct every diagnostic; replace nonfinite/negative values immediately; drop affected rows. Rejected because the audit already provides sufficient evidence for proposed binary exclusions/handling, a direction-key reporting defect affects only the `min_seg_size_forward` packet-context breakdown, and source-preserving train-only preprocessing decisions have not yet been approved.
+
+Impact: `feature_decision_table.csv` and `EDA_INTERPRETATION.md` now incorporate the audit evidence. Proposals include excluding 12 truly constant zero features, `SimillarHTTP` and its missingness indicator, duplicate `Fwd Header Length.1`, and highly corrupted `Fwd Header Length`/`min_seg_size_forward` from the binary model input; keeping finite rate observations and treating zero-duration rates as undefined in later training-only preprocessing; preserving initial-window -1 as a distinct sentinel candidate; and masking/reviewing negative `Bwd Header Length` observations. These remain proposals. The `min_seg_size_forward` packet-context output in JSON is invalid because the executed script joined it to backward packet counts; no forward-packet relationship is claimed. The local script's direction mapping was corrected after the run, but downloaded reports remain unaltered and no rerun was performed. No additional scan is currently planned because it would not change the proposed exclusion. No source data was changed, no cleaned dataset was written, and no model was trained.
+
+Files Affected: `PROJECT_STATUS.md`, `RESEARCH_LOG.md`, `Decision.md`, `reports/dataset/phase3/feature_quality_audit_v1_20261201_001/feature_quality_audit.json`, `reports/dataset/phase3/feature_quality_audit_v1_20261201_001/feature_quality_summary.csv`, `reports/dataset/phase3/eda_binary_train_20261128_001/EDA_INTERPRETATION.md`, `reports/dataset/phase3/eda_binary_train_20261128_001/feature_decision_table.csv`.
+
+Validation / Evidence: JSON reports all seven files successful, exact expected train/class counts, zero unresolved/timestamp/date issues, no December access, no source modification, no transformed dataset, and runtime 690.260 seconds. It reconciles 1,613,624 attack + 1,158 benign infinite field values; 807,455 unique zero-duration affected rows. All 19,549,291 finite positive-duration rate comparisons fall within the stated tolerance. Header duplicate compares equal in all 20,356,746 rows. No PBS stdout/log or scheduler exit code was included with the downloaded artifacts.
+
+Status: Audit execution complete; evidence reviewed; cleaning proposals pending owner approval
+
+## Decision ID: D031
+
+Date: 2026-12-01
+
+Phase: 3 closure / Phase 4 research planning
+
+Component: Binary cleaning proposal and taxonomy/split checkpoint
+
+Decision: Close Phase 3 data-quality investigation and record the owner-submitted final proposed Protocol A cleaning method. Verify that the feature inventory contains 82 candidates and that 16 proposed exclusions leave 66 eligible candidates. Prepare a Phase 4 evidence-based taxonomy and split-design checkpoint from prior reports and official CIC sources. Do not implement cleaning or use December source data.
+
+Reason: The focused audit reconciles counts and provides sufficient evidence for the listed exclusions and treatments. Its only identified contextual defect affects the backward-packet association for `min_seg_size_forward`, not the valid negative counts supporting exclusion. The downloaded report lacks PBS stdout and exit code; neither is inferred. Existing reports provide label counts by dataset group, while the official CIC page provides candidate mechanism evidence and also contains inconsistencies requiring caution.
+
+Impact: `EDA_INTERPRETATION.md` and `feature_decision_table.csv` now state the 16 exclusions, 66 remaining candidates, proposed rate imputation order, Bwd Header Length masking/imputation, `-1` preservation, metadata exclusions, and port/protocol provisional status. `reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md` and `taxonomy_label_inventory.csv` record candidate mappings and counts, unresolved UDP distinctions, WebDDoS support, Protocol A/B alternatives, holdout implications and compute scope. All mappings and preprocessing remain pending owner approval. No December CSV, preprocessing, feature selection, split generation, training, or new HPC audit occurred.
+
+Alternatives Considered: Start preprocessing immediately; merge labels by filename prefix; use a random row split; develop Protocol B on December while retaining it as final test. Rejected because the methodology is explicitly pending approval, label mechanisms and cross-group equivalence are not fully established, row correlation risks leakage, and development use would consume the current holdout.
+
+Files Affected: `PROJECT_STATUS.md`, `RESEARCH_LOG.md`, `Decision.md`, `reports/dataset/phase3/eda_binary_train_20261128_001/EDA_INTERPRETATION.md`, `reports/dataset/phase3/eda_binary_train_20261128_001/feature_decision_table.csv`, `reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md`, `reports/dataset/phase4/taxonomy_label_inventory.csv`.
+
+Validation / Evidence: Feature CSV parsed with 82 rows; the exclusion inventory has 16 distinct features; arithmetic yields 66. Taxonomy counts were aggregated from the existing `binary_split_counts.csv` report; November partition label counts match the existing EDA report. Official CIC dataset page and cited IEEE paper DOI are referenced in the checkpoint.
+
+Status: Phase 3 investigation complete; cleaning approval pending; Phase 4 research proposal prepared.
+
+## Decision ID: D032
+
+Date: 2026-12-02
+
+Phase: 3 closure / Phase 5 design
+
+Component: Accepted Protocol A binary cleaning and evaluation direction; preprocessing prototype design gate
+
+Decision: The owner accepts Phase 3 as complete and approves the Protocol A binary cleaning methodology: the 16 listed feature exclusions leave 66 eligible candidates; retain both rate features, convert undefined rates to NaN, preserve valid zero durations and rows, fit median imputation on training-fit data only, mask invalid negative Bwd Header Length values, preserve initial-window -1 provisionally, exclude metadata, retain ports/protocol provisionally, and do not clip arbitrary outliers. Reassess these rules for Protocol B. Protocol A is November-only binary development with its existing split unchanged and December reserved for temporal generalization. Protocol B remains pending explicit approval. Do not access December source data or train models.
+
+Reason: The owner explicitly approved the Phase 3 evidence-based cleaning proposal and described the two-protocol evaluation direction. The prototype should be reusable across protocols, but the current hierarchical taxonomy/split and December holdout role remain unresolved for Protocol B.
+
+Impact: Update `MASTER_BLUEPRINT.md`, `PROJECT_STATUS.md`, `EXPERIMENT_PLAN.md`, and `RESEARCH_LOG.md` to distinguish approved Protocol A cleaning from pending Protocol B design. The approved preprocessing is not yet implemented. Before coding, present a reusable config-driven architecture, file layout, inner validation design, fit-only preprocessing strategy, artifact lifecycle, verification plan, HPC requirements and Protocol B reuse plan. No source files, full cleaned dataset, December data, or model training are authorized by this decision.
+
+Proposed prototype design: keep the existing outer Protocol A assignment unchanged; create an approximately 85/15 chronological inner fit/validation partition entirely inside the existing November training interval; freeze the exact timestamp boundary before fitting; fit imputer and optional scaler only on inner-fit rows; transform validation with saved parameters. Use chunked CSV reading and synthetic fixtures, followed by a small November-only smoke sample. The 85/15 ratio and exact boundary are proposals for review, not a completed split. Keep scaling configurable; no model-experiment scaling profile has been chosen.
+
+Files Affected: `MASTER_BLUEPRINT.md`, `PROJECT_STATUS.md`, `EXPERIMENT_PLAN.md`, `RESEARCH_LOG.md`, `Decision.md`.
+
+Validation / Evidence: Prior reports establish the Phase 3 row/feature evidence and the current split. Existing November temporal-block reports are available for selecting an inner chronological boundary without another full EDA scan. No December source CSV was accessed.
+
+Status: Protocol A cleaning approved; reusable pipeline design prepared for review; implementation and Protocol B pending.
+
+## Decision ID: D033
+
+Date: 2026-12-02
+
+Phase: 5 — partition-aware preprocessing prototype
+
+Component: Reusable Protocol A preprocessing implementation and inner split assessment
+
+Decision: Implement the approved configuration-driven Protocol A preprocessing/data-loader prototype with chunked reading, strict schema checks, raw-label preservation, target/metadata separation, approved invalid-value handling, training-fit-only imputation, configurable scaling, versioned immutable artifacts and synthetic tests. Keep Protocol B inactive. Do not access December, create a full cleaned dataset, submit an HPC job or train models. Require a reviewed split manifest with status `approved_frozen` before any real-data fit.
+
+Reason: The user approved implementation and asked for synthetic tests and a split-coverage check before freezing. Existing November 5-minute counts show that the nearest single-cutoff 85% row target has validation containing only BENIGN and Syn. Freezing that candidate would not meet the requested raw attack coverage review.
+
+Impact: Added `configs/data/protocol_a_binary.json`, an inactive Protocol B template, reusable modules under `src/ddos_detection_v2/data/`, `scripts/prepare_dataset.py`, and 25 synthetic tests. Added a candidate report and a Phase 5 checkpoint. Median is exact for per-feature fit counts up to 25,000; beyond that the deterministic uniform row reservoir yields a reported approximate median. Standard scaling uses incremental float64 Welford statistics on imputed fit values; robust scaling uses deterministic reservoir quantiles; zero variance/IQR uses scale 1.0. Artifacts include the frozen split definition and state/config checksums and refuse overwrite. Frozen manifests require explicit binary-class, raw-label, boundary-flow, causal-sequence and owner review flags. No real source rows were processed; no fitted artifact exists.
+
+Internal split evidence: closest 5-minute cutoff is 2018-11-03 11:35 parser-convention UTC. Fit is 18,602,481 rows (91.38%): BENIGN 21,747; LDAP 1,915,122; MSSQL 5,787,453; NetBIOS 3,657,497; Portmap 186,960; Syn 3,164,674; UDP 3,867,155; UDPLag 1,873. Validation is 1,754,265 rows (8.62%): BENIGN 28,611 and Syn 1,725,654. LDAP, MSSQL, NetBIOS, Portmap, UDP and UDPLag are absent. The boundary is not frozen and Flow ID overlap has not been checked around it. A rolling-origin grouped 5-minute block alternative with one-block embargo is proposed for review; no group manifest is created.
+
+Validation / Evidence: `python scripts/prepare_dataset.py verify` passed 25 synthetic tests under local Python 3.14.6 using the standard library; `python -m compileall -q scripts src tests` passed. The split candidate report was derived from the existing temporal block report only. No source CSV, particularly no December CSV, was read. No HPC job was submitted.
+
+Files Affected: `configs/data/protocol_a_binary.json`, `configs/data/protocol_b_hierarchical.template.json`, `src/ddos_detection_v2/`, `scripts/prepare_dataset.py`, `tests/data_pipeline/`, `reports/dataset/phase5/internal_split_candidate_20261202.json`, `reports/dataset/phase5/preprocessing_prototype_checkpoint.md`, and project status/plan/decision/log documents.
+
+Status: Prototype implemented; synthetic tests passed; internal split and real-data fitting remain pending.
+
+## Decision ID: D034
+
+Date: 2026-12-02
+
+Phase: 5 — grouped temporal validation design
+
+Component: Rolling-origin fold planning, boundary audit and preprocessing isolation
+
+Decision: The owner approves the rolling-origin grouped temporal direction with three folds as the initial target, whole five-minute blocks, chronological fit-before-validation ordering, non-overlapping validation intervals where practical, at least one five-minute embargo block, both BENIGN and ATTACK in every fit and validation partition, and maximum raw-label coverage over the validation union. Do not force every raw attack label into both sides. Up to four folds may be considered only if verified aggregate evidence shows meaningful additional coverage. The exact manifest, embargo width and boundary intervals remain pending review; do not freeze or fit yet.
+
+Aggregate-only candidate evidence: `coverage_priority_3fold` validation intervals cover all seven November raw attack types over 15,747,224 unique validation rows (77.356% of the original November training partition). Fold fit rows are 5,167, 6,473,835 and 14,556,097. Fold 1 has only 5,167 fit rows (3,867 BENIGN / 1,300 ATTACK), so it is a low-data early generalization check and not representative of full-scale training. Its validation has 5,764,656 rows; folds 2 and 3 have 5,092,330 and 4,890,238 validation rows. Embargo rows are 642, 2,989,932 and 875,240. A larger-fit three-fold alternative starts with 1,734,559 fit rows but lacks Portmap in the validation union and contains 96 NetBIOS validation rows. Three folds already achieve 7/7 label coverage, so no fourth fold is recommended now. Complete exact intervals and raw-label counts are in `reports/dataset/phase5/rolling_origin_candidates_20261202/`.
+
+Reason: Existing verified five-minute aggregates show attack types occur in sequential capture intervals. The single chronological 11:35 cutoff was rejected because validation contains only BENIGN and Syn. A coverage-oriented grouped design reveals unseen-attack generalization while retaining binary support. One block is a candidate embargo only; it does not guarantee independence. Flow ID recurrence is not proof of duplicate events.
+
+Impact: Added `scripts/plan_temporal_folds.py` and aggregate-only fold JSON/CSV; added `validate_fold_collection`, minimum embargo coverage checks, fold IDs to independent preprocessing artifacts, and a guarded `final_refit` manifest role requiring model-selection lock and separate final-refit approval. Added synthetic tests for fold collection overlap, embargo enforcement, artifact fold IDs/cross-fold state reuse and final-refit gating. Prepared `scripts/audit_temporal_fold_boundaries.py` and `hpc/jobs/phase5_boundary_flow_audit.pbs`; they have not run/submitted. The audit reads four columns from the seven November sources in one pass, checks all candidate boundaries, considers both timestamp start/end interpretations, and reports hashed Flow ID recurrence as screening evidence. Do not access December or train models.
+
+Validation / Evidence: Candidate counts were derived only from `temporal_label_blocks.csv`; total 20,356,746 rows reconciles with existing November train aggregates. The 29-test suite passes locally. No source CSV was read for this planning work, no boundary audit was executed and no PBS job was submitted. HPC compatibility remains unverified.
+
+Status: Three-fold direction approved; coverage-priority candidate recommended for boundary review; exact manifest and audit pending.
+
+## Decision ID: D035
+
+Date: 2026-12-02
+
+Phase: All phases — permanent research visualization and result logging
+
+Component: Paper-ready figures, numerical provenance and future experiment records
+
+Decision: Apply `VISUALIZATION_PLAN.md` at every development phase. Generate figures/tables when meaningful results are produced, save numerical values and provenance, use Matplotlib Agg and consistent publication standards, store versioned phase/run directories, and maintain `reports/figures/FIGURE_INDEX.csv`. Preserve numerical outputs and offer a separate plot command if plotting dependencies are unavailable. Never fabricate results or silently overwrite final figures. Every future training run must retain enough versioned metrics/history/curve coordinates and resource data to regenerate its figures without retraining.
+
+Impact: Added `VISUALIZATION_PLAN.md`, root `AGENTS.md`, `scripts/generate_research_figures.py`, a figure index header and 13 report-derived figure-data CSVs plus provenance under `reports/figures/data/20261202_001/`. Updated `MASTER_BLUEPRINT.md`, `EXPERIMENT_PLAN.md`, `PROJECT_STATUS.md`, the Phase 5 checkpoint and research log. No source scan, December source access, preprocessing fit, training or job submission was authorized or performed.
+
+Validation / Evidence: The current Windows Python environment has no Matplotlib or Seaborn. The data-only exporter created 13 CSVs and provenance from existing reports; no figure files are claimed. The separate Matplotlib rendering command is ready for a verified plotting environment. December aggregate split counts are limited to descriptive retrospective visuals and were not used to tune or select fold candidates.
+
+Status: Permanent policy adopted; numerical inputs exported; plots pending a Matplotlib-capable environment.
+
+## Revised blueprint synchronization — 2026-11-30
+
+Status: PROPOSED / PENDING approval where changes conflict with existing decisions.
+
+The user supplied a revised master specification proposing the Behavior-Driven Asymmetric Hierarchical CNN-BiLSTM (BAH-CNN-BiLSTM), five operational phases, up to four classification stages, a 14-core/two-optional experiment scope, and a behavior-driven reflection hierarchy. Preserve this as a new proposed research direction; do not overwrite earlier decisions or imply it is fully approved.
+
+Explicitly retain the prior December 1 test-data restriction. The revised document also proposes hierarchical split protocols and taxonomy changes; these conflict with or extend prior binary split decisions and require explicit methodology approval before implementation or December data access. In particular, the verified binary audit D026 is an existing count audit, not permission to use December data for development or to construct a hierarchical split.
+
+Historical note as of 2026-11-30: the revised specification stated that the Phase 3 EDA job was processing, and outputs were not yet verified during that documentation synchronization. Superseded on 2026-12-01 by Decision D028 after the downloaded reports were inspected and reconciled. Phase 3 execution is complete; feature-quality follow-up and final cleaning choices remain pending.
+
+The prior split plan D024, audit D026, raw-label findings, and Flow ID caveats remain historical evidence. The revised architecture does not erase those findings. No training has occurred.
+
+## Decision ID: D026
+
+Date: 2026-11-28
+
+Phase: 2 — Split Preparation (audit only)
+
+Component: Split assignment audit results
+
+Decision: Validate the D024 timestamp/date assignment rules for the current 18 source files: train 20,356,746 rows (50,358 benign; 20,306,388 attack), validation 7,779 rows (6,607 benign; 1,172 attack), and December 1 test 50,063,112 rows (56,863 benign; 50,006,249 attack). The audit found zero missing/invalid timestamps, date mismatches, unresolved labels, or unassigned rows. Keep the split plan, but scope validation claims to a late-period false-alarm check and Syn attack positives because all validation attack rows have raw label `Syn`.
+
+Reason: The downloaded split audit scanned all 18 files and exactly reconciled with Phase 1 row totals. The JSON reports cutoff `2018-11-03T15:55:00+00:00`, `source_files_modified: false`, and `split_datasets_written: false`. Validation's attack-family support is narrow even though both binary classes are present.
+
+Alternatives Considered: Describe the validation window as broad attack validation; treat successful assignment audit as creation of split data; tune against the December 1 test set. Rejected because only Syn is represented among validation attacks, the audit writes counts rather than row partitions, and test data must remain untouched during model selection.
+
+Impact: The provisional split assignment is verified for the current source inventory. No row-level train/validation/test files were created and no training ran. Next work is Phase 3 EDA and preprocessing design using the frozen assignments: detailed training-feature quality/leakage analysis, cleaning rules, feature policy, and train-fitted transformations. Preserve test for final evaluation.
+
+Files Affected: `Decision.md`, `flow.md`, `important_paper.md`.
+
+Validation / Evidence: `reports/dataset/phase2/split_audit_binary_v1_20261128_001/binary_split_audit.json` and `binary_split_counts.csv`; 18/18 files scanned, no errors, zero unassigned rows. The source data remain read-only.
+
+Status: Validated assignment counts; row-level split implementation pending
+
+## Decision ID: D027
+
+Date: 2026-11-28
+
+Phase: 3 — Exploratory Data Analysis
+
+Component: Training-only feature quality and distribution profile
+
+Decision: Prepare a read-only, chunked EDA pass over November 3 training rows only, using the D024 cutoff. Stream later rows from the same November 3 files only to route by timestamp; exclude those validation rows from feature statistics and do not open December 1 test files. Report exact missing/nonnumeric/infinite counts and streaming moments, plus approximate quantiles from a deterministic class-stratified row sample. Exclude Flow ID, endpoint IPs, timestamp, Label, and index-like columns from candidate feature statistics; keep ports, protocol, and other flow features for review rather than preemptively dropping them.
+
+Reason: The split audit verified the assignment counts and confirmed the original CSVs remain untouched. EDA must guide cleaning and feature decisions without using the held-out test distribution for model choices. The training partition has severe binary imbalance, so quantile sampling is stratified and explicitly labeled as approximate.
+
+Alternatives Considered: Profile train, validation, and test together for feature selection; create a cleaned copy during EDA; decide the feature allowlist before examining training feature quality. Rejected to protect the test set, preserve the original data, and base decisions on observed training evidence.
+
+Impact: `scripts/eda_training_split.py` and `hpc/jobs/phase3_training_eda.pbs` are prepared locally for upload. They write only small JSON/CSV reports outside the source tree; no processed data, split copies, or model artifacts are produced. The output will inform later cleaning and preprocessing rules, which remain unimplemented.
+
+Files Affected: `scripts/eda_training_split.py`, `hpc/jobs/phase3_training_eda.pbs`, `flow.md`, `hpc/README.md`, `Decision.md`.
+
+Validation / Evidence: Static review of read-only chunked CSV input, train timestamp cutoff, feature exclusions, deterministic stratified quantile sampling, output containment, and overwrite refusal. The EDA script has not run on HPC.
+
+Status: Prepared locally; HPC upload and run pending
+
+## Decision ID: D021
+
+Date: 2026-11-28
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Exact sampled Flow ID pair audit interpretation
+
+Decision: Record that the DNS/SNMP audit found 2,723 exact shared Flow ID strings in the two 20,000-ID deterministic samples. For these sampled IDs, DNS has 3,298 rows labeled `DrDoS_DNS` and SNMP has 3,312 rows labeled `DrDoS_SNMP`; sampled ID timestamp intervals are disjoint, with the SNMP interval 44.27–83.72 minutes after the DNS interval (median 66.49 minutes). Treat this as evidence of identifier recurrence across time, not as proof that identical flow events were duplicated. Exclude Flow ID itself from model inputs and do not use it alone as a split group key.
+
+Reason: Exact string equality was checked for the sampled common IDs, but the intervals are separated by tens of minutes and the per-file labels differ as expected for these attack files. This makes a reusable tuple/key interpretation plausible, while the audit still does not establish the exact field semantics or the overlap across every unique ID in both files.
+
+Alternatives Considered: Treat every matching Flow ID as the same event and group all such rows together; regard matching IDs with different attack labels as label errors; consider the sampled audit a full-file exact overlap count. Rejected because separate timestamps show the matches are not simultaneous sampled events, distinct attack labels are expected across the two files, and only bounded samples were audited.
+
+Impact: Keep row-wise random splitting excluded. Do not group solely by Flow ID. Evaluate temporal/date/capture-block splits and document the generalization question each split answers. Exact split boundaries, leakage controls for other identifiers/features, and a broader overlap audit remain pending. No split or training dataset has been created.
+
+Files Affected: `Decision.md`, `flow.md`, `important_paper.md`.
+
+Validation / Evidence: Downloaded `reports/dataset/phase1/exact_flow_sample_dns_snmp_20261126_001/flow_id_pair_audit.json`: 2,723 exact shared strings across samples; 2,723 paired fingerprints; 0 timestamp parse failures; 0 overlapping per-ID time intervals; 2,723 IDs have a single raw label in each file. The audit does not disclose raw Flow ID values and is not a full-file index.
+
+Status: Validated for audited samples; full-file overlap and Flow ID semantics unresolved
+
+## Decision ID: D022
+
+Date: 2026-11-28
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Provisional chronological split evaluation and label-bucket inspection
+
+Decision: Prepare a read-only 5-minute label-bucket profile for the November 3 source files. Use the results to assess whether a chronological validation cutoff within that date group preserves both binary classes. The provisional evaluation is train/validation on November 3 and a later-date test on December 1; do not fix the cutoff, build partitions, or train until bucket counts and temporal integrity are reviewed.
+
+Reason: The date folders contain 56,965 `BENIGN` rows among 20,364,525 rows on November 3 and 56,863 `BENIGN` rows among 50,063,112 rows on December 1. The binary classes exist on both dates, while their natural benign prevalence differs. The exact sampled Flow ID audit indicates recurrence across non-overlapping time intervals, so a later-date evaluation is more meaningful than a row-wise random split, but the November 3 label distribution over time is needed before choosing the internal validation window.
+
+Alternatives Considered: Randomly split rows; choose an arbitrary percentage-based time cutoff now; use Flow ID as the sole grouping key. Rejected because random rows can mix time-related identifiers, the time/class support by bucket has not yet been measured, and Flow ID recurs across separated attack periods.
+
+Impact: `scripts/profile_temporal_label_blocks.py` and `hpc/jobs/phase1_temporal_labels_nov03.pbs` are prepared locally for user upload and PBS submission. The job reads only timestamp and label columns from November 3 CSVs, writes compact reports outside the dataset, requests one CPU/no GPU, and does not create a split. Review natural per-date class prevalence in final evaluation.
+
+Files Affected: `scripts/profile_temporal_label_blocks.py`, `hpc/jobs/phase1_temporal_labels_nov03.pbs`, `flow.md`, `hpc/README.md`, `important_paper.md`, `Decision.md`.
+
+Validation / Evidence: Dataset profiler manifests report the date-group row and benign counts above. The helper and PBS wrapper were reviewed statically for chunked read-only input, output-directory protection, and refusal to overwrite report files. No split or training data has been generated.
+
+Status: Proposed; temporal bucket scan pending
+
+## Decision ID: D023
+
+Date: 2026-11-28
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: November 3 temporal label distribution
+
+Decision: Record the completed temporal profile as evidence that a chronological validation block can contain both classes, while noting attack counts are concentrated in early bursts. Use 15:55 UTC as a candidate cutoff for discussion only: rows before it contain 20,356,746 rows (50,358 benign; 20,306,388 attack); rows at/after it contain 7,779 rows (6,607 benign; 1,172 attack). Do not call this an 80/20 row split or materialize it until the validation purpose, chronology policy, and source timezone assumption are confirmed.
+
+Reason: The report covers 7 files and 20,364,525 rows with no missing labels, missing timestamps, or parse failures. Both classes appear in all 101 five-minute buckets. However, 50% of attacks occur by 10:40 UTC and 99% by 11:35 UTC, so a time-based split yields a drastically different row distribution and class prevalence than a random or row-count split.
+
+Alternatives Considered: Choose a random row split; use a fixed duration fraction and describe it as the same fraction of rows; immediately commit to the late 21-bucket validation tail. Rejected because of temporal leakage risk, the burst-skewed event distribution, and the validation claim/cutoff still needing review.
+
+Impact: The proposed forward-date test remains December 1, with November 3 used for training and validation. The last 105 minutes on November 3 are a candidate validation segment (15% attack, 85% benign), while earlier November 3 is about 99.75% attack. Keep validation/test at natural prevalence and perform any imbalance treatment only on training. Raw timestamps lack timezone offsets; the helper's UTC interpretation is a parser assumption. No split files or training data have been generated.
+
+Files Affected: `Decision.md`, `flow.md`, `important_paper.md`.
+
+Validation / Evidence: Downloaded `reports/dataset/phase1/temporal_labels_nov03_20261128_001/temporal_label_blocks.json` and `.csv`; all 7 files scanned successfully, 101 combined buckets, 0 missing timestamps, 0 parse failures, 0 missing labels.
+
+Status: Validated temporal-profile findings; split cutoff remains provisional
+
+## Decision ID: D024
+
+Date: 2026-11-28
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Provisional binary train/validation/test time boundaries
+
+Decision: Adopt the following split plan for the first binary evaluation, without materializing data yet: train on November 3 rows with parsed timestamp earlier than `2018-11-03 15:55:00` (UTC parser convention); validate on November 3 rows at or after that cutoff; test on all December 1 rows. Treat the late November 3 validation window as a quiet-period/false-alarm check, not as a representative random sample or 20% of records. Keep test data untouched during model selection.
+
+Reason: The time-bucket report shows the final 105 minutes have both classes and contain 6,607 benign plus 1,172 attack rows. This is enough class support for an initial binary validation check, while directly testing behavior after the major attack bursts. The earlier November 3 segment contains 20,306,388 attack and 50,358 benign rows. December 1 contains 50,006,249 attack and 56,863 benign rows and is the later date group, supporting a forward-date test. Each set retains its natural prevalence.
+
+Alternatives Considered: Randomly sample rows across dates; use elapsed-time fractions as row-count fractions; select the late block as a representative generalization estimate; tune on the December 1 test. Rejected because rows are concentrated in attack bursts, the tail is much more benign than the training distribution, and the later date must remain untouched for the planned test.
+
+Impact: The split policy and boundaries are defined for planning only. Before creating partitions, implement timestamp-based assignment without changing source files, exclude `Flow ID` from model features, decide endpoint/identifier feature policy, and confirm source timezone semantics. Do not materialize large copies under `/home`, which is near quota; prefer on-the-fly filtering or an approved storage area. Build sequences separately inside train, validation, and test so no sequence crosses a boundary. No split data or training run has been created.
+
+Files Affected: `Decision.md`, `flow.md`, `important_paper.md`.
+
+Validation / Evidence: `reports/dataset/phase1/temporal_labels_nov03_20261128_001/temporal_label_blocks.json` and `.csv`; 101 five-minute buckets have both binary classes, no timestamp/label missingness was reported, and the candidate partition counts are 20,356,746 train rows, 7,779 validation rows, and 50,063,112 later-date test rows before any filtering. Timestamp source values lack offsets; `UTC` follows the current parser convention.
+
+Status: Split boundaries selected provisionally; implementation and feature policy pending
+
+## Decision ID: D025
+
+Date: 2026-11-28
+
+Phase: 2 — Split Preparation (audit only)
+
+Component: Read-only split assignment validation
+
+Decision: Prepare a chunked HPC audit of which rows would enter the D024 train, validation, and test partitions. Compare source path/date, parsed timestamp, raw label mapping, and counts; route rows with unknown path/date, missing/unparseable timestamps, or unrecognized labels to unresolved audit totals. The job writes only compact project-owned reports and does not materialize partitions or train a model.
+
+Reason: D024 defines the candidate cutoff from Phase 1 evidence, but exact full-source assignment counts and any exclusions must be verified against the raw HPC CSVs before implementing a training loader. The original dataset must remain unchanged, and large duplicate split files are unnecessary for this audit.
+
+Alternatives Considered: Begin training directly from assumptions; create full train/validation/test copies before counting unresolved rows; make a row-wise random split. Rejected because split integrity must first be verified, copying source data is unnecessary, and random assignment would weaken temporal evaluation.
+
+Impact: `scripts/audit_binary_split.py` and `hpc/jobs/phase2_binary_split_audit.pbs` are prepared locally for upload. The CPU job scans source CSVs in chunks, writes a small JSON and CSV summary outside the dataset root, and requests no GPU. Review the audit output before any training data loader or training job is implemented.
+
+Files Affected: `scripts/audit_binary_split.py`, `hpc/jobs/phase2_binary_split_audit.pbs`, `flow.md`, `hpc/README.md`, `Decision.md`.
+
+Validation / Evidence: Static review of read-only chunked input, expected path/date rules, timestamp cutoff, existing observed-label allowlist, output containment, and report overwrite refusal. The helper has not been run on HPC.
+
+Status: Prepared locally; HPC upload and run pending
+
+## Decision ID: D019
+
+Date: 2026-11-26
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Initial interpretation of Flow ID overlap scan
+
+Decision: Record the completed scan as approximate evidence that Flow ID strings recur across many files, particularly within each date directory. Do not use the estimates as exact overlap counts or treat a zero sketch intersection as no overlap. Do not finalize train/validation/test groups until representative exact Flow ID matches and the identifier's semantics are checked.
+
+Reason: The downloaded report scanned all 18 files and found shared sketch hashes in 43/55 pairs within `CSV-01-12`, 13/21 pairs within `CSV-03-11`, and 7/77 cross-date pairs. Its largest estimated pair is `DrDoS_DNS.csv` vs `DrDoS_SNMP.csv`, with about 588,634 shared unique IDs and Jaccard 0.0742. A 20,000-item bottom-k/KMV estimate is not an exact index; small sketch intersections have considerable uncertainty. The per-file timestamp ranges are valid with zero parsing failures but cannot identify capture/session boundaries alone.
+
+Alternatives Considered: Treat every file as an independent group; infer no leakage from timestamp order; use the estimates as exact repeated-event counts; merge all rows sharing a Flow ID without checking its meaning. Rejected because filenames/times do not establish independence, and a matching identifier may represent a repeated 5-tuple rather than the same event.
+
+Impact: Use the signal to reject row-wise random splitting as the default. The next evidence step is a targeted exact check of shared Flow ID values and labels for representative high-overlap pairs, plus a determination of what the Flow ID field encodes. Split boundaries remain undecided. No processed data or training run has started.
+
+Files Affected: `Decision.md`, `flow.md`, `important_paper.md`.
+
+Validation / Evidence: Downloaded `reports/dataset/phase1/flow_overlap_20261126_001/capture_overlap.json` and `capture_overlap_pairs.csv`; remote job log `ddos_v2_overlap.o48829` reports successful completion on `gpu01` and states source CSVs were not modified.
+
+Status: Validated as approximate overlap evidence; exact matches and grouping unresolved
+
+## Decision ID: D020
+
+Date: 2026-11-26
+
+Phase: 1 — Dataset Discovery and Profiling
+
+Component: Exact-value audit for a high-overlap Flow ID pair
+
+Decision: Prepare a read-only audit of the deterministic bottom-k Flow ID samples from `DrDoS_DNS.csv` and `DrDoS_SNMP.csv`. Intersect sampled IDs by exact trimmed string equality, then reread those two files to count each sampled shared ID's rows, source labels, and timestamp range. Do not claim a complete exact overlap count for the entire files.
+
+Reason: The approximate scan flagged this pair with the strongest overlap estimate (about 588,634; Jaccard 0.0742). A bounded sample audit can verify exact shared values and whether sample IDs have consistent labels/times without creating a multi-million-ID index in the nearly full home filesystem.
+
+Alternatives Considered: Treat the sketch estimate as exact; build a full in-memory or disk-backed index in home; infer flow-event identity from a matching identifier. Rejected because the estimate has statistical error, full exact indexing may require substantial memory/storage, and Flow ID may be a reusable tuple key.
+
+Impact: `scripts/audit_flow_id_pair.py` and `hpc/jobs/phase1_audit_dns_snmp.pbs` are prepared locally. The job scans each target CSV twice, requests one CPU/no GPU, and writes a compact JSON report outside the source tree. Verify the current queue walltime before submission. The result will validate exact matches only among the sampled shared IDs; group selection remains pending.
+
+Files Affected: `scripts/audit_flow_id_pair.py`, `hpc/jobs/phase1_audit_dns_snmp.pbs`, `flow.md`, `hpc/README.md`, `Decision.md`.
+
+Validation / Evidence: Static review confirms deterministic sampling uses the same Flow ID hash and trimming rules as the completed overlap helper; the audit compares retained strings directly and uses read-only CSV readers. It has not been run against HPC data.
+
+Status: Prepared locally; HPC upload and run pending
+
+## Decision ID: D036
+
+Date: 2026-12-02
+
+Phase: Phase 5 rolling-origin roles, score aggregation, and audit gate
+
+Decision: The owner approves the `coverage_priority_3fold` role assignment for continued boundary review. Fold 1 is a low-data/unseen-attack stress fold; Folds 2 and 3 are primary model-selection folds. Report all three folds individually. Exclude Fold 1 from the primary aggregate and do not add a fourth fold. The exact split intervals remain provisional pending boundary evidence and explicit freezing of the manifest.
+
+Evaluation rule: Before training, document and freeze the metric, decision threshold/rule, and aggregation. The current proposal is an equal arithmetic mean of the same per-fold metric on Folds 2 and 3. Show both individual fold values; report Fold 1 separately. Metric choice and threshold policy remain open and no model score exists.
+
+Training-sample proposal: Fit preprocessing on the complete eligible fit partition. For an initial model pilot, propose a deterministic maximum of 50,000 training examples per fold, using all 5,167 Fold 1 rows; protect up to 10,000 BENIGN examples and at least 500 per available raw attack label; allocate remaining slots iteratively proportional to square-root stratum counts, capped at availability with unfilled slots redistributed. Break integer remainders by sorted raw-label name and select rows by a stable hash of seed, relative file path and source row number. Record row keys, seed, availability, selected counts and ratios. Exact quotas and allocation remain unfrozen. Primary validation for Folds 2 and 3 uses all rows at natural prevalence and streaming evaluation; a sampled validation subset may only support a labeled runtime smoke check.
+
+Validation: Synthetic seven-file audit fixture confirmed one start-convention and one completion-convention event spanning Fold 1's full five-minute gap, one repeated Flow ID group around 09:55, and correct maximum duration 720,000,000 microseconds. The fixture also verified gap counts are not multiplied by the number of boundaries. The audit normalizes timestamp resolution to nanoseconds to support pandas versions that return microsecond-resolution datetimes. 29 synthetic project tests and `compileall` pass locally. No source CSV, December source, actual HPC environment, or real model fit was accessed.
+
+Impact: Fold roles and primary-score exclusions are now recorded across the blueprint, status, experiment plan, and preprocessing checkpoint. Added `PHASE5_HPC_RUNBOOK.md`. Rendered 15 exploratory report-derived figures in three formats under versioned runs 20261202_004 and 20261202_005; only 20261202_005 is current in the figure index. PBS job corrected to the supported CLI option and logs the process exit status. The boundary audit and HPC compatibility checker are prepared but not run on HPC; no PBS job has been submitted.
+
+Open gates: inspect the HPC compatibility output; review actual boundary findings and timestamp semantics; freeze exact intervals and manifest; agree on metric/threshold/aggregation; freeze deterministic quota allocation; then decide whether to start the separately bounded real-data smoke fit. December remains locked, Protocol B remains pending, and original dataset files remain untouched.
+
+Status: Approved roles; implementation/read-only preparation complete; audit and model execution pending.
+
+

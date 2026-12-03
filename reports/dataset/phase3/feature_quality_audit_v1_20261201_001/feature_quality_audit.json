@@ -1,0 +1,1418 @@
+{
+  "generated_at_utc": "2026-12-01T11:48:18.496640+00:00",
+  "runtime_seconds": 690.260090675205,
+  "audit_configuration": {
+    "dataset_root": "/home/richa.kumari/ayushminor/dataset",
+    "november_relative_glob": "CSV-03-11/03-11/*.csv",
+    "partition_rule": "parsed date 2018-11-03 and timestamp earlier than validation cutoff",
+    "validation_cutoff_inclusive": "2018-11-03T15:55:00+00:00",
+    "chunksize_rows": 20000,
+    "columns_read": "only timestamp, label, protocol, duration/rate/numerator fields, six negative features, 13 constant candidates, and SimillarHTTP",
+    "reconstruction_tolerance": {
+      "rtol": 1e-06,
+      "atol": 1e-09
+    },
+    "extreme_negative_threshold": "value <= -1,000,000 (diagnostic threshold, not a validity rule)",
+    "rate_formula": "bytes/s=(Total Length Fwd+Total Length Bwd)*1,000,000/Flow Duration_us; packets/s=(Total Fwd Packets+Total Backward Packets)*1,000,000/Flow Duration_us",
+    "rate_formula_reference": "https://github.com/ahlashkari/CICFlowMeter/blob/master/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java; flow duration is in microseconds and rates divide totals by duration/1,000,000"
+  },
+  "source_files_scanned": [
+    {
+      "relative_path": "CSV-03-11/03-11/LDAP.csv",
+      "status": "ok",
+      "rows_scanned": 2113234,
+      "training_rows": 2113234,
+      "training_benign_rows": 5124,
+      "training_attack_rows": 2108110
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/MSSQL.csv",
+      "status": "ok",
+      "rows_scanned": 5775786,
+      "training_rows": 5775786,
+      "training_benign_rows": 2794,
+      "training_attack_rows": 5772992
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/NetBIOS.csv",
+      "status": "ok",
+      "rows_scanned": 3455899,
+      "training_rows": 3455899,
+      "training_benign_rows": 1321,
+      "training_attack_rows": 3454578
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/Portmap.csv",
+      "status": "ok",
+      "rows_scanned": 191694,
+      "training_rows": 191694,
+      "training_benign_rows": 4734,
+      "training_attack_rows": 186960
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/Syn.csv",
+      "status": "ok",
+      "rows_scanned": 4320541,
+      "training_rows": 4312762,
+      "training_benign_rows": 29183,
+      "training_attack_rows": 4283579
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/UDP.csv",
+      "status": "ok",
+      "rows_scanned": 3782206,
+      "training_rows": 3782206,
+      "training_benign_rows": 3134,
+      "training_attack_rows": 3779072
+    },
+    {
+      "relative_path": "CSV-03-11/03-11/UDPLag.csv",
+      "status": "ok",
+      "rows_scanned": 725165,
+      "training_rows": 725165,
+      "training_benign_rows": 4068,
+      "training_attack_rows": 721097
+    }
+  ],
+  "expected_training_counts": {
+    "rows": 20356746,
+    "BENIGN": 50358,
+    "ATTACK": 20306388
+  },
+  "observed_training_counts": {
+    "rows": 20356746,
+    "benign_rows": 50358,
+    "attack_rows": 20306388,
+    "unresolved_label_rows": 0
+  },
+  "counts_match_expected": {
+    "rows": true,
+    "BENIGN": true,
+    "ATTACK": true
+  },
+  "raw_label_counts_training": {
+    "BENIGN": 50358,
+    "LDAP": 1915122,
+    "MSSQL": 5787453,
+    "NetBIOS": 3657497,
+    "Portmap": 186960,
+    "Syn": 4890328,
+    "UDP": 3867155,
+    "UDPLag": 1873
+  },
+  "missing_or_invalid_timestamps_in_november_files": 0,
+  "timestamp_date_mismatches_in_november_files": 0,
+  "unresolved_labels_in_training": 0,
+  "rate_quality": {
+    "per_feature_class_field_statistics": {
+      "Flow Bytes/s": {
+        "BENIGN": {
+          "rows": 50358,
+          "missing_count": 42,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50316,
+          "finite_count": 49758,
+          "positive_infinity_count": 558,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 7801,
+          "minimum": 0.0,
+          "minimum_count": 7801,
+          "maximum": 1891000000.0,
+          "mean": 7097776.628571075,
+          "std_population": 55957385.80358051
+        },
+        "ATTACK": {
+          "rows": 20306388,
+          "missing_count": 86,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306302,
+          "finite_count": 19499533,
+          "positive_infinity_count": 806769,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 2368,
+          "minimum": 0.0,
+          "minimum_count": 2368,
+          "maximum": 2944000000.0,
+          "mean": 643878118.4338713,
+          "std_population": 835241766.0128336
+        }
+      },
+      "Flow Packets/s": {
+        "BENIGN": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 49758,
+          "positive_infinity_count": 600,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 0,
+          "minimum": 0.0357163744844006,
+          "minimum_count": 1,
+          "maximum": 3000000.0,
+          "mean": 288446.83890261926,
+          "std_population": 635770.8463981863
+        },
+        "ATTACK": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 19499533,
+          "positive_infinity_count": 806855,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 0,
+          "minimum": 0.0345645852106763,
+          "minimum_count": 1,
+          "maximum": 4000000.0,
+          "mean": 1278240.95359459,
+          "std_population": 910144.4469013037
+        }
+      }
+    },
+    "unique_affected_rows_by_class": {
+      "BENIGN": {
+        "rows_with_any_rate_infinity": 600,
+        "rows_with_only_packets_rate_infinite": 42,
+        "rows_with_any_rate_missing_or_nan": 42,
+        "packets_positive_infinity_field_values": 600,
+        "rows_with_both_rates_infinite": 558,
+        "bytes_positive_infinity_field_values": 558
+      },
+      "ATTACK": {
+        "rows_with_any_rate_infinity": 806855,
+        "rows_with_both_rates_infinite": 806769,
+        "bytes_positive_infinity_field_values": 806769,
+        "packets_positive_infinity_field_values": 806855,
+        "rows_with_only_packets_rate_infinite": 86,
+        "rows_with_any_rate_missing_or_nan": 86
+      }
+    },
+    "duration_relationship_by_class": {
+      "BENIGN": {
+        "zero_duration_rows": 600,
+        "positive_duration_rows": 49758,
+        "rows_with_any_rate_infinity_and_zero_duration": 600,
+        "rows_with_any_rate_missing_and_zero_duration": 42
+      },
+      "ATTACK": {
+        "zero_duration_rows": 806855,
+        "positive_duration_rows": 19499533,
+        "rows_with_any_rate_infinity_and_zero_duration": 806855,
+        "rows_with_any_rate_missing_and_zero_duration": 86
+      }
+    },
+    "finite_rate_reconstruction": {
+      "Flow Bytes/s": {
+        "BENIGN": {
+          "rows_reconstructable_inputs": 49758,
+          "rows_compared": 49758,
+          "within_tolerance_count": 49758,
+          "outside_tolerance_count": 0,
+          "maximum_absolute_difference": 2.9802322387695312e-08,
+          "maximum_relative_difference_for_nonzero_observed": 4.348609380364403e-16,
+          "match_rate_within_tolerance": 1.0
+        },
+        "ATTACK": {
+          "rows_reconstructable_inputs": 19499533,
+          "rows_compared": 19499533,
+          "within_tolerance_count": 19499533,
+          "outside_tolerance_count": 0,
+          "maximum_absolute_difference": 1.1920928955078125e-07,
+          "maximum_relative_difference_for_nonzero_observed": 5.710080513206353e-16,
+          "match_rate_within_tolerance": 1.0
+        }
+      },
+      "Flow Packets/s": {
+        "BENIGN": {
+          "rows_reconstructable_inputs": 49758,
+          "rows_compared": 49758,
+          "within_tolerance_count": 49758,
+          "outside_tolerance_count": 0,
+          "maximum_absolute_difference": 2.3283064365386963e-10,
+          "maximum_relative_difference_for_nonzero_observed": 1.7875850660820123e-15,
+          "match_rate_within_tolerance": 1.0
+        },
+        "ATTACK": {
+          "rows_reconstructable_inputs": 19499533,
+          "rows_compared": 19499533,
+          "within_tolerance_count": 19499533,
+          "outside_tolerance_count": 0,
+          "maximum_absolute_difference": 2.3283064365386963e-10,
+          "maximum_relative_difference_for_nonzero_observed": 2.3092590652196206e-15,
+          "match_rate_within_tolerance": 1.0
+        }
+      }
+    },
+    "prior_infinity_count_reconciliation": {
+      "reported_attack_field_values_only": 1613624,
+      "reported_benign_field_values": 1158,
+      "reported_all_class_field_values": 1614782,
+      "calculation": "1,613,624 attack-class infinite rate field values + 1,158 benign-class infinite rate field values = 1,614,782 total infinite field values; these counts are not unique affected rows.",
+      "audit_recomputed_field_value_total": 1614782,
+      "audit_recomputed_attack_field_value_total": 1613624,
+      "audit_recomputed_benign_field_value_total": 1158,
+      "reconciles_with_phase3_eda": {
+        "attack_only": true,
+        "benign_only": true,
+        "all_classes": true
+      }
+    }
+  },
+  "negative_value_quality": {
+    "per_feature_class_statistics": {
+      " Fwd Header Length": {
+        "BENIGN": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 44,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 44,
+          "extreme_negative_le_minus_1e6_count": 32,
+          "zero_finite_count": 1037,
+          "minimum": -12752624928.0,
+          "minimum_count": 1,
+          "maximum": 429016.0,
+          "mean": -1974736.8665753189,
+          "std_population": 96977526.13352814
+        },
+        "ATTACK": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 1436104,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 1436104,
+          "extreme_negative_le_minus_1e6_count": 824772,
+          "zero_finite_count": 2375544,
+          "minimum": -246550801504.0,
+          "minimum_count": 1,
+          "maximum": 134480904.0,
+          "mean": -88101058.52623826,
+          "std_population": 451239415.6852402
+        }
+      },
+      " Bwd Header Length": {
+        "BENIGN": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 46,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 46,
+          "extreme_negative_le_minus_1e6_count": 42,
+          "zero_finite_count": 14319,
+          "minimum": -17003494240.0,
+          "minimum_count": 1,
+          "maximum": 634024.0,
+          "mean": -2777966.547162319,
+          "std_population": 122734048.38967957
+        },
+        "ATTACK": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 18285616,
+          "minimum": 0.0,
+          "minimum_count": 18285616,
+          "maximum": 2520.0,
+          "mean": 5.171457572858357,
+          "std_population": 20.013908149141287
+        }
+      },
+      " Fwd Header Length.1": {
+        "BENIGN": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 44,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 44,
+          "extreme_negative_le_minus_1e6_count": 32,
+          "zero_finite_count": 1037,
+          "minimum": -12752624928.0,
+          "minimum_count": 1,
+          "maximum": 429016.0,
+          "mean": -1974736.8665753189,
+          "std_population": 96977526.13352814
+        },
+        "ATTACK": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 1436104,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 1436104,
+          "extreme_negative_le_minus_1e6_count": 824772,
+          "zero_finite_count": 2375544,
+          "minimum": -246550801504.0,
+          "minimum_count": 1,
+          "maximum": 134480904.0,
+          "mean": -88101058.52623826,
+          "std_population": 451239415.6852402
+        }
+      },
+      "Init_Win_bytes_forward": {
+        "BENIGN": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 14547,
+          "exact_minus_one_count": 14547,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 245,
+          "minimum": -1.0,
+          "minimum_count": 14547,
+          "maximum": 65535.0,
+          "mean": 5949.5381667262445,
+          "std_population": 11039.409911455416
+        },
+        "ATTACK": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 15419807,
+          "exact_minus_one_count": 15419807,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 959,
+          "minimum": -1.0,
+          "minimum_count": 15419807,
+          "maximum": 65535.0,
+          "mean": 1405.378203302328,
+          "std_population": 2511.5298161046258
+        }
+      },
+      " Init_Win_bytes_backward": {
+        "BENIGN": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 27321,
+          "exact_minus_one_count": 27321,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 2089,
+          "minimum": -1.0,
+          "minimum_count": 27321,
+          "maximum": 65535.0,
+          "mean": 2586.205985146349,
+          "std_population": 9443.284932102533
+        },
+        "ATTACK": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 18285616,
+          "exact_minus_one_count": 18285616,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 2018611,
+          "minimum": -1.0,
+          "minimum_count": 18285616,
+          "maximum": 36112.0,
+          "mean": -0.7434800319978124,
+          "std_population": 60.824364337834766
+        }
+      },
+      " min_seg_size_forward": {
+        "BENIGN": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 46,
+          "exact_minus_one_count": 14,
+          "below_minus_one_count": 32,
+          "extreme_negative_le_minus_1e6_count": 32,
+          "zero_finite_count": 1076,
+          "minimum": -1408237563.0,
+          "minimum_count": 1,
+          "maximum": 1480.0,
+          "mean": -682141.394813138,
+          "std_population": 27095164.022482436
+        },
+        "ATTACK": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 1456288,
+          "exact_minus_one_count": 631516,
+          "below_minus_one_count": 824772,
+          "extreme_negative_le_minus_1e6_count": 824772,
+          "zero_finite_count": 2501165,
+          "minimum": -1408237563.0,
+          "minimum_count": 209,
+          "maximum": 67240452.0,
+          "mean": -43167185.10232601,
+          "std_population": 209800804.96163213
+        }
+      }
+    },
+    "negative_observation_context": {
+      " Fwd Header Length": {
+        "BENIGN": {
+          "protocol": {
+            "17": 44
+          },
+          "fwd_packets": {
+            "positive": 44
+          },
+          "bwd_packets": {}
+        },
+        "ATTACK": {
+          "protocol": {
+            "17": 1436104
+          },
+          "fwd_packets": {
+            "positive": 1436104
+          },
+          "bwd_packets": {}
+        }
+      },
+      " Bwd Header Length": {
+        "BENIGN": {
+          "protocol": {
+            "17": 46
+          },
+          "fwd_packets": {},
+          "bwd_packets": {
+            "positive": 46
+          }
+        },
+        "ATTACK": {
+          "protocol": {},
+          "fwd_packets": {},
+          "bwd_packets": {}
+        }
+      },
+      " Fwd Header Length.1": {
+        "BENIGN": {
+          "protocol": {
+            "17": 44
+          },
+          "fwd_packets": {
+            "positive": 44
+          },
+          "bwd_packets": {}
+        },
+        "ATTACK": {
+          "protocol": {
+            "17": 1436104
+          },
+          "fwd_packets": {
+            "positive": 1436104
+          },
+          "bwd_packets": {}
+        }
+      },
+      "Init_Win_bytes_forward": {
+        "BENIGN": {
+          "protocol": {
+            "0": 918,
+            "17": 13629
+          },
+          "fwd_packets": {
+            "positive": 14547
+          },
+          "bwd_packets": {}
+        },
+        "ATTACK": {
+          "protocol": {
+            "0": 342,
+            "17": 15419465
+          },
+          "fwd_packets": {
+            "positive": 15419807
+          },
+          "bwd_packets": {}
+        }
+      },
+      " Init_Win_bytes_backward": {
+        "BENIGN": {
+          "protocol": {
+            "0": 918,
+            "6": 12774,
+            "17": 13629
+          },
+          "fwd_packets": {},
+          "bwd_packets": {
+            "zero": 14198,
+            "positive": 13123
+          }
+        },
+        "ATTACK": {
+          "protocol": {
+            "0": 342,
+            "17": 15419465,
+            "6": 2865809
+          },
+          "fwd_packets": {},
+          "bwd_packets": {
+            "positive": 325,
+            "zero": 18285291
+          }
+        }
+      },
+      " min_seg_size_forward": {
+        "BENIGN": {
+          "protocol": {
+            "17": 46
+          },
+          "fwd_packets": {},
+          "bwd_packets": {
+            "positive": 38,
+            "zero": 8
+          }
+        },
+        "ATTACK": {
+          "protocol": {
+            "17": 1456288
+          },
+          "fwd_packets": {},
+          "bwd_packets": {
+            "zero": 1456288
+          }
+        }
+      }
+    },
+    "exact_minus_one_count_is_reported_per_feature_class": true,
+    "interpretation": "Counts and correlations are observed evidence; sentinel semantics, integer overflow, or extraction errors are not inferred as verified causes.",
+    "upstream_initial_window_context": "The current upstream CICFlowMeter BasicFlow.java initializes initial-window fields to 0; the upstream issue tracker records an earlier -1 default later changed to 0. The exact extractor release/options used to produce these CSVs are not verified, so observed -1 values remain unexplained by version evidence alone.",
+    "upstream_reference": "https://github.com/ahlashkari/CICFlowMeter/issues/21"
+  },
+  "duplicate_header_feature_comparison": {
+    "left_column": "Fwd Header Length",
+    "right_column": "Fwd Header Length.1",
+    "class_conditional": {
+      "BENIGN": {
+        "compared_rows": 50358,
+        "raw_token_exact_matches": 50358,
+        "both_numeric_finite_rows": 50358,
+        "exact_numeric_matches": 50358,
+        "numeric_mismatches": 0,
+        "missingness_mismatches": 0,
+        "nonnumeric_or_nonfinite_comparison_rows": 0,
+        "maximum_absolute_difference_on_finite_numeric_rows": 0.0
+      },
+      "ATTACK": {
+        "compared_rows": 20306388,
+        "raw_token_exact_matches": 20306388,
+        "both_numeric_finite_rows": 20306388,
+        "exact_numeric_matches": 20306388,
+        "numeric_mismatches": 0,
+        "missingness_mismatches": 0,
+        "nonnumeric_or_nonfinite_comparison_rows": 0,
+        "maximum_absolute_difference_on_finite_numeric_rows": 0.0
+      }
+    },
+    "total_compared_rows": 20356746,
+    "total_exact_numeric_matches": 20356746,
+    "total_numeric_mismatches": 0,
+    "total_missingness_mismatches": 0,
+    "upstream_context": "CICFlowMeter BasicFlow.java emits the forward header byte field twice in its extended output and comments that the second is duplicated; rowwise equality in these CSVs remains to be measured."
+  },
+  "constant_feature_candidates": {
+    "verified": {
+      " Bwd PSH Flags": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      " Fwd URG Flags": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      " Bwd URG Flags": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      "FIN Flag Count": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      " PSH Flag Count": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      " ECE Flag Count": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      "Fwd Avg Bytes/Bulk": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      " Fwd Avg Packets/Bulk": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      " Fwd Avg Bulk Rate": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      " Bwd Avg Bytes/Bulk": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      " Bwd Avg Packets/Bulk": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      "Bwd Avg Bulk Rate": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 50358,
+          "finite_count": 50358,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 50358,
+          "minimum": 0.0,
+          "minimum_count": 50358,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 0,
+          "numeric_count": 20306388,
+          "finite_count": 20306388,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306388,
+          "minimum": 0.0,
+          "minimum_count": 20306388,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": false,
+        "infinity_count_varies_between_classes": false
+      },
+      "SimillarHTTP": {
+        "benign": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 1521,
+          "numeric_count": 48837,
+          "finite_count": 48837,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 48837,
+          "minimum": 0.0,
+          "minimum_count": 48837,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "attack": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 9,
+          "numeric_count": 20306379,
+          "finite_count": 20306379,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306379,
+          "minimum": 0.0,
+          "minimum_count": 20306379,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "numeric_constant_within_each_class": true,
+        "same_numeric_constant_across_classes": true,
+        "missingness_varies_between_classes": false,
+        "nonnumeric_count_varies_between_classes": true,
+        "infinity_count_varies_between_classes": false
+      }
+    },
+    "candidate_list": [
+      " Bwd PSH Flags",
+      " Fwd URG Flags",
+      " Bwd URG Flags",
+      "FIN Flag Count",
+      " PSH Flag Count",
+      " ECE Flag Count",
+      "Fwd Avg Bytes/Bulk",
+      " Fwd Avg Packets/Bulk",
+      " Fwd Avg Bulk Rate",
+      " Bwd Avg Bytes/Bulk",
+      " Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate",
+      "SimillarHTTP"
+    ],
+    "binary_recommendation": "Exclude only features verified uninformative for the binary task after reviewing this audit; do not automatically transfer the exclusion list to future hierarchical training."
+  },
+  "simillar_http": {
+    "class_conditional": {
+      "BENIGN": {
+        "aggregate_token_categories": {
+          "numeric_zero": 48837,
+          "nonnumeric_other": 1515,
+          "rows": 50358,
+          "nonnumeric_url_like": 6
+        },
+        "distinct_nonnumeric_token_count_exact_hashed_in_memory_only": 212,
+        "raw_tokens_or_hashes_written": false,
+        "nonnumeric_token_length_min": 8,
+        "nonnumeric_token_length_max": 264,
+        "numeric_statistics": {
+          "rows": 50358,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 1521,
+          "numeric_count": 48837,
+          "finite_count": 48837,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 48837,
+          "minimum": 0.0,
+          "minimum_count": 48837,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "meaningful_numeric_variation": false
+      },
+      "ATTACK": {
+        "aggregate_token_categories": {
+          "numeric_zero": 20306379,
+          "rows": 20306388,
+          "nonnumeric_other": 9
+        },
+        "distinct_nonnumeric_token_count_exact_hashed_in_memory_only": 3,
+        "raw_tokens_or_hashes_written": false,
+        "nonnumeric_token_length_min": 13,
+        "nonnumeric_token_length_max": 18,
+        "numeric_statistics": {
+          "rows": 20306388,
+          "missing_count": 0,
+          "explicit_nan_token_count": 0,
+          "nonnumeric_count": 9,
+          "numeric_count": 20306379,
+          "finite_count": 20306379,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "negative_finite_count": 0,
+          "exact_minus_one_count": 0,
+          "below_minus_one_count": 0,
+          "extreme_negative_le_minus_1e6_count": 0,
+          "zero_finite_count": 20306379,
+          "minimum": 0.0,
+          "minimum_count": 20306379,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "std_population": 0.0
+        },
+        "meaningful_numeric_variation": false
+      }
+    },
+    "binary_input_recommendation": "Exclude SimillarHTTP and a derived missingness indicator from model inputs: numeric behavior is assessed separately and class-associated nonnumeric pattern has unresolved operational meaning. Retain raw field only for audit/traceability.",
+    "privacy_note": "No raw SimillarHTTP values or per-token hashes are written; token hashes are used only in memory to count distinct nonnumeric values."
+  },
+  "scope_guarantees": {
+    "validation_tail_used_in_feature_statistics": false,
+    "december_files_accessed": false,
+    "source_files_modified": false,
+    "cleaned_dataset_written": false,
+    "feature_selection_performed": false,
+    "model_trained": false
+  },
+  "limitations": [
+    "Only CSV-03-11/03-11 files are enumerated; December files are not opened.",
+    "Validation-tail rows are parsed only to route by the approved cutoff and are not included in feature-quality or class-conditional statistics.",
+    "The audit uses the existing observed-label allowlist; any unrecognized labels are counted unresolved and are not assigned to a class.",
+    "The official CICFlowMeter v3 lineage is documented, but exact generating binary/version/options for every CSV are not independently verified by this audit.",
+    "The <= -1,000,000 extreme-negative threshold is diagnostic only; it is not a data correction or definition of invalidity.",
+    "SimillarHTTP unique token count is exact using in-memory SHA-256 digests, but raw values and hashes are intentionally not output."
+  ]
+}

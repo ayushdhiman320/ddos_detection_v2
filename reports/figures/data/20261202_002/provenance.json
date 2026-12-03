@@ -1,0 +1,37 @@
+{
+  "run_id": "20261202_002",
+  "source_reports": {
+    "split": "reports/dataset/phase2/split_audit_binary_v1_20261128_001/binary_split_audit.json",
+    "temporal": "reports/dataset/phase1/temporal_labels_nov03_20261128_001/temporal_label_blocks.csv",
+    "eda": "reports/dataset/phase3/eda_binary_train_20261128_001/training_eda.json",
+    "eda_features": "reports/dataset/phase3/eda_binary_train_20261128_001/training_feature_summary.csv",
+    "quality": "reports/dataset/phase3/feature_quality_audit_v1_20261201_001/feature_quality_audit.json",
+    "quality_features": "reports/dataset/phase3/feature_quality_audit_v1_20261201_001/feature_quality_summary.csv",
+    "feature_decisions": "reports/dataset/phase3/eda_binary_train_20261128_001/feature_decision_table.csv",
+    "rejected_cutoff": "reports/dataset/phase5/internal_split_candidate_20261202.json",
+    "folds": "reports/dataset/phase5/rolling_origin_candidates_20261202/fold_candidates.json"
+  },
+  "source_data_csvs_read": false,
+  "december_source_accessed": false,
+  "december_aggregate_use": "descriptive historical split totals only; excluded from Protocol A fold selection",
+  "figure_data_exports": [
+    "binary_split_distribution.csv",
+    "constant_duplicate_feature_summary.csv",
+    "dataset_group_class_counts.csv",
+    "feature_count_reduction.csv",
+    "feature_quality_summary.csv",
+    "fold_attack_coverage.csv",
+    "fold_summary.csv",
+    "fold_union_attack_coverage.csv",
+    "negative_values_by_feature.csv",
+    "november_temporal_counts.csv",
+    "rate_infinities.csv",
+    "raw_label_by_split.csv",
+    "rejected_1135_cutoff.csv"
+  ],
+  "plotting_dependency": "Matplotlib required for publication-format rendering; export still works without it",
+  "feature_quality_limitations": [
+    "Do not use the feature-quality audit's invalid min_seg_size_forward backward-packet association.",
+    "Feature-level negative counts are diagnostics; no relationship is inferred from them."
+  ]
+}

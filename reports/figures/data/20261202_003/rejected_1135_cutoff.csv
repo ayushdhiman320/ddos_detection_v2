@@ -1,0 +1,2 @@
+candidate_cutoff_utc,fit_rows,validation_rows,fit_fraction,validation_fraction,validation_raw_labels,status
+2018-11-03T11:35:00+00:00,18602481,1754265,0.91382,0.08618,BENIGN;Syn,rejected; aggregate-only candidate

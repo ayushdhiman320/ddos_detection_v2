@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Prepared, not submitted. One pass over seven November CSVs, four columns only.
+# It checks all boundaries in the selected candidate; no December, training or data writes.
+# Confirm storage quota/scratch and current queue defaults before approval/submission.
+#PBS -N ddos_v2_boundary_audit
+#PBS -q workq
+#PBS -l select=1:ncpus=1
+#PBS -j oe
+
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+
+record_exit() {
+  status=$?
+  printf 'Exit status: %s\nFinished: %s\n' "$status" "$(date -Is)"
+  exit "$status"
+}
+trap record_exit EXIT
+
+PYTHON="/home/soft/anaconda3/envs/pandas1.5.3/bin/python"
+PROJECT_ROOT="/home/richa.kumari/ayushminor/ddos_detection_v2"
+DATASET_ROOT="/home/richa.kumari/ayushminor/dataset"
+RUN_ID="boundary_audit_$(date -u +%Y%m%dT%H%M%SZ)_${PBS_JOBID:-manual}"
+OUTPUT_DIR="$PROJECT_ROOT/reports/dataset/phase5/$RUN_ID"
+CANDIDATE_REPORT="$PROJECT_ROOT/reports/dataset/phase5/rolling_origin_candidates_20261202/fold_candidates.json"
+
+printf 'Job ID: %s\n' "${PBS_JOBID:-unknown}"
+printf 'Host: %s\n' "$(hostname)"
+printf 'Started: %s\n' "$(date -Is)"
+printf 'Working directory: %s\n' "$PWD"
+printf 'Python: %s\n' "$PYTHON"
+"$PYTHON" --version
+"$PYTHON" -c 'import pandas, sqlite3; print("pandas", pandas.__version__); print("sqlite", sqlite3.sqlite_version)'
+
+"$PYTHON" scripts/audit_temporal_fold_boundaries.py \
+  --dataset-root "$DATASET_ROOT" \
+  --candidate-report "$CANDIDATE_REPORT" \
+  --candidate-id coverage_priority_3fold \
+  --output-dir "$OUTPUT_DIR" \
+  --chunksize 20000 \
+  --id-neighborhood-us 120000000

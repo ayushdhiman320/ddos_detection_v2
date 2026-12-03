@@ -1,0 +1,5 @@
+feature,class,positive_infinity,negative_infinity,total_infinite,rows
+Flow Bytes/s,BENIGN,558,0,558,50358
+Flow Bytes/s,ATTACK,806769,0,806769,20306388
+Flow Packets/s,BENIGN,600,0,600,50358
+Flow Packets/s,ATTACK,806855,0,806855,20306388

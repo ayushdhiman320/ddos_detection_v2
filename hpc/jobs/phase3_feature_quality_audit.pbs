@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Focused, read-only audit of November binary training rows only.
+# Validation is routed by cutoff but excluded from feature-quality statistics.
+# No December files, cleaned data, feature selection, or model training.
+#PBS -N ddos_v2_quality_audit
+#PBS -q workq
+#PBS -l select=1:ncpus=1
+#PBS -j oe
+
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+
+PYTHON="/home/soft/anaconda3/envs/pandas1.5.3/bin/python"
+DATASET_ROOT="$HOME/ayushminor/dataset"
+OUTPUT_DIR="$HOME/ayushminor/ddos_detection_v2/reports/dataset/phase3/feature_quality_audit_v1_20261201_001"
+
+printf 'Job ID: %s\n' "${PBS_JOBID:-unknown}"
+printf 'Host: %s\n' "$(hostname)"
+printf 'Started: %s\n' "$(date -Is)"
+printf 'Working directory: %s\n' "$PWD"
+printf 'Python: %s\n' "$PYTHON"
+"$PYTHON" --version
+
+"$PYTHON" scripts/audit_training_feature_quality.py \
+  --dataset-root "$DATASET_ROOT" \
+  --output-dir "$OUTPUT_DIR" \
+  --chunksize 20000 \
+  --validation-start "2018-11-03T15:55:00+00:00"
+
+printf 'Finished: %s\n' "$(date -Is)"

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Read-only audit of train/validation/test timestamp assignments.
+# This job writes summary reports only; it does not create split datasets.
+# Submit from the project root on HPC. No GPU is requested.
+#PBS -N ddos_v2_split_audit
+#PBS -q workq
+#PBS -l select=1:ncpus=1
+#PBS -j oe
+
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+
+PYTHON="/home/soft/anaconda3/envs/pandas1.5.3/bin/python"
+DATASET_ROOT="$HOME/ayushminor/dataset"
+OUTPUT_DIR="$HOME/ayushminor/ddos_detection_v2/reports/dataset/phase2/split_audit_binary_v1_20261128_001"
+
+printf 'Job ID: %s\n' "${PBS_JOBID:-unknown}"
+printf 'Host: %s\n' "$(hostname)"
+printf 'Started: %s\n' "$(date -Is)"
+printf 'Working directory: %s\n' "$PWD"
+printf 'Python: %s\n' "$PYTHON"
+"$PYTHON" --version
+
+"$PYTHON" scripts/audit_binary_split.py \
+  --dataset-root "$DATASET_ROOT" \
+  --output-dir "$OUTPUT_DIR" \
+  --chunksize 50000 \
+  --validation-start "2018-11-03T15:55:00+00:00"
+
+printf 'Finished: %s\n' "$(date -Is)"

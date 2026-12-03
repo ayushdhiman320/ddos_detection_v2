@@ -1,0 +1,55 @@
+scope,split,assigned_rows,benign_rows,attack_rows,unresolved_label_rows,raw_label_counts_json
+CSV-01-12/01-12/DrDoS_DNS.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_DNS.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_DNS.csv,test,5074413,3402,5071011,0,"{""BENIGN"": 3402, ""DrDoS_DNS"": 5071011}"
+CSV-01-12/01-12/DrDoS_LDAP.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_LDAP.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_LDAP.csv,test,2181542,1612,2179930,0,"{""BENIGN"": 1612, ""DrDoS_LDAP"": 2179930}"
+CSV-01-12/01-12/DrDoS_MSSQL.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_MSSQL.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_MSSQL.csv,test,4524498,2006,4522492,0,"{""BENIGN"": 2006, ""DrDoS_MSSQL"": 4522492}"
+CSV-01-12/01-12/DrDoS_NTP.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_NTP.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_NTP.csv,test,1217007,14365,1202642,0,"{""BENIGN"": 14365, ""DrDoS_NTP"": 1202642}"
+CSV-01-12/01-12/DrDoS_NetBIOS.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_NetBIOS.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_NetBIOS.csv,test,4094986,1707,4093279,0,"{""BENIGN"": 1707, ""DrDoS_NetBIOS"": 4093279}"
+CSV-01-12/01-12/DrDoS_SNMP.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_SNMP.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_SNMP.csv,test,5161377,1507,5159870,0,"{""BENIGN"": 1507, ""DrDoS_SNMP"": 5159870}"
+CSV-01-12/01-12/DrDoS_SSDP.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_SSDP.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_SSDP.csv,test,2611374,763,2610611,0,"{""BENIGN"": 763, ""DrDoS_SSDP"": 2610611}"
+CSV-01-12/01-12/DrDoS_UDP.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_UDP.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/DrDoS_UDP.csv,test,3136802,2157,3134645,0,"{""BENIGN"": 2157, ""DrDoS_UDP"": 3134645}"
+CSV-01-12/01-12/Syn.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/Syn.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/Syn.csv,test,1582681,392,1582289,0,"{""BENIGN"": 392, ""Syn"": 1582289}"
+CSV-01-12/01-12/TFTP.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/TFTP.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/TFTP.csv,test,20107827,25247,20082580,0,"{""BENIGN"": 25247, ""TFTP"": 20082580}"
+CSV-01-12/01-12/UDPLag.csv,train,0,0,0,0,{}
+CSV-01-12/01-12/UDPLag.csv,validation,0,0,0,0,{}
+CSV-01-12/01-12/UDPLag.csv,test,370605,3705,366900,0,"{""BENIGN"": 3705, ""UDP-lag"": 366461, ""WebDDoS"": 439}"
+CSV-03-11/03-11/LDAP.csv,train,2113234,5124,2108110,0,"{""BENIGN"": 5124, ""LDAP"": 1905191, ""NetBIOS"": 202919}"
+CSV-03-11/03-11/LDAP.csv,validation,0,0,0,0,{}
+CSV-03-11/03-11/LDAP.csv,test,0,0,0,0,{}
+CSV-03-11/03-11/MSSQL.csv,train,5775786,2794,5772992,0,"{""BENIGN"": 2794, ""LDAP"": 9931, ""MSSQL"": 5763061}"
+CSV-03-11/03-11/MSSQL.csv,validation,0,0,0,0,{}
+CSV-03-11/03-11/MSSQL.csv,test,0,0,0,0,{}
+CSV-03-11/03-11/NetBIOS.csv,train,3455899,1321,3454578,0,"{""BENIGN"": 1321, ""NetBIOS"": 3454578}"
+CSV-03-11/03-11/NetBIOS.csv,validation,0,0,0,0,{}
+CSV-03-11/03-11/NetBIOS.csv,test,0,0,0,0,{}
+CSV-03-11/03-11/Portmap.csv,train,191694,4734,186960,0,"{""BENIGN"": 4734, ""Portmap"": 186960}"
+CSV-03-11/03-11/Portmap.csv,validation,0,0,0,0,{}
+CSV-03-11/03-11/Portmap.csv,test,0,0,0,0,{}
+CSV-03-11/03-11/Syn.csv,train,4312762,29183,4283579,0,"{""BENIGN"": 29183, ""Syn"": 4283579}"
+CSV-03-11/03-11/Syn.csv,validation,7779,6607,1172,0,"{""BENIGN"": 6607, ""Syn"": 1172}"
+CSV-03-11/03-11/Syn.csv,test,0,0,0,0,{}
+CSV-03-11/03-11/UDP.csv,train,3782206,3134,3779072,0,"{""BENIGN"": 3134, ""MSSQL"": 24392, ""UDP"": 3754680}"
+CSV-03-11/03-11/UDP.csv,validation,0,0,0,0,{}
+CSV-03-11/03-11/UDP.csv,test,0,0,0,0,{}
+CSV-03-11/03-11/UDPLag.csv,train,725165,4068,721097,0,"{""BENIGN"": 4068, ""Syn"": 606749, ""UDP"": 112475, ""UDPLag"": 1873}"
+CSV-03-11/03-11/UDPLag.csv,validation,0,0,0,0,{}
+CSV-03-11/03-11/UDPLag.csv,test,0,0,0,0,{}

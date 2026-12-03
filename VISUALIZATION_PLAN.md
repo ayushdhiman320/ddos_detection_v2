@@ -1,0 +1,82 @@
+# Research Visualization and Result Logging Plan
+
+Status: permanent project workflow policy, adopted 2026-12-02. Apply from the current Phase 5 planning work through publication and authorized deployment evaluation.
+
+## Purpose and guardrails
+
+Every meaningful numerical result from an approved development phase, data analysis, experiment or evaluation should be saved in reproducible numerical form and, when supported by evidence, represented in a research-ready figure or table during that phase. This requirement does not authorize reading additional source data, opening the December holdout, preprocessing, feature selection, model training, evaluation or HPC submission. Existing project scope approvals still control.
+
+Never invent, interpolate or estimate measurements for visual completeness. Mark candidate split diagrams provisional; distinguish exploratory, pilot and final research outputs. A final figure is immutable: create a new versioned run instead of overwriting it. Exploratory and pilot outputs must be labeled as such in the filename, caption and index.
+
+## Figure standards
+
+- Use Matplotlib with the non-interactive `Agg` backend for repeatable local/HPC rendering. Seaborn is optional. Plotting is a separate command and optional to the success of data processing or training.
+- Save important figures as PNG at 300 DPI minimum and PDF/SVG when vector output is appropriate. Use a white background, colorblind-friendly consistent palette, readable publication fonts, clear labels/units/legends, unclipped layouts, and dimensions suitable for single-column (about 3.5 in) or double-column (about 7.1 in) use.
+- Use log scales for severe count imbalance and identify them explicitly. Use error bars/intervals only when computed from saved repeated measurements. Keep illustrative architecture diagrams visually distinct from measured results.
+- Each figure must have machine-readable numerical input (CSV or JSON), a caption, source report references, a run/experiment ID, and a limitations note. Prefer saved reports and metrics over rescanning source datasets or rerunning models.
+- Record software/library versions, configuration hash, dataset and partition IDs, random seed(s), script path and creation date in provenance. Plotting failure must not invalidate an otherwise successful data or training run; preserve metrics and provide a standalone rendering command.
+
+## Naming, storage and index
+
+Store outputs below `reports/figures/` using phase directories and versioned run IDs:
+
+```text
+reports/figures/
+  FIGURE_INDEX.csv
+  data/<run_id>/                 # CSV/JSON numbers and provenance
+  phase1_dataset_profile/<run_id>/
+  phase2_binary_split/<run_id>/
+  phase3_eda/<run_id>/
+  phase4_taxonomy/<run_id>/
+  phase5_preprocessing/<run_id>/
+  phase6_feature_engineering/<run_id>/
+  phase7_ml_baselines/<run_id>/
+  phase8_behavior_hierarchy/<run_id>/
+  phase9_temporal_sequences/<run_id>/
+  phase10_deep_learning/<run_id>/
+  phase11_proposed_model/<run_id>/
+  phase12_ablations/<run_id>/
+  phase13_final_evaluation/<run_id>/
+  phase14_realtime/<run_id>/
+```
+
+Use `phaseNN_<topic>_<run-id>_<slug>.<png|pdf|svg>` names. The non-overwritable-by-convention run directory and plotting command must refuse an existing output run ID. Keep final outputs versioned; mark replaced figures `superseded` in the index.
+
+`FIGURE_INDEX.csv` columns: Figure ID, title, development phase, evaluation protocol, experiment/run ID, dataset partition, source report or metrics file, plotting script, figure paths, suggested paper caption, findings, limitations, status (`exploratory`, `pilot`, `final`, or `superseded`). Do not index an unrendered chart as completed; retain its numeric source in `reports/figures/data/` until rendering succeeds.
+
+## Phase requirements
+
+| Phase | When evidence exists, create |
+|---|---|
+| 1 Dataset profiling | Overall binary imbalance, raw-label distribution, dataset-group distribution and class imbalance; describe December aggregates only with provenance and never use them to tune Protocol A. |
+| 2 Splitting | Temporal attack-label and binary support, partition counts/boundaries, rolling-origin timeline, validation coverage and embargo intervals; add boundary-audit summaries after approved audit completion. |
+| 3 EDA/data quality | Missing, infinite and negative-value counts; constant/duplicate summaries; feature distributions and correlations only when supported by saved statistics. Exclude the known invalid `min_seg_size_forward` backward-packet relationship. |
+| 4 Taxonomy | Raw-label counts, candidate mappings, unknown/held-out support and hierarchy diagrams; identify proposed mappings as provisional. |
+| 5 Preprocessing | Feature count before/after approved exclusions, invalid-value treatment, and before/after distributions only when actual transformed samples exist. |
+| 6 Feature engineering/selection | Feature correlations and importance/rankings; selected count and performance trade-offs only after explicit approval and completed evaluation. |
+| 7 ML baselines | Confusion matrices, normalized confusion matrices, ROC/PR, precision/recall/F1 and per-class metrics, runtime/latency when measured. |
+| 8 Behavior hierarchy | Class behavioral profiles, inter-class distance, dendrogram, candidate groups, stability and validation performance. |
+| 9 Temporal sequences | Window/sequence construction diagnostics, label/sequence support, boundary checks; no sequence diagram implies performance. |
+| 10 Deep learning | Train/validation loss, accuracy, macro-F1, learning rate and early stopping where logged; confusion, ROC/PR when supported. |
+| 11 Proposed model | Stage-wise and per-class metrics, conditional vs end-to-end results, routing errors, early exits and inference cost. |
+| 12 Ablations | Component comparisons, uncertainty/seed variation and computation trade-offs for approved ablations only. |
+| 13 Final evaluation | Overall/per-class and generalization metrics, FP/FN rates, timing, model size and variability; test-set results only after explicit holdout-unlock approval. |
+| 14 Real-time | Average/p95/p99 latency, throughput, CPU/memory, detection delay, routing cost and performance only under authorized controlled traffic. |
+
+Generate only plots supported by actual evidence. This list is not a reason to add unnecessary scans, metrics or experiments.
+
+## Numerical experiment records
+
+Before each authorized training run, define a versioned result schema and save enough compact values to regenerate plots without retraining: model/config, seeds, data/split/artifact IDs and hashes, software versions, train/validation history, aggregate and per-class metrics, confusion matrices, ROC/PR coordinates where used, runtime, measured inference latency, model size and resource usage. Save predictions/probabilities only when needed for later curves or error analysis; prefer efficient typed/compressed files. Failed/partial runs and limitations belong in the research log.
+
+## Current implementation and command
+
+`scripts/generate_research_figures.py` exports report-derived CSV/JSON under `reports/figures/data/<run_id>/` without opening source CSVs. Run `python scripts/generate_research_figures.py --data-only --run-id <unique-id>` when Matplotlib is unavailable. For figures, run the same command without `--data-only` in an environment where Matplotlib is installed. It uses `Agg`, exports PNG/PDF/SVG, creates phase/run directories, and adds rendered figures to `FIGURE_INDEX.csv`. As of this checkpoint the local Python lacks Matplotlib; numerical data were exported, and plots are deferred until a plotting environment is verified.
+
+## Approved fold roles and pending gates (2026-12-02)
+
+Fold 1 of `coverage_priority_3fold` is approved as the low-data/unseen-attack stress check. Folds 2 and 3 are the primary model-selection folds. Report all fold results; do not include Fold 1 in the primary score, and do not add a fourth fold. Candidate intervals remain provisional until the user reviews boundary-audit evidence and freezes the manifest.
+
+The score aggregation proposal is the arithmetic mean of the same metric independently calculated on Folds 2 and 3. Freeze the metric, threshold/decision rule and aggregation before any training. Metric and threshold remain unresolved.
+
+The audit was synthetically verified after fixes for one-time-per-chunk gap counting and pandas timestamp resolution. No actual dataset scan or HPC run took place. See `PHASE5_HPC_RUNBOOK.md` for manual commands. Continue to preserve raw datasets and keep December, Protocol B, and model training out of scope until their gates are explicitly satisfied.

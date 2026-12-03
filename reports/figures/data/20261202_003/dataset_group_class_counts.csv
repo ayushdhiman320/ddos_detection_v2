@@ -1,0 +1,7 @@
+dataset_group,class,rows
+November 3,BENIGN,50358
+November 3,ATTACK,20306388
+November 3,BENIGN,6607
+November 3,ATTACK,1172
+December 1 (descriptive locked holdout),BENIGN,56863
+December 1 (descriptive locked holdout),ATTACK,50006249

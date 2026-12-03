@@ -1,0 +1,1912 @@
+# DDoS Detection V2.0
+## Revised Master Project Blueprint, Research Methodology and Codex Development Specification
+
+---
+
+# 1. Instructions and context synchronization
+
+We have discussed and substantially refined the research methodology and proposed model architecture of DDoS Detection V2.0 with ChatGPT.
+
+This document describes the updated research direction, experimental scope, proposed architecture, development roadmap and implementation constraints.
+
+You must integrate this specification with the existing repository, completed work, previous master blueprint, Decision.md, flow.md, important_paper.md and HPC documentation.
+
+Do not restart the project.
+
+Do not discard completed scripts, reports, audits or previous findings.
+
+Do not generate the entire codebase at once.
+
+Do not begin model training prematurely.
+
+Where this specification explicitly revises an earlier architectural decision, record the revision. Where it introduces a provisional research decision, do not treat that decision as finalized.
+
+If there are conflicts with the previous authoritative blueprint, identify them and request approval before implementing conflicting changes.
+
+In particular, the existing December 1 test-data restriction remains active until explicitly revised.
+
+Development must proceed incrementally, with user review and approval at important research checkpoints.
+
+---
+
+# 2. Project overview
+
+**Project name:** DDoS Detection V2.0
+
+**Project type:** College faculty-guided minor research project with a planned research paper and working real-time detection system.
+
+**Primary dataset:** CICDDoS2019.
+
+**Research domain:** Network intrusion detection, DDoS attack classification, hierarchical machine learning and temporal deep learning.
+
+**Proposed model name:** BAH-CNN-BiLSTM.
+
+**Full name:** Behavior-Driven Asymmetric Hierarchical CNN-BiLSTM.
+
+**Proposed research paper title:**
+
+A Behavior-Driven Asymmetric Hierarchical CNN-BiLSTM Framework for Real-Time DDoS Attack Detection and Fine-Grained Classification.
+
+The title and model acronym are working names and may be revised later.
+
+## 2.1 Primary objectives
+
+1. Detect malicious DDoS traffic from network flow observations.
+2. Distinguish benign traffic from attack traffic.
+3. Identify the underlying attack mechanism.
+4. Identify behavior-driven reflection attack subfamilies.
+5. Classify the specific attack type using specialized classifiers.
+6. Compare the proposed architecture against traditional machine learning and deep learning baselines.
+7. Evaluate the impact of behavior-driven grouping and asymmetric classification depth.
+8. Develop a working real-time detection and monitoring system.
+9. Produce reproducible research results suitable for a research paper.
+
+The primary objective is not simply to achieve high accuracy. The methodology must be scientifically defensible, leakage-controlled, reproducible and computationally feasible.
+
+---
+
+# 3. Current project status
+
+The following work has already been completed.
+
+## Phase 0 — HPC and workspace inspection
+
+Completed.
+
+## Phase 1 — Dataset discovery and profiling
+
+Completed.
+
+Existing profiling scripts and reports must be preserved.
+
+## Phase 2 — Binary split design and assignment audit
+
+Completed as a read-only audit.
+
+No permanent split datasets were created.
+
+## Phase 3 — Training-only exploratory data analysis
+
+Complete and accepted by the owner on 2026-12-02. The training-only EDA and focused feature-quality audit are documented in `reports/dataset/phase3/eda_binary_train_20261128_001/`. No preprocessing or model training was performed.
+
+The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66; flow-rate undefined values to NaN; train-only median imputation; retain valid zero durations; preserve rows; mask invalid negative `Bwd Header Length`; preserve initial-window -1 provisionally; exclude metadata; retain ports/protocol provisionally; no arbitrary clipping. See `EDA_INTERPRETATION.md` and `feature_decision_table.csv`. Reassess these choices independently for Protocol B.
+
+## Work not yet completed
+
+- Final attack taxonomy and canonical mappings.
+- Protocol B hierarchical dataset split.
+- Dataset-level preprocessing fit/transform, using the implemented reusable pipeline after the internal split is frozen.
+- Feature engineering.
+- Feature selection.
+- Preprocessing artifacts.
+- Temporal sequence construction.
+- ML model implementation and training.
+- Deep learning model implementation and training.
+- Behavior-driven hierarchy construction.
+- Hierarchical model training.
+- Final evaluation.
+- Real-time deployment.
+
+No cleaned dataset, permanent row-level split files, trained models or completed training experiments currently exist in this project.
+
+Do not confuse results from any older DDoS project with this restarted research project.
+
+---
+
+# 4. Workspace and HPC environment
+
+Local Windows repository:
+
+`E:\ddos_detection_v2`
+
+HPC project directory:
+
+`/home/richa.kumari/ayushminor/ddos_detection_v2`
+
+HPC source dataset:
+
+`/home/richa.kumari/ayushminor/dataset`
+
+Current Python environment used for profiling:
+
+`/home/soft/anaconda3/envs/pandas1.5.3/bin/python`
+
+Job scheduler: PBS.
+
+Previously used queue: workq.
+
+Profiling jobs have used one CPU and no GPU.
+
+Compute-intensive jobs must run on allocated compute nodes, not on the HPC login node.
+
+The current profiling environment is not automatically assumed to support PyTorch GPU training.
+
+Before deep learning development, separately inspect:
+
+- Available GPU nodes.
+- CUDA version.
+- NVIDIA driver compatibility.
+- PyTorch installation.
+- GPU architecture support.
+- Available CPU and RAM resources.
+- PBS resource request syntax.
+- Installed ML libraries.
+
+Do not assume that previous HPC environments or GPU configurations are compatible.
+
+## 4.1 User workflow
+
+The user uploads project scripts to HPC manually.
+
+Whenever new files need to be uploaded, provide:
+
+- Exact local file paths.
+- Exact Windows PowerShell SCP commands.
+- Exact HPC destination paths.
+- Exact HPC submission commands.
+- Job monitoring commands.
+- Output verification commands.
+- Commands to download the resulting reports.
+
+Clearly distinguish Windows PowerShell commands from commands executed inside the HPC shell.
+
+Do not require uploading every local research markdown document to HPC.
+
+Do not invent the SSH hostname, job ID or output filename if it has not been established.
+
+---
+
+# 5. Dataset profile and verified findings
+
+The completed Phase 1 profiling covered:
+
+- 18 CSV files.
+- 70,427,637 observations.
+- 31,055,543,940 bytes.
+- 88 matching ordered columns.
+- Zero timestamp parsing failures.
+- 249,152 rows containing at least one blank cell.
+- Approximately 4.09 million infinite numeric field values, mainly in flow-rate columns.
+- 113,828 benign observations.
+- 70,313,809 attack observations.
+
+Benign traffic represents approximately 0.1616% of the complete dataset.
+
+The dataset is severely imbalanced.
+
+No separate benign-only CSV was found in the listed dataset directory.
+
+Benign observations are mixed into attack CSV files.
+
+Labels must always be obtained from the Label column, not inferred from filenames.
+
+Some CSV files contain multiple attack labels.
+
+## 5.1 Raw label distribution
+
+| Raw label | Count |
+|---|---:|
+| BENIGN | 113,828 |
+| DrDoS_DNS | 5,071,011 |
+| DrDoS_LDAP | 2,179,930 |
+| DrDoS_MSSQL | 4,522,492 |
+| DrDoS_NetBIOS | 4,093,279 |
+| DrDoS_NTP | 1,202,642 |
+| DrDoS_SNMP | 5,159,870 |
+| DrDoS_SSDP | 2,610,611 |
+| DrDoS_UDP | 3,134,645 |
+| LDAP | 1,915,122 |
+| MSSQL | 5,787,453 |
+| NetBIOS | 3,657,497 |
+| Portmap | 186,960 |
+| Syn | 6,473,789 |
+| TFTP | 20,082,580 |
+| UDP | 3,867,155 |
+| UDP-lag | 366,461 |
+| UDPLag | 1,873 |
+| WebDDoS | 439 |
+
+## 5.2 Mixed-label examples
+
+- CSV-03-11 LDAP.csv contains LDAP and NetBIOS.
+- CSV-03-11 MSSQL.csv contains MSSQL and LDAP.
+- CSV-03-11 UDP.csv contains UDP and MSSQL.
+- CSV-03-11 UDPLag.csv contains Syn, UDP and UDPLag.
+- CSV-01-12 UDPLag.csv contains UDP-lag and WebDDoS.
+
+Never use filenames as ground-truth attack labels.
+
+## 5.3 Flow ID overlap findings
+
+The approximate bottom-k/KMV scan covered all 18 files.
+
+Shared hashes were observed in:
+
+- 43/55 within CSV-01-12 file pairs.
+- 13/21 within CSV-03-11 file pairs.
+- 7/77 cross-date file pairs.
+
+The largest approximate overlap was between DrDoS_DNS.csv and DrDoS_SNMP.csv, with approximately 588,634 shared unique IDs and estimated Jaccard similarity of 0.0742.
+
+A targeted audit verified 2,723 exact Flow ID strings in deterministic 20,000-ID samples from the two files.
+
+The sampled per-ID time intervals did not overlap.
+
+Median time gap was approximately 66.49 minutes.
+
+These findings indicate that Flow ID strings can recur across separate capture periods.
+
+They do not establish that all matching Flow IDs represent duplicate flow events.
+
+Do not:
+
+- Use Flow ID alone as a split grouping key.
+- Remove all repeated Flow IDs as duplicates.
+- Include Flow ID as a model input.
+- Treat approximate overlap estimates as exact full-dataset counts.
+- Treat within-chunk duplicate counts as exact global duplicate counts.
+
+---
+
+# 6. Revised proposed architecture
+
+The previous conventional hierarchy is being extended into a behavior-driven asymmetric hierarchical architecture.
+
+The proposed system has five operational phases and a maximum of four classification stages.
+
+## Phase 1 — Data preparation and feature engineering
+
+Responsibilities:
+
+- Dataset loading.
+- Schema normalization.
+- Label mapping.
+- Leakage-controlled partitioning.
+- Missing and infinite value handling.
+- Redundancy removal.
+- Domain-based feature engineering.
+- Feature selection.
+- Training-only preprocessing.
+- Class imbalance handling.
+- Causal temporal sequence construction.
+
+## Phase 2 — Binary attack detection
+
+Classification Stage 1.
+
+Input: Preprocessed flow observations or causal temporal sequences.
+
+Output:
+
+- BENIGN
+- ATTACK
+
+Benign traffic exits immediately.
+
+Attack traffic proceeds to the mechanism classifier.
+
+## Phase 3 — Mechanism-based attack-family classification
+
+Classification Stage 2.
+
+Candidate main attack families:
+
+1. Reflection/amplification.
+2. Direct UDP flooding.
+3. TCP SYN flooding.
+
+These families are based on attack mechanisms rather than arbitrary application service categories.
+
+Exact family membership must be verified before implementation.
+
+## Phase 4 — Behavior-driven reflection subfamily identification
+
+Classification Stage 3, applied only to the reflection branch.
+
+Reflection attacks will be divided into empirically learned subfamilies using training-only behavioral analysis.
+
+The number and membership of these subfamilies must not be manually finalized in advance.
+
+Candidate numbers of subfamilies:
+
+- Two.
+- Three.
+- Four.
+
+Other attack families bypass this stage.
+
+## Phase 5 — Specific attack type classification
+
+Classification Stage 4 for non-singleton reflection subfamilies.
+
+Each learned reflection subfamily has a specialist classifier.
+
+The direct UDP branch has its own attack-type specialist.
+
+The SYN branch can exit deterministically if it contains only one attack type.
+
+Singleton reflection subfamilies must also exit deterministically rather than training unnecessary one-class classifiers.
+
+## 6.1 Architecture flow
+
+```
+Network Traffic
+       |
+       v
+Data Preparation and Feature Engineering
+       |
+       v
+Binary Attack Detector
+       |
+       +------ BENIGN --> Early Exit
+       |
+       v
+     ATTACK
+       |
+       v
+Mechanism-Based Family Classifier
+       |
+       +------ TCP SYN --> Early Exit: SYN
+       |
+       +------ Direct UDP Flood
+       |              |
+       |              v
+       |       UDP Type Specialist
+       |              |
+       |              +--> UDP
+       |              +--> UDP-Lag
+       |
+       +------ Reflection / Amplification
+                      |
+                      v
+           Behavior-Driven Subfamily Classifier
+                      |
+             +--------+--------+
+             |        |        |
+             v        v        v
+          Group A  Group B  Group C...
+             |        |        |
+             v        v        v
+          Specialist Classifiers
+             |        |        |
+             +--------+--------+
+                      |
+                      v
+              Specific Attack Type
+                      |
+                      v
+           Final Prediction and Alert
+```
+
+The groups A, B and C above are placeholders, not actual discovered attack subfamilies.
+
+## 6.2 Asymmetric inference depth
+
+| Traffic | Classifiers executed |
+|---|---:|
+| BENIGN | 1 |
+| SYN | 2 |
+| Direct UDP flood | 3 |
+| Reflection attack | Up to 4 |
+
+These counts assume the provisional taxonomy and ordinary hard routing.
+
+The final model will contain approximately 4 + K - S trainable classifiers, where:
+
+- K is the number of learned reflection subfamilies.
+- S is the number of singleton reflection subfamilies.
+
+For example, three non-singleton reflection subfamilies would produce seven trainable classifiers.
+
+The actual number is determined experimentally.
+
+---
+
+# 7. Attack taxonomy and label unification
+
+The raw dataset contains 19 labels including BENIGN.
+
+We need a separate canonical label mapping.
+
+Original source labels must always be preserved.
+
+Never overwrite the original Label column in the source dataset.
+
+## 7.1 Candidate canonical mapping
+
+| Raw label | Candidate canonical label |
+|---|---|
+| BENIGN | BENIGN |
+| DrDoS_DNS | DNS |
+| DrDoS_LDAP | LDAP |
+| LDAP | LDAP |
+| DrDoS_MSSQL | MSSQL |
+| MSSQL | MSSQL |
+| DrDoS_NetBIOS | NetBIOS |
+| NetBIOS | NetBIOS |
+| DrDoS_NTP | NTP |
+| DrDoS_SNMP | SNMP |
+| DrDoS_SSDP | SSDP |
+| DrDoS_UDP | DrDoS_UDP |
+| UDP | UDP |
+| UDP-lag | UDP-Lag |
+| UDPLag | UDP-Lag |
+| Syn | SYN |
+| Portmap | Portmap |
+| TFTP | TFTP |
+| WebDDoS | WebDDoS |
+
+This mapping is provisional.
+
+The equivalence of attack variants must be verified against dataset documentation and available evidence.
+
+## 7.2 DrDoS_UDP versus UDP
+
+This is an important unresolved taxonomy issue.
+
+The presence of a DrDoS prefix does not automatically prove that the corresponding traffic belongs to a distinct reflection mechanism.
+
+Investigate:
+
+- Official CICDDoS2019 documentation.
+- Original dataset research paper.
+- Attack-generation methodology.
+- Capture descriptions.
+- Available protocol and traffic evidence.
+- Whether DrDoS_UDP and UDP represent the same intended attack category.
+
+Until verification is complete, preserve them separately.
+
+Possible outcomes:
+
+- Merge both into a canonical UDP category if justified.
+- Retain both as distinct attack types if justified.
+- Revise their family assignments based on verified mechanisms.
+
+Do not automatically place DrDoS_UDP into reflection solely because of its prefix.
+
+## 7.3 Candidate reflection attacks
+
+- DNS
+- LDAP
+- MSSQL
+- NetBIOS
+- NTP
+- SNMP
+- SSDP
+- Portmap
+- TFTP
+
+DrDoS_UDP remains unresolved.
+
+The assignments of all reflection candidates, including Portmap and TFTP, must be checked against the dataset's actual attack methodology.
+
+## 7.4 Candidate direct UDP attacks
+
+- UDP
+- UDP-Lag
+
+## 7.5 Candidate TCP flooding attack
+
+- SYN
+
+## 7.6 WebDDoS treatment
+
+WebDDoS contains only 439 observations.
+
+Proposed treatment:
+
+- Retain as ATTACK for binary detection.
+- Exclude from the primary closed-set fine-grained classification benchmark if independent class coverage is insufficient.
+- Document the exclusion explicitly.
+- Optionally use it for an exploratory unknown-attack experiment.
+- Preserve all original rows.
+
+Do not claim unknown-attack recognition unless an explicit rejection method is implemented and evaluated.
+
+A standard closed-set classifier will otherwise assign an unknown attack to one of its known categories.
+
+Depending on the UDP decision, the primary hierarchy may contain 12 or 13 attack types, excluding WebDDoS.
+
+---
+
+# 8. Research novelty and contributions
+
+## 8.1 Primary candidate novelty: Behavior-driven reflection hierarchy
+
+Rather than manually assigning reflection attacks to predefined groups, construct subfamilies using empirical network traffic behavior.
+
+The methodology combines:
+
+- Domain knowledge for main attack families.
+- Class-level traffic distribution analysis.
+- Inter-class behavioral similarity.
+- Out-of-fold confusion analysis.
+- Hierarchical agglomerative clustering.
+- Validation-based hierarchy selection.
+
+The objective is to construct reflection subfamilies that support effective classification rather than merely grouping attacks by protocol names.
+
+This is the central research contribution.
+
+## 8.2 Asymmetric hierarchical classification
+
+Different attack branches use different classification depths.
+
+Simple branches exit early.
+
+More complex reflection branches receive additional specialized classification.
+
+Evaluate whether this improves the accuracy–computational-cost trade-off.
+
+Asymmetric depth is a core architectural component, but do not claim that early-exit or hierarchical classification itself is a new invention.
+
+## 8.3 Optional contribution: Stage-specific feature selection
+
+Different classification stages may benefit from different feature subsets.
+
+Potential feature subsets:
+
+- Binary detection features.
+- Mechanism classification features.
+- Reflection subfamily features.
+- Specialist attack classification features.
+
+Compare stage-specific feature selection against a shared global feature set.
+
+This enhancement is optional and must not delay completion of the primary model.
+
+## 8.4 Optional contribution: Confidence-aware routing
+
+Conventional hard-routing hierarchies suffer from error propagation.
+
+If a family prediction is incorrect, the correct attack type may become unreachable.
+
+Investigate calibrated confidence-aware routing:
+
+- High confidence: activate one branch.
+- Low confidence: activate a limited number of candidate branches.
+- Combine conditional probabilities across hierarchical paths.
+- Select the final attack type using calibrated path probabilities.
+
+For reflection attacks:
+
+P(type | x) = P(attack | x) × P(family | attack, x) × P(subfamily | family, attack, x) × P(type | subfamily, family, attack, x)
+
+Shorter branches omit unnecessary conditional terms.
+
+Use validation-only calibration and routing threshold selection.
+
+Temperature scaling is a candidate calibration method.
+
+Confidence-aware routing may reuse trained models and therefore may not require retraining the entire hierarchy.
+
+This enhancement is optional.
+
+## 8.5 Practical research contribution
+
+Evaluate the complete real-time system using:
+
+- End-to-end detection delay.
+- Inference latency.
+- Throughput.
+- Number of activated classifiers.
+- CPU and memory utilization.
+- Feature extraction overhead.
+- Sequence buffering overhead.
+
+## 8.6 Research originality restriction
+
+The originality of the proposed methodology has not yet been established through a complete literature review.
+
+Do not claim:
+
+- First-ever hierarchical DDoS detection model.
+- First-ever behavior-driven IDS.
+- First-ever CNN-BiLSTM intrusion detection model.
+- Guaranteed superiority over existing methods.
+
+Conduct a focused literature review before finalizing novelty claims.
+
+Investigate prior work involving:
+
+- Hierarchical intrusion detection.
+- Behavior-driven attack grouping.
+- Data-driven attack taxonomies.
+- CNN-BiLSTM DDoS classification.
+- Conditional computation and early exits.
+- Confidence-aware hierarchical classification.
+- Real-time flow-based DDoS detection.
+
+Record verified references in important_paper.md or an appropriate literature review document.
+
+Do not fabricate paper titles, citations, DOI values or experimental findings.
+
+---
+
+# 9. Behavior-driven reflection subfamily construction
+
+This process is performed offline.
+
+Clustering must not be executed for every incoming network flow during live inference.
+
+## Step 1 — Obtain reflection training samples
+
+Use only approved hierarchical training partitions.
+
+Use representative class-balanced samples so that TFTP or other majority classes do not dominate the analysis.
+
+Do not access held-out test features for clustering.
+
+## Step 2 — Class-level behavioral profiling
+
+Investigate features such as:
+
+- Flow duration.
+- Packet rate.
+- Byte rate.
+- Forward/backward packet counts.
+- Forward/backward byte counts.
+- Packet-length distributions.
+- Inter-arrival time distributions.
+- Active and idle behavior.
+- Directional asymmetry.
+- Protocol and TCP flag characteristics where appropriate.
+
+Represent each attack class using robust statistics such as:
+
+- Median.
+- Interquartile range.
+- Selected quantiles.
+- Variability measures.
+- Standardized class representations.
+
+Avoid relying solely on class means because traffic features can be highly skewed.
+
+## Step 3 — Inter-class similarity analysis
+
+Candidate techniques:
+
+- Standardized Euclidean distance.
+- Cosine distance.
+- Wasserstein distribution distance.
+- Symmetrized out-of-fold confusion similarity.
+
+Do not implement every technique unnecessarily.
+
+Begin with a simple reproducible representation and add complexity only when justified.
+
+## Step 4 — Baseline confusion analysis
+
+Use a suitable ML baseline, preferably the strongest validated tree-based model.
+
+Generate out-of-fold predictions within the training partition.
+
+Use group-aware folds where feasible.
+
+Investigate frequently confused attack pairs.
+
+Do not use test confusion matrices to construct or modify the hierarchy.
+
+## Step 5 — Hierarchical agglomerative clustering
+
+Construct candidate reflection subfamilies.
+
+Generate:
+
+- Inter-class similarity matrix.
+- Distance heatmap.
+- Hierarchical clustering dendrogram.
+- Candidate group memberships.
+
+Choose a linkage method compatible with the selected distance representation.
+
+Investigate two, three and four subfamilies.
+
+## Step 6 — Candidate hierarchy screening
+
+Use relatively inexpensive ML experiments to screen candidate groupings before training multiple CNN-BiLSTM hierarchies.
+
+Evaluate:
+
+- Subfamily separability.
+- Specialist classification performance.
+- End-to-end validation macro F1.
+- Per-class recall.
+- Routing errors.
+- Group stability.
+- Estimated inference cost.
+
+The objective is not simply to maximize clustering silhouette score.
+
+A good clustering solution does not automatically produce a good classification hierarchy.
+
+## Step 7 — Manual service-based comparison
+
+Use a manually defined service-based hierarchy as a comparison baseline.
+
+Candidate manual groups:
+
+- Infrastructure services: DNS, NTP.
+- Discovery and management: SSDP, SNMP, Portmap.
+- Enterprise services: LDAP, MSSQL, NetBIOS.
+- File transfer: TFTP.
+
+These groups are illustrative and must be revised if the verified taxonomy requires changes.
+
+## Step 8 — Select and freeze the hierarchy
+
+Select the final behavior-driven grouping using validation results and computational feasibility.
+
+Freeze the hierarchy before final test evaluation.
+
+Save:
+
+- Canonical label mapping.
+- Mechanism mapping.
+- Subfamily mapping.
+- Similarity configuration.
+- Clustering configuration.
+- Validation results.
+- Random seeds.
+- Selection rationale.
+
+---
+
+# 10. Revised experimental scope
+
+The earlier plan contained 31 primary experimental configurations.
+
+That scope is too expensive for the available project timeline and dataset size.
+
+The revised plan contains:
+
+- 14 core experimental configurations.
+- 2 optional enhanced configurations.
+- 16 maximum primary configurations.
+
+These counts refer to experimental systems/configurations, not individual classifier fits or total HPC jobs.
+
+Hierarchical systems contain multiple classifiers.
+
+Hyperparameter tuning, pilot experiments, additional evaluation protocols and repeated seeds may require additional fits.
+
+Do not train all configurations simultaneously.
+
+Use compatible trained components across experiments where scientifically valid.
+
+## Group A — Traditional machine learning baselines
+
+Three algorithms, each evaluated for binary and flat multiclass classification.
+
+| ID | Model | Task |
+|---|---|---|
+| ML1 | Logistic Regression | Binary |
+| ML2 | Random Forest | Binary |
+| ML3 | XGBoost | Binary |
+| ML4 | Logistic Regression | Flat multiclass |
+| ML5 | Random Forest | Flat multiclass |
+| ML6 | XGBoost | Flat multiclass |
+
+Total: 6 configurations.
+
+These algorithms represent:
+
+- Linear statistical classification.
+- Bagging-based ensemble learning.
+- Gradient boosting.
+
+Do not add Decision Tree, Extra Trees, LightGBM, KNN or SVM unless there is a specific research justification and sufficient time.
+
+Also report a trivial majority-class baseline without training another model.
+
+## Group B — Flat deep learning baselines
+
+| ID | Model | Task |
+|---|---|---|
+| DL1 | BiLSTM | Binary |
+| DL2 | CNN-BiLSTM | Binary |
+| DL3 | BiLSTM | Flat multiclass |
+| DL4 | CNN-BiLSTM | Flat multiclass |
+
+Total: 4 configurations.
+
+CNN-BiLSTM is the main flat deep learning comparison.
+
+Do not train standalone CNN, LSTM or MLP models as mandatory experiments.
+
+## Group C — Hierarchical comparison systems
+
+| ID | Architecture |
+|---|---|
+| H1 | Mechanism-based hierarchical ML |
+| H2 | Mechanism-based hierarchical CNN-BiLSTM |
+| H3 | Service-based asymmetric hierarchical CNN-BiLSTM |
+
+Total: 3 configurations.
+
+For H1, select the strongest appropriate traditional ML algorithm using validation performance and computational cost.
+
+H2 uses the mechanism hierarchy without additional reflection subfamilies.
+
+H3 introduces manually defined reflection subfamilies.
+
+## Group D — Proposed model
+
+| ID | Architecture |
+|---|---|
+| P1 | Behavior-driven asymmetric hierarchical CNN-BiLSTM |
+| P2 | P1 with stage-specific feature selection |
+| P3 | P2 with confidence-aware routing |
+
+P1 is mandatory.
+
+P2 and P3 are optional.
+
+If P2 is skipped but confidence-aware routing is feasible, confidence routing may instead be evaluated directly on P1. Document the changed experiment definition.
+
+## 10.1 Final experiment count
+
+| Group | Core | Optional |
+|---|---:|---:|
+| Traditional ML | 6 | 0 |
+| Flat deep learning | 4 | 0 |
+| Hierarchical comparisons | 3 | 0 |
+| Proposed architecture | 1 | 2 |
+| Total | 14 | 2 |
+
+## 10.2 Fair comparison requirements
+
+All directly compared models must use:
+
+- The same approved evaluation partitions.
+- Consistent label definitions.
+- Equivalent eligible training information.
+- Comparable sampling budgets.
+- Consistent evaluation metrics.
+- Clearly documented preprocessing.
+
+Attack-only flat multiclass models and full hierarchical systems must not be compared using incompatible denominators.
+
+Report both:
+
+1. Attack-only fine-grained classification performance.
+2. End-to-end performance including benign traffic and routing errors.
+
+For fair end-to-end comparisons, pair flat attack-type classifiers with an appropriate common binary detector where applicable.
+
+Keep attack-only evaluation and end-to-end evaluation clearly separated.
+
+Do not train or select models using test-set performance.
+
+---
+
+# 11. Computationally efficient training strategy
+
+The complete dataset contains more than 70 million rows.
+
+Do not train every model on the complete dataset.
+
+Use progressive experimentation.
+
+| Stage | Candidate training budget |
+|---|---:|
+| Pipeline smoke test | 10,000–50,000 observations |
+| Pilot experiments | 100,000–200,000 observations |
+| Main ML experiments | 500,000–1,000,000 observations |
+| Main DL experiments | 500,000–1,000,000 target observations |
+| Optional final refinement | Up to 2,000,000 if justified |
+
+These are proposed starting budgets, not finalized sample counts.
+
+For temporal models, distinguish:
+
+- Number of unique source observations.
+- Number of target observations.
+- Number of generated windows.
+- Sequence length.
+- Effective training workload.
+
+Overlapping windows can significantly increase computational cost.
+
+## 11.1 Sampling requirements
+
+- Assign partitions before sampling.
+- Sample training data only.
+- Preserve sufficient minority-class observations.
+- Avoid majority classes dominating training.
+- Use reproducible random seeds.
+- Maintain class and capture coverage.
+- Sample coherent temporal blocks/windows for deep learning.
+- Do not randomly select unrelated rows and interpret them as a temporal sequence.
+
+Validation and testing should retain their natural prevalence.
+
+If a reduced evaluation subset is required for computational reasons, define it reproducibly before model comparison and disclose the limitation.
+
+## 11.2 Training optimization
+
+- Benchmark pilot training time.
+- Measure peak memory usage.
+- Use chunked loading.
+- Use float32 where appropriate.
+- Avoid unnecessary dataset copies.
+- Cache approved reusable preprocessing artifacts.
+- Use early stopping.
+- Limit hyperparameter searches.
+- Reuse compatible hierarchy components.
+- Submit sequential or small batches of HPC jobs.
+- Use GPU acceleration only after environment compatibility is verified.
+
+Do not sacrifice methodological correctness solely to reduce training time.
+
+---
+
+# 12. Dataset splitting and leakage prevention
+
+This is a critical unresolved research decision.
+
+The existing binary split is valid as an audited assignment plan but cannot directly support full hierarchical classification.
+
+## Protocol A — Binary temporal generalization
+
+Preserve the existing chronological split.
+
+Training:
+
+- November 3 before 2018-11-03 15:55:00, using the current parser's UTC interpretation.
+- 20,356,746 rows.
+- 50,358 BENIGN.
+- 20,306,388 ATTACK.
+
+Validation:
+
+- November 3 at or after the cutoff.
+- 7,779 rows.
+- 6,607 BENIGN.
+- 1,172 ATTACK.
+- All validation attack observations are SYN.
+
+Testing:
+
+- December 1 collection.
+- 50,063,112 rows.
+- 56,863 BENIGN.
+- 50,006,249 ATTACK.
+
+The late November validation partition is not representative of all attack mechanisms.
+
+Investigate grouped internal validation within the existing November training partition for broader model selection.
+
+Preserve the existing late-period validation as a separate false-alarm/SYN check.
+
+Source timestamps have no explicit timezone offset.
+
+Do not claim the timestamps are genuinely UTC without verification.
+
+## Protocol B — Hierarchical classification
+
+A separate supervised hierarchical classification protocol is required because several attack categories are absent from November training data.
+
+Candidate target proportions:
+
+- Training: 70%.
+- Validation: 15%.
+- Testing: 15%.
+
+These proportions are targets, not fixed requirements.
+
+Investigate capture-aware and temporal-block splitting rather than random row-level splitting.
+
+Requirements:
+
+- Every retained supervised class must have adequate training coverage.
+- Validation must support model and hierarchy selection.
+- Testing must be independent.
+- Correlated flows and overlapping windows must not cross partitions.
+- Duplicate or near-duplicate event leakage must be investigated.
+- Partition boundaries must be documented.
+- Actual class counts must be audited.
+
+If independent capture-level coverage is unavailable for a class, report the limitation and investigate defensible temporal-block alternatives.
+
+Do not describe within-capture temporal testing as independent cross-capture generalization.
+
+## 12.1 Critical December restriction
+
+The current authoritative specification prohibits accessing December 1 test data for development.
+
+This restriction remains active.
+
+Do not silently use December data for:
+
+- Feature selection.
+- Imputation.
+- Scaling.
+- Hierarchy construction.
+- Clustering.
+- Hyperparameter tuning.
+- Model training.
+
+Before implementing Protocol B, present the user with the conflict and obtain explicit approval for a revised protocol.
+
+If December data is later used for a separate hierarchical development protocol, clearly state that December is no longer globally unseen by the entire research project.
+
+Protocol A models and decisions must remain isolated from Protocol B development information if we retain Protocol A as a temporal generalization experiment.
+
+If that isolation cannot be maintained, revise the evaluation claims accordingly.
+
+## 12.2 General leakage safeguards
+
+- Split before fitting preprocessing.
+- Split before constructing overlapping temporal windows.
+- Fit imputers and scalers on training data only.
+- Fit feature selectors on training data only.
+- Learn attack subfamilies from training data only.
+- Select hyperparameters using validation only.
+- Fit calibration using approved development data only.
+- Never tune using final test performance.
+- Freeze final models and configurations before final evaluation.
+
+---
+
+# 13. Data cleaning and preprocessing
+
+Phase 3 EDA and the focused quality audit are complete and accepted. Protocol A binary cleaning rules below were approved by the owner on 2026-12-02. They do not apply automatically to Protocol B.
+
+Candidate processing steps:
+
+1. Strip whitespace from column names.
+2. Validate expected schema.
+3. Preserve original labels and metadata.
+4. Derive binary and canonical targets separately.
+5. Convert eligible numeric features safely.
+6. Identify invalid numeric values.
+7. Handle positive and negative infinity.
+8. Handle missing values.
+9. Investigate constant and near-constant features.
+10. Investigate duplicate feature columns.
+11. Investigate highly correlated features.
+12. Remove leakage-prone model inputs.
+13. Construct approved engineered features.
+14. Fit training-only preprocessing artifacts.
+15. Apply identical transformations to validation and test observations.
+
+## 13.1 Candidate excluded model inputs
+
+- Flow ID.
+- Source IP.
+- Destination IP.
+- Absolute Timestamp.
+- Label and derived target columns.
+- Index-like export columns.
+- Other verified leakage-prone or redundant fields.
+
+Metadata required for partitioning, sequence construction or auditing may be retained separately.
+
+Do not remove metadata before completing the relevant audits.
+
+## 13.2 Ports and protocol
+
+Source port, destination port and protocol fields require investigation.
+
+They may be useful networking features but may also enable dataset-specific shortcut learning.
+
+Investigate their operational availability and generalization impact.
+
+Do not automatically include or exclude them without justification.
+
+## 13.3 Missing and infinite values
+
+Approved Protocol A baseline, to be applied by the partition-aware pipeline:
+
+- Convert undefined/nonfinite rate values to NaN; retain affected rows and valid zero durations.
+- Convert negative `Bwd Header Length` values to NaN.
+- Fit median imputation using only the internal training-fit partition; transform validation with the fitted artifact.
+- Consider dropping unusable features if supported by EDA.
+- Verify that the final model inputs contain no NaN or infinite values.
+
+Do not replace every missing or infinite value with zero without investigation.
+
+## 13.4 Approved Protocol A binary policy and reusable pipeline
+
+The owner approved the Protocol A binary cleaning rules on 2026-12-02. Apply them only through the approved partition-aware pipeline; do not modify source CSVs. Exclude the 12 verified constants, `SimillarHTTP` and any derived missingness indicator, `Fwd Header Length`, exact duplicate `Fwd Header Length.1`, and `min_seg_size_forward`. This leaves 66 candidate inputs before feature selection. Retain finite rate observations; map undefined/nonfinite rates to NaN; retain affected rows and valid zero durations; fit the initial median imputer on the relevant training-fit partition only. Mask negative `Bwd Header Length` values to NaN and fit its imputer on that same fit partition. Preserve initial-window -1 as a distinct value. Exclude identifiers, raw IPs, absolute timestamps, index columns and targets from model inputs; keep them in a metadata sidecar. Ports and protocol remain provisional. No outlier clipping or row deletion solely for undefined rates.
+
+The implementation is protocol/configuration driven rather than tied to a single November split. Implemented modules/configuration:
+
+- `configs/data/protocol_a_binary.json` and an inactive `configs/data/protocol_b_hierarchical.template.json`.
+- `src/ddos_detection_v2/data/` modules for schema, labels, partitions, chunk reading, cleaning, preprocessing, artifacts, quality and source iteration.
+- `scripts/prepare_dataset.py` with candidate split planning, gated fit, bounded November-only transform preview and synthetic verification commands.
+- `tests/data_pipeline/` synthetic CSV and unit coverage.
+- An HPC wrapper is not created; any PBS smoke job requires separate approval.
+
+Read chunks, normalize only column-name whitespace through an explicit source-to-canonical schema map, preserve raw label strings, construct binary targets from the label column, and separate features from metadata. Apply explicit feature allowlist/exclusion, stable feature order, invalid-value rules and configured scaler. Establish all partitions before fitting. Fit imputers and optional scalers only on inner training-fit data; serialize configuration, feature order, imputation values, scaler state, schema fingerprint, split definition, seeds, software versions and checksums under versioned project-owned artifact directories. Reuse the same engine for Protocol B with a separate config and separately fitted artifacts.
+
+The prototype is implemented and 25 synthetic tests pass. The single-cutoff 85% candidate is not acceptable: its closest 5-minute boundary is 2018-11-03 11:35, yielding 91.38% fit and 8.62% validation, with validation containing only BENIGN and Syn. A grouped temporal-block alternative with rolling-origin folds and an embargo is proposed in `reports/dataset/phase5/preprocessing_prototype_checkpoint.md`. No split is frozen, no real-row preprocessing artifact was fitted, and no full cleaned dataset was created. A source-data smoke run requires a frozen split and separate approval; Protocol B remains inactive.
+
+---
+
+# 14. Feature engineering and feature selection
+
+## 14.1 Candidate domain-based features
+
+Investigate:
+
+- Forward/backward packet ratio.
+- Forward/backward byte ratio.
+- Average bytes per packet.
+- Directional traffic asymmetry.
+- Packet-length variability.
+- Inter-arrival time variability.
+- Burstiness.
+- Active/idle ratio.
+- TCP flag ratios.
+- Rolling temporal statistics.
+
+Check whether equivalent features already exist in CICDDoS2019 before creating redundant versions.
+
+Use numerically safe denominators.
+
+Every deployed feature must be computable using information available at inference time.
+
+## 14.2 Core feature strategy
+
+Begin with a shared eligible feature representation.
+
+Investigate global feature selection using a practical method such as:
+
+- Random Forest importance.
+- Mutual information.
+- Correlation-based redundancy removal.
+
+Do not perform an exhaustive comparison of feature selection techniques unless justified.
+
+## 14.3 Optional stage-specific feature selection
+
+If time permits, investigate independently selected feature subsets for different hierarchical stages.
+
+Compare against the shared global feature representation.
+
+This is an optional enhancement and not a prerequisite for the core proposed model.
+
+---
+
+# 15. Class imbalance handling
+
+The dataset is extremely attack-heavy.
+
+An always-attack classifier would achieve approximately 99.84% overall accuracy while failing to recognize benign traffic.
+
+Therefore, accuracy must not be the primary research metric.
+
+Candidate training-only imbalance strategies:
+
+- Class-weighted loss.
+- Balanced batch sampling.
+- Majority-class undersampling.
+- Minority-class preservation.
+- Representative per-class sampling.
+
+Do not blindly apply SMOTE to network flows or temporal sequences.
+
+Do not artificially balance the primary validation or test datasets.
+
+Report the natural class distribution and any training sampling changes.
+
+---
+
+# 16. Genuine temporal sequence construction
+
+This is mandatory for defensible CNN-BiLSTM research.
+
+Do not reshape a single flow containing F features into F time steps and claim genuine temporal learning.
+
+The input must contain chronologically ordered flow observations.
+
+Expected tensor structure:
+
+`[batch_size, sequence_length, number_of_features]`
+
+Candidate sequence lengths:
+
+- 8.
+- 16.
+- 32.
+
+Start with 16 only if the sequence audit supports it.
+
+## 16.1 Sequence construction requirements
+
+Investigate a meaningful operational grouping strategy, such as monitored destination or network context, subject to dataset availability and deployment feasibility.
+
+Do not use the true attack label to determine sequence membership.
+
+Do not use attack filenames as inference-time grouping information.
+
+Order observations according to when their features would actually become available.
+
+CICFlowMeter features may describe completed flows rather than information available at flow start.
+
+Investigate timestamp semantics, flow duration, completion time and feature availability before claiming real-time causal behavior.
+
+Each target prediction must use only observations available at that prediction time.
+
+Requirements:
+
+- No future observations.
+- No cross-partition windows.
+- No cross-capture windows unless explicitly justified.
+- No leakage through overlapping windows.
+- No label-based sequence grouping.
+- Consistent training and deployment sequence semantics.
+- Defined handling of short sequences and cold starts.
+- Defined handling of timestamp ties and out-of-order arrivals.
+
+Specialist training windows should be constructed from the underlying causal traffic stream and selected by their target label. Do not construct unrealistic sequences by concatenating only same-class attack rows.
+
+## 16.2 BiLSTM interpretation
+
+BiLSTM may process both directions within an already observed historical window.
+
+It must not access future network observations beyond the prediction time.
+
+If genuine causal temporal sequences cannot be established from the available dataset, stop and report the limitation rather than implementing artificial temporal learning.
+
+---
+
+# 17. Proposed CNN-BiLSTM neural architecture
+
+Candidate architecture:
+
+```
+Causal Temporal Input
+        |
+        v
+1D Temporal Convolution
+        |
+        v
+Normalization + ReLU
+        |
+        v
+Second Temporal Convolution
+        |
+        v
+Bidirectional LSTM
+        |
+        v
+Temporal Pooling
+        |
+        v
+Dense Layer + Dropout
+        |
+        v
+Classification Head
+```
+
+CNN operations must be applied over the temporal observation axis, not treated as arbitrary feature-axis time steps.
+
+The classification head depends on the stage:
+
+- Binary.
+- Mechanism.
+- Reflection subfamily.
+- Specific attack type.
+
+## 17.1 Candidate starting hyperparameters
+
+| Parameter | Candidate value |
+|---|---|
+| Sequence length | 16 |
+| Alternative lengths | 8, 32 |
+| CNN channels | 64, 128 |
+| CNN kernel size | 3 |
+| BiLSTM hidden size | 64 |
+| BiLSTM layers | 1–2 |
+| Dense units | 64 |
+| Dropout | 0.3 |
+| Optimizer | AdamW |
+| Initial learning rate | 0.001 |
+| Batch size | 256 or 512 |
+| Maximum epochs | 50 |
+| Early stopping patience | 5–10 |
+| Loss | Weighted cross-entropy |
+
+These are candidate starting values.
+
+Do not treat them as final or launch an exhaustive hyperparameter grid.
+
+Use pilot experiments to establish suitable memory and training-time budgets.
+
+---
+
+# 18. Evaluation methodology
+
+## 18.1 Primary classification metrics
+
+For binary detection:
+
+- Macro F1.
+- Attack recall.
+- Benign recall.
+- False-positive rate.
+- False-negative rate.
+- Balanced accuracy.
+- Precision.
+- ROC-AUC.
+- PR-AUC.
+
+For multiclass classification:
+
+- Macro F1.
+- Weighted F1.
+- Balanced accuracy.
+- Per-class precision.
+- Per-class recall.
+- Per-class F1.
+- Confusion matrix.
+
+For hierarchical systems:
+
+- End-to-end macro F1.
+- End-to-end per-class recall.
+- Family classification performance.
+- Reflection subfamily performance.
+- Specialist performance.
+- Routing errors.
+- Error propagation.
+- Number of activated classifiers.
+
+Accuracy may be reported but must not be the primary metric.
+
+## 18.2 Conditional versus end-to-end performance
+
+Report specialist performance when supplied with the correct branch separately from actual routed performance.
+
+Do not present oracle-routed specialist results as end-to-end system performance.
+
+The actual hierarchical evaluation must propagate upstream prediction errors.
+
+## 18.3 Computational metrics
+
+- Training time.
+- Model size.
+- Mean inference latency.
+- Median inference latency.
+- P95 latency.
+- P99 latency.
+- Flows processed per second.
+- Peak RAM.
+- CPU utilization.
+- GPU utilization where applicable.
+- Feature extraction overhead.
+- Sequence construction overhead.
+- End-to-end detection delay.
+
+Benchmark comparable models using consistent hardware and measurement conditions.
+
+## 18.4 Reproducibility
+
+Record:
+
+- Dataset partition version.
+- Label mapping version.
+- Feature configuration.
+- Sampling configuration.
+- Random seeds.
+- Model hyperparameters.
+- Library versions.
+- Hardware.
+- Training time.
+- Evaluation results.
+- Git commit or equivalent code version.
+
+Repeat the most important comparisons across multiple random seeds where computationally feasible.
+
+Do not treat millions of correlated flows as independent statistical replicates.
+
+---
+
+# 19. Essential research comparisons
+
+The following comparisons are more important than training additional unrelated models.
+
+| Comparison | Research purpose |
+|---|---|
+| LR vs RF vs XGBoost | Establish traditional ML performance |
+| BiLSTM vs CNN-BiLSTM | Evaluate hybrid temporal feature learning |
+| Flat ML vs hierarchical ML | Evaluate hierarchy benefits |
+| Flat CNN-BiLSTM vs H2 | Evaluate mechanism-based hierarchy |
+| H2 vs H3 | Evaluate additional reflection specialization |
+| H3 vs P1 | Evaluate behavior-driven versus manual grouping |
+| P1 vs P2 | Optional feature specialization ablation |
+| P2 vs P3 | Optional confidence-routing ablation |
+
+For the manual-versus-learned hierarchy comparison, keep the model family, training budget and evaluation protocol as consistent as possible.
+
+Where feasible, compare matched subfamily counts or report the effect of differing counts.
+
+Do not claim that the grouping method alone caused an improvement if other architectural factors changed simultaneously.
+
+## 19.1 Research questions
+
+RQ1: Does hierarchical classification improve fine-grained DDoS classification compared with flat models?
+
+RQ2: Do behavior-driven reflection subfamilies outperform manually defined subfamilies?
+
+RQ3: Does asymmetric classification depth provide a useful accuracy–efficiency trade-off?
+
+RQ4: Does CNN-BiLSTM provide useful temporal learning compared with traditional ML and BiLSTM?
+
+RQ5: Can the proposed system operate under realistic real-time processing constraints?
+
+Optional:
+
+RQ6: Does stage-specific feature selection improve specialist classification?
+
+RQ7: Does confidence-aware routing reduce hierarchical error propagation?
+
+Report negative results honestly.
+
+Do not selectively report only results favoring the proposed model.
+
+---
+
+# 20. Real-time deployment architecture
+
+The final research system should include:
+
+```
+Authorized Network Traffic / PCAP Replay
+                  |
+                  v
+Packet Capture and Flow Aggregation
+                  |
+                  v
+Compatible Flow Feature Extraction
+                  |
+                  v
+Saved Preprocessing Pipeline
+                  |
+                  v
+Causal Temporal Sequence Buffer
+                  |
+                  v
+Hierarchical Inference Engine
+                  |
+                  v
+Attack Prediction and Confidence
+                  |
+                  v
+Alerting, Event Storage and Dashboard
+```
+
+Candidate technologies:
+
+| Component | Technology |
+|---|---|
+| Packet capture | Scapy or libpcap |
+| Flow extraction | CICFlowMeter-compatible implementation |
+| ML inference | Scikit-learn / XGBoost |
+| DL inference | PyTorch |
+| Backend | FastAPI |
+| Live updates | WebSockets |
+| Dashboard | Streamlit |
+| Event storage | SQLite |
+
+The exact deployment stack is not yet finalized.
+
+## 20.1 Offline/live feature parity
+
+Verify:
+
+- Feature names.
+- Feature order.
+- Feature units.
+- Flow direction semantics.
+- Timeout behavior.
+- Feature calculation formulas.
+- Missing value handling.
+- Scaling.
+- Sequence construction.
+- Model input shapes.
+
+Do not claim real-time compatibility merely because model inference is fast.
+
+Measure the delay introduced by waiting for flow completion and temporal buffering.
+
+Begin with controlled PCAP replay.
+
+Use authorized live network monitoring only.
+
+Automatic mitigation is optional and should not delay the research project.
+
+Any mitigation testing must occur in an authorized isolated environment.
+
+---
+
+# 21. Revised development roadmap
+
+Keep existing phase numbering where practical and document any necessary changes.
+
+## Phase 0 — HPC inspection
+
+Completed.
+
+## Phase 1 — Dataset discovery and profiling
+
+Completed.
+
+## Phase 2 — Binary split design and audit
+
+Completed.
+
+## Phase 3 — Training-only EDA
+
+Complete and owner-accepted. Protocol A binary cleaning methodology is approved; its implementation is the next gated task.
+
+## Phase 4 — Taxonomy and hierarchical split design
+
+- Verify raw label aliases.
+- Resolve DrDoS_UDP versus UDP.
+- Verify mechanism family assignments.
+- Decide WebDDoS treatment.
+- Protocol B split and any December access remain pending explicit approval.
+- Propose hierarchical partition methodology.
+- Audit class coverage.
+- Obtain user approval.
+
+## Phase 5 — Cleaning and preprocessing
+
+- Implement approved cleaning rules.
+- Build chunked data loaders.
+- Implement partition assignment.
+- Fit training-only preprocessing.
+- Validate data integrity.
+- Produce preprocessing reports.
+
+## Phase 6 — Feature engineering and selection
+
+- Investigate domain-based features.
+- Remove verified leakage-prone inputs.
+- Select a shared feature representation.
+- Save reproducible feature configuration.
+
+## Phase 7 — ML pilot and baseline experiments
+
+- Run small pipeline verification.
+- Benchmark training cost.
+- Train Logistic Regression.
+- Train Random Forest.
+- Train XGBoost.
+- Evaluate binary and flat multiclass tasks.
+- Select the strongest suitable ML baseline.
+
+## Phase 8 — Behavior-driven hierarchy construction
+
+- Analyze reflection training distributions.
+- Compute class similarity.
+- Generate out-of-fold confusion analysis.
+- Construct candidate subfamilies.
+- Screen candidate groupings using ML.
+- Select and freeze the hierarchy.
+
+## Phase 9 — Temporal sequence construction
+
+- Verify causal ordering.
+- Implement sequence grouping.
+- Audit temporal leakage.
+- Verify operational feature availability.
+- Benchmark candidate window lengths.
+
+## Phase 10 — Flat deep learning baselines
+
+- Verify GPU environment.
+- Train BiLSTM.
+- Train CNN-BiLSTM.
+- Evaluate binary and multiclass configurations.
+
+## Phase 11 — Hierarchical model implementation
+
+- H1: Mechanism-based hierarchical ML.
+- H2: Mechanism-based hierarchical CNN-BiLSTM.
+- H3: Service-based asymmetric CNN-BiLSTM.
+- P1: Behavior-driven asymmetric CNN-BiLSTM.
+
+Reuse compatible components where appropriate.
+
+## Phase 12 — Optional enhancements
+
+Only if the core architecture is complete and sufficient time remains:
+
+- P2: Stage-specific feature selection.
+- P3: Confidence-aware routing.
+
+## Phase 13 — Final evaluation
+
+- Freeze models.
+- Freeze preprocessing.
+- Freeze hierarchy.
+- Evaluate held-out test data.
+- Generate final comparison tables.
+- Perform ablation studies.
+- Analyze errors.
+- Document limitations.
+
+## Phase 14 — Real-time deployment
+
+- Implement compatible flow extraction.
+- Implement inference engine.
+- Implement sequence buffer.
+- Implement alerts and dashboard.
+- Evaluate latency and throughput.
+- Conduct controlled replay and authorized live testing.
+
+## Phase 15 — Research paper and documentation
+
+- Related work.
+- Research gap.
+- Methodology.
+- Dataset and preprocessing.
+- Proposed architecture.
+- Experimental setup.
+- Results.
+- Ablation studies.
+- Real-time evaluation.
+- Limitations.
+- Conclusion.
+
+---
+
+# 22. Project documentation and context preservation
+
+Maintain the existing repository documentation.
+
+Do not create unnecessary duplicate documents.
+
+Recommended authoritative documentation structure:
+
+- Master blueprint: approved architecture and methodology.
+- Decision.md: finalized and provisional decisions.
+- PROJECT_STATUS.md: completed work, current phase and next action.
+- EXPERIMENT_PLAN.md: model configurations, metrics and comparison methodology.
+- RESEARCH_LOG.md: experiments, failures, results and reasoning.
+- important_paper.md: verified literature references.
+- flow.md: architecture and development flow.
+- hpc/README.md: HPC instructions.
+
+Adapt these to the existing repository structure.
+
+Record decisions using clear statuses:
+
+- VERIFIED
+- APPROVED
+- PROPOSED
+- PENDING
+- REJECTED
+- SUPERSEDED
+
+For every significant decision, record:
+
+- Decision.
+- Status.
+- Rationale.
+- Supporting evidence.
+- Dependencies.
+- Date or version.
+- Implementation impact.
+
+Update PROJECT_STATUS.md after each completed development phase.
+
+This documentation must remain the authoritative reference so that future Codex conversations do not lose project context.
+
+Do not overwrite historical findings.
+
+---
+
+# 23. Target repository organization
+
+Extend the existing repository incrementally.
+
+Candidate organization:
+
+```
+ddos_detection_v2/
+├── configs/
+├── docs/
+├── scripts/
+├── src/
+│   ├── data/
+│   ├── features/
+│   ├── hierarchy/
+│   ├── models/
+│   ├── training/
+│   ├── evaluation/
+│   └── inference/
+├── hpc/
+│   ├── jobs/
+│   └── README.md
+├── artifacts/
+│   ├── preprocessors/
+│   ├── feature_sets/
+│   ├── hierarchies/
+│   └── models/
+├── reports/
+│   ├── dataset/
+│   ├── hierarchy/
+│   ├── experiments/
+│   └── figures/
+├── deployment/
+├── tests/
+├── Decision.md
+├── flow.md
+├── important_paper.md
+└── README.md
+```
+
+Do not create all directories and placeholder modules immediately.
+
+Only create files required by the currently approved development phase.
+
+Preserve the existing profiling and audit scripts.
+
+---
+
+# 24. Current next action: freeze an internal November validation design
+
+Phase 3 and the focused audit are complete. Protocol A binary cleaning is approved and the reusable preprocessing/data-loader prototype is implemented. The immediate dependency is resolving an internal November validation design. No December access, full cleaned dataset, feature selection or model training is authorized at this checkpoint.
+
+## Implemented preprocessing architecture
+
+The reusable pipeline uses `configs/data/protocol_a_binary.json`; the Protocol B template is inactive. Modules are under `src/ddos_detection_v2/data/`, the CLI is `scripts/prepare_dataset.py`, and synthetic checks are in `tests/data_pipeline/`. The reader processes chunks, strictly validates the normalized 88-column schema, preserves raw labels, derives binary targets from the label field, separates metadata, applies the 66-feature order and approved cleaning, and supports `none`, standard and robust scaling. CLI fit requires an approved frozen split manifest; transform-preview is capped at 5,000 November rows and does not refit.
+
+### Internal validation design status
+
+The existing outer Protocol A split remains unchanged. The 85% target planner selected the nearest 5-minute boundary, **2018-11-03 11:35**: fit contains 18,602,481 rows (91.38%) and validation contains 1,754,265 (8.62%). Validation raw labels are only BENIGN (28,611) and Syn (1,725,654); six attack labels are missing. This candidate is not frozen, and no real preprocessing fit was run. A rolling-origin grouped temporal-block alternative with a one-block embargo is documented for review. The old late validation tail remains a separate Syn-focused diagnostic, not the tuning set. Before freezing the grouped manifest, audit Flow ID overlap around boundaries and check support/sequence constraints. December remains sealed.
+
+### Fitting and artifact lifecycle
+
+Partition assignment precedes all fitting. Fit the median imputer and any selected scaler on inner-fit rows only; apply unchanged parameters to internal validation. Keep feature order, source schema fingerprint, label mapping version, partition definitions, imputation values, scaler parameters, package versions, random seeds, checksums and quality report together under `artifacts/preprocessing/protocol_a/<config-version>/<run-id>/`. Preserve aligned raw metadata in a sidecar, never in model input tensors. Use versioned, immutable artifacts; Protocol B must have a separate config and separately fitted artifacts.
+
+### Verification and HPC plan
+
+Twenty-nine synthetic tests and Python compile checks pass. No source CSV sample was read, because exact grouped boundaries and their boundary audit remain pending. No PBS job, full-data fit, full transform or training run was submitted. If the approved-in-principle small November-only smoke run proceeds after split/audit review, use a PBS compute node, initially one CPU/no GPU with 20,000-row chunks; capture stdout/stderr, exit code, environment, job ID, runtime and output size. Never write to source directories.
+
+### Protocol B reuse
+
+The same code path will accept a future Protocol B configuration that supplies its own capture/time block assignments, multiclass label mapping, feature policy, scaler/imputer settings and artifact directory. Data/split/config and fitted artifacts remain separate from Protocol A. No Protocol B config may be activated until taxonomy, split, class coverage, December test role and owner approval are resolved.
+
+### Remaining decisions before dataset-level fitting
+
+- Select rolling-origin grouped temporal folds, embargo width and raw-label coverage criteria; the candidate report shows a single chronological cut is too narrow.
+- Freeze exact block intervals and audit Flow ID overlap near boundaries using November-only data.
+- Choose model-experiment scaling profile; `none` is used for verification only.
+- Decide whether to approve a small November-only PBS smoke fit after the manifest is frozen.
+- Confirm a project-owned artifact/scratch path and retention approach before any full transformed output.
+- Protocol B taxonomy, partition design and holdout role remain separate future approvals.
+
+## 28. Rolling-origin candidates and permanent research visualization workflow
+
+The user approved three rolling-origin folds as the initial target, using whole five-minute blocks, chronological fit-before-validation ordering, non-overlapping validation intervals, at least one embargo block, BENIGN and ATTACK support in each fit/validation, and raw attack coverage maximized over the validation union. Up to four folds are allowed only when aggregate evidence shows a meaningful coverage gain; the present three-fold coverage candidate already includes all seven November raw attack labels in the union, so no fourth fold is proposed.
+
+Candidate intervals and full exact counts are in `reports/dataset/phase5/rolling_origin_candidates_20261202/fold_candidates.json` and `fold_summary.csv`. Preferred provisional candidate:
+
+- Fold 1: fit `[09:15,09:55)`, embargo `[09:55,10:00)`, validation `[10:00,10:30)`. Fit: 5,167 (3,867 BENIGN / 1,300 ATTACK); embargo: 642; validation: 5,764,656 (6,725 / 5,757,931). Validation-only attack labels: LDAP and NetBIOS.
+- Fold 2: fit `[09:15,10:35)`, embargo `[10:35,10:40)`, validation `[10:40,11:00)`. Fit: 6,473,835 (12,053 / 6,461,782); embargo: 2,989,932; validation: 5,092,330 (3,288 / 5,089,042). Validation-only attack: UDP.
+- Fold 3: fit `[09:15,11:00)`, embargo `[11:00,11:05)`, validation `[11:05,11:40)`. Fit: 14,556,097 (16,841 / 14,539,256); embargo: 875,240; validation: 4,890,238 (5,008 / 4,885,230). Validation-only attacks: Syn and UDPLag.
+
+Validation intervals do not overlap; their union has 15,747,224 unique rows (77.356% of the 20,356,746 original November training partition) and covers seven of seven raw attack labels. Fold 1 is intentionally low data: its 5,167 fit rows are just 0.025% of the original partition. It has both binary classes but should be interpreted as an early, low-data transfer check, not a representative full-scale training run. The larger-initial-fit alternative trains on 1,734,559 rows in Fold 1 (8.521%) but omits Portmap from validation and has only 96 NetBIOS validation rows. Recommend the coverage candidate for a boundary audit, not as a frozen split. The previous 11:35 single cutoff remains rejected.
+
+Five minutes is only the starting embargo; it does not guarantee independence. `scripts/audit_temporal_fold_boundaries.py` and `hpc/jobs/phase5_boundary_flow_audit.pbs` are prepared but have not run or been submitted. They read Timestamp, Flow Duration, Flow ID and Label from the seven November files in one pass, check all selected boundaries, use the Phase 3 119,997,515 microsecond maximum rounded up to a 120-second neighborhood, and report both possible timestamp start/end conventions. Flow ID recurrence remains a screening signal, not duplicate-event proof. The exact boundary, timestamp timezone and completed-flow/causal sequence rules remain pending review.
+
+The user also made paper-ready visualization and numerical logging permanent requirements. Follow `VISUALIZATION_PLAN.md` and root `AGENTS.md`: save numerical data and provenance with figures, use Matplotlib Agg, 300-DPI PNG and PDF/SVG where appropriate, version run directories, maintain `reports/figures/FIGURE_INDEX.csv`, and never fabricate results or overwrite final figures. `scripts/generate_research_figures.py --data-only --run-id 20261202_001` exported 13 report-derived numerical CSVs plus provenance under `reports/figures/data/20261202_001/`, without reading source CSVs. They include temporal/fold coverage, class and raw-label counts, data-quality summaries, the 82-to-66 reduction, and constant/duplicate evidence. The local environment has no Matplotlib, so no figures have been rendered yet. The separate plotting command is available in an environment with Matplotlib. December aggregate metrics used in retrospective figures are descriptive only and were not used for fold selection.
+
+Local Python 3.14.6 passes 29 synthetic tests. The HPC environment is reported as Python 3.11.11/pandas 1.5.3, but compatibility has not been tested there. `scripts/check_hpc_compatibility.py` is prepared for a future synthetic-only compatibility check after upload. Protocol B remains inactive. No boundary audit, HPC submission, source-data fit/transform, full cleaned dataset, feature selection or model training has occurred. Refer to `VISUALIZATION_PLAN.md` for phase-specific figure requirements.
+
+---
+
+# 25. Non-negotiable project guardrails
+
+1. Original dataset files must remain read-only.
+2. Never modify or delete source CSVs.
+3. Never infer labels from filenames.
+4. Preserve raw labels.
+5. Never use test data for development without an explicitly approved revised protocol.
+6. Never fabricate experimental results.
+7. Never claim a job completed without evidence.
+8. Never confuse proposed decisions with approved decisions.
+9. Never train models before the data pipeline is verified.
+10. Never construct artificial feature-axis temporal sequences.
+11. Never allow overlapping windows across partitions.
+12. Never silently change the research architecture.
+13. Never train all models on the full dataset by default.
+14. Never implement the entire project at once.
+15. Never report accuracy alone as evidence of model quality.
+16. Never claim research originality without literature verification.
+17. Never use oracle routing as actual hierarchical performance.
+18. Never perform computationally intensive training on the HPC login node.
+19. Always preserve reproducibility.
+20. Always document limitations and failed experiments.
+
+---
+
+# 26. Final scope and priorities
+
+## Core mandatory research scope
+
+- Verified dataset preparation.
+- Leakage-controlled evaluation protocols.
+- Three traditional ML algorithms.
+- Two flat temporal DL architectures.
+- Mechanism-based hierarchy.
+- Manual service-based asymmetric comparison.
+- Behavior-driven reflection hierarchy.
+- Proposed BAH-CNN-BiLSTM.
+- End-to-end evaluation.
+- Real-time detection and alerting.
+- Research paper.
+
+## Optional enhancements
+
+- Stage-specific feature selection.
+- Confidence-aware routing.
+- Unknown-attack rejection.
+- External dataset validation.
+- Automatic mitigation.
+- Additional model architectures.
+
+Optional enhancements must not prevent completion of the core research.
+
+---
+
+# 27. Historical initial-response checklist (superseded)
+
+The original first-response checklist above described the project before the HPC EDA completed. It is retained as historical context only. Phase 3 was completed and accepted on 2026-12-02; Protocol A cleaning was approved and the reusable pipeline prototype has since been implemented. Follow the current status and decisions in `PROJECT_STATUS.md`, `Decision.md` (D033), and `EXPERIMENT_PLAN.md` rather than treating the old “EDA currently processing” text as current.
+
+The active guardrails remain: do not train models prematurely; preserve original dataset files; do not access December sources; keep Protocol B pending approval; and do not silently replace the existing Protocol A outer split.
+
+Do not implement the hierarchical split until its methodology is approved.
+
+Do not automatically finalize the taxonomy or reflection subfamilies.
+
+The immediate goal is context synchronization, documentation alignment and preparation for evidence-based EDA review.
+
+Proceed phase by phase.
+
+Our objective is a computationally feasible, scientifically defensible, reproducible DDoS detection research project, not simply a large collection of trained models.
+
+# END OF REVISED MASTER PROJECT BLUEPRINT
+
+## 2026-12-02 fold-role approval and next gates
+
+The project owner approved the `coverage_priority_3fold` role assignment for continued review: Fold 1 is a low-data/unseen-attack stress check; Folds 2 and 3 are the primary model-selection folds. Report results for all three individually, exclude Fold 1 from the primary aggregate, and do not add a fourth fold. Exact time boundaries remain provisional until boundary evidence and a frozen manifest are reviewed. Before training, record the chosen metric, decision threshold and the aggregation rule; the current proposal is an equal arithmetic mean of the same metric on Folds 2 and 3 only. Metric and threshold are still open.
+
+The local boundary-audit implementation was hardened and checked on synthetic-only data. A seven-file fixture confirms detection of a >120-second flow spanning a complete five-minute gap under each timestamp convention, detection of a repeated Flow ID around a boundary, and single counting of gap events. Pandas timestamp resolution is normalized to nanoseconds, and UTC boundary conversion uses integer arithmetic. The actual November data audit has not run. `PHASE5_HPC_RUNBOOK.md` records the exact operator commands; compatibility verification must pass before manual submission.
+
+Permanent report-derived visualization requirements are implemented. The current reviewed bundle is `reports/figures/phase*/20261202_005/` with 15 plots in PNG/PDF/SVG and the numeric inputs/provenance in `reports/figures/data/20261202_005/`. Rendering used an isolated local plotting environment; no raw source CSV or December source file was opened. The figures are exploratory candidate evidence.
+
+The deterministic pilot sampling plan is only a proposal: fit preprocessing statistics on the full fold fit partition; then select at most 50,000 model rows, using all 5,167 Fold 1 fit rows. Proposed quotas protect up to 10,000 BENIGN rows and at least 500 examples per present raw attack label. Allocate remaining slots iteratively in proportion to the square root of remaining stratum counts, cap at available counts, and redistribute unused slots; resolve integer remainders by sorted raw-label name. Use a stable hash of seed, relative file path, and source row number to select rows, and save the selected row keys. Exact quotas/allocation, primary metric and threshold remain decisions to freeze before a real fit. Full Fold 2 and Fold 3 validation must retain natural prevalence and be scored in chunks.
+
+No HPC compatibility check, dataset boundary audit, real-data preprocessing, model training, December source access, or Protocol B processing has been performed in this turn.
+
+
+

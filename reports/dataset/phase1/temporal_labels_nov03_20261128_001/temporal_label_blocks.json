@@ -1,0 +1,2606 @@
+{
+  "generated_at_utc": "2026-11-28T08:31:01.655175+00:00",
+  "dataset_root": "/home/richa.kumari/ayushminor/dataset/CSV-03-11/03-11",
+  "files_discovered": 7,
+  "files_successfully_scanned": 7,
+  "chunksize_rows": 50000,
+  "bucket_minutes": 5,
+  "binary_mapping": "trimmed BENIGN -> BENIGN; other non-empty raw labels -> ATTACK; empty labels -> unresolved",
+  "total_rows_scanned": 20364525,
+  "total_missing_timestamp_rows": 0,
+  "total_timestamp_parse_failures": 0,
+  "total_missing_label_rows": 0,
+  "files": [
+    {
+      "relative_path": "LDAP.csv",
+      "status": "ok",
+      "rows": 2113234,
+      "timestamp_values_parsed": 2113234,
+      "timestamp_parse_failures": 0,
+      "missing_timestamp_rows": 0,
+      "missing_label_rows": 0,
+      "timestamp_min_utc": "2018-11-03T10:09:00.565557+00:00",
+      "timestamp_max_utc": "2018-11-03T10:29:52.072489+00:00"
+    },
+    {
+      "relative_path": "MSSQL.csv",
+      "status": "ok",
+      "rows": 5775786,
+      "timestamp_values_parsed": 5775786,
+      "timestamp_parse_failures": 0,
+      "missing_timestamp_rows": 0,
+      "missing_label_rows": 0,
+      "timestamp_min_utc": "2018-11-03T10:29:52.072724+00:00",
+      "timestamp_max_utc": "2018-11-03T10:42:57.176358+00:00"
+    },
+    {
+      "relative_path": "NetBIOS.csv",
+      "status": "ok",
+      "rows": 3455899,
+      "timestamp_values_parsed": 3455899,
+      "timestamp_parse_failures": 0,
+      "missing_timestamp_rows": 0,
+      "missing_label_rows": 0,
+      "timestamp_min_utc": "2018-11-03T10:01:48.920574+00:00",
+      "timestamp_max_utc": "2018-11-03T10:09:00.565309+00:00"
+    },
+    {
+      "relative_path": "Portmap.csv",
+      "status": "ok",
+      "rows": 191694,
+      "timestamp_values_parsed": 191694,
+      "timestamp_parse_failures": 0,
+      "missing_timestamp_rows": 0,
+      "missing_label_rows": 0,
+      "timestamp_min_utc": "2018-11-03T09:18:16.964447+00:00",
+      "timestamp_max_utc": "2018-11-03T10:01:48.920515+00:00"
+    },
+    {
+      "relative_path": "Syn.csv",
+      "status": "ok",
+      "rows": 4320541,
+      "timestamp_values_parsed": 4320541,
+      "timestamp_parse_failures": 0,
+      "missing_timestamp_rows": 0,
+      "missing_label_rows": 0,
+      "timestamp_min_utc": "2018-11-03T11:30:25.830707+00:00",
+      "timestamp_max_utc": "2018-11-03T17:36:41.528982+00:00"
+    },
+    {
+      "relative_path": "UDP.csv",
+      "status": "ok",
+      "rows": 3782206,
+      "timestamp_values_parsed": 3782206,
+      "timestamp_parse_failures": 0,
+      "missing_timestamp_rows": 0,
+      "missing_label_rows": 0,
+      "timestamp_min_utc": "2018-11-03T10:42:57.176671+00:00",
+      "timestamp_max_utc": "2018-11-03T11:01:43.652692+00:00"
+    },
+    {
+      "relative_path": "UDPLag.csv",
+      "status": "ok",
+      "rows": 725165,
+      "timestamp_values_parsed": 725165,
+      "timestamp_parse_failures": 0,
+      "missing_timestamp_rows": 0,
+      "missing_label_rows": 0,
+      "timestamp_min_utc": "2018-11-03T11:01:43.652742+00:00",
+      "timestamp_max_utc": "2018-11-03T11:30:25.830379+00:00"
+    }
+  ],
+  "time_buckets": [
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:15:00+00:00",
+      "rows_with_valid_timestamp": 53,
+      "benign_rows": 45,
+      "attack_rows": 8,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 45,
+        "Portmap": 8
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:15:00+00:00",
+      "rows_with_valid_timestamp": 53,
+      "benign_rows": 45,
+      "attack_rows": 8,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 45,
+        "Portmap": 8
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:20:00+00:00",
+      "rows_with_valid_timestamp": 517,
+      "benign_rows": 482,
+      "attack_rows": 35,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 482,
+        "Portmap": 35
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:20:00+00:00",
+      "rows_with_valid_timestamp": 517,
+      "benign_rows": 482,
+      "attack_rows": 35,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 482,
+        "Portmap": 35
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:25:00+00:00",
+      "rows_with_valid_timestamp": 493,
+      "benign_rows": 453,
+      "attack_rows": 40,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 453,
+        "Portmap": 40
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:25:00+00:00",
+      "rows_with_valid_timestamp": 493,
+      "benign_rows": 453,
+      "attack_rows": 40,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 453,
+        "Portmap": 40
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:30:00+00:00",
+      "rows_with_valid_timestamp": 380,
+      "benign_rows": 342,
+      "attack_rows": 38,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 342,
+        "Portmap": 38
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:30:00+00:00",
+      "rows_with_valid_timestamp": 380,
+      "benign_rows": 342,
+      "attack_rows": 38,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 342,
+        "Portmap": 38
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:35:00+00:00",
+      "rows_with_valid_timestamp": 488,
+      "benign_rows": 433,
+      "attack_rows": 55,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 433,
+        "Portmap": 55
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:35:00+00:00",
+      "rows_with_valid_timestamp": 488,
+      "benign_rows": 433,
+      "attack_rows": 55,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 433,
+        "Portmap": 55
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:40:00+00:00",
+      "rows_with_valid_timestamp": 810,
+      "benign_rows": 557,
+      "attack_rows": 253,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 557,
+        "Portmap": 253
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:40:00+00:00",
+      "rows_with_valid_timestamp": 810,
+      "benign_rows": 557,
+      "attack_rows": 253,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 557,
+        "Portmap": 253
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:45:00+00:00",
+      "rows_with_valid_timestamp": 1442,
+      "benign_rows": 700,
+      "attack_rows": 742,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 700,
+        "Portmap": 742
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:45:00+00:00",
+      "rows_with_valid_timestamp": 1442,
+      "benign_rows": 700,
+      "attack_rows": 742,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 700,
+        "Portmap": 742
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:50:00+00:00",
+      "rows_with_valid_timestamp": 984,
+      "benign_rows": 855,
+      "attack_rows": 129,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 855,
+        "Portmap": 129
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:50:00+00:00",
+      "rows_with_valid_timestamp": 984,
+      "benign_rows": 855,
+      "attack_rows": 129,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 855,
+        "Portmap": 129
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 09:55:00+00:00",
+      "rows_with_valid_timestamp": 642,
+      "benign_rows": 604,
+      "attack_rows": 38,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 604,
+        "Portmap": 38
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 09:55:00+00:00",
+      "rows_with_valid_timestamp": 642,
+      "benign_rows": 604,
+      "attack_rows": 38,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 604,
+        "Portmap": 38
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:00:00+00:00",
+      "rows_with_valid_timestamp": 1728750,
+      "benign_rows": 555,
+      "attack_rows": 1728195,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 555,
+        "NetBIOS": 1542573,
+        "Portmap": 185622
+      }
+    },
+    {
+      "scope": "NetBIOS.csv",
+      "bucket_start_utc": "2018-11-03 10:00:00+00:00",
+      "rows_with_valid_timestamp": 1542865,
+      "benign_rows": 292,
+      "attack_rows": 1542573,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 292,
+        "NetBIOS": 1542573
+      }
+    },
+    {
+      "scope": "Portmap.csv",
+      "bucket_start_utc": "2018-11-03 10:00:00+00:00",
+      "rows_with_valid_timestamp": 185885,
+      "benign_rows": 263,
+      "attack_rows": 185622,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 263,
+        "Portmap": 185622
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:05:00+00:00",
+      "rows_with_valid_timestamp": 2116127,
+      "benign_rows": 1299,
+      "attack_rows": 2114828,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1299,
+        "NetBIOS": 2114828
+      }
+    },
+    {
+      "scope": "LDAP.csv",
+      "bucket_start_utc": "2018-11-03 10:05:00+00:00",
+      "rows_with_valid_timestamp": 203093,
+      "benign_rows": 270,
+      "attack_rows": 202823,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 270,
+        "NetBIOS": 202823
+      }
+    },
+    {
+      "scope": "NetBIOS.csv",
+      "bucket_start_utc": "2018-11-03 10:05:00+00:00",
+      "rows_with_valid_timestamp": 1913034,
+      "benign_rows": 1029,
+      "attack_rows": 1912005,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1029,
+        "NetBIOS": 1912005
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:10:00+00:00",
+      "rows_with_valid_timestamp": 1447,
+      "benign_rows": 1376,
+      "attack_rows": 71,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1376,
+        "NetBIOS": 71
+      }
+    },
+    {
+      "scope": "LDAP.csv",
+      "bucket_start_utc": "2018-11-03 10:10:00+00:00",
+      "rows_with_valid_timestamp": 1447,
+      "benign_rows": 1376,
+      "attack_rows": 71,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1376,
+        "NetBIOS": 71
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:15:00+00:00",
+      "rows_with_valid_timestamp": 517,
+      "benign_rows": 479,
+      "attack_rows": 38,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 479,
+        "LDAP": 13,
+        "NetBIOS": 25
+      }
+    },
+    {
+      "scope": "LDAP.csv",
+      "bucket_start_utc": "2018-11-03 10:15:00+00:00",
+      "rows_with_valid_timestamp": 517,
+      "benign_rows": 479,
+      "attack_rows": 38,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 479,
+        "LDAP": 13,
+        "NetBIOS": 25
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:20:00+00:00",
+      "rows_with_valid_timestamp": 751813,
+      "benign_rows": 1777,
+      "attack_rows": 750036,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1777,
+        "LDAP": 750036
+      }
+    },
+    {
+      "scope": "LDAP.csv",
+      "bucket_start_utc": "2018-11-03 10:20:00+00:00",
+      "rows_with_valid_timestamp": 751813,
+      "benign_rows": 1777,
+      "attack_rows": 750036,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1777,
+        "LDAP": 750036
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:25:00+00:00",
+      "rows_with_valid_timestamp": 1166002,
+      "benign_rows": 1239,
+      "attack_rows": 1164763,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1239,
+        "LDAP": 1164763
+      }
+    },
+    {
+      "scope": "LDAP.csv",
+      "bucket_start_utc": "2018-11-03 10:25:00+00:00",
+      "rows_with_valid_timestamp": 1156364,
+      "benign_rows": 1222,
+      "attack_rows": 1155142,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1222,
+        "LDAP": 1155142
+      }
+    },
+    {
+      "scope": "MSSQL.csv",
+      "bucket_start_utc": "2018-11-03 10:25:00+00:00",
+      "rows_with_valid_timestamp": 9638,
+      "benign_rows": 17,
+      "attack_rows": 9621,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 17,
+        "LDAP": 9621
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:30:00+00:00",
+      "rows_with_valid_timestamp": 703370,
+      "benign_rows": 857,
+      "attack_rows": 702513,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 857,
+        "LDAP": 310,
+        "MSSQL": 702203
+      }
+    },
+    {
+      "scope": "MSSQL.csv",
+      "bucket_start_utc": "2018-11-03 10:30:00+00:00",
+      "rows_with_valid_timestamp": 703370,
+      "benign_rows": 857,
+      "attack_rows": 702513,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 857,
+        "LDAP": 310,
+        "MSSQL": 702203
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:35:00+00:00",
+      "rows_with_valid_timestamp": 2989932,
+      "benign_rows": 1500,
+      "attack_rows": 2988432,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1500,
+        "MSSQL": 2988432
+      }
+    },
+    {
+      "scope": "MSSQL.csv",
+      "bucket_start_utc": "2018-11-03 10:35:00+00:00",
+      "rows_with_valid_timestamp": 2989932,
+      "benign_rows": 1500,
+      "attack_rows": 2988432,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1500,
+        "MSSQL": 2988432
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:40:00+00:00",
+      "rows_with_valid_timestamp": 2094053,
+      "benign_rows": 612,
+      "attack_rows": 2093441,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 612,
+        "MSSQL": 2093441
+      }
+    },
+    {
+      "scope": "MSSQL.csv",
+      "bucket_start_utc": "2018-11-03 10:40:00+00:00",
+      "rows_with_valid_timestamp": 2072846,
+      "benign_rows": 420,
+      "attack_rows": 2072426,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 420,
+        "MSSQL": 2072426
+      }
+    },
+    {
+      "scope": "UDP.csv",
+      "bucket_start_utc": "2018-11-03 10:40:00+00:00",
+      "rows_with_valid_timestamp": 21207,
+      "benign_rows": 192,
+      "attack_rows": 21015,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 192,
+        "MSSQL": 21015
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:45:00+00:00",
+      "rows_with_valid_timestamp": 3444,
+      "benign_rows": 776,
+      "attack_rows": 2668,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 776,
+        "MSSQL": 2668
+      }
+    },
+    {
+      "scope": "UDP.csv",
+      "bucket_start_utc": "2018-11-03 10:45:00+00:00",
+      "rows_with_valid_timestamp": 3444,
+      "benign_rows": 776,
+      "attack_rows": 2668,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 776,
+        "MSSQL": 2668
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:50:00+00:00",
+      "rows_with_valid_timestamp": 428615,
+      "benign_rows": 785,
+      "attack_rows": 427830,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 785,
+        "MSSQL": 709,
+        "UDP": 427121
+      }
+    },
+    {
+      "scope": "UDP.csv",
+      "bucket_start_utc": "2018-11-03 10:50:00+00:00",
+      "rows_with_valid_timestamp": 428615,
+      "benign_rows": 785,
+      "attack_rows": 427830,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 785,
+        "MSSQL": 709,
+        "UDP": 427121
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 10:55:00+00:00",
+      "rows_with_valid_timestamp": 2566218,
+      "benign_rows": 1115,
+      "attack_rows": 2565103,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1115,
+        "UDP": 2565103
+      }
+    },
+    {
+      "scope": "UDP.csv",
+      "bucket_start_utc": "2018-11-03 10:55:00+00:00",
+      "rows_with_valid_timestamp": 2566218,
+      "benign_rows": 1115,
+      "attack_rows": 2565103,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1115,
+        "UDP": 2565103
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:00:00+00:00",
+      "rows_with_valid_timestamp": 875240,
+      "benign_rows": 860,
+      "attack_rows": 874380,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 860,
+        "UDP": 874380
+      }
+    },
+    {
+      "scope": "UDP.csv",
+      "bucket_start_utc": "2018-11-03 11:00:00+00:00",
+      "rows_with_valid_timestamp": 762722,
+      "benign_rows": 266,
+      "attack_rows": 762456,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 266,
+        "UDP": 762456
+      }
+    },
+    {
+      "scope": "UDPLag.csv",
+      "bucket_start_utc": "2018-11-03 11:00:00+00:00",
+      "rows_with_valid_timestamp": 112518,
+      "benign_rows": 594,
+      "attack_rows": 111924,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 594,
+        "UDP": 111924
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:05:00+00:00",
+      "rows_with_valid_timestamp": 1005,
+      "benign_rows": 568,
+      "attack_rows": 437,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 568,
+        "UDP": 437
+      }
+    },
+    {
+      "scope": "UDPLag.csv",
+      "bucket_start_utc": "2018-11-03 11:05:00+00:00",
+      "rows_with_valid_timestamp": 1005,
+      "benign_rows": 568,
+      "attack_rows": 437,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 568,
+        "UDP": 437
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:10:00+00:00",
+      "rows_with_valid_timestamp": 807,
+      "benign_rows": 518,
+      "attack_rows": 289,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 518,
+        "UDP": 114,
+        "UDPLag": 175
+      }
+    },
+    {
+      "scope": "UDPLag.csv",
+      "bucket_start_utc": "2018-11-03 11:10:00+00:00",
+      "rows_with_valid_timestamp": 807,
+      "benign_rows": 518,
+      "attack_rows": 289,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 518,
+        "UDP": 114,
+        "UDPLag": 175
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:15:00+00:00",
+      "rows_with_valid_timestamp": 1445,
+      "benign_rows": 722,
+      "attack_rows": 723,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 722,
+        "UDPLag": 723
+      }
+    },
+    {
+      "scope": "UDPLag.csv",
+      "bucket_start_utc": "2018-11-03 11:15:00+00:00",
+      "rows_with_valid_timestamp": 1445,
+      "benign_rows": 722,
+      "attack_rows": 723,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 722,
+        "UDPLag": 723
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:20:00+00:00",
+      "rows_with_valid_timestamp": 1815,
+      "benign_rows": 1059,
+      "attack_rows": 756,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1059,
+        "UDPLag": 756
+      }
+    },
+    {
+      "scope": "UDPLag.csv",
+      "bucket_start_utc": "2018-11-03 11:20:00+00:00",
+      "rows_with_valid_timestamp": 1815,
+      "benign_rows": 1059,
+      "attack_rows": 756,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1059,
+        "UDPLag": 756
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:25:00+00:00",
+      "rows_with_valid_timestamp": 383551,
+      "benign_rows": 561,
+      "attack_rows": 382990,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 561,
+        "Syn": 382771,
+        "UDPLag": 219
+      }
+    },
+    {
+      "scope": "UDPLag.csv",
+      "bucket_start_utc": "2018-11-03 11:25:00+00:00",
+      "rows_with_valid_timestamp": 383551,
+      "benign_rows": 561,
+      "attack_rows": 382990,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 561,
+        "Syn": 382771,
+        "UDPLag": 219
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:30:00+00:00",
+      "rows_with_valid_timestamp": 2782521,
+      "benign_rows": 618,
+      "attack_rows": 2781903,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 618,
+        "Syn": 2781903
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 11:30:00+00:00",
+      "rows_with_valid_timestamp": 2558497,
+      "benign_rows": 572,
+      "attack_rows": 2557925,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 572,
+        "Syn": 2557925
+      }
+    },
+    {
+      "scope": "UDPLag.csv",
+      "bucket_start_utc": "2018-11-03 11:30:00+00:00",
+      "rows_with_valid_timestamp": 224024,
+      "benign_rows": 46,
+      "attack_rows": 223978,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 46,
+        "Syn": 223978
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:35:00+00:00",
+      "rows_with_valid_timestamp": 1719094,
+      "benign_rows": 962,
+      "attack_rows": 1718132,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 962,
+        "Syn": 1718132
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 11:35:00+00:00",
+      "rows_with_valid_timestamp": 1719094,
+      "benign_rows": 962,
+      "attack_rows": 1718132,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 962,
+        "Syn": 1718132
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:40:00+00:00",
+      "rows_with_valid_timestamp": 1544,
+      "benign_rows": 882,
+      "attack_rows": 662,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 882,
+        "Syn": 662
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 11:40:00+00:00",
+      "rows_with_valid_timestamp": 1544,
+      "benign_rows": 882,
+      "attack_rows": 662,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 882,
+        "Syn": 662
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:45:00+00:00",
+      "rows_with_valid_timestamp": 1658,
+      "benign_rows": 1170,
+      "attack_rows": 488,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1170,
+        "Syn": 488
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 11:45:00+00:00",
+      "rows_with_valid_timestamp": 1658,
+      "benign_rows": 1170,
+      "attack_rows": 488,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1170,
+        "Syn": 488
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:50:00+00:00",
+      "rows_with_valid_timestamp": 1432,
+      "benign_rows": 1054,
+      "attack_rows": 378,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1054,
+        "Syn": 378
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 11:50:00+00:00",
+      "rows_with_valid_timestamp": 1432,
+      "benign_rows": 1054,
+      "attack_rows": 378,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1054,
+        "Syn": 378
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 11:55:00+00:00",
+      "rows_with_valid_timestamp": 1600,
+      "benign_rows": 1178,
+      "attack_rows": 422,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1178,
+        "Syn": 422
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 11:55:00+00:00",
+      "rows_with_valid_timestamp": 1600,
+      "benign_rows": 1178,
+      "attack_rows": 422,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1178,
+        "Syn": 422
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:00:00+00:00",
+      "rows_with_valid_timestamp": 1128,
+      "benign_rows": 722,
+      "attack_rows": 406,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 722,
+        "Syn": 406
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:00:00+00:00",
+      "rows_with_valid_timestamp": 1128,
+      "benign_rows": 722,
+      "attack_rows": 406,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 722,
+        "Syn": 406
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:05:00+00:00",
+      "rows_with_valid_timestamp": 1044,
+      "benign_rows": 596,
+      "attack_rows": 448,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 596,
+        "Syn": 448
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:05:00+00:00",
+      "rows_with_valid_timestamp": 1044,
+      "benign_rows": 596,
+      "attack_rows": 448,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 596,
+        "Syn": 448
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:10:00+00:00",
+      "rows_with_valid_timestamp": 652,
+      "benign_rows": 114,
+      "attack_rows": 538,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 114,
+        "Syn": 538
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:10:00+00:00",
+      "rows_with_valid_timestamp": 652,
+      "benign_rows": 114,
+      "attack_rows": 538,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 114,
+        "Syn": 538
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:15:00+00:00",
+      "rows_with_valid_timestamp": 1480,
+      "benign_rows": 908,
+      "attack_rows": 572,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 908,
+        "Syn": 572
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:15:00+00:00",
+      "rows_with_valid_timestamp": 1480,
+      "benign_rows": 908,
+      "attack_rows": 572,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 908,
+        "Syn": 572
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:20:00+00:00",
+      "rows_with_valid_timestamp": 638,
+      "benign_rows": 280,
+      "attack_rows": 358,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 280,
+        "Syn": 358
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:20:00+00:00",
+      "rows_with_valid_timestamp": 638,
+      "benign_rows": 280,
+      "attack_rows": 358,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 280,
+        "Syn": 358
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:25:00+00:00",
+      "rows_with_valid_timestamp": 524,
+      "benign_rows": 176,
+      "attack_rows": 348,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 176,
+        "Syn": 348
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:25:00+00:00",
+      "rows_with_valid_timestamp": 524,
+      "benign_rows": 176,
+      "attack_rows": 348,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 176,
+        "Syn": 348
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:30:00+00:00",
+      "rows_with_valid_timestamp": 912,
+      "benign_rows": 700,
+      "attack_rows": 212,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 700,
+        "Syn": 212
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:30:00+00:00",
+      "rows_with_valid_timestamp": 912,
+      "benign_rows": 700,
+      "attack_rows": 212,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 700,
+        "Syn": 212
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:35:00+00:00",
+      "rows_with_valid_timestamp": 816,
+      "benign_rows": 553,
+      "attack_rows": 263,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 553,
+        "Syn": 263
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:35:00+00:00",
+      "rows_with_valid_timestamp": 816,
+      "benign_rows": 553,
+      "attack_rows": 263,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 553,
+        "Syn": 263
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:40:00+00:00",
+      "rows_with_valid_timestamp": 775,
+      "benign_rows": 738,
+      "attack_rows": 37,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 738,
+        "Syn": 37
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:40:00+00:00",
+      "rows_with_valid_timestamp": 775,
+      "benign_rows": 738,
+      "attack_rows": 37,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 738,
+        "Syn": 37
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:45:00+00:00",
+      "rows_with_valid_timestamp": 639,
+      "benign_rows": 598,
+      "attack_rows": 41,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 598,
+        "Syn": 41
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:45:00+00:00",
+      "rows_with_valid_timestamp": 639,
+      "benign_rows": 598,
+      "attack_rows": 41,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 598,
+        "Syn": 41
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:50:00+00:00",
+      "rows_with_valid_timestamp": 649,
+      "benign_rows": 540,
+      "attack_rows": 109,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 540,
+        "Syn": 109
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:50:00+00:00",
+      "rows_with_valid_timestamp": 649,
+      "benign_rows": 540,
+      "attack_rows": 109,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 540,
+        "Syn": 109
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 12:55:00+00:00",
+      "rows_with_valid_timestamp": 948,
+      "benign_rows": 923,
+      "attack_rows": 25,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 923,
+        "Syn": 25
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 12:55:00+00:00",
+      "rows_with_valid_timestamp": 948,
+      "benign_rows": 923,
+      "attack_rows": 25,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 923,
+        "Syn": 25
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:00:00+00:00",
+      "rows_with_valid_timestamp": 1129,
+      "benign_rows": 1093,
+      "attack_rows": 36,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1093,
+        "Syn": 36
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:00:00+00:00",
+      "rows_with_valid_timestamp": 1129,
+      "benign_rows": 1093,
+      "attack_rows": 36,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 1093,
+        "Syn": 36
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:05:00+00:00",
+      "rows_with_valid_timestamp": 740,
+      "benign_rows": 700,
+      "attack_rows": 40,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 700,
+        "Syn": 40
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:05:00+00:00",
+      "rows_with_valid_timestamp": 740,
+      "benign_rows": 700,
+      "attack_rows": 40,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 700,
+        "Syn": 40
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:10:00+00:00",
+      "rows_with_valid_timestamp": 787,
+      "benign_rows": 535,
+      "attack_rows": 252,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 535,
+        "Syn": 252
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:10:00+00:00",
+      "rows_with_valid_timestamp": 787,
+      "benign_rows": 535,
+      "attack_rows": 252,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 535,
+        "Syn": 252
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:15:00+00:00",
+      "rows_with_valid_timestamp": 612,
+      "benign_rows": 579,
+      "attack_rows": 33,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 579,
+        "Syn": 33
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:15:00+00:00",
+      "rows_with_valid_timestamp": 612,
+      "benign_rows": 579,
+      "attack_rows": 33,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 579,
+        "Syn": 33
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:20:00+00:00",
+      "rows_with_valid_timestamp": 252,
+      "benign_rows": 204,
+      "attack_rows": 48,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 204,
+        "Syn": 48
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:20:00+00:00",
+      "rows_with_valid_timestamp": 252,
+      "benign_rows": 204,
+      "attack_rows": 48,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 204,
+        "Syn": 48
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:25:00+00:00",
+      "rows_with_valid_timestamp": 118,
+      "benign_rows": 94,
+      "attack_rows": 24,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 94,
+        "Syn": 24
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:25:00+00:00",
+      "rows_with_valid_timestamp": 118,
+      "benign_rows": 94,
+      "attack_rows": 24,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 94,
+        "Syn": 24
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:30:00+00:00",
+      "rows_with_valid_timestamp": 666,
+      "benign_rows": 647,
+      "attack_rows": 19,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 647,
+        "Syn": 19
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:30:00+00:00",
+      "rows_with_valid_timestamp": 666,
+      "benign_rows": 647,
+      "attack_rows": 19,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 647,
+        "Syn": 19
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:35:00+00:00",
+      "rows_with_valid_timestamp": 572,
+      "benign_rows": 479,
+      "attack_rows": 93,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 479,
+        "Syn": 93
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:35:00+00:00",
+      "rows_with_valid_timestamp": 572,
+      "benign_rows": 479,
+      "attack_rows": 93,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 479,
+        "Syn": 93
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:40:00+00:00",
+      "rows_with_valid_timestamp": 589,
+      "benign_rows": 496,
+      "attack_rows": 93,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 496,
+        "Syn": 93
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:40:00+00:00",
+      "rows_with_valid_timestamp": 589,
+      "benign_rows": 496,
+      "attack_rows": 93,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 496,
+        "Syn": 93
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:45:00+00:00",
+      "rows_with_valid_timestamp": 301,
+      "benign_rows": 183,
+      "attack_rows": 118,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 183,
+        "Syn": 118
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:45:00+00:00",
+      "rows_with_valid_timestamp": 301,
+      "benign_rows": 183,
+      "attack_rows": 118,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 183,
+        "Syn": 118
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:50:00+00:00",
+      "rows_with_valid_timestamp": 572,
+      "benign_rows": 475,
+      "attack_rows": 97,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 475,
+        "Syn": 97
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:50:00+00:00",
+      "rows_with_valid_timestamp": 572,
+      "benign_rows": 475,
+      "attack_rows": 97,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 475,
+        "Syn": 97
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 13:55:00+00:00",
+      "rows_with_valid_timestamp": 623,
+      "benign_rows": 531,
+      "attack_rows": 92,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 531,
+        "Syn": 92
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 13:55:00+00:00",
+      "rows_with_valid_timestamp": 623,
+      "benign_rows": 531,
+      "attack_rows": 92,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 531,
+        "Syn": 92
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:00:00+00:00",
+      "rows_with_valid_timestamp": 477,
+      "benign_rows": 393,
+      "attack_rows": 84,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 393,
+        "Syn": 84
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:00:00+00:00",
+      "rows_with_valid_timestamp": 477,
+      "benign_rows": 393,
+      "attack_rows": 84,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 393,
+        "Syn": 84
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:05:00+00:00",
+      "rows_with_valid_timestamp": 416,
+      "benign_rows": 326,
+      "attack_rows": 90,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 326,
+        "Syn": 90
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:05:00+00:00",
+      "rows_with_valid_timestamp": 416,
+      "benign_rows": 326,
+      "attack_rows": 90,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 326,
+        "Syn": 90
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:10:00+00:00",
+      "rows_with_valid_timestamp": 356,
+      "benign_rows": 323,
+      "attack_rows": 33,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 323,
+        "Syn": 33
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:10:00+00:00",
+      "rows_with_valid_timestamp": 356,
+      "benign_rows": 323,
+      "attack_rows": 33,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 323,
+        "Syn": 33
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:15:00+00:00",
+      "rows_with_valid_timestamp": 206,
+      "benign_rows": 179,
+      "attack_rows": 27,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 179,
+        "Syn": 27
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:15:00+00:00",
+      "rows_with_valid_timestamp": 206,
+      "benign_rows": 179,
+      "attack_rows": 27,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 179,
+        "Syn": 27
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:20:00+00:00",
+      "rows_with_valid_timestamp": 405,
+      "benign_rows": 361,
+      "attack_rows": 44,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 361,
+        "Syn": 44
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:20:00+00:00",
+      "rows_with_valid_timestamp": 405,
+      "benign_rows": 361,
+      "attack_rows": 44,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 361,
+        "Syn": 44
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:25:00+00:00",
+      "rows_with_valid_timestamp": 611,
+      "benign_rows": 548,
+      "attack_rows": 63,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 548,
+        "Syn": 63
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:25:00+00:00",
+      "rows_with_valid_timestamp": 611,
+      "benign_rows": 548,
+      "attack_rows": 63,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 548,
+        "Syn": 63
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:30:00+00:00",
+      "rows_with_valid_timestamp": 554,
+      "benign_rows": 515,
+      "attack_rows": 39,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 515,
+        "Syn": 39
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:30:00+00:00",
+      "rows_with_valid_timestamp": 554,
+      "benign_rows": 515,
+      "attack_rows": 39,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 515,
+        "Syn": 39
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:35:00+00:00",
+      "rows_with_valid_timestamp": 353,
+      "benign_rows": 317,
+      "attack_rows": 36,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 317,
+        "Syn": 36
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:35:00+00:00",
+      "rows_with_valid_timestamp": 353,
+      "benign_rows": 317,
+      "attack_rows": 36,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 317,
+        "Syn": 36
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:40:00+00:00",
+      "rows_with_valid_timestamp": 740,
+      "benign_rows": 704,
+      "attack_rows": 36,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 704,
+        "Syn": 36
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:40:00+00:00",
+      "rows_with_valid_timestamp": 740,
+      "benign_rows": 704,
+      "attack_rows": 36,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 704,
+        "Syn": 36
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:45:00+00:00",
+      "rows_with_valid_timestamp": 266,
+      "benign_rows": 142,
+      "attack_rows": 124,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 142,
+        "Syn": 124
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:45:00+00:00",
+      "rows_with_valid_timestamp": 266,
+      "benign_rows": 142,
+      "attack_rows": 124,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 142,
+        "Syn": 124
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:50:00+00:00",
+      "rows_with_valid_timestamp": 565,
+      "benign_rows": 475,
+      "attack_rows": 90,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 475,
+        "Syn": 90
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:50:00+00:00",
+      "rows_with_valid_timestamp": 565,
+      "benign_rows": 475,
+      "attack_rows": 90,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 475,
+        "Syn": 90
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 14:55:00+00:00",
+      "rows_with_valid_timestamp": 736,
+      "benign_rows": 705,
+      "attack_rows": 31,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 705,
+        "Syn": 31
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 14:55:00+00:00",
+      "rows_with_valid_timestamp": 736,
+      "benign_rows": 705,
+      "attack_rows": 31,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 705,
+        "Syn": 31
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:00:00+00:00",
+      "rows_with_valid_timestamp": 570,
+      "benign_rows": 536,
+      "attack_rows": 34,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 536,
+        "Syn": 34
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:00:00+00:00",
+      "rows_with_valid_timestamp": 570,
+      "benign_rows": 536,
+      "attack_rows": 34,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 536,
+        "Syn": 34
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:05:00+00:00",
+      "rows_with_valid_timestamp": 584,
+      "benign_rows": 526,
+      "attack_rows": 58,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 526,
+        "Syn": 58
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:05:00+00:00",
+      "rows_with_valid_timestamp": 584,
+      "benign_rows": 526,
+      "attack_rows": 58,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 526,
+        "Syn": 58
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:10:00+00:00",
+      "rows_with_valid_timestamp": 514,
+      "benign_rows": 459,
+      "attack_rows": 55,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 459,
+        "Syn": 55
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:10:00+00:00",
+      "rows_with_valid_timestamp": 514,
+      "benign_rows": 459,
+      "attack_rows": 55,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 459,
+        "Syn": 55
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:15:00+00:00",
+      "rows_with_valid_timestamp": 543,
+      "benign_rows": 513,
+      "attack_rows": 30,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 513,
+        "Syn": 30
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:15:00+00:00",
+      "rows_with_valid_timestamp": 543,
+      "benign_rows": 513,
+      "attack_rows": 30,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 513,
+        "Syn": 30
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:20:00+00:00",
+      "rows_with_valid_timestamp": 702,
+      "benign_rows": 605,
+      "attack_rows": 97,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 605,
+        "Syn": 97
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:20:00+00:00",
+      "rows_with_valid_timestamp": 702,
+      "benign_rows": 605,
+      "attack_rows": 97,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 605,
+        "Syn": 97
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:25:00+00:00",
+      "rows_with_valid_timestamp": 557,
+      "benign_rows": 467,
+      "attack_rows": 90,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 467,
+        "Syn": 90
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:25:00+00:00",
+      "rows_with_valid_timestamp": 557,
+      "benign_rows": 467,
+      "attack_rows": 90,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 467,
+        "Syn": 90
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:30:00+00:00",
+      "rows_with_valid_timestamp": 507,
+      "benign_rows": 426,
+      "attack_rows": 81,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 426,
+        "Syn": 81
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:30:00+00:00",
+      "rows_with_valid_timestamp": 507,
+      "benign_rows": 426,
+      "attack_rows": 81,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 426,
+        "Syn": 81
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:35:00+00:00",
+      "rows_with_valid_timestamp": 569,
+      "benign_rows": 539,
+      "attack_rows": 30,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 539,
+        "Syn": 30
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:35:00+00:00",
+      "rows_with_valid_timestamp": 569,
+      "benign_rows": 539,
+      "attack_rows": 30,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 539,
+        "Syn": 30
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:40:00+00:00",
+      "rows_with_valid_timestamp": 385,
+      "benign_rows": 348,
+      "attack_rows": 37,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 348,
+        "Syn": 37
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:40:00+00:00",
+      "rows_with_valid_timestamp": 385,
+      "benign_rows": 348,
+      "attack_rows": 37,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 348,
+        "Syn": 37
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:45:00+00:00",
+      "rows_with_valid_timestamp": 645,
+      "benign_rows": 613,
+      "attack_rows": 32,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 613,
+        "Syn": 32
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:45:00+00:00",
+      "rows_with_valid_timestamp": 645,
+      "benign_rows": 613,
+      "attack_rows": 32,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 613,
+        "Syn": 32
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:50:00+00:00",
+      "rows_with_valid_timestamp": 510,
+      "benign_rows": 481,
+      "attack_rows": 29,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 481,
+        "Syn": 29
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:50:00+00:00",
+      "rows_with_valid_timestamp": 510,
+      "benign_rows": 481,
+      "attack_rows": 29,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 481,
+        "Syn": 29
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 15:55:00+00:00",
+      "rows_with_valid_timestamp": 446,
+      "benign_rows": 409,
+      "attack_rows": 37,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 409,
+        "Syn": 37
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 15:55:00+00:00",
+      "rows_with_valid_timestamp": 446,
+      "benign_rows": 409,
+      "attack_rows": 37,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 409,
+        "Syn": 37
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:00:00+00:00",
+      "rows_with_valid_timestamp": 488,
+      "benign_rows": 403,
+      "attack_rows": 85,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 403,
+        "Syn": 85
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:00:00+00:00",
+      "rows_with_valid_timestamp": 488,
+      "benign_rows": 403,
+      "attack_rows": 85,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 403,
+        "Syn": 85
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:05:00+00:00",
+      "rows_with_valid_timestamp": 401,
+      "benign_rows": 365,
+      "attack_rows": 36,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 365,
+        "Syn": 36
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:05:00+00:00",
+      "rows_with_valid_timestamp": 401,
+      "benign_rows": 365,
+      "attack_rows": 36,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 365,
+        "Syn": 36
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:10:00+00:00",
+      "rows_with_valid_timestamp": 399,
+      "benign_rows": 370,
+      "attack_rows": 29,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 370,
+        "Syn": 29
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:10:00+00:00",
+      "rows_with_valid_timestamp": 399,
+      "benign_rows": 370,
+      "attack_rows": 29,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 370,
+        "Syn": 29
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:15:00+00:00",
+      "rows_with_valid_timestamp": 437,
+      "benign_rows": 394,
+      "attack_rows": 43,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 394,
+        "Syn": 43
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:15:00+00:00",
+      "rows_with_valid_timestamp": 437,
+      "benign_rows": 394,
+      "attack_rows": 43,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 394,
+        "Syn": 43
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:20:00+00:00",
+      "rows_with_valid_timestamp": 545,
+      "benign_rows": 518,
+      "attack_rows": 27,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 518,
+        "Syn": 27
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:20:00+00:00",
+      "rows_with_valid_timestamp": 545,
+      "benign_rows": 518,
+      "attack_rows": 27,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 518,
+        "Syn": 27
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:25:00+00:00",
+      "rows_with_valid_timestamp": 672,
+      "benign_rows": 628,
+      "attack_rows": 44,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 628,
+        "Syn": 44
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:25:00+00:00",
+      "rows_with_valid_timestamp": 672,
+      "benign_rows": 628,
+      "attack_rows": 44,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 628,
+        "Syn": 44
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:30:00+00:00",
+      "rows_with_valid_timestamp": 475,
+      "benign_rows": 436,
+      "attack_rows": 39,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 436,
+        "Syn": 39
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:30:00+00:00",
+      "rows_with_valid_timestamp": 475,
+      "benign_rows": 436,
+      "attack_rows": 39,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 436,
+        "Syn": 39
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:35:00+00:00",
+      "rows_with_valid_timestamp": 426,
+      "benign_rows": 402,
+      "attack_rows": 24,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 402,
+        "Syn": 24
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:35:00+00:00",
+      "rows_with_valid_timestamp": 426,
+      "benign_rows": 402,
+      "attack_rows": 24,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 402,
+        "Syn": 24
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:40:00+00:00",
+      "rows_with_valid_timestamp": 356,
+      "benign_rows": 293,
+      "attack_rows": 63,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 293,
+        "Syn": 63
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:40:00+00:00",
+      "rows_with_valid_timestamp": 356,
+      "benign_rows": 293,
+      "attack_rows": 63,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 293,
+        "Syn": 63
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:45:00+00:00",
+      "rows_with_valid_timestamp": 667,
+      "benign_rows": 538,
+      "attack_rows": 129,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 538,
+        "Syn": 129
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:45:00+00:00",
+      "rows_with_valid_timestamp": 667,
+      "benign_rows": 538,
+      "attack_rows": 129,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 538,
+        "Syn": 129
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:50:00+00:00",
+      "rows_with_valid_timestamp": 622,
+      "benign_rows": 576,
+      "attack_rows": 46,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 576,
+        "Syn": 46
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:50:00+00:00",
+      "rows_with_valid_timestamp": 622,
+      "benign_rows": 576,
+      "attack_rows": 46,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 576,
+        "Syn": 46
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 16:55:00+00:00",
+      "rows_with_valid_timestamp": 552,
+      "benign_rows": 461,
+      "attack_rows": 91,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 461,
+        "Syn": 91
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 16:55:00+00:00",
+      "rows_with_valid_timestamp": 552,
+      "benign_rows": 461,
+      "attack_rows": 91,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 461,
+        "Syn": 91
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 17:00:00+00:00",
+      "rows_with_valid_timestamp": 292,
+      "benign_rows": 220,
+      "attack_rows": 72,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 220,
+        "Syn": 72
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 17:00:00+00:00",
+      "rows_with_valid_timestamp": 292,
+      "benign_rows": 220,
+      "attack_rows": 72,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 220,
+        "Syn": 72
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 17:05:00+00:00",
+      "rows_with_valid_timestamp": 85,
+      "benign_rows": 24,
+      "attack_rows": 61,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 24,
+        "Syn": 61
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 17:05:00+00:00",
+      "rows_with_valid_timestamp": 85,
+      "benign_rows": 24,
+      "attack_rows": 61,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 24,
+        "Syn": 61
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 17:10:00+00:00",
+      "rows_with_valid_timestamp": 147,
+      "benign_rows": 118,
+      "attack_rows": 29,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 118,
+        "Syn": 29
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 17:10:00+00:00",
+      "rows_with_valid_timestamp": 147,
+      "benign_rows": 118,
+      "attack_rows": 29,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 118,
+        "Syn": 29
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 17:15:00+00:00",
+      "rows_with_valid_timestamp": 245,
+      "benign_rows": 117,
+      "attack_rows": 128,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 117,
+        "Syn": 128
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 17:15:00+00:00",
+      "rows_with_valid_timestamp": 245,
+      "benign_rows": 117,
+      "attack_rows": 128,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 117,
+        "Syn": 128
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 17:20:00+00:00",
+      "rows_with_valid_timestamp": 126,
+      "benign_rows": 17,
+      "attack_rows": 109,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 17,
+        "Syn": 109
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 17:20:00+00:00",
+      "rows_with_valid_timestamp": 126,
+      "benign_rows": 17,
+      "attack_rows": 109,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 17,
+        "Syn": 109
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 17:25:00+00:00",
+      "rows_with_valid_timestamp": 251,
+      "benign_rows": 212,
+      "attack_rows": 39,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 212,
+        "Syn": 39
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 17:25:00+00:00",
+      "rows_with_valid_timestamp": 251,
+      "benign_rows": 212,
+      "attack_rows": 39,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 212,
+        "Syn": 39
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 17:30:00+00:00",
+      "rows_with_valid_timestamp": 118,
+      "benign_rows": 89,
+      "attack_rows": 29,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 89,
+        "Syn": 29
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 17:30:00+00:00",
+      "rows_with_valid_timestamp": 118,
+      "benign_rows": 89,
+      "attack_rows": 29,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 89,
+        "Syn": 29
+      }
+    },
+    {
+      "scope": "ALL",
+      "bucket_start_utc": "2018-11-03 17:35:00+00:00",
+      "rows_with_valid_timestamp": 29,
+      "benign_rows": 17,
+      "attack_rows": 12,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 17,
+        "Syn": 12
+      }
+    },
+    {
+      "scope": "Syn.csv",
+      "bucket_start_utc": "2018-11-03 17:35:00+00:00",
+      "rows_with_valid_timestamp": 29,
+      "benign_rows": 17,
+      "attack_rows": 12,
+      "unmapped_label_rows": 0,
+      "raw_label_counts": {
+        "BENIGN": 17,
+        "Syn": 12
+      }
+    }
+  ],
+  "limitations": [
+    "Rows with missing or unparseable timestamps cannot be assigned to time buckets and are counted in the summary.",
+    "Bucket counts are descriptive and do not themselves establish capture/session identity or a final split boundary.",
+    "Source CSV files are opened read-only; output files are written only beneath output-dir."
+  ]
+}

@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="513.36pt" height="343.368pt" viewBox="0 0 513.36 343.368" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T17:12:06.940648</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 343.368 
+L 513.36 343.368 
+L 513.36 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 7.2 121.276072 
+L 251.82 121.276072 
+L 251.82 108.32141 
+L 7.2 108.32141 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="117.136631" transform="rotate(-0 31.662 117.136631)">Feature</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 7.2 134.230733 
+L 251.82 134.230733 
+L 251.82 121.276072 
+L 7.2 121.276072 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="130.091645" transform="rotate(-0 31.662 130.091645)">Bwd PSH Flags</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 7.2 147.185395 
+L 251.82 147.185395 
+L 251.82 134.230733 
+L 7.2 134.230733 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="143.046306" transform="rotate(-0 31.662 143.046306)">Fwd URG Flags</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 7.2 160.140057 
+L 251.82 160.140057 
+L 251.82 147.185395 
+L 7.2 147.185395 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="156.000968" transform="rotate(-0 31.662 156.000968)">Bwd URG Flags</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 7.2 173.094718 
+L 251.82 173.094718 
+L 251.82 160.140057 
+L 7.2 160.140057 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="168.95563" transform="rotate(-0 31.662 168.95563)">FIN Flag Count</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 7.2 186.04938 
+L 251.82 186.04938 
+L 251.82 173.094718 
+L 7.2 173.094718 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="181.910291" transform="rotate(-0 31.662 181.910291)">PSH Flag Count</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 7.2 199.004042 
+L 251.82 199.004042 
+L 251.82 186.04938 
+L 7.2 186.04938 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="194.864953" transform="rotate(-0 31.662 194.864953)">ECE Flag Count</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 7.2 211.958704 
+L 251.82 211.958704 
+L 251.82 199.004042 
+L 7.2 199.004042 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="207.819615" transform="rotate(-0 31.662 207.819615)">Fwd Avg Bytes/Bulk</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 7.2 224.913365 
+L 251.82 224.913365 
+L 251.82 211.958704 
+L 7.2 211.958704 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="220.774277" transform="rotate(-0 31.662 220.774277)">Fwd Avg Packets/Bulk</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 7.2 237.868027 
+L 251.82 237.868027 
+L 251.82 224.913365 
+L 7.2 224.913365 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="233.728938" transform="rotate(-0 31.662 233.728938)">Fwd Avg Bulk Rate</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 7.2 250.822689 
+L 251.82 250.822689 
+L 251.82 237.868027 
+L 7.2 237.868027 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="246.6836" transform="rotate(-0 31.662 246.6836)">Bwd Avg Bytes/Bulk</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 7.2 263.77735 
+L 251.82 263.77735 
+L 251.82 250.822689 
+L 7.2 250.822689 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="259.638262" transform="rotate(-0 31.662 259.638262)">Bwd Avg Packets/Bulk</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 7.2 276.732012 
+L 251.82 276.732012 
+L 251.82 263.77735 
+L 7.2 263.77735 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="31.662" y="272.592923" transform="rotate(-0 31.662 272.592923)">Bwd Avg Bulk Rate</text>
+    </g>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="129.51" y="38.885422" transform="rotate(-0 129.51 38.885422)">12 verified constant exclusions</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="table_2">
+    <g id="patch_15">
+     <path d="M 261.54 192.526711 
+L 322.695 192.526711 
+L 322.695 179.572049 
+L 261.54 179.572049 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="292.1175" y="186.828677" transform="rotate(-0 292.1175 186.828677)">Feature</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 322.695 192.526711 
+L 383.85 192.526711 
+L 383.85 179.572049 
+L 322.695 179.572049 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="353.2725" y="186.828794" transform="rotate(-0 353.2725 186.828794)">Compared</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 383.85 192.526711 
+L 445.005 192.526711 
+L 445.005 179.572049 
+L 383.85 179.572049 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="414.4275" y="186.828794" transform="rotate(-0 414.4275 186.828794)">Exact match</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 445.005 192.526711 
+L 506.16 192.526711 
+L 506.16 179.572049 
+L 445.005 179.572049 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="475.5825" y="186.828794" transform="rotate(-0 475.5825 186.828794)">Mismatch</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 261.54 205.481373 
+L 322.695 205.481373 
+L 322.695 192.526711 
+L 261.54 192.526711 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="292.1175" y="199.783456" transform="rotate(-0 292.1175 199.783456)">Fwd Header Length.1</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 322.695 205.481373 
+L 383.85 205.481373 
+L 383.85 192.526711 
+L 322.695 192.526711 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="353.2725" y="199.783339" transform="rotate(-0 353.2725 199.783339)">20356746</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 383.85 205.481373 
+L 445.005 205.481373 
+L 445.005 192.526711 
+L 383.85 192.526711 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="414.4275" y="199.783339" transform="rotate(-0 414.4275 199.783339)">20356746</text>
+    </g>
+    <g id="patch_22">
+     <path d="M 445.005 205.481373 
+L 506.16 205.481373 
+L 506.16 192.526711 
+L 445.005 192.526711 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 3px; font-family: 'DejaVu Sans'; text-anchor: middle" x="475.5825" y="199.783339" transform="rotate(-0 475.5825 199.783339)">0</text>
+    </g>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="383.85" y="38.885422" transform="rotate(-0 383.85 38.885422)">Exact duplicate-column audit</text>
+   </g>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle" x="256.68" y="15.406312" transform="rotate(-0 256.68 15.406312)">Protocol A training feature structure</text>
+  </g>
+ </g>
+</svg>
