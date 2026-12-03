@@ -1771,9 +1771,9 @@ Preserve the existing profiling and audit scripts.
 
 ---
 
-# 24. Current status: review and approve the proposed internal November folds
+# 24. Current status: Protocol A binary folds approved; causal freeze check pending
 
-Phase 3 and the focused audit are complete. Protocol A binary cleaning is approved and the reusable preprocessing/data-loader prototype is implemented. Three exact rolling-origin folds have been reviewed against the completed boundary audit and are documented as a proposed, unfrozen collection. The remaining dependency is explicit owner approval of intervals and the proposed score/threshold policy. No December access, full cleaned dataset, feature selection, preprocessing fit or model training is authorized at this checkpoint.
+Phase 3 and the focused audit are complete. Protocol A binary cleaning is approved and the reusable preprocessing/data-loader prototype is implemented. The owner has approved the exact `coverage_priority_3fold` intervals and binary score/threshold policy. Three standalone owner-approved manifests are prepared, but remain non-frozen because `causal_sequence_boundary_reviewed` cannot yet be verified: no sequence/window implementation or prediction-time policy exists to inspect. `PartitionPlan` therefore keeps the fit gate closed. No December access, full cleaned dataset, feature selection, preprocessing fit or model training is authorized at this checkpoint. See `reports/dataset/phase5/split_freeze_gate_report_20261203.md`.
 
 ## Implemented preprocessing architecture
 
@@ -1797,8 +1797,7 @@ The same code path will accept a future Protocol B configuration that supplies i
 
 ### Remaining decisions before dataset-level fitting
 
-- Review and explicitly approve or revise the exact proposed fold intervals and the boundary/Flow ID evidence.
-- Approve or revise the macro-F1, Fold 2/Fold 3 aggregation, and fixed 0.5 threshold proposal before model selection.
+- Resolve prediction-time semantics and review causal sequence/window routing before freezing the owner-approved manifests.
 - Choose model-experiment scaling profile; `none` is used for verification only.
 - Decide whether to approve a small November-only PBS smoke fit after the manifest is frozen.
 - Confirm a project-owned artifact/scratch path and retention approach before any full transformed output.
@@ -1918,4 +1917,12 @@ This is evidence for the measured gap-duration condition, not evidence of statis
 
 The operator reports the synthetic compatibility checker succeeded in the HPC environment (Python 3.11.11, pandas 1.5.3, NumPy 1.26.4, SQLite 3.45.3; 29 synthetic tests passed). This is not an independent Codex rerun and does not establish full-data resource adequacy, GPU/model compatibility, or authorize a source-data fit.
 
-The exact `coverage_priority_3fold` interval collection and binary metric/threshold proposal are in `configs/splits/protocol_a_inner_coverage_priority_3fold_v1.proposed.json` and the review at `reports/dataset/phase5/split_freeze_readiness_20261203.md`. Status remains `proposed_unfrozen`; macro-F1, equal Fold 2/Fold 3 aggregation and initial 0.5 threshold are proposals awaiting owner approval. Validation attack mixtures differ substantially by fold, and Flow ID recurrence remains screening evidence. Do not fit preprocessing until the owner approves exact intervals and scoring rules and per-fold manifests pass the existing gate.
+At the time of this readiness review, the `coverage_priority_3fold` proposal in `configs/splits/protocol_a_inner_coverage_priority_3fold_v1.proposed.json` remained `proposed_unfrozen`, and its binary macro-F1/threshold policy awaited owner approval. This historical state was superseded by D040 on 2026-12-03. Validation attack mixtures differ substantially by fold, and Flow ID recurrence remains screening evidence. The current owner-approved candidates and remaining causal gate are recorded below and in `reports/dataset/phase5/split_freeze_gate_report_20261203.md`.
+
+## 2026-12-03 owner approval and causal freeze gate
+
+The owner accepted the exact `coverage_priority_3fold` intervals and binary macro-F1/Fold 2–Fold 3 aggregation, threshold and diagnostics for Protocol A binary detection only. Fold 1 remains a separately reported stress check. The five-minute gaps are accepted based on measured duration evidence, not as statistical independence or Flow ID disjointness. The outer November diagnostic and locked December holdout remain unchanged; no approval extends to hierarchical/multiclass work or Protocol B.
+
+Three standalone consumer-shaped manifests are under `configs/splits/approved_candidates/`. They record owner approval but remain `owner_approved_pending_causal_sequence_review`. Code inspection confirms row routing follows the half-open time intervals, preprocessing statistics are fitted only from `inner_fit`, and artifact persistence binds each artifact to its own fold manifest ID. The current `PartitionPlan` enforces the owner/review flags and rejects these candidates until `approved_frozen`.
+
+**Unresolved freeze blocker:** no sequence/window implementation or prediction-time policy exists to inspect. Features include completed-flow aggregates; causality depends on whether prediction occurs at flow completion or earlier, and source timestamp event semantics remain unverified. Therefore `causal_sequence_boundary_reviewed` stays false. Resolve and evidence this review before changing manifests to `approved_frozen` or running any preprocessing fit. See `reports/dataset/phase5/split_freeze_gate_report_20261203.md`.

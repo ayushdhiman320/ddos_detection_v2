@@ -4,7 +4,7 @@ Last updated: 2026-12-03
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. The reusable partition-aware prototype and 29 synthetic tests are implemented; no source-data fit or transform has been run. Protocol A's outer split is unchanged. The single-cutoff 11:35 candidate is rejected. The three-fold coverage-priority candidate has passed a November-only boundary audit for complete-gap duration crossings under both timestamp conventions. Exact boundaries remain provisional; no frozen manifest or split approval exists. The operator reports successful HPC synthetic compatibility verification (Python 3.11.11/pandas 1.5.3/NumPy 1.26.4/SQLite 3.45.3; 29 tests and checker passed); Codex did not independently rerun it. Protocol B remains pending, and no December source files were opened.
+Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. The reusable partition-aware prototype and 29 synthetic tests are implemented; no source-data fit or transform has been run. Protocol A's outer split is unchanged. The single-cutoff 11:35 candidate is rejected. The owner has now accepted the exact `coverage_priority_3fold` intervals and binary evaluation policy, subject to the recorded boundary and timestamp limitations. The manifests remain non-frozen because causal sequence/prediction-time review is not yet possible; no preprocessing fit is permitted by the current gate. HPC compatibility is operator-reported and not independently rerun by Codex. Protocol B remains pending, and no December source files were opened.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -44,10 +44,9 @@ Preprocessing package: `src/ddos_detection_v2/data/`; Protocol A config: `config
 Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. The 13 report-derived figure-data CSVs are under `reports/figures/data/20261202_001/`. The corrected boundary figures are rendered and indexed under run `20261203_boundary_002` with numerical inputs/provenance; see the dated visualization status.
 
 ## Pending decisions / dependencies
-- Obtain explicit owner approval or revision of the exact `coverage_priority_3fold` intervals after reviewing label shifts and boundary/Flow ID evidence; preserve the current outer assignment unchanged.
-- Approve or revise the proposed primary metric, aggregation and threshold/calibration policy; only then prepare approved per-fold manifests.
+- Resolve the causal sequence/prediction-time blocker, then convert the three owner-approved candidate manifests to `approved_frozen` only after the causal review is evidenced; preserve the current outer assignment unchanged.
 - Select model-experiment scaling profile; the prototype supports none/standard/robust and verification covered all three.
-- After fold/score approval and a frozen manifest, separately approve a bounded November-only preprocessing smoke fit. No preprocessing smoke fit has been submitted.
+- After the causal gate is resolved and manifests are frozen, use the separately gated bounded November-only preprocessing smoke plan. No preprocessing smoke fit has been submitted.
 - Keep the `min_seg_size_forward` forward-packet association unavailable due to the audit reporting defect; it is not needed for the proposed exclusion. Avoid another full scan unless this association becomes necessary to the research decision.
 - Review `reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md` and `taxonomy_label_inventory.csv`; taxonomy mappings and Protocol B remain proposals.
 - December 1 remains locked for final testing.
@@ -55,14 +54,14 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Real-data preprocessing fit/transform, feature selection, sequences, model implementation/training, evaluation and deployment are not done. The preprocessing prototype alone is implemented.
 
 ## Immediate next action
-Review `reports/dataset/phase5/split_freeze_readiness_20261203.md` and explicitly approve or revise the exact folds, metric/threshold policy, and remaining limitations. The proposed manifest is not frozen. After owner approval, create the approved per-fold manifests and consider the bounded November-only preprocessing smoke plan. Do not access December, create a full cleaned dataset or train models.
+Resolve and document prediction-time semantics and causal sequence/window routing, then re-evaluate `causal_sequence_boundary_reviewed`. The owner-approved standalone candidates are in `configs/splits/approved_candidates/`; they remain fit-blocked and must not be changed to `approved_frozen` while this check is false. After the check is genuinely satisfied, prepare frozen manifests and consider the bounded November-only preprocessing smoke plan. Do not access December, create a full cleaned dataset or train models.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
 - Phase 1: source inventory/profile reviewed and limitations recorded.
 - Phase 2: assignment audit reconciled; no row-level data is implied by count audit.
 - Phase 3: verified training-only EDA and focused quality investigation; 16 binary exclusions and cleaning method owner-approved.
-- Phase 5 prototype: implemented and 29 synthetic tests pass; candidate folds generated from aggregate reports; boundary evidence collected, but split approval/frozen manifest and dataset-level fit/transform remain pending.
+- Phase 5 prototype: implemented and 29 synthetic tests pass; exact Protocol A binary intervals and score policy are owner-approved; causal prediction-time review blocks frozen manifests and dataset-level fit/transform.
 - Later phases: complete only after their approved artifacts, validation and reports exist.
 
 No preprocessing, feature selection or model training has been completed.
@@ -85,4 +84,8 @@ PBS job `50192.mgmt01` completed with exit status 0 in 78.196 seconds on `gpu01`
 
 ## Phase 5 readiness review — 2026-12-03
 
-The operator reports successful HPC synthetic compatibility verification on Python 3.11.11/pandas 1.5.3/NumPy 1.26.4/SQLite 3.45.3: all 29 synthetic preprocessing tests passed and the checker explicitly reported success. This was not independently rerun by Codex. The exact `coverage_priority_3fold` proposal, score policy, and no-go-to-freeze recommendation are documented in `reports/dataset/phase5/split_freeze_readiness_20261203.md`. The proposed collection is at `configs/splits/protocol_a_inner_coverage_priority_3fold_v1.proposed.json`; it remains unfrozen, and fit checks remain closed. No real-data fit, transform, model training, December source access, or Protocol B work occurred.
+The operator reports successful HPC synthetic compatibility verification on Python 3.11.11/pandas 1.5.3/NumPy 1.26.4/SQLite 3.45.3: all 29 synthetic preprocessing tests passed and the checker explicitly reported success. This was not independently rerun by Codex. The owner subsequently approved the Protocol A binary intervals and scoring policy. See `reports/dataset/phase5/split_freeze_gate_report_20261203.md`: the causal sequence/prediction-time check remains false, so the three standalone candidates are approved but not frozen and fit checks remain closed. No real-data fit, transform, model training, December source access, or Protocol B work occurred.
+
+## Owner-approved split and remaining freeze blocker — 2026-12-03
+
+The owner has approved the exact three fold intervals and Protocol A binary score/threshold methodology. Fold 1 is the separate stress result; Folds 2–3 form the unweighted primary macro-F1 mean. The three standalone candidates are in `configs/splits/approved_candidates/`. They are intentionally not `approved_frozen`: no sequence-window code or prediction-time policy exists to verify causal timing, so `causal_sequence_boundary_reviewed=false` remains the blocker. `PartitionPlan` rejects each candidate at the status gate, and no source-data fit is permitted. See `reports/dataset/phase5/split_freeze_gate_report_20261203.md`.

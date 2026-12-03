@@ -848,4 +848,18 @@ Reason: Validation attack mixtures differ sharply across time; F3 is nearly all 
 
 Impact: Review `reports/dataset/phase5/split_freeze_readiness_20261203.md` and `configs/splits/protocol_a_inner_coverage_priority_3fold_v1.proposed.json`. Owner approval is required before producing `approved_frozen` per-fold manifests and any source-data fit. Current `PartitionPlan` consumes one frozen fold manifest at a time; the proposal includes per-fold consumer-shaped objects but remains deliberately rejected by the fit gate.
 
-Status: Proposed; owner approval pending
+Status: Historical proposal; superseded by owner approval in D040; causal freeze blocker remains
+
+## Decision ID: D040
+
+Date: 2026-12-03
+
+Phase: Phase 5 — Protocol A binary split and evaluation policy
+
+Decision: The owner accepts the exact `coverage_priority_3fold` half-open intervals for Protocol A binary detection only; Fold 1 remains a separate low-data/unseen-attack stress result and Folds 2–3 are primary model-selection folds. Freeze binary macro-F1 per fold and the unweighted arithmetic mean of Fold 2 and Fold 3 macro-F1. Report all fold results, ATTACK recall, BENIGN FPR, balanced accuracy, confusion matrices and raw attack-label recall/support. Use a fixed 0.5 ATTACK probability-like score threshold where applicable. Calibration or alternate thresholds must use fit-only temporal/grouped out-of-fold data, never held-out fold-validation labels. Accept five-minute fit-to-validation gaps as supported by measured duration evidence without claiming independence or Flow ID disjointness. Preserve timestamp/Flow ID limitations, per-fold artifacts, fit-only preprocessing, sequence safeguards, the current outer November diagnostic and locked December group. This approval does not extend to multiclass/hierarchical work or Protocol B.
+
+Freeze gate: Do **not** set `status=approved_frozen` yet. `causal_sequence_boundary_reviewed` remains false. No sequence/window builder or prediction-time policy exists to inspect, and full-flow feature availability depends on whether prediction occurs at flow completion or earlier. The current `PartitionPlan` requires this check true before it accepts a frozen manifest. The three per-fold files therefore use status `owner_approved_pending_causal_sequence_review`, with the causal flag explicitly false. This unresolved check blocks preprocessing fit, not the owner-approved interval/metric decisions.
+
+Evidence: `reports/dataset/phase5/split_freeze_gate_report_20261203.md`, parent record `configs/splits/protocol_a_inner_coverage_priority_3fold_v2.owner-approved-pending-causal-review.json`, and standalone fold candidates under `configs/splits/approved_candidates/`. Structural interval review confirms the current API shape and the exact five-minute gaps. Direct API calls reject the current candidates at the status gate as intended. No source files were read; no fit/transform, model training, or HPC job was run.
+
+Status: Protocol A binary decisions approved; frozen-manifest and fit gate blocked pending causal review

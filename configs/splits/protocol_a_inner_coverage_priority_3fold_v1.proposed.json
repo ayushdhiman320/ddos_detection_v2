@@ -373,5 +373,8 @@
     "owner_approval_of_exact_fold_boundaries": false,
     "owner_approval_of_metric_threshold_policy": false,
     "owner_approval_to_fit_preprocessing": false
-  }
+  },
+  "superseded_by": "configs/splits/protocol_a_inner_coverage_priority_3fold_v2.owner-approved-pending-causal-review.json",
+  "superseded_date": "2026-12-03",
+  "supersession_reason": "Owner subsequently adopted the Protocol A binary intervals and scoring rules; freeze is still blocked by causal sequence/prediction-time review."
 }

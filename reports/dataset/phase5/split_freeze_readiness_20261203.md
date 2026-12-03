@@ -1,5 +1,7 @@
 # Phase 5 split-freeze readiness review — 2026-12-03
 
+> **Status update:** This readiness report predates the owner decision in D040. The exact Protocol A binary intervals and score policy are now approved. The current freeze/fit blocker is documented in `split_freeze_gate_report_20261203.md`: causal sequence and prediction-time review remains unresolved.
+
 ## Recommendation: NO-GO to freeze now
 
 The proposed `coverage_priority_3fold` has promising temporal gap-duration evidence and covers all seven November raw attack labels across its validation union. However, the candidate intentionally changes attack composition by fold, has large boundary-local recurrence signals, and retains unresolved timestamp provenance. The required explicit owner decisions have not yet been recorded. Keep the manifest `proposed_unfrozen`; do not fit preprocessing or train models.

@@ -1,0 +1,136 @@
+{
+  "protocol_id": "protocol_a_binary",
+  "manifest_id": "protocol_a_inner_coverage_priority_3fold_3_v2_owner_approved_pending_causal_review",
+  "fold_id": "coverage_priority_3fold-fold-3",
+  "status": "owner_approved_pending_causal_sequence_review",
+  "role": "cross_validation",
+  "outer_cutoff_utc": "2018-11-03T15:55:00+00:00",
+  "minimum_embargo_minutes": 5,
+  "inner_fit_intervals": [
+    {
+      "start_utc": "2018-11-03T09:15:00+00:00",
+      "end_utc": "2018-11-03T11:00:00+00:00"
+    }
+  ],
+  "inner_validation_intervals": [
+    {
+      "start_utc": "2018-11-03T11:05:00+00:00",
+      "end_utc": "2018-11-03T11:40:00+00:00"
+    }
+  ],
+  "embargo_intervals": [
+    {
+      "start_utc": "2018-11-03T11:00:00+00:00",
+      "end_utc": "2018-11-03T11:05:00+00:00"
+    }
+  ],
+  "approval_checks": {
+    "binary_class_coverage_verified": true,
+    "raw_attack_coverage_reviewed": true,
+    "boundary_flow_id_audit_reviewed": true,
+    "causal_sequence_boundary_reviewed": false,
+    "owner_approved": true
+  },
+  "owner_decisions_ref": "protocol_a_inner_coverage_priority_3fold_v2_owner_approved_pending_causal_review",
+  "candidate_state": "owner_approved_pending_causal_sequence_review",
+  "evaluation_role": "primary binary model-selection fold; evaluate independently",
+  "fit_support": {
+    "rows": 14556097,
+    "benign": 16841,
+    "attack": 14539256,
+    "raw_label_counts": {
+      "BENIGN": 16841,
+      "LDAP": 1915122,
+      "MSSQL": 5787453,
+      "NetBIOS": 3657497,
+      "Portmap": 186960,
+      "UDP": 2992224
+    },
+    "pct_of_original_november_train": 71.505028
+  },
+  "embargo_support": {
+    "rows": 875240,
+    "benign": 860,
+    "attack": 874380,
+    "raw_label_counts": {
+      "BENIGN": 860,
+      "UDP": 874380
+    }
+  },
+  "validation_support": {
+    "rows": 4890238,
+    "benign": 5008,
+    "attack": 4885230,
+    "raw_label_counts": {
+      "BENIGN": 5008,
+      "Syn": 4882806,
+      "UDP": 551,
+      "UDPLag": 1873
+    },
+    "pct_of_original_november_train": 24.02269
+  },
+  "validation_only_attack_types": [
+    "Syn",
+    "UDPLag"
+  ],
+  "attack_types_absent_from_validation": [
+    "LDAP",
+    "MSSQL",
+    "NetBIOS",
+    "Portmap"
+  ],
+  "artifact_isolation": "unique independent fitted artifact required for this fold; no cross-fold reuse",
+  "feature_config": "configs/data/protocol_a_binary.json",
+  "outer_protocol": {
+    "preserve_existing_assignment": true,
+    "outer_validation_cutoff_utc": "2018-11-03T15:55:00+00:00",
+    "outer_november_validation_role": "separate SYN-focused diagnostic; do not use for inner-fold model selection, threshold tuning, or calibration",
+    "december_1_holdout": "locked; source data must not be accessed during development or tuning"
+  },
+  "boundary_evidence": {
+    "pbs_job_id": "50192.mgmt01",
+    "audit_status": "boundary_evidence_only_not_split_approval",
+    "audit_candidate_status": "provisional_not_frozen",
+    "rows_scanned": 20364525,
+    "complete_gap_crossings_start_timestamp": 0,
+    "complete_gap_crossings_completion_timestamp": 0,
+    "maximum_observed_duration_us": 119997515,
+    "interpretation_report": "reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/boundary_audit_interpretation.md",
+    "limitations": [
+      "evidence only; does not prove statistical independence",
+      "timestamp timezone and event-time semantics unverified",
+      "Flow ID recurrence is a screening signal, not proof of duplicate events or leakage"
+    ]
+  },
+  "metric_threshold_policy": {
+    "primary_metric": "binary validation macro-F1",
+    "primary_aggregate": "unweighted arithmetic mean of Fold 2 and Fold 3 values",
+    "threshold": "fixed 0.5 ATTACK probability-like score where applicable",
+    "calibration": "fit-only temporal/grouped out-of-fold predictions; do not tune on this fold validation labels",
+    "required_reports": [
+      "fold macro-F1",
+      "ATTACK recall",
+      "BENIGN false-positive rate",
+      "balanced accuracy",
+      "confusion matrix",
+      "raw attack-label recall/support diagnostics"
+    ]
+  },
+  "temporal_sequence_safeguards": [
+    "Build sequences only within the current fold and partition; never allow a window to include rows from fit, embargo, validation, outer diagnostic, or holdout across a boundary.",
+    "Use chronological ordering and non-overlapping partition-local windows; do not shuffle rows before sequence formation.",
+    "Do not use future observations or flow-completion-derived features before they would be available operationally; source event-time and completion semantics require review.",
+    "Retain sequence construction as inactive until its separate implementation and boundary checks are reviewed."
+  ],
+  "freeze_blockers": [
+    {
+      "check": "causal_sequence_boundary_reviewed",
+      "status": "blocked",
+      "reason": "No temporal sequence/window implementation or prediction-time policy exists to inspect. Current feature records include completed-flow aggregates; whether predictions are made at flow completion or incrementally is unresolved. Future causal-window routing cannot yet be verified to avoid look-ahead or cross-partition windows.",
+      "required_resolution": "Define the prediction event/time and observation availability; implement or specify sequence construction/routing; demonstrate chronological partition-local windows and no future-derived inputs; then review and set this check true only after evidence."
+    }
+  ],
+  "manifest_parent": "protocol_a_inner_coverage_priority_3fold_v2_owner_approved_pending_causal_review",
+  "decision_id": "D040",
+  "freeze_gate_report": "reports/dataset/phase5/split_freeze_gate_report_20261203.md"
+}

@@ -121,4 +121,8 @@ The actual HPC boundary audit was downloaded and reviewed. PBS job `50192.mgmt01
 
 ## HPC compatibility and freeze-readiness addendum — 2026-12-03
 
-The operator reports successful synthetic compatibility verification on HPC: Python 3.11.11, pandas 1.5.3, NumPy 1.26.4 and SQLite 3.45.3; all 29 synthetic preprocessing tests passed and the checker explicitly reported success. Codex did not rerun the tests/checker. This verifies the synthetic path only. The proposed fold manifest and metric policy remain unfrozen and owner approval is required before any source-data fit. See `split_freeze_readiness_20261203.md`.
+The operator reports successful synthetic compatibility verification on HPC: Python 3.11.11, pandas 1.5.3, NumPy 1.26.4 and SQLite 3.45.3; all 29 synthetic preprocessing tests passed and the checker explicitly reported success. Codex did not rerun the tests/checker. This verifies the synthetic path only. The owner has approved the exact Protocol A binary fold intervals and metric/threshold policy. The standalone manifests remain non-frozen because prediction-time causality and sequence/window routing have not been implemented or reviewed; no source-data fit is permitted by the current `PartitionPlan` gate. See `split_freeze_gate_report_20261203.md`.
+
+## Owner decision and freeze gate — 2026-12-03
+
+Protocol A binary fold intervals and evaluation rules have been accepted by the owner. Standalone candidates are under `configs/splits/approved_candidates/`; they are not frozen. Causal sequence/prediction-time review is blocked because no sequence implementation or prediction-time policy exists. Keep `causal_sequence_boundary_reviewed=false` and do not fit preprocessing until resolved. See `split_freeze_gate_report_20261203.md`.
