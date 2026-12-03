@@ -71,7 +71,7 @@ Before each authorized training run, define a versioned result schema and save e
 
 ## Current implementation and command
 
-`scripts/generate_research_figures.py` exports report-derived CSV/JSON under `reports/figures/data/<run_id>/` without opening source CSVs. Run `python scripts/generate_research_figures.py --data-only --run-id <unique-id>` when Matplotlib is unavailable. For figures, run the same command without `--data-only` in an environment where Matplotlib is installed. It uses `Agg`, exports PNG/PDF/SVG, creates phase/run directories, and adds rendered figures to `FIGURE_INDEX.csv`. As of this checkpoint the local Python lacks Matplotlib; numerical data were exported, and plots are deferred until a plotting environment is verified.
+`scripts/generate_research_figures.py` exports report-derived CSV/JSON under `reports/figures/data/<run_id>/` without opening source CSVs. Run `python scripts/generate_research_figures.py --data-only --run-id <unique-id>` when Matplotlib is unavailable. For figures, run the same command without `--data-only` in an environment where Matplotlib is installed. It uses `Agg`, exports PNG/PDF/SVG, creates phase/run directories, and adds rendered figures to `FIGURE_INDEX.csv`. At the 2026-12-02 checkpoint the default local Python lacked Matplotlib; numerical data had been exported pending a plotting environment. A plotting environment was subsequently verified and the dated run status below records rendered figures.
 
 ## Approved fold roles and pending gates (2026-12-02)
 
@@ -80,3 +80,7 @@ Fold 1 of `coverage_priority_3fold` is approved as the low-data/unseen-attack st
 The score aggregation proposal is the arithmetic mean of the same metric independently calculated on Folds 2 and 3. Freeze the metric, threshold/decision rule and aggregation before any training. Metric and threshold remain unresolved.
 
 The audit was synthetically verified after fixes for one-time-per-chunk gap counting and pandas timestamp resolution. No actual dataset scan or HPC run took place. See `PHASE5_HPC_RUNBOOK.md` for manual commands. Continue to preserve raw datasets and keep December, Protocol B, and model training out of scope until their gates are explicitly satisfied.
+
+## 2026-12-03 implementation status
+
+The local plotting environment now has Matplotlib 3.11.2. Corrected boundary-audit run `20261203_boundary_002` is rendered as PNG (300 DPI), PDF and SVG; its numerical inputs and provenance are under `reports/figures/data/20261203_boundary_002/`, and the three figures are registered in `FIGURE_INDEX.csv`. It is reproducible from the saved audit JSON with `scripts/plot_boundary_audit.py` and a fresh run ID. Do not overwrite existing runs.

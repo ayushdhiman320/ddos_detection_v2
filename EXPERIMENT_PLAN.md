@@ -41,7 +41,7 @@ The three non-overlapping validation intervals cover **15,747,224 unique rows (7
 
 The `larger_initial_fit_3fold` alternative has 1,734,559 rows in Fold 1 (8.521%), but only 6/7 attack labels appear in its validation union: Portmap is absent and NetBIOS has only 96 validation rows. The coverage-priority candidate is recommended for boundary review; exact boundaries are not frozen. An optional fourth fold adds no union-label coverage beyond the preferred three and is not recommended.
 
-The five-minute embargo is only a starting gap, not evidence of independence. The boundary audit script and PBS wrapper are prepared, not run/submitted. They inspect four columns in one pass over November CSVs, use the existing Phase 3 maximum duration as a 120-second bound, evaluate both possible Timestamp conventions, and report Flow ID recurrence only as a screening signal. Source timestamp timezone and CICFlowMeter start/completion semantics still need confirmation. Causal sequence boundaries require separate review.
+The five-minute embargo is only a starting gap, not evidence of independence. Historical candidate-planning note: the audit script and PBS wrapper were then prepared but not yet submitted. The audit subsequently completed on 2026-12-03; its actual evidence and limitations are recorded in the dated results section below. Source timestamp timezone and CICFlowMeter start/completion semantics remain unconfirmed. Causal sequence boundaries require separate review.
 
 ## Bounded model pilot proposal (not authorized to run yet)
 
@@ -49,7 +49,7 @@ After split and audit approval, use one CPU-friendly representative classifier, 
 
 ## HPC compatibility and smoke plan
 
-Local Python 3.14.6 passed the 29-test synthetic suite and compile checks, but Matplotlib is absent locally and the HPC environment has not yet run the expanded code. The user-reported environment is Python 3.11.11 with pandas 1.5.3; code compatibility is not yet verified. After the preferred split and boundary audit are reviewed, run a compatibility probe and synthetic suite in that Python environment, verify pandas/numpy/matplotlib/scikit-learn versions, and only then consider the separately approved-in-principle November smoke fit. Do not submit its PBS job until boundaries and boundary evidence are reviewed. No full cleaned dataset or model training.
+Historical local checks used Python 3.14.6 and passed the 29-test synthetic suite. On 2026-12-03 the operator reported successful HPC compatibility verification: Python 3.11.11, pandas 1.5.3, NumPy 1.26.4, SQLite 3.45.3, all 29 synthetic tests passed and the checker explicitly reported success. This is operator-provided evidence and was not independently rerun by Codex; see `reports/dataset/phase5/hpc_compatibility_20261203_operator_verified.md`. It verifies synthetic compatibility only, not full-data resource adequacy, model packages, or GPU support. The November smoke fit remains gated on owner approval and a frozen manifest. No full cleaned dataset or model training.
 
 ## Core configurations (14)
 
@@ -95,25 +95,31 @@ Record experiment ID/configuration, data/label mapping version, split protocol, 
 
 ## Decisions still open
 
-- Exact internal November temporal cutoff for the 85/15 inner fit/validation proposal, after checking existing temporal-block counts and freezing the config.
+- Exact three-fold intervals are proposed in `configs/splits/protocol_a_inner_coverage_priority_3fold_v1.proposed.json`; owner approval and frozen per-fold consumer manifests are still pending.
 - Scaling profile for the model experiments (`none`, standard or robust).
 - Final canonical attack taxonomy, Protocol B grouping/split and treatment of low-support WebDDoS.
 - Approved project-owned artifact/scratch path and production output-retention policy before any full transformed data is written.
 
 ## Primary model-selection score and sampling (pre-training proposals)
 
-The owner approved Fold 1 as a low-data/unseen-attack stress check and Folds 2–3 as primary model-selection folds. Publish individual results for all folds; exclude Fold 1 from the primary aggregate; do not add Fold 4. Exact boundaries remain unapproved until boundary review and a frozen manifest.
+The owner approved the proposed roles: Fold 1 is a low-data/unseen-attack stress check and Folds 2–3 are primary model-selection folds. Publish individual results for all folds; exclude Fold 1 from the primary aggregate; do not add Fold 4. The boundary audit has been reviewed, but exact boundaries remain unapproved until the owner accepts and freezes the manifest.
 
-Before training, freeze metric, threshold/decision rule and aggregation. The proposed aggregation is the arithmetic mean of the same selected metric measured separately on Folds 2 and 3; show both fold scores next to the mean. Fold 1 remains a separate stress result. The metric and threshold policy are unresolved; do not train until recorded and approved.
+Historical 2026-12-02 note: metric/threshold/aggregation had not yet been selected. The current unapproved proposal, recorded 2026-12-03, is binary validation macro-F1 with an unweighted arithmetic mean across Folds 2 and 3, a fixed initial 0.5 ATTACK-score threshold, and training-only out-of-fold calibration if needed. See the dated split-freeze readiness report. Owner approval is still required; do not train.
 
 For a first bounded pilot, the current sampling proposal fits preprocessing artifacts over every eligible inner-fit row, then samples the model input deterministically with a cap of 50,000 rows per fold (Fold 1 uses all 5,167). Protect up to 10,000 BENIGN examples and at least 500 examples for each available raw ATTACK label; allocate remaining capacity using a deterministic, pre-registered rule. Save source row keys, seed, available/selected counts and resulting binary/raw-label ratios. This is intended to retain meaningful benign support and attack diversity; exact allocation is not yet frozen. Score primary validation on every natural-prevalence row in Folds 2 and 3, streaming predictions by chunks. A sampled validation subset is permitted only for a pilot runtime check and must never replace the primary metric.
 
 ## HPC handoff
 
-`PHASE5_HPC_RUNBOOK.md` contains the exact PowerShell upload/download commands and the HPC compatibility, submit, monitor and output-verification commands. The operator runs the compatibility checker before any fit. At the time this handoff text was written, no audit job had run. The audit completed on 2026-12-03; see the dated actual-results section below. No source data was read locally.
+`PHASE5_HPC_RUNBOOK.md` preserves the PowerShell upload/download and historical PBS commands. The boundary audit completed on 2026-12-03. The operator reports successful synthetic HPC compatibility verification, but no preprocessing fit has run; any fit still requires owner-approved frozen per-fold manifests. No source data was read locally for this review.
 
 ## Actual boundary audit result — 2026-12-03
 
 Downloaded PBS job `50192.mgmt01` succeeded (exit status 0; 78.196 seconds) on the reported HPC Python 3.11.11/pandas 1.5.3 environment. It scanned 20,364,525 rows across the seven November 3 CSVs, with four columns and one pass. All five candidate gaps (three fit-to-validation gaps of 5 minutes, one validation-to-validation gap of 10 minutes, and one of 5 minutes) had zero complete-gap crossings under both timestamp conventions. The maximum observed duration was 119,997,515 µs; no timestamp parse or duration validity failures were reported.
 
-Boundary-local duration crossings and hashed Flow ID groups occur near the boundaries; the largest groups-on-both-sides counts are 64,908 at 10:40 and 9,741 at 10:35. They are screening evidence only and do not establish same-event identity or leakage. The audit reports `boundary_evidence_only_not_split_approval`; the candidate remains `provisional_not_frozen`. Timestamp timezone/semantics remain unknown. This audit job's successful execution does not replace the separate synthetic HPC compatibility probe. See `reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/boundary_audit_interpretation.md`. No manifest was frozen, no source-data fit/transform was run, and no model training occurred.
+Boundary-local duration crossings and hashed Flow ID groups occur near the boundaries; the largest groups-on-both-sides counts are 64,908 at 10:40 and 9,741 at 10:35. They are screening evidence only and do not establish same-event identity or leakage. The audit reports `boundary_evidence_only_not_split_approval`; the candidate remains `provisional_not_frozen`. Timestamp timezone/semantics remain unknown. The operator separately reports that the synthetic HPC compatibility probe passed; Codex did not rerun it, as recorded in `reports/dataset/phase5/hpc_compatibility_20261203_operator_verified.md`. See `reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/boundary_audit_interpretation.md`. No manifest was frozen, no source-data fit/transform was run, and no model training occurred.
+
+## Split-freeze readiness review — 2026-12-03
+
+See `reports/dataset/phase5/split_freeze_readiness_20261203.md` for the full fold-support tables, shifting attack composition, boundary limitations, metrics and smoke-test gate. Proposed primary score is validation binary macro-F1, aggregated as the unweighted Fold 2/Fold 3 mean; both values and Fold 1 stress performance are reported separately. Initial threshold is 0.5 on usable ATTACK probability-like scores. Any calibration or alternate threshold is fit/selected from training-fit-only temporal/grouped OOF predictions, never the same validation labels used for evaluation. These choices remain proposals awaiting owner approval.
+
+The operator reports successful HPC synthetic compatibility verification; record it as operator-provided, not independently rerun. No source-data fit/transform, training, or threshold tuning has occurred. The proposed fold collection remains `proposed_unfrozen`.

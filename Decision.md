@@ -546,7 +546,7 @@ Reason: Existing verified five-minute aggregates show attack types occur in sequ
 
 Impact: Added `scripts/plan_temporal_folds.py` and aggregate-only fold JSON/CSV; added `validate_fold_collection`, minimum embargo coverage checks, fold IDs to independent preprocessing artifacts, and a guarded `final_refit` manifest role requiring model-selection lock and separate final-refit approval. Added synthetic tests for fold collection overlap, embargo enforcement, artifact fold IDs/cross-fold state reuse and final-refit gating. Prepared `scripts/audit_temporal_fold_boundaries.py` and `hpc/jobs/phase5_boundary_flow_audit.pbs`; they have not run/submitted. The audit reads four columns from the seven November sources in one pass, checks all candidate boundaries, considers both timestamp start/end interpretations, and reports hashed Flow ID recurrence as screening evidence. Do not access December or train models.
 
-Validation / Evidence: Candidate counts were derived only from `temporal_label_blocks.csv`; total 20,356,746 rows reconciles with existing November train aggregates. The 29-test suite passes locally. No source CSV was read for this planning work, no boundary audit was executed and no PBS job was submitted. HPC compatibility remains unverified.
+Historical validation status as of 2026-12-02: candidate counts came from `temporal_label_blocks.csv`; no source CSV was read and the HPC check had not yet been run. Later operator-reported verification is recorded in D038; later boundary results are recorded in D037.
 
 Status: Three-fold direction approved; coverage-priority candidate recommended for boundary review; exact manifest and audit pending.
 
@@ -790,9 +790,9 @@ Training-sample proposal: Fit preprocessing on the complete eligible fit partiti
 
 Validation: Synthetic seven-file audit fixture confirmed one start-convention and one completion-convention event spanning Fold 1's full five-minute gap, one repeated Flow ID group around 09:55, and correct maximum duration 720,000,000 microseconds. The fixture also verified gap counts are not multiplied by the number of boundaries. The audit normalizes timestamp resolution to nanoseconds to support pandas versions that return microsecond-resolution datetimes. 29 synthetic project tests and `compileall` pass locally. No source CSV, December source, actual HPC environment, or real model fit was accessed.
 
-Impact: Fold roles and primary-score exclusions are now recorded across the blueprint, status, experiment plan, and preprocessing checkpoint. Added `PHASE5_HPC_RUNBOOK.md`. Rendered 15 exploratory report-derived figures in three formats under versioned runs 20261202_004 and 20261202_005; only 20261202_005 is current in the figure index. PBS job corrected to the supported CLI option and logs the process exit status. The boundary audit and HPC compatibility checker are prepared but not run on HPC; no PBS job has been submitted.
+Historical impact as of 2026-12-02: fold roles and score gates were recorded; the boundary audit and HPC compatibility checker had not yet run. The actual audit and later operator-reported compatibility result are documented in D037/D038. Corrected figures for the audit are separately indexed under run `20261203_boundary_002`.
 
-Open gates: inspect the HPC compatibility output; review actual boundary findings and timestamp semantics; freeze exact intervals and manifest; agree on metric/threshold/aggregation; freeze deterministic quota allocation; then decide whether to start the separately bounded real-data smoke fit. December remains locked, Protocol B remains pending, and original dataset files remain untouched.
+Historical open gates as of 2026-12-02: inspect compatibility output and audit findings, freeze intervals, agree on score rules and determine smoke-fit scope. The audit and operator-reported compatibility check have since been reviewed/recorded. Exact split and metric/threshold choices still require owner approval; deterministic training quota allocation remains a later pre-training decision.
 
 Status: Approved roles; implementation/read-only preparation complete; audit and model execution pending.
 
@@ -810,10 +810,42 @@ Reason: The audit completed successfully and scanned all 20,364,525 rows of the 
 
 Alternatives Considered: Treat no complete-gap crossings as proof of statistical independence or automatically freeze the candidate; reject the candidate based only on recurring Flow IDs. Both are rejected because neither inference is supported by this audit.
 
-Impact: Preserve the current outer Protocol A assignment and keep the inner-fold manifest unfrozen. Review exact intervals, class/label support, timestamp provenance, Fold 1 low-data role, and Fold 2–3 scoring rules. Run the separate synthetic HPC compatibility probe before any source-data fit. No December access, real-data preprocessing fit, or model training is authorized by this evidence record.
+Impact at the time of D037: preserve the current outer Protocol A assignment and keep the inner-fold manifest unfrozen. The operator subsequently reported that the separate synthetic HPC compatibility probe passed (D038). Exact intervals and scoring policy still require owner approval before any source-data fit. No December access, real-data preprocessing fit, or model training is authorized by this evidence record.
 
 Files Affected: `reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/`, `reports/figures/`, `PROJECT_STATUS.md`, `EXPERIMENT_PLAN.md`, `MASTER_BLUEPRINT.md`, `RESEARCH_LOG.md`.
 
 Validation / Evidence: PBS log `ddos_v2_boundary_audit.o50192` records exit status 0. Downloaded `boundary_audit.json` has status `boundary_evidence_only_not_split_approval` and candidate status `provisional_not_frozen`. Interpretation is in `boundary_audit_interpretation.md`.
 
 Status: Evidence recorded; split freeze pending owner review
+
+## Decision ID: D038
+
+Date: 2026-12-03
+
+Phase: Phase 5 — split-freeze readiness
+
+Component: HPC synthetic compatibility verification
+
+Decision: Record successful compatibility verification as operator-reported evidence. The operator reports Python 3.11.11, pandas 1.5.3, NumPy 1.26.4, SQLite 3.45.3, all 29 synthetic preprocessing tests passed, and the checker explicitly reported success. Codex did not independently rerun the checker or tests; no checker transcript was supplied for this review.
+
+Impact: Treat the synthetic pipeline compatibility gate as satisfied by operator report, while keeping full-data resource/runtime behavior and model/GPU compatibility unverified. This does not authorize source-data preprocessing, fit, training, or change split status.
+
+Evidence: `reports/dataset/phase5/hpc_compatibility_20261203_operator_verified.md`.
+
+Status: Operator-reported verification recorded; independent re-execution not performed
+
+## Decision ID: D039
+
+Date: 2026-12-03
+
+Phase: Phase 5 — proposed split and binary evaluation policy
+
+Component: `coverage_priority_3fold` readiness
+
+Decision: Keep the exact fold collection proposed and unfrozen. Recommend macro-F1 per validation fold, unweighted mean of Fold 2 and Fold 3 as the primary selection score, separate reporting of both primary folds and Fold 1, and a fixed initial ATTACK score threshold of 0.5 where usable probability-like scores exist. Any calibration or alternate threshold must be selected using training-fit-only temporally/grouped out-of-fold predictions. No metric tuning, threshold tuning, model training, or source-data fit is authorized by this proposal.
+
+Reason: Validation attack mixtures differ sharply across time; F3 is nearly all Syn, F2 is MSSQL/UDP, and F1 is LDAP/NetBIOS/Portmap. Equal-fold macro-F1 averaging describes two distinct temporal conditions and must not be interpreted as IID pooled or attack-type-balanced performance. The boundary audit found no complete-gap duration crossings, but unresolved timestamp semantics and bounded Flow ID recurrence prevent claims of statistical independence.
+
+Impact: Review `reports/dataset/phase5/split_freeze_readiness_20261203.md` and `configs/splits/protocol_a_inner_coverage_priority_3fold_v1.proposed.json`. Owner approval is required before producing `approved_frozen` per-fold manifests and any source-data fit. Current `PartitionPlan` consumes one frozen fold manifest at a time; the proposal includes per-fold consumer-shaped objects but remains deliberately rejected by the fit gate.
+
+Status: Proposed; owner approval pending

@@ -4,7 +4,7 @@ Last updated: 2026-12-03
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. The reusable partition-aware prototype and 29 synthetic tests are implemented; no source-data fit or transform has been run. Protocol A's outer split is unchanged. The single-cutoff 11:35 candidate is rejected. The three-fold coverage-priority candidate has passed a November-only boundary audit for complete-gap duration crossings under both timestamp conventions. Exact boundaries remain provisional; no frozen manifest or split approval exists. HPC compatibility is not yet established because the separate synthetic compatibility probe has not run. Protocol B remains pending, and no December source files were opened.
+Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. The reusable partition-aware prototype and 29 synthetic tests are implemented; no source-data fit or transform has been run. Protocol A's outer split is unchanged. The single-cutoff 11:35 candidate is rejected. The three-fold coverage-priority candidate has passed a November-only boundary audit for complete-gap duration crossings under both timestamp conventions. Exact boundaries remain provisional; no frozen manifest or split approval exists. The operator reports successful HPC synthetic compatibility verification (Python 3.11.11/pandas 1.5.3/NumPy 1.26.4/SQLite 3.45.3; 29 tests and checker passed); Codex did not independently rerun it. Protocol B remains pending, and no December source files were opened.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -41,13 +41,13 @@ PBS wrappers are under `hpc/jobs/`. Reports are under `reports/dataset/phase1/` 
 
 Preprocessing package: `src/ddos_detection_v2/data/`; Protocol A config: `configs/data/protocol_a_binary.json`; synthetic checks: `tests/data_pipeline/`; split/prototype checkpoint: `reports/dataset/phase5/preprocessing_prototype_checkpoint.md`.
 
-Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Thirteen report-derived figure-data CSVs plus provenance are exported under `reports/figures/data/20261202_001/`. Local plotting is currently deferred because Matplotlib is not installed; no figure render is claimed. `reports/figures/FIGURE_INDEX.csv` tracks figures after render.
+Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. The 13 report-derived figure-data CSVs are under `reports/figures/data/20261202_001/`. The corrected boundary figures are rendered and indexed under run `20261203_boundary_002` with numerical inputs/provenance; see the dated visualization status.
 
 ## Pending decisions / dependencies
-- Review the grouped rolling-origin temporal fold proposal, embargo width, number/size of folds and raw-label coverage criteria.
-- Freeze an internal split manifest and audit Flow ID overlap near its boundaries before any real-data fit; preserve the current outer assignment unchanged.
+- Obtain explicit owner approval or revision of the exact `coverage_priority_3fold` intervals after reviewing label shifts and boundary/Flow ID evidence; preserve the current outer assignment unchanged.
+- Approve or revise the proposed primary metric, aggregation and threshold/calibration policy; only then prepare approved per-fold manifests.
 - Select model-experiment scaling profile; the prototype supports none/standard/robust and verification covered all three.
-- Approve whether to run a small November-only PBS smoke fit after split freeze. No HPC job has been submitted.
+- After fold/score approval and a frozen manifest, separately approve a bounded November-only preprocessing smoke fit. No preprocessing smoke fit has been submitted.
 - Keep the `min_seg_size_forward` forward-packet association unavailable due to the audit reporting defect; it is not needed for the proposed exclusion. Avoid another full scan unless this association becomes necessary to the research decision.
 - Review `reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md` and `taxonomy_label_inventory.csv`; taxonomy mappings and Protocol B remain proposals.
 - December 1 remains locked for final testing.
@@ -55,7 +55,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Real-data preprocessing fit/transform, feature selection, sequences, model implementation/training, evaluation and deployment are not done. The preprocessing prototype alone is implemented.
 
 ## Immediate next action
-Review `reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/boundary_audit_interpretation.md`, especially Flow ID recurrence near 10:35–10:40, timestamp provenance, and the low-data Fold 1 role. Then explicitly freeze or revise the exact fold manifest and score rules. Run the synthetic HPC compatibility probe before any real-data fit. Do not access December, create a full cleaned dataset or train models.
+Review `reports/dataset/phase5/split_freeze_readiness_20261203.md` and explicitly approve or revise the exact folds, metric/threshold policy, and remaining limitations. The proposed manifest is not frozen. After owner approval, create the approved per-fold manifests and consider the bounded November-only preprocessing smoke plan. Do not access December, create a full cleaned dataset or train models.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
@@ -81,7 +81,8 @@ PBS job `50192.mgmt01` completed with exit status 0 in 78.196 seconds on `gpu01`
 
 **Figures:** 15 exploratory report-derived figures were rendered as PNG/PDF/SVG under `reports/figures/phase*/20261202_005/`, with numerical inputs and provenance under `reports/figures/data/20261202_005/`. They use saved aggregate reports only. The dedicated plotting environment is isolated in `.venv-plot`; pinned dependencies are in `requirements-plotting.txt`.
 
-**Verification:** 29 synthetic project tests passed locally under Python 3.14.6; `compileall` passed. These checks do not verify the HPC Python 3.11.11/pandas 1.5.3 environment. Follow `PHASE5_HPC_RUNBOOK.md` to upload only the audit files, run the HPC compatibility check, then manually submit after review.
+**Historical verification (2026-12-02):** 29 synthetic project tests passed locally under Python 3.14.6; `compileall` passed. Operator-reported HPC compatibility verification was completed on 2026-12-03 as recorded in the dated readiness addendum. No source-data fit or training has occurred.
 
+## Phase 5 readiness review — 2026-12-03
 
-
+The operator reports successful HPC synthetic compatibility verification on Python 3.11.11/pandas 1.5.3/NumPy 1.26.4/SQLite 3.45.3: all 29 synthetic preprocessing tests passed and the checker explicitly reported success. This was not independently rerun by Codex. The exact `coverage_priority_3fold` proposal, score policy, and no-go-to-freeze recommendation are documented in `reports/dataset/phase5/split_freeze_readiness_20261203.md`. The proposed collection is at `configs/splits/protocol_a_inner_coverage_priority_3fold_v1.proposed.json`; it remains unfrozen, and fit checks remain closed. No real-data fit, transform, model training, December source access, or Protocol B work occurred.
