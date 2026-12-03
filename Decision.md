@@ -863,3 +863,21 @@ Freeze gate: Do **not** set `status=approved_frozen` yet. `causal_sequence_bound
 Evidence: `reports/dataset/phase5/split_freeze_gate_report_20261203.md`, parent record `configs/splits/protocol_a_inner_coverage_priority_3fold_v2.owner-approved-pending-causal-review.json`, and standalone fold candidates under `configs/splits/approved_candidates/`. Structural interval review confirms the current API shape and the exact five-minute gaps. Direct API calls reject the current candidates at the status gate as intended. No source files were read; no fit/transform, model training, or HPC job was run.
 
 Status: Protocol A binary decisions approved; frozen-manifest and fit gate blocked pending causal review
+
+## Decision ID: D041
+
+Date: 2026-12-03
+
+Phase: Phase 5 — completed-flow prediction-time and causal gate review
+
+Decision: Adopt completed-flow detection as the Protocol A binary planning contract. A prediction consumes one exported completed-flow record only after flow completion, feature finalization/export, and record availability. Do not claim packet-instantaneous, early-flow, or pre-completion detection. Distinguish flow start, completion, feature availability and inference; report inference latency separately from start-to-alert detection delay. Preserve both `Timestamp`-is-start and `Timestamp`-is-completion scenarios because the historical extractor version/semantics for this dataset are not established by the current public source.
+
+Temporal window design: Future Phase 9 windows may contain only available, completed records strictly earlier than the current flow; each window must remain within one fold, partition, and reviewed context. Labels and attack-specific filenames cannot select, order, or group windows. Handle ties deterministically without claiming causal order within a tie; late records cannot retroactively change predictions; cold-start behavior and configurable window/context policy require explicit implementation review. A BiLSTM may be bidirectional only within the already available window. Do not implement the production sequence builder or train a model under this decision.
+
+Evidence and status: Added `CAUSAL_PREDICTION_CONTRACT.md`, `reports/dataset/phase5/causal_review_20261203/causal_gate_review.md`, a feature availability inventory, and a minimal synthetic-only boundary/availability helper. The helper passed 12 targeted synthetic tests. Current CICFlowMeter source writes the start-time field and computes duration from first/last packet times; this does not identify the historic CICFlowMeter-V3 build used for the actual files or the feature export availability time. Existing aggregate audit evidence shows nonzero crossing records at individual partition boundaries in both timestamp scenarios. Applying conservative containment would change effective support, which is not exactly known from overlapping aggregate counts and requires separate authorization/audit.
+
+Gate disposition: Do **not** set `causal_sequence_boundary_reviewed=true`, activate manifests, or fit preprocessing. The current gate is broader than scalar row-wise preprocessing because it also stands in for Phase 9 sequence review, but the row-level gate is not currently satisfied either: routing uses Timestamp alone and the required containment/support evidence is absent. For owner review only, propose distinct Phase 5 completed-flow row-boundary, Phase 9 sequence implementation/real-data validation, and deployment feature-availability gates. Keep `PartitionPlan` unchanged and closed; preserve the accepted split endpoints and outer assignment. No source CSV, December source, preprocessing fit/transform, feature selection, training, or HPC job was run.
+
+Scope: Protocol A binary only. The 66 approved candidate features and the locked December group are unchanged. No extension to hierarchical/multiclass experiments or Protocol B.
+
+Status: Completed-flow planning contract documented; synthetic helper verified; row preprocessing, sequence and deployment gates remain blocked/pending owner review

@@ -4,7 +4,7 @@ Last updated: 2026-12-03
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. The reusable partition-aware prototype and 29 synthetic tests are implemented; no source-data fit or transform has been run. Protocol A's outer split is unchanged. The single-cutoff 11:35 candidate is rejected. The owner has now accepted the exact `coverage_priority_3fold` intervals and binary evaluation policy, subject to the recorded boundary and timestamp limitations. The manifests remain non-frozen because causal sequence/prediction-time review is not yet possible; no preprocessing fit is permitted by the current gate. HPC compatibility is operator-reported and not independently rerun by Codex. Protocol B remains pending, and no December source files were opened.
+Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. The reusable partition-aware prototype is implemented; no source-data fit or transform has been run. Protocol A's outer split is unchanged. The owner approved the exact `coverage_priority_3fold` intervals and binary evaluation policy. Completed-flow prediction is adopted as the planning contract; the minimal synthetic validator passed 12 targeted tests. The manifests remain non-frozen because timestamp/export semantics are unconfirmed, measured individual-boundary crossings mean conservative containment changes support, and the current gate still couples row preprocessing to unimplemented Phase 9 windows. No source-data fit is permitted. HPC compatibility remains operator-reported, Protocol B inactive, and December source files unopened.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -44,7 +44,8 @@ Preprocessing package: `src/ddos_detection_v2/data/`; Protocol A config: `config
 Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. The 13 report-derived figure-data CSVs are under `reports/figures/data/20261202_001/`. The corrected boundary figures are rendered and indexed under run `20261203_boundary_002` with numerical inputs/provenance; see the dated visualization status.
 
 ## Pending decisions / dependencies
-- Resolve the causal sequence/prediction-time blocker, then convert the three owner-approved candidate manifests to `approved_frozen` only after the causal review is evidenced; preserve the current outer assignment unchanged.
+- Owner review the proposed separate gates for completed-flow row preprocessing, Phase 9 temporal sequences, and deployment availability. The current manifests remain blocked.
+- Separately authorize a read-only November support audit if conservative two-scenario flow containment is to be evaluated; the exact effective support cannot be derived from overlapping aggregate boundary counts.
 - Select model-experiment scaling profile; the prototype supports none/standard/robust and verification covered all three.
 - After the causal gate is resolved and manifests are frozen, use the separately gated bounded November-only preprocessing smoke plan. No preprocessing smoke fit has been submitted.
 - Keep the `min_seg_size_forward` forward-packet association unavailable due to the audit reporting defect; it is not needed for the proposed exclusion. Avoid another full scan unless this association becomes necessary to the research decision.
@@ -54,17 +55,25 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Real-data preprocessing fit/transform, feature selection, sequences, model implementation/training, evaluation and deployment are not done. The preprocessing prototype alone is implemented.
 
 ## Immediate next action
-Resolve and document prediction-time semantics and causal sequence/window routing, then re-evaluate `causal_sequence_boundary_reviewed`. The owner-approved standalone candidates are in `configs/splits/approved_candidates/`; they remain fit-blocked and must not be changed to `approved_frozen` while this check is false. After the check is genuinely satisfied, prepare frozen manifests and consider the bounded November-only preprocessing smoke plan. Do not access December, create a full cleaned dataset or train models.
+Review `reports/dataset/phase5/causal_review_20261203/causal_gate_review.md` and decide whether to approve the proposed gate separation and a read-only November support audit. The three owner-approved candidates remain fit-blocked; do not mark them `approved_frozen`. Preserve the approved interval endpoints and outer assignment. No December access, full cleaned dataset, preprocessing fit, or model training.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
 - Phase 1: source inventory/profile reviewed and limitations recorded.
 - Phase 2: assignment audit reconciled; no row-level data is implied by count audit.
 - Phase 3: verified training-only EDA and focused quality investigation; 16 binary exclusions and cleaning method owner-approved.
-- Phase 5 prototype: implemented and 29 synthetic tests pass; exact Protocol A binary intervals and score policy are owner-approved; causal prediction-time review blocks frozen manifests and dataset-level fit/transform.
+- Phase 5 prototype: implemented; exact Protocol A binary intervals and score policy are owner-approved; completed-flow planning contract and a 12-test synthetic availability validator are documented; timestamp/export semantics, conservative support audit, and gate separation remain unresolved, so frozen manifests and dataset-level fit/transform remain blocked.
 - Later phases: complete only after their approved artifacts, validation and reports exist.
 
 No preprocessing, feature selection or model training has been completed.
+
+## Phase 5 completed-flow causal review — 2026-12-03
+
+The completed-flow prediction contract is in `CAUSAL_PREDICTION_CONTRACT.md`. Current public CICFlowMeter source writes Timestamp from its flow-start field, but this does not prove the exact historical CICFlowMeter-V3 build used for the dataset; preserve both start-time and completion-time scenarios. The saved boundary report has nonzero event crossings at individual boundaries under both conventions, despite zero events spanning both edges of the complete five-minute fit/validation gaps. Conservative containment would change effective support; the exact unique exclusions and resulting class/raw-label support are unknown because the aggregate counts overlap.
+
+Added `src/ddos_detection_v2/data/causality.py` and `tests/data_pipeline/test_causality.py`; 12 targeted synthetic checks pass. These verify the narrow helper only, not production sequences or the dataset. Added `reports/dataset/phase5/causal_review_20261203/causal_gate_review.md`, feature inventory CSV/JSON, and two conceptual figures with numeric/config provenance under run `20261203_causal_002`; earlier draft run `20261203_causal_001` is marked superseded. No source CSV, December source, preprocessing, feature selection, model training, or HPC job was accessed/run.
+
+The current `PartitionPlan` remains unchanged and blocks fit. Owner review is needed for proposed separation of the Phase 5 completed-flow row-boundary gate, mandatory Phase 9 sequence implementation/real-data validation, and deployment feature-availability gate. Any source support audit requires separate authorization. Do not activate the approved fold manifests.
 
 ## Phase 5 boundary audit update — 2026-12-03
 

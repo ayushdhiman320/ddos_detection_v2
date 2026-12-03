@@ -1,0 +1,63 @@
+{
+  "run_id": "20261203_causal_002",
+  "status": "conceptual_illustration_not_measurement",
+  "scope": "Protocol A completed-flow prediction and partition-local temporal-window contract",
+  "timing_diagram": {
+    "layout_positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "stages": [
+      "Flow starts",
+      "Flow completes",
+      "Feature record available",
+      "Inference output"
+    ],
+    "intervals": [
+      {
+        "from": "Flow starts",
+        "to": "Flow completes",
+        "label": "flow accumulation / completion delay"
+      },
+      {
+        "from": "Flow completes",
+        "to": "Feature record available",
+        "label": "export / queue delay"
+      },
+      {
+        "from": "Feature record available",
+        "to": "Inference output",
+        "label": "inference latency"
+      }
+    ],
+    "note": "Positions are conceptual layout coordinates only; no timing values or performance measurements are represented."
+  },
+  "partition_window_diagram": {
+    "partitions": [
+      "Fold 1 fit",
+      "Fold 1 embargo",
+      "Fold 1 validation"
+    ],
+    "fit_window_records": [
+      "history-2",
+      "history-1",
+      "current-fit"
+    ],
+    "validation_window_records": [
+      "history-val-1",
+      "current-val"
+    ],
+    "note": "Conceptual only. Windows are local to one fold and partition; embargo contains no sequence records."
+  },
+  "captions": {
+    "timing": "Conceptual completed-flow timing contract. Flow completion, feature export availability and inference output are distinct events; the diagram is not to scale and reports no measured latency or detection delay.",
+    "windows": "Conceptual partition-local historical windows. Each prediction uses the current completed flow and eligible earlier flows from the same fold, partition and context; no window crosses embargo or a split boundary."
+  },
+  "limitations": [
+    "Illustrative design, not measured performance.",
+    "Dataset timestamp semantics, feature export times and deployment latency remain unverified.",
+    "No source CSV or model output was used."
+  ]
+}

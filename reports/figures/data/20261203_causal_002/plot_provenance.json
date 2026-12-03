@@ -1,0 +1,29 @@
+{
+  "run_id": "20261203_causal_002",
+  "purpose": "conceptual illustration; not measured research results",
+  "input_json": "reports\\figures\\data\\20261203_causal_002\\causal_illustrations.json",
+  "input_sha256": "6b61d6fd18f2c0f100153bf94c08778c1a7537b04373d7fb2fb2b2483c926681",
+  "plotting_script": "scripts/plot_causal_contract.py",
+  "plotting_script_sha256": "1240ee2a1b28588a3c90b60cce4ca01e81c0cee9e488890a88786c579584bfc7",
+  "matplotlib_version": "3.11.2",
+  "backend": "Agg",
+  "formats": [
+    "PNG 300 DPI",
+    "PDF",
+    "SVG"
+  ],
+  "figures": [
+    "reports\\figures\\phase5_preprocessing\\20261203_causal_002\\20261203_causal_002_completed_flow_timing.png",
+    "reports\\figures\\phase5_preprocessing\\20261203_causal_002\\20261203_causal_002_completed_flow_timing.pdf",
+    "reports\\figures\\phase5_preprocessing\\20261203_causal_002\\20261203_causal_002_completed_flow_timing.svg",
+    "reports\\figures\\phase5_preprocessing\\20261203_causal_002\\20261203_causal_002_partition_local_windows.png",
+    "reports\\figures\\phase5_preprocessing\\20261203_causal_002\\20261203_causal_002_partition_local_windows.pdf",
+    "reports\\figures\\phase5_preprocessing\\20261203_causal_002\\20261203_causal_002_partition_local_windows.svg"
+  ],
+  "source_csv_accessed": false,
+  "measured_timing_or_performance": false,
+  "limitations": [
+    "Conceptual layout coordinates are not measurements.",
+    "Timestamp semantics, exporter availability, latency and detection delay are unverified."
+  ]
+}

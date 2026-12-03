@@ -1,0 +1,740 @@
+{
+  "inventory_version": "1.0.0",
+  "scope": "Protocol A binary only; no feature-selection change",
+  "feature_config": "configs\\data\\protocol_a_binary.json",
+  "feature_config_sha256": "a211907fc4d163d02872d7c40debf57172f6eb9ac15765771245107f1cbd92cb",
+  "feature_decision_table": "reports/dataset/phase3/eda_binary_train_20261128_001/feature_decision_table.csv",
+  "candidate_feature_count": 66,
+  "metadata_column_count": 6,
+  "classification_counts": {
+    "flow_key_observable_by_first_packet": 3,
+    "completed_flow_record_only": 62,
+    "additional_deployment_verification": 1,
+    "metadata_only": 6
+  },
+  "provenance": "Generated from project configuration and existing feature-decision report only. No CSV source data read. Each candidate requires deployment exporter parity verification; categories describe earliest plausible availability, not measured production behavior.",
+  "features": [
+    {
+      "order": 1,
+      "name": "Source Port",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "flow_key_observable_by_first_packet",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After parsing the first packet contributing to the flow key; model invocation remains deferred until the completed-flow record exists.",
+      "deployment_verification_required": "true",
+      "causal_note": "Ports/protocol are visible early at packet capture, but their actual representation, direction convention, and parity with the trained CSV must be checked in the deployment extractor. They may proxy capture/attack context; no feature selection is performed here."
+    },
+    {
+      "order": 2,
+      "name": "Destination Port",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "flow_key_observable_by_first_packet",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After parsing the first packet contributing to the flow key; model invocation remains deferred until the completed-flow record exists.",
+      "deployment_verification_required": "true",
+      "causal_note": "Ports/protocol are visible early at packet capture, but their actual representation, direction convention, and parity with the trained CSV must be checked in the deployment extractor. They may proxy capture/attack context; no feature selection is performed here."
+    },
+    {
+      "order": 3,
+      "name": "Protocol",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "flow_key_observable_by_first_packet",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After parsing the first packet contributing to the flow key; model invocation remains deferred until the completed-flow record exists.",
+      "deployment_verification_required": "true",
+      "causal_note": "Ports/protocol are visible early at packet capture, but their actual representation, direction convention, and parity with the trained CSV must be checked in the deployment extractor. They may proxy capture/attack context; no feature selection is performed here."
+    },
+    {
+      "order": 4,
+      "name": "Flow Duration",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 5,
+      "name": "Total Fwd Packets",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 6,
+      "name": "Total Backward Packets",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 7,
+      "name": "Total Length of Fwd Packets",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 8,
+      "name": "Total Length of Bwd Packets",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 9,
+      "name": "Fwd Packet Length Max",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 10,
+      "name": "Fwd Packet Length Min",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 11,
+      "name": "Fwd Packet Length Mean",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 12,
+      "name": "Fwd Packet Length Std",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 13,
+      "name": "Bwd Packet Length Max",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 14,
+      "name": "Bwd Packet Length Min",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 15,
+      "name": "Bwd Packet Length Mean",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 16,
+      "name": "Bwd Packet Length Std",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 17,
+      "name": "Flow Bytes/s",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 18,
+      "name": "Flow Packets/s",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 19,
+      "name": "Flow IAT Mean",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 20,
+      "name": "Flow IAT Std",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 21,
+      "name": "Flow IAT Max",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 22,
+      "name": "Flow IAT Min",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 23,
+      "name": "Fwd IAT Total",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 24,
+      "name": "Fwd IAT Mean",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 25,
+      "name": "Fwd IAT Std",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 26,
+      "name": "Fwd IAT Max",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 27,
+      "name": "Fwd IAT Min",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 28,
+      "name": "Bwd IAT Total",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 29,
+      "name": "Bwd IAT Mean",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 30,
+      "name": "Bwd IAT Std",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 31,
+      "name": "Bwd IAT Max",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 32,
+      "name": "Bwd IAT Min",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 33,
+      "name": "Fwd PSH Flags",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 34,
+      "name": "Bwd Header Length",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 35,
+      "name": "Fwd Packets/s",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 36,
+      "name": "Bwd Packets/s",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 37,
+      "name": "Min Packet Length",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 38,
+      "name": "Max Packet Length",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 39,
+      "name": "Packet Length Mean",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 40,
+      "name": "Packet Length Std",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 41,
+      "name": "Packet Length Variance",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 42,
+      "name": "SYN Flag Count",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 43,
+      "name": "RST Flag Count",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 44,
+      "name": "ACK Flag Count",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 45,
+      "name": "URG Flag Count",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 46,
+      "name": "CWE Flag Count",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 47,
+      "name": "Down/Up Ratio",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 48,
+      "name": "Average Packet Size",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 49,
+      "name": "Avg Fwd Segment Size",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 50,
+      "name": "Avg Bwd Segment Size",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 51,
+      "name": "Subflow Fwd Packets",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 52,
+      "name": "Subflow Fwd Bytes",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 53,
+      "name": "Subflow Bwd Packets",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 54,
+      "name": "Subflow Bwd Bytes",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 55,
+      "name": "Init_Win_bytes_forward",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 56,
+      "name": "Init_Win_bytes_backward",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 57,
+      "name": "act_data_pkt_fwd",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 58,
+      "name": "Active Mean",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 59,
+      "name": "Active Std",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 60,
+      "name": "Active Max",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 61,
+      "name": "Active Min",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 62,
+      "name": "Idle Mean",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 63,
+      "name": "Idle Std",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 64,
+      "name": "Idle Max",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 65,
+      "name": "Idle Min",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "completed_flow_record_only",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "After the flow has closed and the full-flow statistic has been finalized and exported.",
+      "deployment_verification_required": "true",
+      "causal_note": "Final aggregate can depend on packets through flow completion. A streaming partial value is a different feature and is not authorized by this contract."
+    },
+    {
+      "order": 66,
+      "name": "Inbound",
+      "inventory_role": "approved_candidate_model_feature",
+      "availability_class": "additional_deployment_verification",
+      "inference_use": "only in completed-flow record after feature export is available",
+      "earliest_plausible_availability": "Unknown until the exact feature exporter and capture direction policy are verified; input contract still waits for completed-flow export.",
+      "deployment_verification_required": "true",
+      "causal_note": "Inbound semantics and availability depend on exporter/capture context; validate against the exact deployment implementation."
+    }
+  ],
+  "metadata": [
+    {
+      "order": "",
+      "name": "Flow ID",
+      "inventory_role": "identity_metadata_only",
+      "availability_class": "metadata_only",
+      "inference_use": "not a model input",
+      "earliest_plausible_availability": "varies; not used for prediction",
+      "deployment_verification_required": "false",
+      "causal_note": "Excluded from model input; do not use as sequence context group until a label-independent, deployment-valid context policy is separately reviewed."
+    },
+    {
+      "order": "",
+      "name": "Source IP",
+      "inventory_role": "identity_metadata_only",
+      "availability_class": "metadata_only",
+      "inference_use": "not a model input",
+      "earliest_plausible_availability": "varies; not used for prediction",
+      "deployment_verification_required": "false",
+      "causal_note": "Excluded from model input; do not use as sequence context group until a label-independent, deployment-valid context policy is separately reviewed."
+    },
+    {
+      "order": "",
+      "name": "Destination IP",
+      "inventory_role": "identity_metadata_only",
+      "availability_class": "metadata_only",
+      "inference_use": "not a model input",
+      "earliest_plausible_availability": "varies; not used for prediction",
+      "deployment_verification_required": "false",
+      "causal_note": "Excluded from model input; do not use as sequence context group until a label-independent, deployment-valid context policy is separately reviewed."
+    },
+    {
+      "order": "",
+      "name": "Timestamp",
+      "inventory_role": "partition_and_audit_metadata_only",
+      "availability_class": "metadata_only",
+      "inference_use": "not a model input",
+      "earliest_plausible_availability": "varies; not used for prediction",
+      "deployment_verification_required": "false",
+      "causal_note": "Timestamp convention/timezone unresolved; not a predictor. Do not infer export availability from it."
+    },
+    {
+      "order": "",
+      "name": "Unnamed: 0",
+      "inventory_role": "row_provenance_metadata_only",
+      "availability_class": "metadata_only",
+      "inference_use": "not a model input",
+      "earliest_plausible_availability": "varies; not used for prediction",
+      "deployment_verification_required": "false",
+      "causal_note": "Not a model feature; must not encode class or source filename into temporal ordering."
+    },
+    {
+      "order": "",
+      "name": "Label",
+      "inventory_role": "training_target_only",
+      "availability_class": "metadata_only",
+      "inference_use": "not a model input",
+      "earliest_plausible_availability": "varies; not used for prediction",
+      "deployment_verification_required": "false",
+      "causal_note": "Raw label retained for target/diagnostics; never model input, sequence routing, ordering, or inference-time context."
+    }
+  ]
+}

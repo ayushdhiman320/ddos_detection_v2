@@ -126,3 +126,9 @@ The operator reports successful synthetic compatibility verification on HPC: Pyt
 ## Owner decision and freeze gate — 2026-12-03
 
 Protocol A binary fold intervals and evaluation rules have been accepted by the owner. Standalone candidates are under `configs/splits/approved_candidates/`; they are not frozen. Causal sequence/prediction-time review is blocked because no sequence implementation or prediction-time policy exists. Keep `causal_sequence_boundary_reviewed=false` and do not fit preprocessing until resolved. See `split_freeze_gate_report_20261203.md`.
+
+## Completed-flow causal contract — 2026-12-03
+
+The user adopted completed-flow detection as the planning scope. `CAUSAL_PREDICTION_CONTRACT.md` separates start, completion, feature export availability and inference time. Current public CICFlowMeter source writes a start-time field, but historical extractor semantics for this dataset are not established; both timestamp interpretations remain documented. Existing aggregates show nonzero individual-boundary crossings in both scenarios. Conservative containment changes effective support, and the exact retained support is unknown without a separately authorized source audit.
+
+The small `src/ddos_detection_v2/data/causality.py` validator passed 12 synthetic-only tests. It is not the production sequence builder. Inventory for the unchanged 66-feature allowlist is in `causal_review_20261203/feature_availability_inventory.csv` and `.json`. The current fit gate remains closed. The proposed separate Phase 5 row-boundary, Phase 9 sequence, and deployment availability gates await owner review; no source-data fit, transform, feature selection, model training or HPC job occurred. See `causal_review_20261203/causal_gate_review.md`.

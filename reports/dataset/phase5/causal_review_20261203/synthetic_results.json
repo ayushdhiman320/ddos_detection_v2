@@ -1,0 +1,22 @@
+{
+  "verification_id": "causal_synthetic_20261203_001",
+  "command": "PYTHONPATH=src python -m unittest -v tests.data_pipeline.test_causality",
+  "result": "passed",
+  "tests_run": 12,
+  "tests_passed": 12,
+  "tests_failed": 0,
+  "python_version": "3.14.6",
+  "test_module": "tests/data_pipeline/test_causality.py",
+  "validator_module": "src/ddos_detection_v2/data/causality.py",
+  "test_module_sha256": "25559446ed9c79cf0d36c3b0ebbb184318dbfd671177ae7bc222d9423a7efbe5",
+  "validator_module_sha256": "2e54002ab9d3d53c33b5ee5494ddfc43edfd9f6ad30f6c445e88e6cae7c843fe",
+  "log": "reports/dataset/phase5/causal_review_20261203/synthetic_test.log",
+  "synthetic_records_only": true,
+  "source_csv_read": false,
+  "december_read": false,
+  "preprocessing_fit_or_transform": false,
+  "feature_selection": false,
+  "model_training": false,
+  "hpc_job": false,
+  "scope_limit": "Tests validate the minimal helper only; not full repository suite, source data, production sequence builder, HPC compatibility, or deployment."
+}
