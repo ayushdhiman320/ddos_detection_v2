@@ -61,11 +61,11 @@ command -v df >/dev/null || { echo 'df command is unavailable; refusing to fit';
 command -v lfs >/dev/null || { echo 'Lustre lfs command is unavailable; refusing to fit'; exit 2; }
 QUOTA_USER=$(id -un) || { echo 'Could not identify current user for Lustre quota probe'; exit 2; }
 [[ "$QUOTA_USER" == richa.kumari ]] || { printf 'Unexpected HPC account for quota check: %s\n' "$QUOTA_USER"; exit 2; }
-if ! DF_AVAILABLE_OUTPUT=$(df -Pk --output=avail "$PROJECT" 2>&1); then
+if ! DF_AVAILABLE_OUTPUT=$(df -k --output=avail "$PROJECT" 2>&1); then
   printf 'Read-only df probe failed:\n%s\n' "$DF_AVAILABLE_OUTPUT"
   exit 2
 fi
-printf 'Read-only filesystem availability probe (df -Pk --output=avail %s):\n%s\n' "$PROJECT" "$DF_AVAILABLE_OUTPUT"
+printf 'Read-only filesystem availability probe (df -k --output=avail %s):\n%s\n' "$PROJECT" "$DF_AVAILABLE_OUTPUT"
 if ! LFS_QUOTA_OUTPUT=$(lfs quota -u "$QUOTA_USER" /home 2>&1); then
   printf 'Read-only Lustre quota probe failed (lfs quota -u %s /home):\n%s\n' "$QUOTA_USER" "$LFS_QUOTA_OUTPUT"
   exit 2
@@ -126,5 +126,5 @@ print("Preview verification: PASS (5000 eligible validation rows x 66 features; 
 PY
 
 printf '\nFilesystem and quota after run:\n'
-df -Pk --output=avail "$PROJECT" || true
+df -k --output=avail "$PROJECT" || true
 lfs quota -u "$QUOTA_USER" /home || true

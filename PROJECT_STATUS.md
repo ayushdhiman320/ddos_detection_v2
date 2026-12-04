@@ -62,7 +62,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Real-data preprocessing fit/transform, feature selection, sequences, model implementation/training, evaluation and deployment are not done. The preprocessing prototype alone is implemented.
 
 ## Immediate next action
-Upload and verify `hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz`, run the refreshed synthetic HPC compatibility check and read-only `df`/Lustre quota parser, then review the logged quota output before considering `hpc/jobs/phase5_preprocessing_fit_fold2.pbs`. The previous positional `quota -s` check was replaced after review; no fit job has been submitted. No December access, complete cleaned dataset, or model training.
+Upload and verify `hpc/transfer/phase5_preprocessing_fold2_quota_v3_20261204.tar.gz`, run the refreshed synthetic HPC compatibility check and read-only `df`/Lustre quota parser, then review the logged quota output before considering `hpc/jobs/phase5_preprocessing_fit_fold2.pbs`. The positional `quota -s` check and incompatible `df -P --output` combination have been corrected; no fit job has been submitted. No December access, complete cleaned dataset, or model training.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

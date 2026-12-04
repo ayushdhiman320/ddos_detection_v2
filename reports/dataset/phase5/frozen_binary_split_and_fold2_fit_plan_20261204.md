@@ -46,7 +46,7 @@ The fit records environment versions, PBS job ID, host, start/runtime, free spac
 The earlier job used `quota -s` and positional `awk` fields. That is removed because it does not reliably establish this site's Lustre quota units or columns. Before fitting, the job now logs two separate read-only probes:
 
 ```bash
-df -Pk --output=avail "$PROJECT"
+df -k --output=avail "$PROJECT"
 lfs quota -u "$(id -un)" /home
 ```
 
@@ -66,7 +66,7 @@ The PBS job runs the `transform-preview` command after a successful fit. It load
 
 ## Remaining pre-submission requirements
 
-1. Upload `hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz` and verify the locally calculated SHA256 against the uploaded archive with `sha256sum -c`.
+1. Upload `hpc/transfer/phase5_preprocessing_fold2_quota_v3_20261204.tar.gz` and verify the locally calculated SHA256 against the uploaded archive with `sha256sum -c`.
 2. Extract in the existing project, run the updated synthetic compatibility probe and compile check under the target HPC environment. The earlier operator PASS on `e0895e2` does not cover the current changes.
 3. Review the exact job script, output paths and available quota. Submit only if the current probe passes and all source/config/reference checks pass.
 
@@ -79,12 +79,12 @@ From the Windows project root, calculate and write the sidecar without a BOM/CRL
 ```powershell
 $Hpc = 'richa.kumari@10.16.1.50'
 $Project = '/home/richa.kumari/ayushminor/ddos_detection_v2'
-$Archive = 'hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz'
+$Archive = 'hpc/transfer/phase5_preprocessing_fold2_quota_v3_20261204.tar.gz'
 $Hash = (Get-FileHash -Algorithm SHA256 $Archive).Hash.ToLower()
-"$Hash  phase5_preprocessing_fold2_quota_v2_20261204.tar.gz" | Set-Content -Encoding ascii -NoNewline 'hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz.sha256'
+"$Hash  phase5_preprocessing_fold2_quota_v3_20261204.tar.gz" | Set-Content -Encoding ascii -NoNewline 'hpc/transfer/phase5_preprocessing_fold2_quota_v3_20261204.tar.gz.sha256'
 ssh $Hpc "mkdir -p $Project/transfer"
 scp $Archive "${Hpc}:$Project/transfer/"
-scp 'hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz.sha256' "${Hpc}:$Project/transfer/"
+scp 'hpc/transfer/phase5_preprocessing_fold2_quota_v3_20261204.tar.gz.sha256' "${Hpc}:$Project/transfer/"
 Get-FileHash -Algorithm SHA256 $Archive
 ```
 
@@ -95,9 +95,9 @@ Compare the hash printed locally with the remote `sha256sum -c` result. This is 
 ```bash
 PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
 cd "$PROJECT/transfer"
-sha256sum -c phase5_preprocessing_fold2_quota_v2_20261204.tar.gz.sha256
-tar -tzf phase5_preprocessing_fold2_quota_v2_20261204.tar.gz
-tar -xzf phase5_preprocessing_fold2_quota_v2_20261204.tar.gz -C "$PROJECT"
+sha256sum -c phase5_preprocessing_fold2_quota_v3_20261204.tar.gz.sha256
+tar -tzf phase5_preprocessing_fold2_quota_v3_20261204.tar.gz
+tar -xzf phase5_preprocessing_fold2_quota_v3_20261204.tar.gz -C "$PROJECT"
 cd "$PROJECT"
 bash -n hpc/jobs/phase5_preprocessing_fit_fold2.pbs
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
@@ -105,7 +105,7 @@ export PYTHONPATH="$PROJECT/src"
 "$PYTHON" scripts/check_phase5_hpc_compatibility.py
 "$PYTHON" -m compileall -q src scripts tests/data_pipeline
 "$PYTHON" -m unittest discover -s tests/data_pipeline -v
-DF_AVAILABLE_OUTPUT=$(df -Pk --output=avail "$PROJECT")
+DF_AVAILABLE_OUTPUT=$(df -k --output=avail "$PROJECT")
 LFS_QUOTA_OUTPUT=$(lfs quota -u "$(id -un)" /home)
 export DF_AVAILABLE_OUTPUT LFS_QUOTA_OUTPUT
 "$PYTHON" scripts/check_storage_headroom.py --filesystem /home --minimum-gib 1

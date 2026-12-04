@@ -94,7 +94,7 @@ After download, the JSON/CSV reports will be under `E:\ddos_detection_v2\reports
 The active prepared job is `hpc/jobs/phase5_preprocessing_fit_fold2.pbs`. It keeps the existing resources (`workq`, one CPU, 8 GB RAM, 8-hour walltime, no GPU) and has no PBS `-d` directive; it explicitly changes to the project directory. Before any dataset scan, it runs and logs these read-only storage probes:
 
 ```bash
-df -Pk --output=avail "$PROJECT"
+df -k --output=avail "$PROJECT"
 lfs quota -u "$(id -un)" /home
 ```
 
