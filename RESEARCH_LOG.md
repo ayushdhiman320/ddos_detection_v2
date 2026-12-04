@@ -171,3 +171,7 @@ Added pure containment/routing helpers, an aggregate-only audit script and schem
 The initial Phase 5 audit draft was revised before execution on source data. Timestamp, duration and label parsing now occur once per chunk and the prepared arrays are routed with vectorized masks across folds. The scalar implementation is retained only as a synthetic reference. Support report keys are unique; non-applicable after-containment is encoded as `NA`; outer containment support is recorded as a separate diagnostic population. Final checks explicitly report quality counts, per-file size/mtime stability, required output presence, and row/class/raw-label conservation. A complete run remains owner-review evidence and does not approve a gate.
 
 PBS logging now records job ID, hostname, start/finish, software versions, elapsed runtime, bounded chunk progress, and exit code. A synthetic-only Python 3.11/pandas compatibility probe and portable transfer archive are prepared. Local verification is recorded in `reports/dataset/phase5/synthetic_verification_20261204.json`; actual target-HPC compatibility still must be run before the real read-only audit is submitted. No dataset was opened, no job was submitted, and measured figures remain deferred.
+
+### PBS submission compatibility note
+
+The HPC rejected the wrapper's `#PBS -d` directive (`qsub: invalid option -- 'd'`). Removed that directive and preserved the explicit `cd "$PROJECT"` in the job body. Refreshed the operator runbook, transfer archive, and checksum. No audit processing or submission occurred.

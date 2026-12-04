@@ -110,3 +110,7 @@ The owner has approved the exact three fold intervals and Protocol A binary scor
 ## 2026-12-04 final pre-submission correction status
 
 The first audit draft was corrected before any HPC submission. Chunk-level timestamps/durations/labels are parsed once and routed through folds with vectorized masks; a scalar reference remains for synthetic parity. `support_before_after.csv` now has unique fold/partition/type/label keys and explicit NA for non-applicable containment. Outer contained class/raw-label support is captured as outer diagnostic only. Completion requires explicit quality totals, per-file stability, required reports, and row/class/raw-label conservation; a complete run is still review evidence, not gate approval. The PBS wrapper now reports job/host/timing/software/progress/exit status. Full tests, compatibility probe, and transfer archive are documented in the updated runbook.
+
+### PBS `-d` site incompatibility correction
+
+The HPC rejected `#PBS -d /home/richa.kumari/ayushminor/ddos_detection_v2` as an unsupported qsub directive. Removed `-d`; the wrapper retains its explicit `cd "$PROJECT"`. The transfer archive and checksum were regenerated. No audit job was submitted.

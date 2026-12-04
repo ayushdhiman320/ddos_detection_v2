@@ -2,6 +2,8 @@
 
 **Status: prepared for transfer; not submitted.** This is a read-only Protocol A binary audit. It does not fit preprocessing, train a model, change approved interval endpoints, activate any gate, or access December data.
 
+**PBS compatibility note:** The HPC rejected `#PBS -d` with `qsub: invalid option -- 'd'`. That directive has been removed. The wrapper retains `cd "$PROJECT"` so commands and default PBS output run from the project directory. Do not restore the unsupported directive.
+
 ## What the corrected audit does
 
 - Reads exactly the seven CSVs under `CSV-03-11/03-11`, and only `Timestamp`, `Flow Duration`, and `Label`.
