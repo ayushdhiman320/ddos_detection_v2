@@ -26,6 +26,7 @@ START_EPOCH=$(date +%s)
 STARTED=$(date -Is)
 finish() {
   rc=$?
+  trap - EXIT
   FINISHED=$(date -Is)
   ELAPSED=$(( $(date +%s) - START_EPOCH ))
   printf 'Job ID: %s\nHostname: %s\nStarted: %s\nFinished: %s\nElapsed seconds: %s\nExplicit exit status: %s\n' \
@@ -35,6 +36,8 @@ finish() {
 trap finish EXIT
 
 cd "$PROJECT"
+export PYTHONPATH="$PROJECT/src"
+[[ -n "${PBS_JOBID:-}" ]] || { echo 'PBS_JOBID is empty; refusing to use a non-unique run ID'; exit 2; }
 printf 'Job ID: %s\nHostname: %s\nStarted: %s\nProject: %s\nDataset: %s\nPython: %s\n' \
   "${PBS_JOBID:-unknown}" "$(hostname)" "$STARTED" "$PROJECT" "$DATASET" "$PYTHON"
 [[ -x "$PYTHON" ]]
@@ -54,20 +57,27 @@ if actual != expected:
 PY
 
 printf '\nFilesystem and quota before fit:\n'
-df -h "$PROJECT"
-QUOTA_FIELDS=$(quota -s | awk '$1 == "/home" {print $2, $4}')
-[[ -n "$QUOTA_FIELDS" ]] || { echo 'Could not read /home quota; refusing to fit'; exit 2; }
-read -r HOME_USED_KB HOME_LIMIT_KB <<< "$QUOTA_FIELDS"
-[[ "$HOME_USED_KB" =~ ^[0-9]+$ && "$HOME_LIMIT_KB" =~ ^[0-9]+$ ]] || { echo 'Could not parse /home quota'; exit 2; }
-HOME_HEADROOM_KB=$((HOME_LIMIT_KB - HOME_USED_KB))
-printf 'Home quota: used=%s KB hard_limit=%s KB headroom=%s KB\n' "$HOME_USED_KB" "$HOME_LIMIT_KB" "$HOME_HEADROOM_KB"
-(( HOME_HEADROOM_KB >= 1048576 )) || { echo 'Less than 1 GiB of /home quota headroom; refusing to fit'; exit 2; }
+command -v df >/dev/null || { echo 'df command is unavailable; refusing to fit'; exit 2; }
+command -v lfs >/dev/null || { echo 'Lustre lfs command is unavailable; refusing to fit'; exit 2; }
+QUOTA_USER=$(id -un) || { echo 'Could not identify current user for Lustre quota probe'; exit 2; }
+[[ "$QUOTA_USER" == richa.kumari ]] || { printf 'Unexpected HPC account for quota check: %s\n' "$QUOTA_USER"; exit 2; }
+if ! DF_AVAILABLE_OUTPUT=$(df -Pk --output=avail "$PROJECT" 2>&1); then
+  printf 'Read-only df probe failed:\n%s\n' "$DF_AVAILABLE_OUTPUT"
+  exit 2
+fi
+printf 'Read-only filesystem availability probe (df -Pk --output=avail %s):\n%s\n' "$PROJECT" "$DF_AVAILABLE_OUTPUT"
+if ! LFS_QUOTA_OUTPUT=$(lfs quota -u "$QUOTA_USER" /home 2>&1); then
+  printf 'Read-only Lustre quota probe failed (lfs quota -u %s /home):\n%s\n' "$QUOTA_USER" "$LFS_QUOTA_OUTPUT"
+  exit 2
+fi
+printf 'Read-only per-user Lustre quota probe (lfs quota -u %s /home):\n%s\n' "$QUOTA_USER" "$LFS_QUOTA_OUTPUT"
+export DF_AVAILABLE_OUTPUT LFS_QUOTA_OUTPUT
+"$PYTHON" scripts/check_storage_headroom.py --filesystem /home --minimum-gib 1
 printf '\nVersioned inputs:\n'
 sha256sum "$MANIFEST" "$CONFIG" "$SUPPORT_REFERENCE"
 printf '\nApproved source CSV names:\n'
 find "$DATASET/CSV-03-11/03-11" -maxdepth 1 -type f -name '*.csv' -printf '%f\n' | sort
 
-export PYTHONPATH="$PROJECT/src"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 "$PYTHON" scripts/prepare_dataset.py fit \
   --config "$CONFIG" \
@@ -116,5 +126,5 @@ print("Preview verification: PASS (5000 eligible validation rows x 66 features; 
 PY
 
 printf '\nFilesystem and quota after run:\n'
-df -h "$PROJECT"
-quota -s || true
+df -Pk --output=avail "$PROJECT" || true
+lfs quota -u "$QUOTA_USER" /home || true

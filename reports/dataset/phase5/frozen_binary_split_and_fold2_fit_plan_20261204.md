@@ -41,6 +41,21 @@ The validation preview is a separate routing/transform traversal that stops afte
 
 The fit records environment versions, PBS job ID, host, start/runtime, free space, source signatures (relative path, size, mtime/ctime, device and inode), and checks file stability. This is a filesystem-stat stability check, not a content checksum of the large source CSVs. It records feature-cleaning counts, imputation method/support/seed/reservoir, scaling variance/zero-variance safeguards, eligibility audit totals, manifest/config/policy fingerprints and artifact checksums. The artifact is created with exclusive paths, reloaded through integrity validation, and never overwritten. Fit report and artifact directories are independent and versioned.
 
+## Storage preflight correction — 2026-12-04
+
+The earlier job used `quota -s` and positional `awk` fields. That is removed because it does not reliably establish this site's Lustre quota units or columns. Before fitting, the job now logs two separate read-only probes:
+
+```bash
+df -Pk --output=avail "$PROJECT"
+lfs quota -u "$(id -un)" /home
+```
+
+The first is filesystem-wide available space in 1-KiB blocks. The second is this account's Lustre block quota on `/home`; its raw table is logged. `scripts/check_storage_headroom.py` and the parser in `src/ddos_detection_v2/data/storage.py` require the standard labeled nine-column Lustre table and one exact `/home` row, and parse numeric kbyte values rather than human-formatted units. They report the used amount, applicable soft and hard limits, and per-user quota headroom independently from filesystem availability. A minimum of 1 GiB is required under both. The job fails closed on command failure, unfamiliar/ambiguous output, unknown grace state, an expired grace value, soft quota at/over limit, insufficient soft or hard quota headroom, or insufficient filesystem availability. Historical quota values are not used as current capacity assumptions.
+
+The read-only parser and its synthetic fixtures cover the previously observed Lustre table layout, unlimited zero limits, soft/hard exhaustion, active and expired grace values, low filesystem availability, malformed/ambiguous output and unknown grace tokens. The actual output from this account's HPC must still be reviewed from the job log before submission. The job also now requires a nonempty PBS job ID before constructing unique output paths. The PBS resource request and all data-processing/split logic are unchanged.
+
+The final shell review also moved `PYTHONPATH="$PROJECT/src"` before the quota helper invocation (the helper imports the project parser) and disables the `EXIT` trap before the handler exits, avoiding a possible recursive trap. The explicit project `cd`, one CPU/8 GB/8-hour resource request, and no-GPU/no-`#PBS -d` settings are preserved.
+
 ## Post-fit transformation preview
 
 The PBS job runs the `transform-preview` command after a successful fit. It loads the saved Fold 2 artifact, verifies fold and interval fingerprints, streams only eligible inner-validation records through the matching fit-only transform, and stops at 5,000 transformed rows. It checks all 5,000 × 66 output values are finite and in the configured feature order. It hashes the artifact and eligibility report before and after; any change fails. The preview saves transformed features, corresponding non-identifying source metadata, and before/after quantile summaries for plotting. It does not refit, alter the artifact, read December, or use the outer diagnostic.
@@ -51,7 +66,7 @@ The PBS job runs the `transform-preview` command after a successful fit. It load
 
 ## Remaining pre-submission requirements
 
-1. Upload the versioned archive and verify the locally calculated SHA256 against the uploaded archive with `sha256sum -c`.
+1. Upload `hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz` and verify the locally calculated SHA256 against the uploaded archive with `sha256sum -c`.
 2. Extract in the existing project, run the updated synthetic compatibility probe and compile check under the target HPC environment. The earlier operator PASS on `e0895e2` does not cover the current changes.
 3. Review the exact job script, output paths and available quota. Submit only if the current probe passes and all source/config/reference checks pass.
 
@@ -64,12 +79,12 @@ From the Windows project root, calculate and write the sidecar without a BOM/CRL
 ```powershell
 $Hpc = 'richa.kumari@10.16.1.50'
 $Project = '/home/richa.kumari/ayushminor/ddos_detection_v2'
-$Archive = 'hpc/transfer/phase5_preprocessing_fold2_20261204.tar.gz'
+$Archive = 'hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz'
 $Hash = (Get-FileHash -Algorithm SHA256 $Archive).Hash.ToLower()
-"$Hash  phase5_preprocessing_fold2_20261204.tar.gz" | Set-Content -Encoding ascii -NoNewline 'hpc/transfer/phase5_preprocessing_fold2_20261204.tar.gz.sha256'
+"$Hash  phase5_preprocessing_fold2_quota_v2_20261204.tar.gz" | Set-Content -Encoding ascii -NoNewline 'hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz.sha256'
 ssh $Hpc "mkdir -p $Project/transfer"
 scp $Archive "${Hpc}:$Project/transfer/"
-scp 'hpc/transfer/phase5_preprocessing_fold2_20261204.tar.gz.sha256' "${Hpc}:$Project/transfer/"
+scp 'hpc/transfer/phase5_preprocessing_fold2_quota_v2_20261204.tar.gz.sha256' "${Hpc}:$Project/transfer/"
 Get-FileHash -Algorithm SHA256 $Archive
 ```
 
@@ -80,9 +95,9 @@ Compare the hash printed locally with the remote `sha256sum -c` result. This is 
 ```bash
 PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
 cd "$PROJECT/transfer"
-sha256sum -c phase5_preprocessing_fold2_20261204.tar.gz.sha256
-tar -tzf phase5_preprocessing_fold2_20261204.tar.gz
-tar -xzf phase5_preprocessing_fold2_20261204.tar.gz -C "$PROJECT"
+sha256sum -c phase5_preprocessing_fold2_quota_v2_20261204.tar.gz.sha256
+tar -tzf phase5_preprocessing_fold2_quota_v2_20261204.tar.gz
+tar -xzf phase5_preprocessing_fold2_quota_v2_20261204.tar.gz -C "$PROJECT"
 cd "$PROJECT"
 bash -n hpc/jobs/phase5_preprocessing_fit_fold2.pbs
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
@@ -90,9 +105,13 @@ export PYTHONPATH="$PROJECT/src"
 "$PYTHON" scripts/check_phase5_hpc_compatibility.py
 "$PYTHON" -m compileall -q src scripts tests/data_pipeline
 "$PYTHON" -m unittest discover -s tests/data_pipeline -v
+DF_AVAILABLE_OUTPUT=$(df -Pk --output=avail "$PROJECT")
+LFS_QUOTA_OUTPUT=$(lfs quota -u "$(id -un)" /home)
+export DF_AVAILABLE_OUTPUT LFS_QUOTA_OUTPUT
+"$PYTHON" scripts/check_storage_headroom.py --filesystem /home --minimum-gib 1
 ```
 
-Confirm the checker reports `Phase 5 synthetic HPC compatibility: PASS`, all tests end `OK`, and compileall returns success. These checks use synthetic data only. Stop on any mismatch.
+Confirm the checker reports `Phase 5 synthetic HPC compatibility: PASS`, all tests end `OK`, compileall returns success, the storage parser tests pass, and the read-only storage check reports at least 1 GiB under both applicable limits. The `df` and `lfs quota` output is printed in the job log for review. These checks do not read the source CSVs. Stop on any mismatch or unrecognized quota output.
 
 ## Submit and monitor only after the refreshed check passes
 

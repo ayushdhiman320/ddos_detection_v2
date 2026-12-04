@@ -21,3 +21,14 @@ The local Git Bash invocation failed before reading the PBS file with an MSYS `N
 ## HPC compatibility status
 
 The operator-supplied HPC PASS for commit `e0895e2` is recorded in `hpc_containment_verification_20261204.md`. It does not cover this newer code. Run the synthetic compatibility checker and compileall from the current transfer bundle on HPC before the Fold 2 job.
+
+## Quota preflight correction verification — 2026-12-04
+
+- Full synthetic suite after the quota-parser addition: **80 passed** using `.venv-plot` (Python 3.14.6, pandas 3.1.2, NumPy 2.5.5).
+- `scripts/check_phase5_hpc_compatibility.py`: **PASS** locally; it ran the synthetic fixture and all 80 tests. No real CSV files were opened.
+- `python -m compileall -q src scripts tests/data_pipeline`: passed.
+- `scripts/check_storage_headroom.py` passed a synthetic CLI invocation using fixture text in environment variables; filesystem availability and per-user Lustre quota were reported separately.
+- The new parser fixtures cover standard quota columns, soft limit at/exceeded, active/expired grace, hard limit, unlimited limits, filesystem headroom, malformed/ambiguous rows and unknown grace values.
+- Local `bash -n hpc/jobs/phase5_preprocessing_fit_fold2.pbs` could not start Git Bash because MSYS failed with `NtCreateDirectoryObject ... 0xC0000022` before parsing the file. This does not establish shell syntax success or failure. Run `bash -n` on HPC before submission.
+
+This local environment does not establish the target HPC's `df` or `lfs quota` output shape. The job logs both read-only probes and fails closed unless the current output matches the tested labeled layout and provides at least 1 GiB under both applicable limits. No real-data fit, transformation, model training, December access, or HPC submission occurred.

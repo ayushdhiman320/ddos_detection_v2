@@ -88,3 +88,16 @@ After download, the JSON/CSV reports will be under `E:\ddos_detection_v2\reports
 - Flow ID recurrence is hashed and bounded to a 120-second neighborhood. It is only a screening signal, not proof of duplicates or leakage.
 - No audit evidence can establish statistical independence. Sequence generation must later keep windows within their assigned partition.
 - No dataset preprocessing, fitted artifact, model training, December source access, or Protocol B run is part of this job.
+
+## Current Fold 2 preprocessing job: storage preflight
+
+The active prepared job is `hpc/jobs/phase5_preprocessing_fit_fold2.pbs`. It keeps the existing resources (`workq`, one CPU, 8 GB RAM, 8-hour walltime, no GPU) and has no PBS `-d` directive; it explicitly changes to the project directory. Before any dataset scan, it runs and logs these read-only storage probes:
+
+```bash
+df -Pk --output=avail "$PROJECT"
+lfs quota -u "$(id -un)" /home
+```
+
+The `df` result is filesystem-wide available space; Lustre output is the current user's per-user `/home` quota in numeric KiB. The raw results are passed to `scripts/check_storage_headroom.py`, which validates the expected output shape and requires at least 1 GiB under both filesystem availability and applicable quota headroom. It recognizes soft and hard block limits, fails if a soft limit is reached or exceeded (including when grace remains), and fails on an explicit expired grace marker. Unknown or ambiguous output, unavailable commands, or inconsistent grace state fail closed. A zero quota limit is treated as unlimited by Lustre; filesystem availability still applies. The historical report of about 76.48 GB used, 100 GB soft and 200 GB hard is not used by the check and does not describe current headroom.
+
+Before considering submission, upload and verify the current bundle as described in `reports/dataset/phase5/frozen_binary_split_and_fold2_fit_plan_20261204.md`, run the HPC synthetic compatibility suite, compilation, quota-parser fixtures, and `bash -n hpc/jobs/phase5_preprocessing_fit_fold2.pbs`. Review both raw storage probes and the helper's parsed diagnostics. Stop on any parser or quota failure. No real-data fit or job submission has occurred for this correction.
