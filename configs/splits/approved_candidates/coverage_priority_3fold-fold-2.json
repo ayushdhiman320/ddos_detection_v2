@@ -2,7 +2,7 @@
   "protocol_id": "protocol_a_binary",
   "manifest_id": "protocol_a_inner_coverage_priority_3fold_2_v2_owner_approved_pending_causal_review",
   "fold_id": "coverage_priority_3fold-fold-2",
-  "status": "owner_approved_pending_causal_sequence_review",
+  "status": "owner_approved_pending_row_boundary_audit",
   "role": "cross_validation",
   "outer_cutoff_utc": "2018-11-03T15:55:00+00:00",
   "minimum_embargo_minutes": 5,
@@ -29,10 +29,13 @@
     "raw_attack_coverage_reviewed": true,
     "boundary_flow_id_audit_reviewed": true,
     "causal_sequence_boundary_reviewed": false,
-    "owner_approved": true
+    "owner_approved": true,
+    "completed_flow_row_boundary_reviewed": false,
+    "temporal_sequence_implementation_reviewed": false,
+    "deployment_feature_availability_verified": false
   },
   "owner_decisions_ref": "protocol_a_inner_coverage_priority_3fold_v2_owner_approved_pending_causal_review",
-  "candidate_state": "owner_approved_pending_causal_sequence_review",
+  "candidate_state": "owner_approved_pending_row_boundary_audit",
   "evaluation_role": "primary binary model-selection fold; evaluate independently",
   "fit_support": {
     "rows": 6473835,
@@ -130,5 +133,11 @@
   ],
   "manifest_parent": "protocol_a_inner_coverage_priority_3fold_v2_owner_approved_pending_causal_review",
   "decision_id": "D040",
-  "freeze_gate_report": "reports/dataset/phase5/split_freeze_gate_report_20261203.md"
+  "freeze_gate_report": "reports/dataset/phase5/split_freeze_gate_report_20261203.md",
+  "gate_separation": {
+    "phase5_completed_flow_row_boundary_reviewed": false,
+    "phase9_temporal_sequence_implementation_reviewed": false,
+    "deployment_feature_availability_verified": false,
+    "activation_requires_actual_read_only_support_audit_review_and_explicit_owner_approval": true
+  }
 }

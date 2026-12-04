@@ -881,3 +881,17 @@ Gate disposition: Do **not** set `causal_sequence_boundary_reviewed=true`, activ
 Scope: Protocol A binary only. The 66 approved candidate features and the locked December group are unchanged. No extension to hierarchical/multiclass experiments or Protocol B.
 
 Status: Completed-flow planning contract documented; synthetic helper verified; row preprocessing, sequence and deployment gates remain blocked/pending owner review
+
+## Decision ID: D042
+
+Date: 2026-12-04
+
+Phase: Phase 5 — completed-flow row-boundary audit preparation
+
+Decision: Separate the row-wise Phase 5 gate from Phase 9 sequence implementation/validation and deployment feature-availability/timing. For Protocol A binary only, prepare a conservative support audit that retains a row in fit/validation only when both candidate flow intervals—`[Timestamp, Timestamp + Flow Duration]` and `[Timestamp - Flow Duration, Timestamp]`—are fully contained in the timestamp-assigned interval. Preserve approved fold endpoints, five-minute embargoes, outer diagnostic, and locked December holdout. Use half-open partition bounds; a flow completion at the exclusive end is rejected; zero-duration rows at an inclusive start are eligible after timestamp routing. Exclude crossings from fit/validation and report them separately with one unique primary boundary reason; scenario-specific failure counts remain nonexclusive.
+
+Gate state: `completed_flow_row_boundary_reviewed=false`, `temporal_sequence_implementation_reviewed=false`, and `deployment_feature_availability_verified=false`. The row gate remains closed until the seven-file November-only audit runs, its aggregate results and limitations are reviewed, and the owner explicitly activates the gate. No manifest is set to `approved_frozen`. This approval does not extend to Protocol B or hierarchical/multiclass work.
+
+Implementation prepared: `scripts/audit_completed_flow_support.py`, `src/ddos_detection_v2/data/support_audit.py`, synthetic-only tests, `hpc/jobs/phase5_completed_flow_support_audit.pbs`, aggregate schema, optional evidence plotter, and the operator runbook. The audit reads only Timestamp, Flow Duration, and Label, writes aggregate project reports outside the dataset, checks per-fold conservation and source file size/mtime stability, and never writes source rows or identifiers. No real source scan, preprocessing, fit/transform, model training, or HPC job submission was performed.
+
+Status: Approved audit design; pending HPC audit, review, and explicit row-gate activation

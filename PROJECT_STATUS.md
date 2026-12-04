@@ -98,3 +98,11 @@ The operator reports successful HPC synthetic compatibility verification on Pyth
 ## Owner-approved split and remaining freeze blocker — 2026-12-03
 
 The owner has approved the exact three fold intervals and Protocol A binary score/threshold methodology. Fold 1 is the separate stress result; Folds 2–3 form the unweighted primary macro-F1 mean. The three standalone candidates are in `configs/splits/approved_candidates/`. They are intentionally not `approved_frozen`: no sequence-window code or prediction-time policy exists to verify causal timing, so `causal_sequence_boundary_reviewed=false` remains the blocker. `PartitionPlan` rejects each candidate at the status gate, and no source-data fit is permitted. See `reports/dataset/phase5/split_freeze_gate_report_20261203.md`.
+
+## 2026-12-04 Phase 5 preparation status
+
+- Owner approved separate Phase 5 completed-flow row-boundary, Phase 9 sequence, and deployment availability gates.
+- The conservative two-timestamp-scenario support audit is implemented as a chunked, aggregate-only script with synthetic fixtures. It is restricted to the seven November 3 CSVs and columns Timestamp, Flow Duration, Label.
+- Candidate manifests now carry three independent false flags and status `owner_approved_pending_row_boundary_audit`. No candidate is frozen and the Protocol A fit gate remains closed.
+- Prepared one-CPU PBS wrapper, output schema, optional report-driven plotter, and operator upload/submission runbook. No HPC job was submitted and no real-data operation was run locally.
+- Remaining: synthetic suite verification; operator uploads these files; owner submits the read-only audit; review support/conservation/source-stat results; explicit owner activation before any preprocessing fit. Phase 9 and deployment gates remain independent and closed.

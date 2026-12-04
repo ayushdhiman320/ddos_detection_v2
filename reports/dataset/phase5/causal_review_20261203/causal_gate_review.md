@@ -91,3 +91,9 @@ Two conceptual diagrams were rendered under `reports/figures/phase5_preprocessin
 | Actual deployment feature availability and latency/detection delay | **Not verified.** |
 
 **Next owner decision needed:** approve or revise the proposed Phase 5 / Phase 9 / deployment gate separation and decide whether to authorize a read-only, November-only support audit for conservative two-scenario containment. Until those are resolved, do not activate the approved candidates or run preprocessing fit.
+
+## Phase 5 row-boundary gate update — 2026-12-04
+
+Owner approved separation of the Phase 5 scalar row-boundary gate, Phase 9 sequence gate, and deployment availability/timing gate. The audit implementation is prepared and restricted to the seven November 3 CSVs and Timestamp, Flow Duration, Label. It routes timestamp first and conservatively requires both timestamp interpretations to be contained in the assigned half-open fit/validation interval. Crossings have a unique primary reason; scenario-specific failures are nonexclusive. The approved interval endpoints and embargoes are unchanged.
+
+The new `completed_flow_row_boundary_reviewed` flag remains false pending actual HPC audit completion, review of support/conservation/source integrity results, and explicit owner activation. `temporal_sequence_implementation_reviewed` and `deployment_feature_availability_verified` remain separate false flags. No candidate is frozen. This preparation did not read source CSVs, fit/transform data, train models, render measured plots, or submit an HPC job. Operator steps are in `reports/dataset/phase5/completed_flow_support_runbook.md`.

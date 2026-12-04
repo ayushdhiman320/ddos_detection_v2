@@ -15,7 +15,9 @@ from ddos_detection_v2.data.artifacts import ArtifactError, load_artifact, save_
 from ddos_detection_v2.data.cleaning import CleaningCounts, clean_numeric_feature
 from ddos_detection_v2.data.config import ConfigError, load_config
 from ddos_detection_v2.data.labels import BinaryLabelMapper, UnknownLabelError
-from ddos_detection_v2.data.partitions import PartitionPlan, SplitPlanError, parse_timestamp, sampled_flow_id_overlap, validate_fold_collection
+from ddos_detection_v2.data.partitions import (PartitionPlan, SplitPlanError, parse_timestamp,
+    require_deployment_availability_gate, require_phase9_sequence_gate,
+    sampled_flow_id_overlap, validate_fold_collection)
 from ddos_detection_v2.data.preprocessing import PreparedRow, fit_preprocessor, transform_row
 from ddos_detection_v2.data.pipeline import iter_prepared_rows, source_files
 from ddos_detection_v2.data.quality import candidate_inner_split_from_temporal_report
@@ -31,7 +33,7 @@ def frozen_plan(intervals=None, embargos=None, fit_intervals=None):
             "binary_class_coverage_verified": True,
             "raw_attack_coverage_reviewed": True,
             "boundary_flow_id_audit_reviewed": True,
-            "causal_sequence_boundary_reviewed": True,
+            "completed_flow_row_boundary_reviewed": True,
             "owner_approved": True,
         },
         "inner_fit_intervals": fit_intervals or [{"start_utc":"2018-11-03T09:00:00+00:00","end_utc":"2018-11-03T11:00:00+00:00"}],
@@ -135,6 +137,47 @@ class CleaningAndPartitionTests(unittest.TestCase):
         plan = frozen_plan()
         self.assertEqual(plan.outer_cutoff_utc, parse_timestamp("2018-11-03T15:55:00+00:00"))
 
+    def test_phase5_row_gate_is_independent_from_phase9_and_deployment_gates(self):
+        checks = {
+            "binary_class_coverage_verified": True,
+            "raw_attack_coverage_reviewed": True,
+            "boundary_flow_id_audit_reviewed": True,
+            "completed_flow_row_boundary_reviewed": True,
+            "owner_approved": True,
+            "temporal_sequence_implementation_reviewed": False,
+            "deployment_feature_availability_verified": False,
+        }
+        plan = PartitionPlan.from_dict({
+            "protocol_id": "protocol_a_binary", "status": "approved_frozen", "manifest_id": "phase5-only",
+            "outer_cutoff_utc": "2018-11-03T15:55:00+00:00", "approval_checks": checks,
+            "inner_fit_intervals": [{"start_utc":"2018-11-03T09:00:00+00:00","end_utc":"2018-11-03T11:00:00+00:00"}],
+            "inner_validation_intervals": [{"start_utc":"2018-11-03T11:00:00+00:00","end_utc":"2018-11-03T12:00:00+00:00"}],
+        })
+        self.assertEqual(plan.protocol_id, "protocol_a_binary")
+        with self.assertRaisesRegex(SplitPlanError, "Phase 9 sequence gate is closed"):
+            require_phase9_sequence_gate(checks)
+        with self.assertRaisesRegex(SplitPlanError, "deployment gate is closed"):
+            require_deployment_availability_gate(checks)
+        require_phase9_sequence_gate({**checks, "temporal_sequence_implementation_reviewed": True})
+        require_deployment_availability_gate({**checks, "deployment_feature_availability_verified": True})
+
+    def test_protocol_a_fit_requires_new_row_boundary_flag_not_legacy_sequence_flag(self):
+        manifest = {
+            "protocol_id": "protocol_a_binary", "status": "approved_frozen", "manifest_id": "legacy-only",
+            "outer_cutoff_utc": "2018-11-03T15:55:00+00:00",
+            "approval_checks": {
+                "binary_class_coverage_verified": True,
+                "raw_attack_coverage_reviewed": True,
+                "boundary_flow_id_audit_reviewed": True,
+                "causal_sequence_boundary_reviewed": True,
+                "owner_approved": True,
+            },
+            "inner_fit_intervals": [{"start_utc":"2018-11-03T09:00:00+00:00","end_utc":"2018-11-03T11:00:00+00:00"}],
+            "inner_validation_intervals": [{"start_utc":"2018-11-03T11:00:00+00:00","end_utc":"2018-11-03T12:00:00+00:00"}],
+        }
+        with self.assertRaisesRegex(SplitPlanError, "completed_flow_row_boundary_reviewed"):
+            PartitionPlan.from_dict(manifest)
+
     def test_grouped_multiple_intervals_and_overlap_checks(self):
         plan = frozen_plan(
             fit_intervals=[{"start_utc":"2018-11-03T09:00:00+00:00","end_utc":"2018-11-03T10:00:00+00:00"}],
@@ -150,7 +193,7 @@ class CleaningAndPartitionTests(unittest.TestCase):
             frozen_plan(intervals=[{"start_utc":"2018-11-03T10:00:00+00:00","end_utc":"2018-11-03T10:10:00+00:00"}])
 
     def test_fold_collection_requires_unique_ids_and_disjoint_validation(self):
-        checks = {"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"causal_sequence_boundary_reviewed":True,"owner_approved":True}
+        checks = {"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"completed_flow_row_boundary_reviewed":True,"owner_approved":True}
         def manifest(fold_id, fit_end, emb_start, emb_end, val_start, val_end):
             return {"protocol_id":"protocol_a_binary","status":"approved_frozen","manifest_id":fold_id+"-manifest","fold_id":fold_id,"outer_cutoff_utc":"2018-11-03T15:55:00+00:00","minimum_embargo_minutes":5,"approval_checks":checks,
                     "inner_fit_intervals":[{"start_utc":"2018-11-03T09:15:00+00:00","end_utc":fit_end}],
@@ -168,7 +211,7 @@ class CleaningAndPartitionTests(unittest.TestCase):
 
     def test_manifest_enforces_minimum_embargo_and_complete_gap(self):
         base={"protocol_id":"protocol_a_binary","status":"approved_frozen","manifest_id":"embargo","fold_id":"fold-1","outer_cutoff_utc":"2018-11-03T15:55:00+00:00","minimum_embargo_minutes":5,
-              "approval_checks":{"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"causal_sequence_boundary_reviewed":True,"owner_approved":True},
+              "approval_checks":{"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"completed_flow_row_boundary_reviewed":True,"owner_approved":True},
               "inner_fit_intervals":[{"start_utc":"2018-11-03T09:15:00+00:00","end_utc":"2018-11-03T09:55:00+00:00"}],
               "embargo_intervals":[{"start_utc":"2018-11-03T09:55:00+00:00","end_utc":"2018-11-03T10:00:00+00:00"}],
               "inner_validation_intervals":[{"start_utc":"2018-11-03T10:00:00+00:00","end_utc":"2018-11-03T10:30:00+00:00"}]}
@@ -182,7 +225,7 @@ class CleaningAndPartitionTests(unittest.TestCase):
 
     def test_full_november_final_refit_role_requires_locked_decisions(self):
         manifest={"protocol_id":"protocol_a_binary","status":"approved_frozen","manifest_id":"final-refit-v1","fold_id":"protocol-a-final-refit","role":"final_refit","outer_cutoff_utc":"2018-11-03T15:55:00+00:00",
-                  "approval_checks":{"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"causal_sequence_boundary_reviewed":True,"owner_approved":True,"model_selection_locked":True,"final_refit_approved":True},
+                  "approval_checks":{"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"completed_flow_row_boundary_reviewed":True,"owner_approved":True,"model_selection_locked":True,"final_refit_approved":True},
                   "inner_fit_intervals":[{"start_utc":"2018-11-03T00:00:00+00:00","end_utc":"2018-11-03T15:55:00+00:00"}]}
         plan=PartitionPlan.from_dict(manifest)
         self.assertEqual(plan.role,"final_refit")
@@ -275,7 +318,7 @@ class ArtifactsAndChunkReaderTests(unittest.TestCase):
                 "outer_cutoff_utc":"2018-11-03T15:55:00+00:00",
                 "approval_checks": {
                     "binary_class_coverage_verified": True, "raw_attack_coverage_reviewed": True,
-                    "boundary_flow_id_audit_reviewed": True, "causal_sequence_boundary_reviewed": True,
+                    "boundary_flow_id_audit_reviewed": True, "completed_flow_row_boundary_reviewed": True,
                     "owner_approved": True,
                 },
                 "inner_fit_intervals":[{"start_utc":"2018-11-03T09:00:00+00:00","end_utc":"2018-11-03T11:00:00+00:00"}],
@@ -293,7 +336,7 @@ class ArtifactsAndChunkReaderTests(unittest.TestCase):
         state=fit_preprocessor(lambda:iter(rows),protocol_id="protocol_a_binary",config_version="1",split_manifest_id="fold-1-manifest",feature_order=["x"])
         rows2=[PreparedRow({"x":100.0},"BENIGN",0,"inner_fit"),PreparedRow({"x":200.0},"Syn",1,"inner_fit")]
         state2=fit_preprocessor(lambda:iter(rows2),protocol_id="protocol_a_binary",config_version="1",split_manifest_id="fold-2-manifest",feature_order=["x"])
-        checks={"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"causal_sequence_boundary_reviewed":True,"owner_approved":True}
+        checks={"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"completed_flow_row_boundary_reviewed":True,"owner_approved":True}
         def split(fold_id,manifest_id,fit_end,emb_end,val_end):
             emb_start=fit_end
             val_start=emb_end

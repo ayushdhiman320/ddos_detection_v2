@@ -1,7 +1,7 @@
 {
   "manifest_collection_id": "protocol_a_inner_coverage_priority_3fold_v2_owner_approved_pending_causal_review",
   "protocol_id": "protocol_a_binary",
-  "status": "owner_approved_pending_causal_sequence_review",
+  "status": "owner_approved_pending_row_boundary_audit",
   "role": "cross_validation",
   "candidate_id": "coverage_priority_3fold",
   "source_candidate_report": "reports/dataset/phase5/rolling_origin_candidates_20261202/fold_candidates.json",
@@ -455,7 +455,10 @@
     "raw_attack_coverage_reviewed": true,
     "boundary_flow_id_audit_reviewed": true,
     "causal_sequence_boundary_reviewed": false,
-    "owner_approved": true
+    "owner_approved": true,
+    "completed_flow_row_boundary_reviewed": false,
+    "temporal_sequence_implementation_reviewed": false,
+    "deployment_feature_availability_verified": false
   },
   "freeze_guard": "Owner approval of the exact Protocol A binary intervals and score/threshold policy is recorded in D040. Do not change status to approved_frozen or set causal_sequence_boundary_reviewed true until prediction-time semantics and causal sequence/window routing are evidenced and reviewed. Preprocessing fitting remains unauthorized at this checkpoint.",
   "generated_from_existing_reports_only": true,
@@ -505,5 +508,12 @@
   "source_previous_proposal": "configs/splits/protocol_a_inner_coverage_priority_3fold_v1.proposed.json",
   "source_previous_proposal_status": "superseded by this owner-approved-but-fit-blocked decision record; retained for history",
   "decision_id": "D040",
-  "freeze_gate_report": "reports/dataset/phase5/split_freeze_gate_report_20261203.md"
+  "freeze_gate_report": "reports/dataset/phase5/split_freeze_gate_report_20261203.md",
+  "gate_separation": {
+    "phase5_completed_flow_row_boundary_reviewed": false,
+    "phase9_temporal_sequence_implementation_reviewed": false,
+    "deployment_feature_availability_verified": false,
+    "activation_requires_actual_read_only_support_audit_review_and_explicit_owner_approval": true
+  },
+  "candidate_state": "owner_approved_pending_row_boundary_audit"
 }

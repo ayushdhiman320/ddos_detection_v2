@@ -23,6 +23,23 @@ def parse_timestamp(value: str, naive_timezone: str = "UTC") -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
+def require_phase9_sequence_gate(approval_checks: dict[str, Any]) -> None:
+    """Require the independent Phase 9 review before any sequence implementation/use."""
+    required = {
+        "completed_flow_row_boundary_reviewed",
+        "temporal_sequence_implementation_reviewed",
+    }
+    missing = sorted(name for name in required if approval_checks.get(name) is not True)
+    if missing:
+        raise SplitPlanError(f"Phase 9 sequence gate is closed; missing checks: {missing}")
+
+
+def require_deployment_availability_gate(approval_checks: dict[str, Any]) -> None:
+    """Require deployment-specific exporter and timing evidence separately."""
+    if approval_checks.get("deployment_feature_availability_verified") is not True:
+        raise SplitPlanError("deployment gate is closed; feature availability/timing verification is missing")
+
+
 @dataclass(frozen=True)
 class PartitionPlan:
     protocol_id: str
@@ -47,9 +64,14 @@ class PartitionPlan:
             "binary_class_coverage_verified",
             "raw_attack_coverage_reviewed",
             "boundary_flow_id_audit_reviewed",
-            "causal_sequence_boundary_reviewed",
             "owner_approved",
         }
+        if value["protocol_id"] == "protocol_a_binary":
+            required_checks.add("completed_flow_row_boundary_reviewed")
+        else:
+            # Preserve pre-existing requirements outside the explicitly approved
+            # Protocol A gate redesign. Protocol B remains inactive.
+            required_checks.add("causal_sequence_boundary_reviewed")
         missing_checks = sorted(k for k in required_checks if checks.get(k) is not True)
         if missing_checks:
             raise SplitPlanError(f"split manifest is missing required review checks: {missing_checks}")

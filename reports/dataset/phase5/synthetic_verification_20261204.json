@@ -1,0 +1,21 @@
+{
+  "verification_id": "synthetic_verification_20261204",
+  "scope": "Synthetic-only unit and seven-file integration fixtures; no real dataset files accessed.",
+  "command": "PYTHONPATH=src .venv-plot/Scripts/python.exe -m unittest discover -s tests/data_pipeline -v",
+  "result": "passed",
+  "tests_passed": 52,
+  "tests_failed": 0,
+  "coverage_notes": [
+    "Both candidate timestamp interval conventions and half-open containment boundaries",
+    "Timestamp routing before containment, including embargo priority",
+    "Zero duration at inclusive start; exclusive-end completion rejection",
+    "Malformed timestamp and invalid duration handling",
+    "Binary and raw attack support counts, unknown raw labels, and unique primary boundary reasons",
+    "Seven-file chunked integration fixture, aggregate-only output, per-fold row conservation, and unchanged source stats"
+  ],
+  "limitations": [
+    "Does not verify HPC PBS execution or target-environment compatibility",
+    "Does not provide measured dataset support counts",
+    "Does not activate any manifest gate"
+  ]
+}

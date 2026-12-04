@@ -1,0 +1,25 @@
+#!/bin/bash
+# Review-only Phase 5 audit wrapper. Owner must submit after reviewing runbook.
+#PBS -N ddos_v2_flow_support
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -d /home/richa.kumari/ayushminor/ddos_detection_v2
+
+set -euo pipefail
+PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
+DATASET=/home/richa.kumari/ayushminor/dataset
+PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
+RUN_ID="completed_flow_support_${PBS_JOBID}"
+OUT="$PROJECT/reports/dataset/phase5/$RUN_ID"
+cd "$PROJECT"
+mkdir -p "$PROJECT/logs"
+"$PYTHON" scripts/audit_completed_flow_support.py \
+  --dataset-root "$DATASET" \
+  --manifest-dir configs/splits/approved_candidates \
+  --feature-config configs/data/protocol_a_binary.json \
+  --schema-file reports/dataset/phase5/completed_flow_support_schema_v1.json \
+  --output-dir "$OUT" \
+  --run-id "$RUN_ID" \
+  --chunksize 20000

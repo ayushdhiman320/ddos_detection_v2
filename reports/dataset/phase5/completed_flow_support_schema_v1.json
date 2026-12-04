@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Aggregate-only schema for the Protocol A completed-flow row-boundary audit.",
+  "source_scope": "CSV-03-11/03-11/{LDAP,MSSQL,NetBIOS,Portmap,Syn,UDP,UDPLag}.csv; Timestamp, Flow Duration, Label only.",
+  "summary": {
+    "audit_summary.json": ["status", "source_rows", "source_files_scanned", "source_csvs_modified", "row_conservation_by_fold", "policy", "limitations"],
+    "partition_counts.csv": "One row per fold and timestamp-assigned partition; aggregates before/after eligible support, exclusions, and diagnostic totals.",
+    "support_before_after.csv": "One row per fold, partition, support type, and exact raw label or binary class.",
+    "exclusion_by_boundary.csv": "Unique primary-boundary allocation; scenario failure columns are nonexclusive and must not be summed.",
+    "row_dispositions.csv": "Exclusive disposition counts, with fit and validation dispositions conserving their assigned rows.",
+    "unknown_labels.csv": "Exact raw unknown label strings and counts; contains no source row identifiers.",
+    "file_scan_summary.csv": "Source path, bytes, mtime, row and quality counts, and before/after stat comparison."
+  },
+  "interval_semantics": "Timestamp routing is half-open and follows manifest priority (embargo, outer diagnostic, validation, fit). Both candidate flow intervals must remain within the assigned fit/validation interval. Completion at the exclusive end is rejected. Zero-duration rows at inclusive start are eligible after timestamp routing.",
+  "privacy": "No source rows, Flow IDs, IP addresses, transformed features, or dataset copies are emitted."
+}

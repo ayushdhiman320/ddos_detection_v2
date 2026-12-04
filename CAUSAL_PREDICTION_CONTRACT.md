@@ -64,3 +64,9 @@ The existing `causal_sequence_boundary_reviewed` check is broader than necessary
 3. `deployment_feature_availability_verified`: exact deployed extractor's feature parity, record publication time, timeout/finalization behavior, and measured inference latency/detection delay verified under separately approved deployment evaluation.
 
 Until an owner approves this gate separation and the completed-flow boundary check has real-data evidence, the current `PartitionPlan` remains closed. The Phase 9 implementation and real-data sequence validation stay mandatory even if row-wise preprocessing is later approved.
+
+### 2026-12-04 gate separation update
+
+The owner approved independent gates for Phase 5 scalar row-boundary preprocessing, Phase 9 sequence implementation/validation, and deployment feature availability/timing. The old overloaded `causal_sequence_boundary_reviewed` flag is not used as the Protocol A row-wise preprocessing gate. Protocol A candidates instead require `completed_flow_row_boundary_reviewed`, which remains false until the prepared November-only conservative support audit is run, reviewed, and explicitly activated by the owner. `temporal_sequence_implementation_reviewed` and `deployment_feature_availability_verified` remain separate false checks. This does not loosen the prohibition on sequence work or deployment claims.
+
+The prepared Phase 5 audit requires both possible timestamp-anchored flow intervals to fit within the timestamp-assigned half-open fit/validation partition. It does not establish actual timestamp semantics or deployment availability. See D042 and `reports/dataset/phase5/completed_flow_support_runbook.md`.
