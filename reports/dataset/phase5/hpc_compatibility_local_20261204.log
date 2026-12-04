@@ -1,0 +1,19 @@
+[1/7] opening LDAP.csv
+  LDAP.csv: chunks=1, rows=2, elapsed_s=0.0
+[2/7] opening MSSQL.csv
+  MSSQL.csv: chunks=1, rows=2, elapsed_s=0.1
+[3/7] opening NetBIOS.csv
+  NetBIOS.csv: chunks=1, rows=2, elapsed_s=0.1
+[4/7] opening Portmap.csv
+  Portmap.csv: chunks=1, rows=2, elapsed_s=0.1
+[5/7] opening Syn.csv
+  Syn.csv: chunks=1, rows=2, elapsed_s=0.2
+[6/7] opening UDP.csv
+  UDP.csv: chunks=1, rows=2, elapsed_s=0.2
+[7/7] opening UDPLag.csv
+  UDPLag.csv: chunks=1, rows=2, elapsed_s=0.3
+Audit status: complete; rows=35; files=7; chunks=21; elapsed_s=0.3; output=C:\Users\ayush\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{0dbce38a-d682-40f7-bf2a-487154dbd40b}\Temp\ddos_phase5_compat_pvijb8jg\reports\compatibility_probe
+Phase 5 synthetic HPC compatibility: PASS
+Python 3.14.6 | pandas 3.1.2 | NumPy 2.5.5 | Windows-11-10.0.26300-SP0
+Checks: vector/scalar parity, exact boundaries, normalized headers, seven-file fixture, unique support keys, conservation, outer diagnostics
+No real dataset files read; no preprocessing fit; no model training; no job submitted.

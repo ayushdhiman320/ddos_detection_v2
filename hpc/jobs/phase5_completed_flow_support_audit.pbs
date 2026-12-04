@@ -1,5 +1,5 @@
 #!/bin/bash
-# Review-only Phase 5 audit wrapper. Owner must submit after reviewing runbook.
+# Review-only Phase 5 audit wrapper. Owner submits after reviewing the runbook.
 #PBS -N ddos_v2_flow_support
 #PBS -q workq
 #PBS -l select=1:ncpus=1:mem=8gb
@@ -7,14 +7,34 @@
 #PBS -j oe
 #PBS -d /home/richa.kumari/ayushminor/ddos_detection_v2
 
-set -euo pipefail
+set -Eeuo pipefail
 PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
 DATASET=/home/richa.kumari/ayushminor/dataset
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
-RUN_ID="completed_flow_support_${PBS_JOBID}"
+RUN_ID="completed_flow_support_${PBS_JOBID:-unknown}"
 OUT="$PROJECT/reports/dataset/phase5/$RUN_ID"
-cd "$PROJECT"
+LOG="$PROJECT/logs/phase5_flow_support_${PBS_JOBID:-unknown}.log"
 mkdir -p "$PROJECT/logs"
+exec > >(tee -a "$LOG") 2>&1
+
+START_EPOCH=$(date +%s)
+STARTED=$(date -Is)
+finish() {
+  rc=$?
+  FINISHED=$(date -Is)
+  ELAPSED=$(( $(date +%s) - START_EPOCH ))
+  printf 'Job ID: %s\nHostname: %s\nStarted: %s\nFinished: %s\nElapsed seconds: %s\nExplicit exit status: %s\n' \
+    "${PBS_JOBID:-unknown}" "$(hostname)" "$STARTED" "$FINISHED" "$ELAPSED" "$rc"
+  exit "$rc"
+}
+trap finish EXIT
+
+cd "$PROJECT"
+printf 'Job ID: %s\nHostname: %s\nStarted: %s\nWorking directory: %s\nPython executable: %s\n' \
+  "${PBS_JOBID:-unknown}" "$(hostname)" "$STARTED" "$PWD" "$PYTHON"
+"$PYTHON" --version
+"$PYTHON" -c 'import numpy, pandas; print("pandas", pandas.__version__); print("numpy", numpy.__version__)'
+
 "$PYTHON" scripts/audit_completed_flow_support.py \
   --dataset-root "$DATASET" \
   --manifest-dir configs/splits/approved_candidates \

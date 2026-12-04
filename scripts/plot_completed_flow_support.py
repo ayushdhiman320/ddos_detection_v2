@@ -40,7 +40,7 @@ def main() -> int:
     ax.set_title("Protocol A support after completed-flow containment")
     ax.legend()
     fig.tight_layout()
-    paths = [out / "completed_flow_support_counts.png", out / "completed_flow_support_counts.pdf"]
+    paths = [out / "completed_flow_support_counts.png", out / "completed_flow_support_counts.pdf", out / "completed_flow_support_counts.svg"]
     for path in paths:
         fig.savefig(path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -48,11 +48,13 @@ def main() -> int:
     index_path.parent.mkdir(parents=True, exist_ok=True)
     exists = index_path.exists()
     with index_path.open("a", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["figure_id", "path", "format", "source_run_id", "description"])
+        fields = ["figure_id", "figure_title", "development_phase", "evaluation_protocol", "experiment_or_run_id", "dataset_partition", "source_report_or_metrics_file", "plotting_script", "figure_file_paths", "suggested_research_paper_caption", "relevant_findings", "limitations", "status"]
+        writer = csv.DictWriter(f, fieldnames=fields)
         if not exists:
             writer.writeheader()
-        for path in paths:
-            writer.writerow({"figure_id": "phase5_completed_flow_support", "path": str(path).replace("\\", "/"), "format": path.suffix[1:], "source_run_id": summary["run_id"], "description": "Measured retained and excluded Protocol A flow support by fold and partition."})
+        run_id = str(summary["run_id"])
+        figure_paths = ";".join(str(path).replace("\\", "/") for path in paths)
+        writer.writerow({"figure_id": f"{run_id}_completed_flow_support", "figure_title": "Protocol A Completed-Flow Support Audit", "development_phase": "phase5_completed_flow_row_boundary_audit", "evaluation_protocol": "Protocol A binary; outer diagnostic reported separately", "experiment_or_run_id": run_id, "dataset_partition": "November 3 fit, validation, and outer diagnostic", "source_report_or_metrics_file": f"{audit.as_posix()}/audit_summary.json;{audit.as_posix()}/partition_counts.csv", "plotting_script": "scripts/plot_completed_flow_support.py", "figure_file_paths": figure_paths, "suggested_research_paper_caption": "Retained and excluded row support after conservative completed-flow containment, reported by fold and partition.", "relevant_findings": "Measured support counts are read directly from the completed audit report.", "limitations": "; ".join(summary.get("limitations", [])), "status": "measured_audit"})
     print(f"Rendered figures from verified run {summary['run_id']} to {out}")
     return 0
 

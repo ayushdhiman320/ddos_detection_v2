@@ -1,16 +1,18 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "purpose": "Aggregate-only schema for the Protocol A completed-flow row-boundary audit.",
   "source_scope": "CSV-03-11/03-11/{LDAP,MSSQL,NetBIOS,Portmap,Syn,UDP,UDPLag}.csv; Timestamp, Flow Duration, Label only.",
   "summary": {
-    "audit_summary.json": ["status", "source_rows", "source_files_scanned", "source_csvs_modified", "row_conservation_by_fold", "policy", "limitations"],
+    "audit_summary.json": ["status", "execution_status", "gate_evidence_status", "data_quality_totals", "source_file_stability", "row_conservation_by_fold", "parser_conventions", "policy", "limitations"],
     "partition_counts.csv": "One row per fold and timestamp-assigned partition; aggregates before/after eligible support, exclusions, and diagnostic totals.",
-    "support_before_after.csv": "One row per fold, partition, support type, and exact raw label or binary class.",
+    "support_before_after.csv": "Exactly one row per (fold_id, partition, support_type, label). Binary/raw support after containment is populated for model fit/validation. Outer rows report separate diagnostic contained support under population_role=outer_diagnostic_only. after_rows is NA when containment is not applicable, and numeric zero means applicable with measured zero support.",
     "exclusion_by_boundary.csv": "Unique primary-boundary allocation; scenario failure columns are nonexclusive and must not be summed.",
     "row_dispositions.csv": "Exclusive disposition counts, with fit and validation dispositions conserving their assigned rows.",
-    "unknown_labels.csv": "Exact raw unknown label strings and counts; contains no source row identifiers.",
-    "file_scan_summary.csv": "Source path, bytes, mtime, row and quality counts, and before/after stat comparison."
+    "unknown_labels.csv": "Whitespace-trimmed source label strings under the established November audit convention, grouped as unknown labels; contains no source row identifiers.",
+    "file_scan_summary.csv": "Source path, bytes, mtime, row and quality counts, normalized-header handling, and before/after stat comparison."
   },
   "interval_semantics": "Timestamp routing is half-open and follows manifest priority (embargo, outer diagnostic, validation, fit). Both candidate flow intervals must remain within the assigned fit/validation interval. Completion at the exclusive end is rejected. Zero-duration rows at inclusive start are eligible after timestamp routing.",
+  "completion_checks": "Successful execution requires all seven expected files, nonzero source rows, unchanged source size/mtime, required output files, and per-fold row, class, and raw-attack support conservation. execution_status is distinct from gate_evidence_status; a complete audit requires owner review and does not activate a gate.",
+  "parser_conventions": "Timestamp parsing matches the earlier November audit: vectorized pandas.to_datetime(errors=coerce, utc=True) normalized to datetime64[ns, UTC]. Numeric duration parsing uses pandas.to_numeric(errors=coerce). Header names are trimmed and whitespace-collapsed; normalized collisions fail.",
   "privacy": "No source rows, Flow IDs, IP addresses, transformed features, or dataset copies are emitted."
 }

@@ -3,18 +3,26 @@
   "scope": "Synthetic-only unit and seven-file integration fixtures; no real dataset files accessed.",
   "command": "PYTHONPATH=src .venv-plot/Scripts/python.exe -m unittest discover -s tests/data_pipeline -v",
   "result": "passed",
-  "tests_passed": 52,
+  "tests_passed": 53,
   "tests_failed": 0,
+  "local_environment": {
+    "python": "3.14.6",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "target_hpc_environment_verified_in_this_run": false
+  },
   "coverage_notes": [
     "Both candidate timestamp interval conventions and half-open containment boundaries",
     "Timestamp routing before containment, including embargo priority",
     "Zero duration at inclusive start; exclusive-end completion rejection",
     "Malformed timestamp and invalid duration handling",
     "Binary and raw attack support counts, unknown raw labels, and unique primary boundary reasons",
-    "Seven-file chunked integration fixture, aggregate-only output, per-fold row conservation, and unchanged source stats"
+    "Seven-file chunked integration fixture, aggregate-only output, per-fold row conservation, and unchanged source stats",
+    "Approved interval integrity and refusal when any activation gate is already true"
   ],
   "limitations": [
-    "Does not verify HPC PBS execution or target-environment compatibility",
+    "Compatibility probe ran locally on Python 3.14.6/pandas 3.1.2/NumPy 2.5.5; target Python 3.11.11/pandas 1.5.3/NumPy 1.26.4 still requires operator execution before submission",
+    "Does not verify HPC PBS execution or full-data runtime/memory requirements",
     "Does not provide measured dataset support counts",
     "Does not activate any manifest gate"
   ]

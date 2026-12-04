@@ -1,0 +1,3 @@
+Compile verification: PASS
+Command: .venv-plot/Scripts/python.exe -m py_compile scripts/audit_completed_flow_support.py scripts/plot_completed_flow_support.py scripts/check_phase5_hpc_compatibility.py src/ddos_detection_v2/data/support_audit.py src/ddos_detection_v2/data/partitions.py
+No bytecode artifacts are tracked; __pycache__ is gitignored.

@@ -44,15 +44,30 @@ test_whitespace_normalization (test_pipeline.SchemaAndLabelsTests.test_whitespac
 test_both_boundaries_fail_once (test_support_audit.SupportAuditTests.test_both_boundaries_fail_once) ... ok
 test_both_scenarios_contained (test_support_audit.SupportAuditTests.test_both_scenarios_contained) ... ok
 test_completion_scenario_crossing_inclusive_start_is_rejected (test_support_audit.SupportAuditTests.test_completion_scenario_crossing_inclusive_start_is_rejected) ... ok
+[1/7] opening LDAP.csv
+  LDAP.csv: chunks=1, rows=2, elapsed_s=0.0
+[2/7] opening MSSQL.csv
+  MSSQL.csv: chunks=1, rows=2, elapsed_s=0.1
+[3/7] opening NetBIOS.csv
+  NetBIOS.csv: chunks=1, rows=2, elapsed_s=0.1
+[4/7] opening Portmap.csv
+  Portmap.csv: chunks=1, rows=2, elapsed_s=0.2
+[5/7] opening Syn.csv
+  Syn.csv: chunks=1, rows=2, elapsed_s=0.2
+[6/7] opening UDP.csv
+  UDP.csv: chunks=1, rows=2, elapsed_s=0.2
+[7/7] opening UDPLag.csv
+  UDPLag.csv: chunks=1, rows=2, elapsed_s=0.3
+Audit status: complete; rows=28; files=7; chunks=14; elapsed_s=0.3; output=C:\Users\ayush\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{0dbce38a-d682-40f7-bf2a-487154dbd40b}\Temp\tmpqilpm035\reports\fixture-run
 test_end_to_end_seven_file_fixture_writes_aggregate_only_report (test_support_audit.SupportAuditTests.test_end_to_end_seven_file_fixture_writes_aggregate_only_report) ... ok
 test_exact_exclusive_end_and_embargo_route (test_support_audit.SupportAuditTests.test_exact_exclusive_end_and_embargo_route) ... ok
 test_frame_aggregation_conserves_rows_and_raw_labels (test_support_audit.SupportAuditTests.test_frame_aggregation_conserves_rows_and_raw_labels) ... ok
+test_manifest_collection_rejects_changed_endpoints_or_activated_flags (test_support_audit.SupportAuditTests.test_manifest_collection_rejects_changed_endpoints_or_activated_flags) ... ok
 test_negative_nan_and_non_numeric_durations_fail_closed (test_support_audit.SupportAuditTests.test_negative_nan_and_non_numeric_durations_fail_closed) ... ok
 test_start_scenario_crossing_exclusive_end_is_rejected (test_support_audit.SupportAuditTests.test_start_scenario_crossing_exclusive_end_is_rejected) ... ok
 test_zero_duration_is_allowed_at_inclusive_start (test_support_audit.SupportAuditTests.test_zero_duration_is_allowed_at_inclusive_start) ... ok
 
 ----------------------------------------------------------------------
-Ran 52 tests in 0.200s
+Ran 53 tests in 0.504s
 
 OK
-Audit status: complete; rows=21; files=7; output=C:\Users\ayush\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{8d4802f8-a3d6-4bd4-ab44-a375eaa69b3f}\Temp\tmpxycoupon\reports\fixture-run

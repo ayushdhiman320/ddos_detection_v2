@@ -895,3 +895,7 @@ Gate state: `completed_flow_row_boundary_reviewed=false`, `temporal_sequence_imp
 Implementation prepared: `scripts/audit_completed_flow_support.py`, `src/ddos_detection_v2/data/support_audit.py`, synthetic-only tests, `hpc/jobs/phase5_completed_flow_support_audit.pbs`, aggregate schema, optional evidence plotter, and the operator runbook. The audit reads only Timestamp, Flow Duration, and Label, writes aggregate project reports outside the dataset, checks per-fold conservation and source file size/mtime stability, and never writes source rows or identifiers. No real source scan, preprocessing, fit/transform, model training, or HPC job submission was performed.
 
 Status: Approved audit design; pending HPC audit, review, and explicit row-gate activation
+
+### D042 implementation addendum — pre-submission corrections
+
+The audit's chunk processor has been vectorized, with one parse per chunk shared across folds and a scalar reference used only for synthetic equivalence tests. The support output has unique keys, explicit `NA` semantics for non-applicable containment, and separate outer-diagnostic contained support. Successful completion now requires explicit source quality/stability reporting, required report presence, and row/class/raw-label conservation. The PBS wrapper includes provenance/progress/exit logging. These are implementation and reporting clarifications; they do not change the approved conservative containment methodology or activate any gate.
