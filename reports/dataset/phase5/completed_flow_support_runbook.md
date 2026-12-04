@@ -50,6 +50,7 @@ sha256sum -c phase5_support_audit_pre_submit_20261204.tar.gz.sha256
 tar -tzf phase5_support_audit_pre_submit_20261204.tar.gz
 cd "$PROJECT"
 tar -xzf "$PROJECT/transfer/phase5_support_audit_pre_submit_20261204.tar.gz" -C "$PROJECT"
+bash -n hpc/jobs/phase5_completed_flow_support_audit.pbs
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
 export PYTHONPATH=src
 "$PYTHON" --version
