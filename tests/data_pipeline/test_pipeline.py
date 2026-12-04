@@ -5,6 +5,7 @@ import json
 import math
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 import sys
@@ -23,11 +24,13 @@ from ddos_detection_v2.data.pipeline import iter_prepared_rows, source_files
 from ddos_detection_v2.data.quality import candidate_inner_split_from_temporal_report
 from ddos_detection_v2.data.schema import SchemaError, normalize_headers, validate_required_columns, validate_schema
 from ddos_detection_v2.data.chunk_reader import iter_csv_chunks
+from ddos_detection_v2.data.containment import (CONTAINMENT_POLICY_SHA256,
+    CONTAINMENT_POLICY_VERSION, fingerprint_intervals)
 
 
-def frozen_plan(intervals=None, embargos=None, fit_intervals=None):
+def frozen_plan(intervals=None, embargos=None, fit_intervals=None, manifest_id="fixture-v1"):
     return PartitionPlan.from_dict({
-        "protocol_id": "protocol_a_binary", "status": "approved_frozen", "manifest_id": "fixture-v1",
+        "protocol_id": "protocol_a_binary", "status": "approved_frozen", "manifest_id": manifest_id,
         "outer_cutoff_utc": "2018-11-03T15:55:00+00:00",
         "approval_checks": {
             "binary_class_coverage_verified": True,
@@ -40,6 +43,26 @@ def frozen_plan(intervals=None, embargos=None, fit_intervals=None):
         "inner_validation_intervals": intervals or [{"start_utc":"2018-11-03T11:00:00+00:00","end_utc":"2018-11-03T12:00:00+00:00"}],
         "embargo_intervals": embargos or [],
     })
+
+
+def eligible_fixture_rows(rows, plan):
+    fingerprint = fingerprint_intervals(plan)
+    prepared = []
+    for row in rows:
+        eligible = row.partition in {"inner_fit", "inner_validation"}
+        metadata = {
+            **row.metadata, "assigned_partition": row.partition,
+            "split_manifest_id": plan.manifest_id,
+            "split_intervals_sha256": fingerprint,
+            "eligibility_policy_sha256": CONTAINMENT_POLICY_SHA256,
+            "fold_id": plan.fold_id,
+        }
+        prepared.append(replace(
+            row, metadata=metadata, eligible=eligible,
+            exclusion_reason="eligible" if eligible else "outer_diagnostic_not_requested",
+            eligibility_policy_version=CONTAINMENT_POLICY_VERSION,
+        ))
+    return prepared
 
 
 class SchemaAndLabelsTests(unittest.TestCase):
@@ -257,7 +280,9 @@ class FittingTests(unittest.TestCase):
         ]
 
     def fit(self, rows, scaler="none", seed=7):
-        return fit_preprocessor(lambda: iter(rows), protocol_id="protocol_a_binary", config_version="test", split_manifest_id="fixture-v1", feature_order=["x","Bwd Header Length","Init_Win_bytes_forward"], scaler_kind=scaler, seed=seed, reservoir_rows=100, max_exact_values_per_feature=100)
+        plan = frozen_plan(manifest_id="fixture-v1")
+        rows = eligible_fixture_rows(rows, plan)
+        return fit_preprocessor(lambda: iter(rows), protocol_id="protocol_a_binary", config_version="test", split_manifest_id="fixture-v1", feature_order=["x","Bwd Header Length","Init_Win_bytes_forward"], scaler_kind=scaler, seed=seed, reservoir_rows=100, max_exact_values_per_feature=100, split_plan=plan)
 
     def test_exact_median_uses_fit_rows_only_and_preserves_minus_one(self):
         state = self.fit(self.rows())
@@ -289,9 +314,10 @@ class FittingTests(unittest.TestCase):
         self.assertTrue(all(v > 0 for v in a.scaler_scale.values()))
 
     def test_no_valid_fit_values_fails_without_fallback(self):
-        rows = [PreparedRow({"x":None},"BENIGN",0,"inner_fit")]
+        plan = frozen_plan(manifest_id="s")
+        rows = eligible_fixture_rows([PreparedRow({"x":None},"BENIGN",0,"inner_fit")], plan)
         with self.assertRaisesRegex(ValueError, "no valid inner-fit"):
-            fit_preprocessor(lambda: iter(rows), protocol_id="p", config_version="1", split_manifest_id="s", feature_order=["x"])
+            fit_preprocessor(lambda: iter(rows), protocol_id="protocol_a_binary", config_version="1", split_manifest_id="s", feature_order=["x"], split_plan=plan)
 
     def test_transform_order_and_finiteness(self):
         state = self.fit(self.rows(), scaler="standard")
@@ -308,8 +334,9 @@ class FittingTests(unittest.TestCase):
 
 class ArtifactsAndChunkReaderTests(unittest.TestCase):
     def test_artifact_roundtrip_and_no_overwrite(self):
-        rows = [PreparedRow({"x":1.0},"BENIGN",0,"inner_fit"), PreparedRow({"x":3.0},"Syn",1,"inner_fit")]
-        state = fit_preprocessor(lambda: iter(rows), protocol_id="protocol_a_binary", config_version="1", split_manifest_id="s1", feature_order=["x"])
+        plan = frozen_plan(manifest_id="s1")
+        rows = eligible_fixture_rows([PreparedRow({"x":1.0},"BENIGN",0,"inner_fit"), PreparedRow({"x":3.0},"Syn",1,"inner_fit")], plan)
+        state = fit_preprocessor(lambda: iter(rows), protocol_id="protocol_a_binary", config_version="1", split_manifest_id="s1", feature_order=["x"], split_plan=plan)
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "run-1"
             cfg = {"protocol_id":"protocol_a_binary", "config_version":"1", "cleaning":{}}
@@ -328,14 +355,14 @@ class ArtifactsAndChunkReaderTests(unittest.TestCase):
             loaded, manifest = load_artifact(saved)
             self.assertEqual(loaded.to_dict(), state.to_dict())
             self.assertTrue(manifest["quality_verification"]["all_imputation_values_finite"])
+            self.assertEqual(manifest["containment_policy"]["version"], CONTAINMENT_POLICY_VERSION)
+            self.assertEqual(manifest["containment_policy"]["sha256"], state.containment_policy_sha256)
+            self.assertTrue((out / "eligibility_report.csv").is_file())
             with self.assertRaises(ArtifactError):
                 save_new_artifact(out, state, config=cfg, split_manifest=split, schema_fingerprint="abc")
 
     def test_artifact_records_fold_id_and_rejects_cross_fold_state_reuse(self):
         rows=[PreparedRow({"x":1.0},"BENIGN",0,"inner_fit"),PreparedRow({"x":3.0},"Syn",1,"inner_fit")]
-        state=fit_preprocessor(lambda:iter(rows),protocol_id="protocol_a_binary",config_version="1",split_manifest_id="fold-1-manifest",feature_order=["x"])
-        rows2=[PreparedRow({"x":100.0},"BENIGN",0,"inner_fit"),PreparedRow({"x":200.0},"Syn",1,"inner_fit")]
-        state2=fit_preprocessor(lambda:iter(rows2),protocol_id="protocol_a_binary",config_version="1",split_manifest_id="fold-2-manifest",feature_order=["x"])
         checks={"binary_class_coverage_verified":True,"raw_attack_coverage_reviewed":True,"boundary_flow_id_audit_reviewed":True,"completed_flow_row_boundary_reviewed":True,"owner_approved":True}
         def split(fold_id,manifest_id,fit_end,emb_end,val_end):
             emb_start=fit_end
@@ -346,6 +373,11 @@ class ArtifactsAndChunkReaderTests(unittest.TestCase):
                     "inner_validation_intervals":[{"start_utc":val_start,"end_utc":val_end}]}
         fold1=split("fold-1","fold-1-manifest","2018-11-03T10:00:00+00:00","2018-11-03T10:05:00+00:00","2018-11-03T10:30:00+00:00")
         fold2=split("fold-2","fold-2-manifest","2018-11-03T10:30:00+00:00","2018-11-03T10:35:00+00:00","2018-11-03T11:00:00+00:00")
+        plan1 = PartitionPlan.from_dict(fold1); plan2 = PartitionPlan.from_dict(fold2)
+        rows1 = eligible_fixture_rows(rows, plan1)
+        rows2 = eligible_fixture_rows([PreparedRow({"x":100.0},"BENIGN",0,"inner_fit"),PreparedRow({"x":200.0},"Syn",1,"inner_fit")], plan2)
+        state=fit_preprocessor(lambda:iter(rows1),protocol_id="protocol_a_binary",config_version="1",split_manifest_id="fold-1-manifest",feature_order=["x"],split_plan=plan1)
+        state2=fit_preprocessor(lambda:iter(rows2),protocol_id="protocol_a_binary",config_version="1",split_manifest_id="fold-2-manifest",feature_order=["x"],split_plan=plan2)
         cfg={"protocol_id":"protocol_a_binary","config_version":"1","cleaning":{}}
         with tempfile.TemporaryDirectory() as tmp:
             saved=save_new_artifact(Path(tmp)/"fold-1",state,config=cfg,split_manifest=fold1,schema_fingerprint="abc")

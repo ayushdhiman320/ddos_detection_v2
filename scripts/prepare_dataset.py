@@ -21,7 +21,7 @@ from ddos_detection_v2.data.artifacts import load_artifact, save_new_artifact  #
 from ddos_detection_v2.data.config import load_config  # noqa: E402
 from ddos_detection_v2.data.partitions import PartitionPlan  # noqa: E402
 from ddos_detection_v2.data.pipeline import iter_prepared_rows, schema_fingerprint, source_files  # noqa: E402
-from ddos_detection_v2.data.preprocessing import fit_preprocessor, transform_row  # noqa: E402
+from ddos_detection_v2.data.preprocessing import fit_preprocessor, transform_prepared_row  # noqa: E402
 from ddos_detection_v2.data.quality import candidate_inner_split_from_temporal_report  # noqa: E402
 
 
@@ -69,6 +69,7 @@ def command_fit(args: argparse.Namespace) -> int:
         seed=int(config["imputation"]["seed"]),
         reservoir_rows=int(config["imputation"]["reservoir_rows"]),
         max_exact_values_per_feature=int(config["imputation"]["max_exact_values_per_feature"]),
+        split_plan=plan,
     )
     artifact = save_new_artifact(
         artifact_dir, state, config=config, split_manifest=split_doc, schema_fingerprint=fingerprint
@@ -97,16 +98,29 @@ def command_transform_preview(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=False)
     feature_path, metadata_path = out_dir / "features_preview.csv", out_dir / "metadata_preview.csv"
     feature_rows = iter_prepared_rows(
-        dataset_root, config, plan, chunk_size=args.chunk_size, limit_rows=args.limit_rows,
-        only_paths=[input_path],
+        dataset_root, config, plan, chunk_size=args.chunk_size,
+        only_paths=[input_path], include_outer_diagnostic=args.partition == "outer_validation",
     )
     with feature_path.open("x", encoding="utf-8", newline="") as ff, metadata_path.open("x", encoding="utf-8", newline="") as mf:
-        fw = csv.writer(ff); mw = csv.DictWriter(mf, fieldnames=["source_relative_path", "source_row_number", "raw_label", "timestamp_raw", "flow_id", "source_ip", "destination_ip", "target", "partition"])
+        fw = csv.writer(ff)
+        fields = ["source_relative_path", "source_row_number", "raw_label", "timestamp_raw", "flow_id", "source_ip", "destination_ip", "target", "partition", "eligible", "exclusion_reason"]
+        mw = csv.DictWriter(mf, fieldnames=fields, extrasaction="ignore")
         fw.writerow(state.feature_order); mw.writeheader()
+        transformed = 0
         for row in feature_rows:
-            fw.writerow(transform_row(row.values, state))
-            mw.writerow(row.metadata)
-    print(f"Bounded preview written to {out_dir} ({args.limit_rows} row limit)")
+            if row.partition != args.partition:
+                continue
+            mw.writerow({**row.metadata, "eligible": row.eligible, "exclusion_reason": row.exclusion_reason})
+            if not row.eligible:
+                continue
+            fw.writerow(transform_prepared_row(
+                row, state, expected_partition=args.partition,
+                split_manifest_id=plan.manifest_id,
+            ))
+            transformed += 1
+            if transformed >= args.limit_rows:
+                break
+    print(f"Eligibility-filtered preview written to {out_dir} ({transformed} transformed {args.partition} rows; max {args.limit_rows})")
     return 0
 
 
@@ -140,6 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
     preview.add_argument("--input", required=True, type=Path)
     preview.add_argument("--output-dir", required=True, type=Path)
     preview.add_argument("--limit-rows", required=True, type=int, choices=range(1, 5001))
+    preview.add_argument("--partition", choices=("inner_validation", "outer_validation"), default="inner_validation")
     preview.add_argument("--chunk-size", type=int, default=20_000)
     preview.set_defaults(func=command_transform_preview)
     verify = subs.add_parser("verify", help="run synthetic standard-library tests")

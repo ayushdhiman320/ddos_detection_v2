@@ -1,0 +1,19 @@
+﻿fold_id,fold_role,partition,population_role,class,before_rows,after_rows
+coverage_priority_3fold-fold-1,F1 stress,inner_fit,model_fit_validation,BENIGN,3867,3846
+coverage_priority_3fold-fold-1,F1 stress,inner_fit,model_fit_validation,ATTACK,1300,1298
+coverage_priority_3fold-fold-1,F1 stress,inner_validation,model_fit_validation,BENIGN,6725,6717
+coverage_priority_3fold-fold-1,F1 stress,inner_validation,model_fit_validation,ATTACK,5757931,5757929
+coverage_priority_3fold-fold-1,F1 stress,outer_validation,outer_diagnostic_only,BENIGN,6607,6603
+coverage_priority_3fold-fold-1,F1 stress,outer_validation,outer_diagnostic_only,ATTACK,1172,1171
+coverage_priority_3fold-fold-2,F2 primary,inner_fit,model_fit_validation,BENIGN,12053,12047
+coverage_priority_3fold-fold-2,F2 primary,inner_fit,model_fit_validation,ATTACK,6461782,6461763
+coverage_priority_3fold-fold-2,F2 primary,inner_validation,model_fit_validation,BENIGN,3288,3275
+coverage_priority_3fold-fold-2,F2 primary,inner_validation,model_fit_validation,ATTACK,5089042,5088392
+coverage_priority_3fold-fold-2,F2 primary,outer_validation,outer_diagnostic_only,BENIGN,6607,6603
+coverage_priority_3fold-fold-2,F2 primary,outer_validation,outer_diagnostic_only,ATTACK,1172,1171
+coverage_priority_3fold-fold-3,F3 primary,inner_fit,model_fit_validation,BENIGN,16841,16830
+coverage_priority_3fold-fold-3,F3 primary,inner_fit,model_fit_validation,ATTACK,14539256,14538634
+coverage_priority_3fold-fold-3,F3 primary,inner_validation,model_fit_validation,BENIGN,5008,4922
+coverage_priority_3fold-fold-3,F3 primary,inner_validation,model_fit_validation,ATTACK,4885230,4885223
+coverage_priority_3fold-fold-3,F3 primary,outer_validation,outer_diagnostic_only,BENIGN,6607,6603
+coverage_priority_3fold-fold-3,F3 primary,outer_validation,outer_diagnostic_only,ATTACK,1172,1171

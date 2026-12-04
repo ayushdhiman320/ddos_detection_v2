@@ -1,0 +1,10 @@
+﻿fold_id,fold_role,partition,lower_support_class_before,before_rows,after_rows,retained_percent,population_role
+coverage_priority_3fold-fold-1,F1 stress,inner_fit,ATTACK,1300,1298,99.84615384615384,model_fit_validation
+coverage_priority_3fold-fold-1,F1 stress,inner_validation,BENIGN,6725,6717,99.88104089219331,model_fit_validation
+coverage_priority_3fold-fold-1,F1 stress,outer_validation,ATTACK,1172,1171,99.91467576791808,outer_diagnostic_only
+coverage_priority_3fold-fold-2,F2 primary,inner_fit,BENIGN,12053,12047,99.95021986227495,model_fit_validation
+coverage_priority_3fold-fold-2,F2 primary,inner_validation,BENIGN,3288,3275,99.60462287104623,model_fit_validation
+coverage_priority_3fold-fold-2,F2 primary,outer_validation,ATTACK,1172,1171,99.91467576791808,outer_diagnostic_only
+coverage_priority_3fold-fold-3,F3 primary,inner_fit,BENIGN,16841,16830,99.93468321358588,model_fit_validation
+coverage_priority_3fold-fold-3,F3 primary,inner_validation,BENIGN,5008,4922,98.28274760383387,model_fit_validation
+coverage_priority_3fold-fold-3,F3 primary,outer_validation,ATTACK,1172,1171,99.91467576791808,outer_diagnostic_only

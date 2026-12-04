@@ -1,0 +1,63 @@
+{
+  "run_id": "20261204_support_audit_001",
+  "created_utc": "2026-12-04T10:18:48.501697+00:00",
+  "script": "scripts/plot_completed_flow_support_results.py",
+  "audit_report_dir": "E:/ddos_detection_v2/reports/dataset/phase5/completed_flow_support_50289.mgmt01",
+  "audit_run_id": "completed_flow_support_50289.mgmt01",
+  "report_sha256": {
+    "audit_output_schema_v1.json": "97d6e609dafd4e37fd1e470bb0f255faad6584c2a0dccf7e2a9afd494fbeedc0",
+    "audit_summary.json": "727af8a41ee68e47aeddcdfbfdcbfbf28d6eb6d80ec38a76bfcdbbcedc1f62fd",
+    "exclusion_by_boundary.csv": "c1b9277aa8227e2505f1eebc02d0ef254a5ee28fa60b39fd1ade39e36b490815",
+    "file_scan_summary.csv": "edf83ca04440408fe30101dc21481395e8e4931a61926afcb62ea6440216d462",
+    "partition_counts.csv": "b35632782af87b063abb9fda0952a6372d734bf3fe6b33014c0250217e84edc2",
+    "row_dispositions.csv": "101995e7d192562b490f96f59961ecbc8cbafc98b18832809d1e9be79724bb21",
+    "support_before_after.csv": "6fc6c7bfd7b1a767acb40cc16311cdef0a0cf1e78457015294baa0e2183882d3",
+    "unknown_labels.csv": "5e5abb6815c9ef7df3c272ed1283e2abce0ecac8c2d2fff30643185921bf0d1f"
+  },
+  "execution_log_provenance": {
+    "input_logs": [
+      "logs/phase5_flow_support_50289.mgmt01.log",
+      "logs/ddos_v2_flow_support.o50289"
+    ],
+    "sha256": [
+      "fa456c6a6ae03b9f0cf05d0b09b4535cefe48abd81f1ca0a045c0e9358e9f943",
+      "fa456c6a6ae03b9f0cf05d0b09b4535cefe48abd81f1ca0a045c0e9358e9f943"
+    ],
+    "byte_identical": true,
+    "bytes": [
+      3083,
+      3083
+    ]
+  },
+  "render_environment": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  },
+  "rendering": {
+    "backend": "Agg",
+    "png_dpi": 300,
+    "formats": [
+      "png",
+      "pdf",
+      "svg"
+    ],
+    "figures": [
+      "20261204_support_audit_001_row_support",
+      "20261204_support_audit_001_class_support",
+      "20261204_support_audit_001_boundary_exclusions",
+      "20261204_support_audit_001_validation_raw_label_coverage",
+      "20261204_support_audit_001_minority_class_retention"
+    ]
+  },
+  "data_policy": "Uses downloaded aggregate reports and logs only; no source dataset files opened or rescanned.",
+  "dataset_scope": "Seven November 3 source CSV aggregate reports; no December data.",
+  "limitations": [
+    "event-time semantics and timezone interpretation remain unresolved",
+    "audit does not establish feature availability time, statistical independence, or Flow ID disjointness",
+    "fold counts overlap because rolling fit intervals reuse rows",
+    "source stability is checked by before/after size and mtime; this cannot detect a mutation that restores both values",
+    "no source rows or identifiers are written"
+  ]
+}

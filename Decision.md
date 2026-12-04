@@ -913,3 +913,17 @@ The interpretation is saved at `reports/dataset/phase5/completed_flow_support_50
 ### D042 implementation addendum — pre-submission corrections
 
 The audit's chunk processor has been vectorized, with one parse per chunk shared across folds and a scalar reference used only for synthetic equivalence tests. The support output has unique keys, explicit `NA` semantics for non-applicable containment, and separate outer-diagnostic contained support. Successful completion now requires explicit source quality/stability reporting, required report presence, and row/class/raw-label conservation. The PBS wrapper includes provenance/progress/exit logging. These are implementation and reporting clarifications; they do not change the approved conservative containment methodology or activate any gate.
+
+## Decision ID: D044
+
+Date: 2026-12-04
+
+Phase: Phase 5 — completed-flow containment implementation review checkpoint
+
+Decision: Implement shared Protocol A binary completed-flow eligibility in the existing partition-aware preprocessing pipeline. Route timestamps to the exact assigned half-open interval before applying both audited containment scenarios; require finite nonnegative duration and known raw label; preserve zero-duration rows when both scenarios fit. Only eligible `inner_fit` rows may affect imputation/scaling or training selection. Validation and explicitly enabled November outer diagnostic rows must pass the same fold-specific eligibility rule and use that fold's fit-only artifact. Keep aggregate counts by fold/partition/class/raw label/disposition/reason with conservation checks, and bind artifacts to policy version/hash and interval fingerprint.
+
+Verification: 63 local synthetic tests pass, including scalar/vector audit parity, exact boundaries, timestamp scenarios, invalid duration, embargo, disjoint intervals, unknown labels, chunk-size independence, fold/artifact isolation, fit-only statistics, outer diagnostic opt-in, December rejection and pending-manifest rejection. The expanded compatibility checker passes locally on Python 3.14.6/pandas 3.1.2/NumPy 2.5.5. This is not a target-HPC compatibility result; the actual Python 3.11/pandas 1.5.3/NumPy 1.26.4 probe remains pending.
+
+Gate state: This decision records implementation readiness only. `completed_flow_row_boundary_reviewed` remains false, manifests remain unfrozen, and no Phase 9 sequence or deployment availability gate is activated. No source dataset was opened or transformed. No approval is inferred from this implementation record. Timestamp timezone/export semantics and Flow ID recurrence remain limitations.
+
+Figures: five figures derived only from the saved aggregate audit reports are rendered and indexed in version `20261204_support_audit_002`; prior layout attempt `001` is superseded. No measured report was modified.

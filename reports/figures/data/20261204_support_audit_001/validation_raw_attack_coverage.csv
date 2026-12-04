@@ -1,0 +1,22 @@
+﻿fold_id,fold_role,label,validation_only_relative_to_fit,before_rows,after_rows
+coverage_priority_3fold-fold-1,F1 stress,LDAP,True,1914812,1914811
+coverage_priority_3fold-fold-1,F1 stress,MSSQL,False,0,0
+coverage_priority_3fold-fold-1,F1 stress,NetBIOS,True,3657497,3657497
+coverage_priority_3fold-fold-1,F1 stress,Portmap,False,185622,185621
+coverage_priority_3fold-fold-1,F1 stress,Syn,False,0,0
+coverage_priority_3fold-fold-1,F1 stress,UDP,False,0,0
+coverage_priority_3fold-fold-1,F1 stress,UDPLag,False,0,0
+coverage_priority_3fold-fold-2,F2 primary,LDAP,False,0,0
+coverage_priority_3fold-fold-2,F2 primary,MSSQL,False,2096818,2096790
+coverage_priority_3fold-fold-2,F2 primary,NetBIOS,False,0,0
+coverage_priority_3fold-fold-2,F2 primary,Portmap,False,0,0
+coverage_priority_3fold-fold-2,F2 primary,Syn,False,0,0
+coverage_priority_3fold-fold-2,F2 primary,UDP,True,2992224,2991602
+coverage_priority_3fold-fold-2,F2 primary,UDPLag,False,0,0
+coverage_priority_3fold-fold-3,F3 primary,LDAP,False,0,0
+coverage_priority_3fold-fold-3,F3 primary,MSSQL,False,0,0
+coverage_priority_3fold-fold-3,F3 primary,NetBIOS,False,0,0
+coverage_priority_3fold-fold-3,F3 primary,Portmap,False,0,0
+coverage_priority_3fold-fold-3,F3 primary,Syn,True,4882806,4882800
+coverage_priority_3fold-fold-3,F3 primary,UDP,False,551,550
+coverage_priority_3fold-fold-3,F3 primary,UDPLag,True,1873,1873

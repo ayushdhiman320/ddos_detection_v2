@@ -1,0 +1,10 @@
+﻿fold_id,fold_role,partition,ratio_definition,ratio_before,ratio_after
+coverage_priority_3fold-fold-1,F1 stress,inner_fit,ATTACK rows / BENIGN rows,0.3361779156969227,0.3374934997399896
+coverage_priority_3fold-fold-1,F1 stress,inner_validation,ATTACK rows / BENIGN rows,856.1979182156134,857.217358940003
+coverage_priority_3fold-fold-1,F1 stress,outer_validation,ATTACK rows / BENIGN rows,0.17738761919176632,0.17734363168256853
+coverage_priority_3fold-fold-2,F2 primary,inner_fit,ATTACK rows / BENIGN rows,536.1139965153903,536.3794305636258
+coverage_priority_3fold-fold-2,F2 primary,inner_validation,ATTACK rows / BENIGN rows,1547.7621654501218,1553.7074809160306
+coverage_priority_3fold-fold-2,F2 primary,outer_validation,ATTACK rows / BENIGN rows,0.17738761919176632,0.17734363168256853
+coverage_priority_3fold-fold-3,F3 primary,inner_fit,ATTACK rows / BENIGN rows,863.3249807018585,863.8522875816993
+coverage_priority_3fold-fold-3,F3 primary,inner_validation,ATTACK rows / BENIGN rows,975.4852236421725,992.5280373831775
+coverage_priority_3fold-fold-3,F3 primary,outer_validation,ATTACK rows / BENIGN rows,0.17738761919176632,0.17734363168256853

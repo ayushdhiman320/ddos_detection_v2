@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import csv
 import json
 import math
 import os
@@ -13,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .partitions import PartitionPlan
+from .containment import CONTAINMENT_POLICY_SHA256, CONTAINMENT_POLICY_VERSION, fingerprint_intervals
 from .preprocessing import FittedState
 
 
@@ -34,6 +36,13 @@ def save_new_artifact(
         raise ArtifactError("split definition is not frozen or does not match fitted state")
     if config.get("protocol_id") != state.protocol_id or config.get("config_version") != state.config_version:
         raise ArtifactError("resolved configuration does not match fitted state")
+    if state.protocol_id == "protocol_a_binary":
+        if state.containment_policy_version != CONTAINMENT_POLICY_VERSION or state.containment_policy_sha256 != CONTAINMENT_POLICY_SHA256:
+            raise ArtifactError("Protocol A artifact lacks the current completed-flow policy fingerprint")
+        if state.split_intervals_sha256 != fingerprint_intervals(plan):
+            raise ArtifactError("fitted eligibility interval fingerprint does not match the frozen split")
+        if not state.eligibility_report.get("aggregate_rows"):
+            raise ArtifactError("Protocol A artifact requires aggregate eligibility accounting")
     path = Path(directory)
     try:
         path.mkdir(parents=True, exist_ok=False)
@@ -53,6 +62,13 @@ def save_new_artifact(
         "resolved_config_sha256": fingerprint_json(config),
         "fitted_state_sha256": fingerprint_json(state.to_dict()),
         "schema_fingerprint_sha256": schema_fingerprint,
+        "containment_policy": {
+            "version": state.containment_policy_version,
+            "sha256": state.containment_policy_sha256,
+            "split_intervals_sha256": state.split_intervals_sha256,
+            "eligibility_aggregate_sha256": state.eligibility_report.get("aggregate_sha256", ""),
+            "report_file": "eligibility_report.csv",
+        },
         "feature_allowlist_and_order": state.feature_order,
         "cleaning_rules": config.get("cleaning", {}),
         "fitting_rows": state.fit_row_count,
@@ -83,6 +99,13 @@ def save_new_artifact(
         target.unlink(missing_ok=True)
         path.rmdir()
         raise
+    if state.eligibility_report.get("aggregate_rows"):
+        report_path = path / "eligibility_report.csv"
+        fields = ["fold_id", "partition", "binary_class", "raw_label", "raw_attack_label", "disposition", "exclusion_reason", "rows"]
+        with report_path.open("x", encoding="utf-8-sig", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(state.eligibility_report["aggregate_rows"])
     return target
 
 
@@ -102,6 +125,13 @@ def load_artifact(path: str | Path) -> tuple[FittedState, dict[str, Any]]:
         raise ArtifactError("artifact fold ID does not match split definition")
     if fingerprint_json(state.to_dict()) != manifest.get("fitted_state_sha256"):
         raise ArtifactError("fitted-state checksum mismatch")
+    if state.protocol_id == "protocol_a_binary":
+        policy = manifest.get("containment_policy", {})
+        if (policy.get("version") != CONTAINMENT_POLICY_VERSION
+                or policy.get("sha256") != CONTAINMENT_POLICY_SHA256
+                or policy.get("split_intervals_sha256") != state.split_intervals_sha256
+                or policy.get("eligibility_aggregate_sha256") != state.eligibility_report.get("aggregate_sha256")):
+            raise ArtifactError("artifact completed-flow policy or eligibility provenance is inconsistent")
     if not all(manifest.get("quality_verification", {}).values()):
         raise ArtifactError("artifact failed stored quality verification")
     return state, manifest

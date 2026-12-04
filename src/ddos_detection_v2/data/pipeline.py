@@ -7,15 +7,24 @@ import hashlib
 import json
 import math
 from collections.abc import Iterator
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
+
 from .chunk_reader import iter_csv_chunks
 from .cleaning import CleaningCounts, clean_numeric_feature
+from .containment import (
+    CONTAINMENT_POLICY_SHA256, CONTAINMENT_POLICY_VERSION, datetime_to_utc_ns, evaluate_completed_flow_ns,
+    fingerprint_intervals,
+)
+from .eligibility import EligibilityAccumulator
 from .labels import BinaryLabelMapper
 from .partitions import PartitionPlan, parse_timestamp
 from .preprocessing import PreparedRow
 from .schema import normalize_headers
+from .timestamps import parse_timestamp_values
 
 
 class PipelineInputError(ValueError):
@@ -60,12 +69,18 @@ def iter_prepared_rows(
     dataset_root: str | Path, config: dict[str, Any], plan: PartitionPlan,
     *, chunk_size: int = 20_000, limit_rows: int | None = None,
     only_paths: list[str | Path] | None = None,
+    include_outer_diagnostic: bool = False,
+    eligibility_report: EligibilityAccumulator | None = None,
 ) -> Iterator[PreparedRow]:
     if plan.protocol_id != config["protocol_id"]:
         raise PipelineInputError("split manifest protocol does not match config")
     if plan.outer_cutoff_utc != parse_timestamp(config["outer_split"]["train_validation_cutoff_utc"]):
         raise PipelineInputError("split manifest would alter the existing outer Protocol A boundary")
     mapper = BinaryLabelMapper(config["labels"]["benign_raw_label"], set(config["labels"]["known_attack_labels"]))
+    split_intervals_sha256 = fingerprint_intervals(plan)
+    expected_date = date.fromisoformat(config["source"]["expected_timestamp_date"])
+    outer_end = pd.Timestamp((expected_date + timedelta(days=1)).isoformat(), tz="UTC")
+    outer_end_ns = int(outer_end.value)
     paths = source_files(dataset_root, config)
     if only_paths is not None:
         allowed = {p.resolve() for p in paths}
@@ -79,43 +94,86 @@ def iter_prepared_rows(
         source_rel = path.relative_to(Path(dataset_root).expanduser().resolve()).as_posix()
         line_number = 1
         for chunk in iter_csv_chunks(path, chunk_size, expected_schema=expected):
-            for raw_row in chunk:
+            parsed_timestamps = parse_timestamp_values(
+                raw_row.get(config["source"]["timestamp_column"], "") for raw_row in chunk
+            )
+            for raw_row, timestamp in zip(chunk, parsed_timestamps):
                 line_number += 1
-                try:
-                    timestamp = parse_timestamp(raw_row[config["source"]["timestamp_column"]], config["source"]["timestamp_naive_timezone"])
-                except (ValueError, KeyError) as exc:
-                    raise PipelineInputError(f"{source_rel}:{line_number}: invalid timestamp: {exc}") from exc
-                if timestamp.date().isoformat() != config["source"]["expected_timestamp_date"]:
-                    raise PipelineInputError(f"{source_rel}:{line_number}: timestamp date outside Protocol A group")
+                timestamp_raw = raw_row.get(config["source"]["timestamp_column"], "")
+                timestamp_valid = not pd.isna(timestamp)
+                timestamp_ns = int(timestamp.value) if timestamp_valid else None
+                date_valid = timestamp_valid and timestamp.date() == expected_date
                 try:
                     label = mapper.map(raw_row[config["labels"]["column"]])
-                except (KeyError, ValueError) as exc:
-                    raise PipelineInputError(f"{source_rel}:{line_number}: {exc}") from exc
+                    target = label.target
+                    raw_label = label.raw_label
+                except (KeyError, ValueError):
+                    raw_label = raw_row.get(config["labels"]["column"], "") or ""
+                    target = -1
+
+                if timestamp_valid:
+                    part, bounds = plan.assign_ns(timestamp_ns, outer_end_ns=outer_end_ns)
+                else:
+                    part, bounds = "invalid_timestamp", None
+                eligible = False
+                reason = "eligible"
+                if not timestamp_valid:
+                    reason = "invalid_timestamp"
+                elif not date_valid:
+                    reason = "unexpected_timestamp_date"
+                elif target not in (0, 1):
+                    reason = "unknown_label"
+                elif part == "embargo":
+                    reason = "embargo"
+                elif part == "excluded":
+                    reason = "outside_assigned_interval"
+                elif part == "outer_validation" and not include_outer_diagnostic:
+                    reason = "outer_diagnostic_not_requested"
+                elif part not in {"inner_fit", "inner_validation", "outer_validation"} or bounds is None:
+                    reason = "partition_not_eligible"
+                else:
+                    decision = evaluate_completed_flow_ns(
+                        timestamp_ns, raw_row.get("Flow Duration"), bounds[0], bounds[1]
+                    )
+                    eligible = decision.eligible
+                    reason = "invalid_duration" if decision.primary_boundary == "invalid_duration" else (decision.primary_reason or "eligible")
+
                 counts = CleaningCounts()
                 features: dict[str, float | None] = {}
-                duration_value = clean_numeric_feature("Flow Duration", raw_row.get("Flow Duration"), counts)
-                for name in config["feature_allowlist"]:
-                    if name == "Flow Duration":
-                        features[name] = duration_value
-                    else:
-                        features[name] = clean_numeric_feature(name, raw_row.get(name), counts, flow_duration=duration_value)
-                part = plan.assign(timestamp)
+                if eligible:
+                    duration_value = clean_numeric_feature("Flow Duration", raw_row.get("Flow Duration"), counts)
+                    for name in config["feature_allowlist"]:
+                        if name == "Flow Duration":
+                            features[name] = duration_value
+                        else:
+                            features[name] = clean_numeric_feature(name, raw_row.get(name), counts, flow_duration=duration_value)
                 metadata = {
                     "source_relative_path": source_rel,
                     "source_row_number": line_number,
-                    "raw_label": label.raw_label,
-                    "timestamp_raw": raw_row[config["source"]["timestamp_column"]],
+                    "fold_id": plan.fold_id,
+                    "split_manifest_id": plan.manifest_id,
+                    "split_intervals_sha256": split_intervals_sha256,
+                    "assigned_partition": part,
+                    "interval_start_ns": bounds[0] if bounds else None,
+                    "interval_end_ns": bounds[1] if bounds else None,
+                    "eligibility_policy_version": CONTAINMENT_POLICY_VERSION,
+                    "eligibility_policy_sha256": CONTAINMENT_POLICY_SHA256,
+                    "eligible": eligible,
+                    "exclusion_reason": reason,
+                    "raw_label": raw_label,
+                    "timestamp_raw": timestamp_raw,
                     "flow_id": raw_row.get("Flow ID", ""),
                     "source_ip": raw_row.get("Source IP", ""),
                     "destination_ip": raw_row.get("Destination IP", ""),
-                    "target": label.target,
+                    "target": target,
                     "partition": part,
                 }
-                # Metadata is currently carried on the iterator row only when requested by transform callers.
-                row = PreparedRow(features, label.raw_label, label.target, part, {
+                row = PreparedRow(features, raw_label, target, part, {
                     "missing": dict(counts.missing), "nonnumeric": dict(counts.nonnumeric),
                     "nonfinite": dict(counts.nonfinite), "negative_masked": dict(counts.negative_masked),
-                }, metadata)
+                }, metadata, eligible, reason, CONTAINMENT_POLICY_VERSION)
+                if eligibility_report is not None:
+                    eligibility_report.record(row)
                 yield row
                 seen += 1
                 if limit_rows is not None and seen >= limit_rows:

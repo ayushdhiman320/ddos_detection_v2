@@ -6,7 +6,7 @@
 
 ## Execution and integrity
 
-The PBS job `50289.mgmt01` finished in state `F` with exit status 0. The wrapper reports 187 seconds wall time, 184 seconds CPU time, one CPU, 136,840 KB memory and 477,592 KB virtual memory against an 8 GB allocation. The audit JSON reports 184.56 seconds elapsed, 1,022 chunks of 20,000 rows, Python 3.11.11, pandas 1.5.3 and NumPy 1.26.4. The JSON interval (14:33:10–14:36:14 local HPC time) fits within wrapper start/finish (14:33:07–14:36:14); the 2.44-second elapsed difference is wrapper/setup overhead, not a material discrepancy.
+The PBS job `50289.mgmt01` finished in state `F` with exit status 0. The wrapper reports 187 seconds wall time, 184 seconds CPU time, one CPU, 136,840 KB memory and 477,592 KB virtual memory against an 8 GB allocation. The audit JSON reports 184.56 seconds elapsed, 1,022 chunks of 20,000 rows, Python 3.11.11, pandas 1.5.3 and NumPy 1.26.4. The compute-node wrapper start is 14:33:07+05:30; the audit JSON interval is 14:33:10.215–14:36:14.775+05:30; the wrapper finish is 14:36:14+05:30 at whole-second precision. The reported elapsed values differ by 2.44 seconds. The downloaded evidence bundle has no scheduler-side start timestamp, so a scheduler-to-compute-node offset cannot be quantified. No cause is inferred for the observed timestamp or elapsed-time differences.
 
 All eight required reports are present. The seven expected November files under `CSV-03-11/03-11` contributed 20,364,525 rows. This equals the existing November development pool (20,356,746) plus the separate outer validation tail (7,779). The reports and logs contain no December source access. Per-file byte sizes and nanosecond modification times were unchanged; `source_csvs_modified` is false. Malformed timestamps, unexpected dates, invalid durations and unknown labels are all zero. All fold row, binary-class and raw-label conservation checks pass. The support table has 360 unique `(fold_id, partition, support_type, label)` keys. Partition, disposition, boundary and support totals reconcile.
 
@@ -25,13 +25,15 @@ Counts below are before → after containment. Percent excluded is relative to t
 | F3 primary | Fit | 14,556,097 → 14,555,464 | 16,841 → 16,830 | 14,539,256 → 14,538,634 | 633 (0.0043487%) |
 | F3 primary | Validation | 4,890,238 → 4,890,145 | 5,008 → 4,922 | 4,885,230 → 4,885,223 | 93 (0.00190175%) |
 
-Fold 1 excludes 33 rows overall (0.000572% of its 5,769,823 fit/validation rows); Fold 2 excludes 688 (0.00595% of 11,566,165); Fold 3 excludes 726 (0.003734% of 19,446,335). Both binary classes remain represented in every fit and validation partition. The attack-to-benign ratio changes are small in absolute distribution terms: fit F1 0.33618→0.33749; F2 536.114→536.379; F3 863.325→863.852. Validation ratios: F1 856.198→857.217; F2 1,547.762→1,553.707; F3 975.485→992.528. The F3 validation BENIGN count drops 86 (1.717% of its small benign support), leaving 4,922; this needs to be visible in reporting despite the tiny total-row exclusion rate.
+Fold 1 excludes 33 rows overall (0.000572% of its 5,769,823 fit/validation rows); Fold 2 excludes 688 (0.00595% of 11,566,165); Fold 3 excludes 726 (0.003734% of 19,446,335). **Fold 1 fit is the exception to the under-0.02% partition statement: it loses 23/5,167 rows (0.44513%). The other five fit/validation partitions each lose under 0.02%.** Both binary classes remain represented in every fit and validation partition. The attack-to-benign ratio changes are small in absolute distribution terms: fit F1 0.33618→0.33749; F2 536.114→536.379; F3 863.325→863.852. Validation ratios: F1 856.198→857.217; F2 1,547.762→1,553.707; F3 975.485→992.528. **Fold 3 validation BENIGN support drops by 86/5,008 rows (1.717%, leaving 4,922).** This larger proportional loss in the smaller class remains visible even though only 93/4,890,238 total validation rows are excluded.
+
+These are fold-specific assignment counts. Rolling-origin fold populations can overlap, and the same 7,779-row outer diagnostic appears separately in each fold report. Do not sum fold exclusions as if they were globally unique source records. No cross-fold unique-source exclusion count was computed.
 
 ### Raw attack-label support
 
 No raw attack label with positive support in a partition disappears after containment. Per-label positive support changes are:
 
-- F1 fit: no raw attack labels are present in this low-data interval; 2 attack rows are excluded.
+- F1 fit: all 1,300 attack rows are raw label `Portmap`; 1,298 remain and 2 are excluded. BENIGN support is 3,867→3,846.
 - F1 validation: LDAP 1,914,812→1,914,811; NetBIOS 3,657,497 unchanged; Portmap 185,622→185,621.
 - F2 fit: LDAP 1,915,122 unchanged; MSSQL 702,203→702,184; NetBIOS 3,657,497 unchanged; Portmap 186,960 unchanged.
 - F2 validation: MSSQL 2,096,818→2,096,790; UDP 2,992,224→2,991,602.
@@ -48,18 +50,16 @@ The separate November outer diagnostic tail has 7,779 assigned rows (6,607 BENIG
 
 ## Readiness and limitations
 
-The measured support is adequate for the approved binary development direction: containment removes well under 0.02% of any fit/validation partition and does not eliminate a binary class or any previously represented raw attack label. The exact approved intervals remain support-suitable on these aggregate results. This conclusion is about support, not statistical independence, event uniqueness, Flow ID disjointness, predictive performance or adequacy of an eventual model.
+The measured support is adequate for the approved binary development direction: containment removes under 0.02% in five of six fit/validation partitions, with Fold 1 fit losing 0.44513%; it does not eliminate a binary class or any previously represented raw attack label. The exact approved intervals remain support-suitable on these aggregate results. This conclusion is about support, not statistical independence, event uniqueness, Flow ID disjointness, predictive performance or adequacy of an eventual model.
 
-**The row-boundary gate is not ready for approval or activation.** The current `iter_prepared_rows` path assigns a partition using timestamp only and does not apply both completed-flow containment scenarios. `fit_preprocessor` trusts `PreparedRow.partition == "inner_fit"`; transformation likewise has no containment check. Thus the audit's excluded rows are not yet guaranteed to be excluded by actual preprocessing. Before the first source-data fit:
+**Implementation is ready for owner review; the row-boundary gate remains inactive.** The shared loader now applies containment to the exact interval selected after timestamp routing; fit and both scaler passes consume only eligible fit rows; validation and opt-in outer diagnostic transforms require the matching fold artifact. Eligibility reports aggregate by fold, partition, binary class, raw label, disposition and reason, and are stored with policy and interval fingerprints. Synthetic tests compare loader and audit eligibility and verify that excluded rows and holdouts do not affect fit statistics. No real-source data was read or fitted.
 
-1. Apply the same half-open, two-scenario predicate in the reusable partition-aware loader after timestamp routing, using the exact assigned interval bounds. Preserve zero-duration behavior and raw labels.
-2. Emit aggregate exclusion counts by fold, partition and reason, with row/class/raw-label conservation; do not expose row identifiers.
-3. Ensure fit consumes only eligible fit rows and validation/test transformations route through the same eligibility rule while using the fit-only artifact unchanged.
-4. Add synthetic checks for inclusive starts, exclusive ends, zero duration, invalid durations, both scenarios, partition/fold routing, chunk-size invariance and conservation. Compare loader eligibility with the audit on fixtures.
-5. Review the changed code and evidence, then obtain explicit owner approval before activating any row gate or frozen manifest.
+1. Review the implementation checkpoint and the synthetic verification results.
+2. Run the expanded synthetic compatibility probe under the target HPC Python 3.11/pandas 1.5.3/NumPy 1.26.4 environment before any source-data fit.
+3. Explicitly approve activation of the **Phase 5 row-boundary gate only**. Keep Phase 9 sequence and deployment availability approvals independent and false. Do not infer manifest freeze authorization from this code review.
 
 Timestamp timezone/export semantics and recurring Flow ID interpretation remain limitations. Audit completion and owner review do not establish row-level independence or causal sequence/deployment readiness. Keep sequence causality and deployment feature-availability gates separate. Do not use the November outer diagnostic for model selection, open December, fit preprocessing, train, or start Protocol B under this result.
 
 ## Figures and provenance
 
-The output-driven plotting utility is configured to render from the eight saved aggregate reports only and never opens source CSVs. Local rendering could not run in this Windows workspace because Python 3.14.6 has none of NumPy, pandas or Matplotlib installed and network package installation is unavailable. No fabricated or substitute figures were created. The report numbers above are directly transcribed from the downloaded aggregate CSV/JSON outputs; install the project plotting dependencies in an approved local environment, then render a new immutable versioned figure run and update `reports/figures/FIGURE_INDEX.csv` before publication use.
+The output-driven plotting utility renders only from the eight saved aggregate reports and never opens source CSVs. Five figures were generated with `.venv-plot` (Python 3.14.6, Matplotlib 3.11.2, NumPy 2.5.5, pandas 3.1.2) under `reports/figures/phase5_preprocessing/20261204_support_audit_002/`; machine-readable inputs, captions and provenance are under `reports/figures/data/20261204_support_audit_002/`. The first layout attempt is retained as superseded; the corrected run is indexed as pilot. No measured audit report was modified.

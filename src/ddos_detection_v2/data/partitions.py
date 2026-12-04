@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
+from .containment import datetime_to_utc_ns
+
 
 class SplitPlanError(ValueError):
     pass
@@ -142,6 +144,34 @@ class PartitionPlan:
         if any(start <= timestamp < end for start, end in self.inner_fit_intervals):
             return "inner_fit"
         return "excluded"
+
+    def assign_ns(
+        self, timestamp_ns: int, *, outer_end_ns: int | None = None,
+    ) -> tuple[str, tuple[int, int] | None]:
+        """Route first, returning the exact assigned half-open interval bounds.
+
+        Disjoint fit intervals are considered independently. Outer rows are assigned
+        as before, but have usable bounds only when an explicit source-day end is
+        supplied by the November diagnostic caller.
+        """
+        for start, end in self.embargo_intervals:
+            left, right = datetime_to_utc_ns(start), datetime_to_utc_ns(end)
+            if left <= timestamp_ns < right:
+                return "embargo", (left, right)
+        cutoff = datetime_to_utc_ns(self.outer_cutoff_utc)
+        if timestamp_ns >= cutoff:
+            if outer_end_ns is not None and timestamp_ns < outer_end_ns:
+                return "outer_validation", (cutoff, outer_end_ns)
+            return "outer_validation", None
+        for name, intervals in (
+            ("inner_validation", self.inner_validation_intervals),
+            ("inner_fit", self.inner_fit_intervals),
+        ):
+            for start, end in intervals:
+                left, right = datetime_to_utc_ns(start), datetime_to_utc_ns(end)
+                if left <= timestamp_ns < right:
+                    return name, (left, right)
+        return "excluded", None
 
 
 def validate_partition_coverage(counts: dict[str, dict[str, int]], required_labels: set[str]) -> list[str]:

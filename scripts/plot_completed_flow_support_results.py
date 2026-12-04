@@ -117,15 +117,29 @@ def main() -> int:
             r = support_map[(fold, "inner_validation", "raw_attack", label)]
             validation_raw.append({"fold_id": fold, "fold_role": FOLD_ROLES[fold], "label": label, "validation_only_relative_to_fit": int(r["after_rows"]) > 0 and label not in fit_labels, "before_rows": int(r["before_rows"]), "after_rows": int(r["after_rows"])})
 
+    minority_retention = []
+    for fold in FOLDS:
+        for part in ("inner_fit", "inner_validation", "outer_validation"):
+            support_rows = [r for r in class_data if r["fold_id"] == fold and r["partition"] == part]
+            minority = min(support_rows, key=lambda r: r["before_rows"])
+            before_n, after_n = minority["before_rows"], minority["after_rows"]
+            minority_retention.append({
+                "fold_id": fold, "fold_role": FOLD_ROLES[fold], "partition": part,
+                "lower_support_class_before": minority["class"], "before_rows": before_n,
+                "after_rows": after_n, "retained_percent": 100.0 * after_n / before_n if before_n else 0.0,
+                "population_role": "outer_diagnostic_only" if part == "outer_validation" else "model_fit_validation",
+            })
+
     save_csv(data_root / "row_support_before_after.csv", row_data, list(row_data[0]))
     save_csv(data_root / "binary_class_support_before_after.csv", class_data, list(class_data[0]))
     save_csv(data_root / "class_imbalance_before_after.csv", imbalance_data, list(imbalance_data[0]))
     save_csv(data_root / "boundary_exclusions.csv", boundary_data, list(boundary_data[0]) if boundary_data else ["fold_id", "fold_role", "partition", "primary_boundary", "primary_reason", "unique_crossing_rows", "partition_rows", "excluded_percent_of_partition", "start_scenario_failed_nonexclusive", "completion_scenario_failed_nonexclusive"])
     save_csv(data_root / "validation_raw_attack_coverage.csv", validation_raw, list(validation_raw[0]))
+    save_csv(data_root / "minority_class_retention.csv", minority_retention, list(minority_retention[0]))
     save_csv(data_root / "row_dispositions.csv", dispositions, list(dispositions[0]))
     save_csv(data_root / "unknown_labels.csv", unknown, list(unknown[0]) if unknown else ["fold_id", "partition", "raw_label", "rows"])
 
-    labels_x = [f"{FOLD_ROLES[fold]}\n{part.replace('inner_', '') if part.startswith('inner_') else 'outer diagnostic'}" for fold in FOLDS for part in PARTS]
+    labels_x = [f"{fold.split('-')[-1].replace('fold', 'F')}\n{part.replace('inner_', '') if part.startswith('inner_') else 'outer diag'}" for fold in FOLDS for part in PARTS]
     x = np.arange(len(row_data))
     before = np.array([r["rows_before"] for r in row_data])
     after = np.array([r["rows_after_retained_or_diagnostic_contained"] for r in row_data])
@@ -143,7 +157,7 @@ def main() -> int:
     ax.grid(axis="y", which="both", alpha=.2)
     axr.bar(x, excluded_pct, color="#D55E00")
     axr.set_ylabel("Excluded (%)")
-    axr.set_xticks(x, labels_x, fontsize=8)
+    axr.set_xticks(x, labels_x, fontsize=7)
     axr.grid(axis="y", alpha=.2)
     for i, r in enumerate(row_data):
         axr.annotate(f"{r['unique_excluded_rows']:,}", (i, excluded_pct[i]), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7)
@@ -246,6 +260,25 @@ def main() -> int:
     fig.savefig(figure_root / f"phase05_support_{args.run_id}_validation_raw_labels.svg", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
+    fig, ax = plt.subplots(figsize=(7.1, 3.7))
+    xx = np.arange(len(minority_retention))
+    values = [r["retained_percent"] for r in minority_retention]
+    palette = [COLORS["benign"] if r["lower_support_class_before"] == "BENIGN" else COLORS["attack"] for r in minority_retention]
+    bars = ax.bar(xx, [v - 97.5 for v in values], bottom=97.5, color=palette, width=.72)
+    ax.set_ylim(97.5, 100.8)
+    ax.set_ylabel("Retained lower-support class (%)")
+    ax.set_title("Retention of the lower-support binary class")
+    ax.set_xticks(xx, [f"{r['fold_role'].split()[0]} {r['partition'].replace('inner_', '') if r['partition'].startswith('inner_') else 'outer'}\n{r['lower_support_class_before']}" for r in minority_retention], fontsize=7)
+    ax.grid(axis="y", alpha=.22)
+    for bar, row in zip(bars, minority_retention):
+        ax.text(bar.get_x()+bar.get_width()/2, min(row["retained_percent"] - .1, 100.35), f"{row['retained_percent']:.2f}%", ha="center", va="top", fontsize=7, color="white", fontweight="bold")
+    fig.tight_layout()
+    figures.append(("minority_class_retention", "Lower-Support Binary Class Retention", "Retention of the less-supported binary class in each fold partition; the class is selected from before-containment counts, so it can differ by partition. Outer validation is diagnostic only.", "Both binary classes remain represented. Fold 1 fit has ATTACK as its lower-support class; BENIGN is the lower-support class in the other fit/validation partitions. Fold 3 validation retains 4,922/5,008 BENIGN rows (98.283%), a 1.717% reduction.", "The chart identifies the lower-support class descriptively and does not represent model-level performance or global unique rows. Fold partitions may overlap across rolling-origin folds."))
+    fig.savefig(figure_root / f"phase05_support_{args.run_id}_minority_class_retention.png", dpi=300, bbox_inches="tight", facecolor="white")
+    fig.savefig(figure_root / f"phase05_support_{args.run_id}_minority_class_retention.pdf", bbox_inches="tight", facecolor="white")
+    fig.savefig(figure_root / f"phase05_support_{args.run_id}_minority_class_retention.svg", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
     source_hashes = {name: sha256(audit / name) for name in report_names}
     log_a, log_b = Path(args.log_a), Path(args.log_b)
     if log_a.is_file() and log_b.is_file():
@@ -269,11 +302,11 @@ def main() -> int:
         if any(r.get("figure_id")==figure_id for r in existing_rows):
             raise SystemExit(f"figure index already contains {figure_id}")
         captions.append(f"## {title}\n\n{caption}\n\n**Findings:** {findings}\n\n**Limitations:** {limitations}\n")
-        index_rows.append({"figure_id":figure_id,"figure_title":title,"development_phase":"phase5_preprocessing","evaluation_protocol":"Protocol A binary completed-flow support audit","experiment_or_run_id":args.run_id,"dataset_partition":"November 3; Folds 1–3; outer diagnostic separate","source_report_or_metrics_file":f"{audit.as_posix()}/audit_summary.json;{data_root.as_posix()}/row_support_before_after.csv;{data_root.as_posix()}/binary_class_support_before_after.csv;{data_root.as_posix()}/boundary_exclusions.csv;{data_root.as_posix()}/validation_raw_attack_coverage.csv","plotting_script":"scripts/plot_completed_flow_support_results.py","figure_file_paths":";".join(q.relative_to(ROOT).as_posix() for q in paths),"suggested_research_paper_caption":caption,"relevant_findings":findings,"limitations":limitations,"status":"pilot"})
+        index_rows.append({"figure_id":figure_id,"figure_title":title,"development_phase":"phase5_preprocessing","evaluation_protocol":"Protocol A binary completed-flow support audit","experiment_or_run_id":args.run_id,"dataset_partition":"November 3; Folds 1–3; outer diagnostic separate","source_report_or_metrics_file":f"{audit.relative_to(ROOT).as_posix()}/audit_summary.json;{data_root.relative_to(ROOT).as_posix()}/row_support_before_after.csv;{data_root.relative_to(ROOT).as_posix()}/binary_class_support_before_after.csv;{data_root.relative_to(ROOT).as_posix()}/boundary_exclusions.csv;{data_root.relative_to(ROOT).as_posix()}/validation_raw_attack_coverage.csv;{data_root.relative_to(ROOT).as_posix()}/minority_class_retention.csv","plotting_script":"scripts/plot_completed_flow_support_results.py","figure_file_paths":";".join(q.relative_to(ROOT).as_posix() for q in paths),"suggested_research_paper_caption":caption,"relevant_findings":findings,"limitations":limitations,"status":"pilot"})
     with figure_index.open("a", encoding="utf-8-sig", newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=index_fields,extrasaction="ignore");writer.writerows(index_rows)
     (data_root/"captions.md").write_text("# Figure captions and limitations\n\n"+"\n".join(captions),encoding="utf-8")
-    provenance={"run_id":args.run_id,"created_utc":datetime.now(timezone.utc).isoformat(),"script":"scripts/plot_completed_flow_support_results.py","audit_report_dir":audit.as_posix(),"audit_run_id":summary["run_id"],"report_sha256":source_hashes,"execution_log_provenance":log_provenance,"render_environment":{"python":sys.version.split()[0],"platform":platform.platform(),"matplotlib":matplotlib.__version__,"numpy":np.__version__},"rendering":{"backend":"Agg","png_dpi":300,"formats":["png","pdf","svg"],"figures":[r["figure_id"] for r in index_rows]},"data_policy":"Uses downloaded aggregate reports and logs only; no source dataset files opened or rescanned.","dataset_scope":"Seven November 3 source CSV aggregate reports; no December data.","limitations":summary["limitations"]}
+    provenance={"run_id":args.run_id,"created_utc":datetime.now(timezone.utc).isoformat(),"script":"scripts/plot_completed_flow_support_results.py","audit_report_dir":audit.relative_to(ROOT).as_posix(),"audit_run_id":summary["run_id"],"report_sha256":source_hashes,"execution_log_provenance":log_provenance,"render_environment":{"python":sys.version.split()[0],"platform":platform.platform(),"matplotlib":matplotlib.__version__,"numpy":np.__version__},"rendering":{"backend":"Agg","png_dpi":300,"formats":["png","pdf","svg"],"figures":[r["figure_id"] for r in index_rows]},"data_policy":"Uses downloaded aggregate reports and logs only; no source dataset files opened or rescanned.","dataset_scope":"Seven November 3 source CSV aggregate reports; no December data.","limitations":summary["limitations"]}
     (data_root/"provenance.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
     print(f"Rendered {len(index_rows)} indexed figures to {figure_root}")
     print(f"Saved numeric data and provenance to {data_root}")

@@ -1,0 +1,73 @@
+# Phase 5 completed-flow containment implementation checkpoint
+
+**Scope:** Protocol A binary preprocessing only. This checkpoint documents implementation readiness; it does not approve a gate, activate a manifest, or authorize a real-data fit.
+
+## What changed
+
+- Added a shared timestamp parser and completed-flow predicate in `src/ddos_detection_v2/data/timestamps.py` and `containment.py`. Timestamps are parsed consistently as UTC nanoseconds; durations are interpreted as microseconds, checked for finite nonnegative values, and converted with a defined nanosecond rounding rule. The predicate preserves zero-duration rows and uses the exact half-open interval selected by timestamp routing.
+- Updated `PartitionPlan` and the prepared-row loader to route first, then apply the two audited timestamp scenarios, with embargo, unknown-label, invalid timestamp/duration, unexpected-date and outside-interval rows recorded as ineligible.
+- Added aggregate `EligibilityAccumulator` reports by fold, partition, binary class, raw label, disposition and reason. Reports retain no feature vectors or row identifiers and include row/class/raw-label/disposition/reason conservation.
+- `fit_preprocessor` requires the matching Protocol A plan and uses only eligible `inner_fit` rows in median imputation and standard/robust scaler passes. Validation and opt-in outer diagnostic transformations require the same fold's artifact, current containment policy and interval fingerprint. Raw labels and metadata do not enter the feature matrix.
+- Artifact metadata records containment policy version/hash, exact interval fingerprint and the aggregate eligibility report hash. Existing Protocol A cleaning and the 66 approved candidate features are unchanged.
+- Updated the audit implementation to share timestamp parsing and containment logic. Vectorized audit and loader results agree on the synthetic fixtures; measured audit reports and original datasets were not modified.
+
+## Verification
+
+- Full synthetic suite: **63 tests passed** locally using `.venv-plot` (Python 3.14.6, pandas 3.1.2, NumPy 2.5.5).
+- `scripts/check_phase5_hpc_compatibility.py`: passed locally. It builds a synthetic audit fixture and runs the full data-pipeline suite.
+- Compilation checks are part of the release verification. The local probe is not a substitute for running under the target HPC stack. The required target environment is Python 3.11, pandas 1.5.3 and NumPy 1.26.4; this check remains outstanding.
+- No source CSV was accessed, no preprocessing fit or transform was run on real data, no feature selection or training occurred, December remained unopened, and no HPC job was submitted.
+
+## Measured report expectations for a future first fit
+
+These are references from completed aggregate audit `completed_flow_support_50289.mgmt01`, not hardcoded output values. Fit and validation populations are fold-specific and may overlap across rolling folds. Do not sum across folds as globally unique records.
+
+| Fold | Fit rows expected eligible | Validation rows expected eligible | Fit + validation boundary exclusions |
+|---|---:|---:|---:|
+| F1 stress | 5,144 | 5,764,646 | 33 |
+| F2 primary | 6,473,810 | 5,091,667 | 688 |
+| F3 primary | 14,555,464 | 4,890,145 | 726 |
+
+The November outer tail has 7,774 diagnostic-contained rows and 5 exclusions, but is excluded unless explicitly requested and must never be used for model selection. Expected counts are verification references only; a future real run must calculate and report observed counts independently.
+
+## Evidence figures
+
+Five figures based only on saved aggregate audit reports are available in `reports/figures/phase5_preprocessing/20261204_support_audit_002/` as 300-DPI PNG, PDF and SVG. Their numerical source tables, captions and provenance are in `reports/figures/data/20261204_support_audit_002/`. `FIGURE_INDEX.csv` marks this corrected version as pilot and the earlier `20261204_support_audit_001` as superseded. No new source-data scan was used for plotting.
+
+## Remaining limitations and gates
+
+- Source timestamp timezone and CICFlowMeter export-time semantics remain unresolved. The two-scenario containment policy is conservative; it does not establish statistical independence or Flow ID disjointness.
+- Run the synthetic compatibility probe in the actual HPC environment before any source-data fit. This is a compatibility prerequisite, not a new dataset audit.
+- Review this checkpoint and code, then explicitly approve activation of the **Phase 5 `completed_flow_row_boundary_reviewed` gate only** before a real-data fit. Do not set approval flags or freeze manifests as part of this checkpoint.
+- Phase 9 sequence implementation/validation and deployment feature-availability gates remain independent and false. Protocol B remains inactive; December source data remains locked.
+
+## HPC synthetic compatibility commands
+
+Run from the project root on HPC; this checker uses synthetic fixtures only and does not read the real dataset:
+
+```bash
+cd /home/richa.kumari/ayushminor/ddos_detection_v2
+export PYTHONPATH=src
+PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
+"$PYTHON" scripts/check_phase5_hpc_compatibility.py
+"$PYTHON" -m py_compile scripts/audit_completed_flow_support.py scripts/prepare_dataset.py scripts/check_phase5_hpc_compatibility.py src/ddos_detection_v2/data/containment.py src/ddos_detection_v2/data/timestamps.py src/ddos_detection_v2/data/eligibility.py src/ddos_detection_v2/data/partitions.py src/ddos_detection_v2/data/pipeline.py src/ddos_detection_v2/data/preprocessing.py src/ddos_detection_v2/data/artifacts.py src/ddos_detection_v2/data/support_audit.py
+```
+
+Save the command output under a new project-owned verification report before using this environment for a future source-data operation.
+
+## Future first-fit execution planning
+
+No fit command is authorized by this checkpoint. After the owner activates the Phase 5 row-boundary gate and the exact fold manifest is accepted by the runtime gate, run one fold per job, one CPU, no GPU, 8 GB memory, with an 8-hour walltime ceiling subject to site policy. These are conservative planned allocations, not a runtime estimate. Benchmark the first approved fold before estimating subsequent jobs; the prior aggregate support audit runtime does not predict feature cleaning/imputation/scaling runtime.
+
+The existing fit interface is intended to use an independently versioned artifact directory per fold, for example:
+
+```bash
+python scripts/prepare_dataset.py fit \
+  --config configs/data/protocol_a_binary.json \
+  --split-manifest <approved-fold-manifest> \
+  --dataset-root /home/richa.kumari/ayushminor/dataset \
+  --artifact-dir /home/richa.kumari/ayushminor/ddos_detection_v2/artifacts/preprocessing/protocol_a/<fold>/<run-id> \
+  --scaler standard
+```
+
+The current candidate manifests remain pending, so this example is for a future approved operation and should fail closed with today's manifest state.

@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .cleaning import CleaningCounts
+from .containment import CONTAINMENT_POLICY_SHA256, CONTAINMENT_POLICY_VERSION, fingerprint_intervals
+from .eligibility import EligibilityAccumulator
 
 
 @dataclass(frozen=True)
@@ -22,6 +24,9 @@ class PreparedRow:
     partition: str
     cleaning_counts: dict[str, dict[str, int]] = field(default_factory=dict)
     metadata: dict[str, Any] = field(default_factory=dict)
+    eligible: bool = False
+    exclusion_reason: str = "not_verified"
+    eligibility_policy_version: str = ""
 
 
 @dataclass
@@ -42,6 +47,10 @@ class FittedState:
     cleaning_counts: dict[str, dict[str, int]]
     random_seed: int
     state_version: str = "1.0.0"
+    containment_policy_version: str = ""
+    containment_policy_sha256: str = ""
+    split_intervals_sha256: str = ""
+    eligibility_report: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -61,11 +70,20 @@ class FittedState:
             "fit_raw_label_counts": self.fit_raw_label_counts,
             "cleaning_counts": self.cleaning_counts,
             "random_seed": self.random_seed,
+            "containment_policy_version": self.containment_policy_version,
+            "containment_policy_sha256": self.containment_policy_sha256,
+            "split_intervals_sha256": self.split_intervals_sha256,
+            "eligibility_report": self.eligibility_report,
         }
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "FittedState":
-        return cls(**d)
+        value = dict(d)
+        value.setdefault("containment_policy_version", "")
+        value.setdefault("containment_policy_sha256", "")
+        value.setdefault("split_intervals_sha256", "")
+        value.setdefault("eligibility_report", {})
+        return cls(**value)
 
 
 class _RowReservoir:
@@ -115,6 +133,7 @@ def fit_preprocessor(
     *, protocol_id: str, config_version: str, split_manifest_id: str,
     feature_order: list[str], scaler_kind: str = "none", seed: int = 20261202,
     reservoir_rows: int = 25_000, max_exact_values_per_feature: int = 25_000,
+    split_plan: Any | None = None,
 ) -> FittedState:
     """Fit only rows marked inner_fit. row_factory must replay the same ordered input."""
     if scaler_kind not in {"none", "standard", "robust"}:
@@ -131,9 +150,30 @@ def fit_preprocessor(
     exact: dict[str, array | None] = {name: array("d") for name in feature_order}
     valid_counts: Counter[str] = Counter()
     reservoir = _RowReservoir(reservoir_rows, seed, len(feature_order))
+    eligibility = EligibilityAccumulator()
+    interval_fingerprint = fingerprint_intervals(split_plan) if split_plan is not None else ""
+    if protocol_id == "protocol_a_binary":
+        if split_plan is None:
+            raise ValueError("Protocol A preprocessing requires the exact routing plan for its eligibility fingerprint")
+        if split_plan.manifest_id != split_manifest_id:
+            raise ValueError("routing plan does not match the preprocessing split manifest")
+
+    def eligible_fit(row: PreparedRow) -> bool:
+        if row.eligible and protocol_id == "protocol_a_binary" and row.eligibility_policy_version != CONTAINMENT_POLICY_VERSION:
+            raise ValueError("Protocol A row marked eligible without the current completed-flow policy")
+        if row.eligible and protocol_id == "protocol_a_binary":
+            if row.metadata.get("eligibility_policy_sha256") != CONTAINMENT_POLICY_SHA256:
+                raise ValueError("eligible Protocol A row lacks the current containment policy fingerprint")
+            if row.metadata.get("split_manifest_id") != split_manifest_id:
+                raise ValueError("eligible Protocol A row belongs to a different split manifest")
+            if row.metadata.get("split_intervals_sha256") != interval_fingerprint:
+                raise ValueError("eligible Protocol A row was routed with different interval boundaries")
+        return row.partition == "inner_fit" and row.eligible
 
     for row in row_factory():
-        if row.partition != "inner_fit":
+        if "assigned_partition" in row.metadata:
+            eligibility.record(row)
+        if not eligible_fit(row):
             continue
         fit_count += 1
         targets["BENIGN" if row.target == 0 else "ATTACK"] += 1
@@ -197,7 +237,7 @@ def fit_preprocessor(
         means = [0.0] * len(feature_order)
         m2 = [0.0] * len(feature_order)
         for row in row_factory():
-            if row.partition != "inner_fit":
+            if not eligible_fit(row):
                 continue
             for i, name in enumerate(feature_order):
                 value = row.values.get(name)
@@ -216,7 +256,7 @@ def fit_preprocessor(
         robust_reservoir = _RowReservoir(reservoir_rows, seed ^ 0x5A17, len(feature_order))
         count = 0
         for row in row_factory():
-            if row.partition != "inner_fit":
+            if not eligible_fit(row):
                 continue
             count += 1
             vals = []
@@ -236,6 +276,9 @@ def fit_preprocessor(
         protocol_id, config_version, split_manifest_id, list(feature_order), medians,
         imputation_methods, scaler_kind, centers, scales, scale_stats, fit_count,
         dict(targets), dict(labels), _cleaning_snapshot(cleaning), seed,
+        "1.1.0", CONTAINMENT_POLICY_VERSION if protocol_id == "protocol_a_binary" else "not_applicable",
+        CONTAINMENT_POLICY_SHA256 if protocol_id == "protocol_a_binary" else "",
+        interval_fingerprint, eligibility.provenance() if eligibility._counts else {},
     )
 
 
@@ -250,3 +293,27 @@ def transform_row(values: dict[str, float | None], state: FittedState) -> list[f
             raise ValueError(f"nonfinite transformed value in feature {name!r}")
         output.append(float(scaled))
     return output
+
+
+def transform_prepared_row(
+    row: PreparedRow, state: FittedState, *, expected_partition: str,
+    split_manifest_id: str,
+) -> list[float]:
+    """Transform only eligible rows with the matching fold's fit-only artifact."""
+    if expected_partition not in {"inner_validation", "outer_validation"}:
+        raise ValueError("transformation is restricted to validation or explicit outer diagnostic rows")
+    if row.partition != expected_partition:
+        raise ValueError(f"row partition {row.partition!r} does not match requested {expected_partition!r}")
+    if not row.eligible or row.eligibility_policy_version != CONTAINMENT_POLICY_VERSION:
+        raise ValueError("row failed completed-flow eligibility; transformation refused")
+    if row.eligibility_policy_version != state.containment_policy_version:
+        raise ValueError("row and artifact completed-flow policies differ")
+    if row.metadata.get("eligibility_policy_sha256") != state.containment_policy_sha256:
+        raise ValueError("row and artifact completed-flow policy fingerprints differ")
+    if split_manifest_id != state.split_manifest_id:
+        raise ValueError("validation/diagnostic row must use its corresponding fold's fitted artifact")
+    if row.metadata.get("split_manifest_id") != split_manifest_id:
+        raise ValueError("row was routed using a different split manifest")
+    if row.metadata.get("split_intervals_sha256") != state.split_intervals_sha256:
+        raise ValueError("row interval fingerprint does not match the fitted artifact")
+    return transform_row(row.values, state)

@@ -112,6 +112,21 @@ class SupportAuditTests(unittest.TestCase):
         self.assertGreaterEqual(unknown[("embargo", "UDP-lag")], 1)
         self.assertEqual((invalid, unexpected), (0, 0))
 
+    def test_vector_scalar_parity_preserves_timestamp_and_duration_nanoseconds(self):
+        frame = pd.DataFrame({
+            "Timestamp": [
+                "2018-11-03T09:00:00.000000001Z",
+                "2018-11-03T09:09:59.999999999Z",
+                "2018-11-03T09:05:00.000000000Z",
+                "2018-11-03T09:00:00Z",
+            ],
+            "Flow Duration": [0.001, 0.001, 1.0006, 0.0005],
+            "Label": ["BENIGN", "LDAP", "MSSQL", "UDP"],
+        })
+        vector = frame_records(frame, self.routes, "BENIGN", {"LDAP", "MSSQL", "UDP"})
+        scalar = frame_records_scalar_reference(frame, self.routes, "BENIGN", {"LDAP", "MSSQL", "UDP"})
+        self.assertEqual(vector, scalar)
+
     def test_end_to_end_seven_file_fixture_writes_aggregate_only_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

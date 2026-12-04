@@ -26,6 +26,7 @@ from ddos_detection_v2.data.support_audit import (  # noqa: E402
     Interval, RoutingIntervals, assign_timestamp, evaluate_two_scenario_containment,
 )
 from ddos_detection_v2.data.schema import normalize_headers  # noqa: E402
+from ddos_detection_v2.data.timestamps import parse_timestamp_values  # noqa: E402
 
 SOURCE_DIR = Path("CSV-03-11/03-11")
 EXPECTED_FILES = {"LDAP.csv", "MSSQL.csv", "NetBIOS.csv", "Portmap.csv", "Syn.csv", "UDP.csv", "UDPLag.csv"}
@@ -114,17 +115,20 @@ def _aggregate_masks(
     unknown_mask = ~known_mask
     finite_duration = np.isfinite(durations)
     duration_valid = finite_duration & (durations >= 0)
+    ts_valid = times.notna().to_numpy()
+    ns = times.dt.tz_localize(None).astype("datetime64[ns]").astype("int64").to_numpy(copy=False)
     safe = np.where(duration_valid, durations, 0.0)
-    delta = pd.to_timedelta(safe, unit="us", errors="coerce")
-    forward = times + delta
-    backward = times - delta
-    duration_valid &= ~np.asarray(pd.isna(delta), dtype=bool)
-    candidate_times_valid = ~np.asarray(pd.isna(forward), dtype=bool) & ~np.asarray(pd.isna(backward), dtype=bool)
-    duration_valid &= ~times.notna().to_numpy() | candidate_times_valid
+    scaled_ns = safe * 1_000.0
+    duration_valid &= np.isfinite(scaled_ns) & (scaled_ns < float(2**63))
+    duration_ns = np.zeros(len(times), dtype=np.int64)
+    duration_ns[duration_valid] = np.rint(scaled_ns[duration_valid]).astype(np.int64)
+    # Prevent signed overflow in T +/- D before evaluating either interpretation.
+    limits = np.iinfo(np.int64)
+    timestamp_range_safe = (~ts_valid) | ((ns <= limits.max - duration_ns) & (ns >= limits.min + duration_ns))
+    duration_valid &= timestamp_range_safe
+    duration_ns[~duration_valid] = 0
 
     # Match PartitionPlan priority exactly: embargo, outer, validation, fit.
-    ts_valid = times.notna().to_numpy()
-    ns = times.astype("datetime64[ns, UTC]").astype("int64").to_numpy(copy=False)
     part = np.full(len(times), "excluded", dtype=object)
     starts = np.zeros(len(times), dtype=np.int64)
     ends = np.zeros(len(times), dtype=np.int64)
@@ -149,8 +153,8 @@ def _aggregate_masks(
         assign_interval("inner_fit", interval)
     part[~ts_valid] = "invalid_timestamp"
 
-    forward_ns = forward.astype("datetime64[ns, UTC]").astype("int64").to_numpy(copy=False)
-    backward_ns = backward.astype("datetime64[ns, UTC]").astype("int64").to_numpy(copy=False)
+    forward_ns = ns + duration_ns
+    backward_ns = ns - duration_ns
     start_ok = has_bounds & ts_valid & (ns >= starts) & (forward_ns < ends)
     completion_ok = has_bounds & ts_valid & (backward_ns >= starts) & (ns < ends)
     both_ok = start_ok & completion_ok & duration_valid
@@ -226,7 +230,7 @@ def frame_records(frame: pd.DataFrame, routing: RoutingIntervals, benign: str, a
 
 def parse_chunk(frame: pd.DataFrame):
     """Parse the three requested columns once and share them across folds."""
-    times = pd.to_datetime(frame["Timestamp"], errors="coerce", utc=True).astype("datetime64[ns, UTC]")
+    times = pd.Series(parse_timestamp_values(frame["Timestamp"].tolist()), index=frame.index)
     durations = pd.to_numeric(frame["Flow Duration"], errors="coerce").to_numpy(dtype="float64", copy=False)
     raw_labels = frame["Label"].fillna("").astype(str).str.strip().to_numpy(dtype=object)
     return times, durations, raw_labels
@@ -236,18 +240,19 @@ def frame_records_scalar_reference(frame: pd.DataFrame, routing: RoutingInterval
     """Deliberately scalar reference retained for synthetic parity tests only."""
     counts: Counter = Counter(); support: Counter = Counter(); boundaries: Counter = Counter(); unknown: Counter = Counter()
     malformed = invalid = unexpected = 0
-    for ts_raw, duration_raw, raw_value in frame[COLS].itertuples(index=False, name=None):
+    parsed_times, parsed_durations, parsed_labels = parse_chunk(frame)
+    for ts, duration, raw_value in zip(parsed_times, parsed_durations, parsed_labels):
         raw = "" if pd.isna(raw_value) else str(raw_value).strip()
-        ts = pd.to_datetime(ts_raw, errors="coerce", utc=True)
         if pd.isna(ts):
             partition, interval, when = "invalid_timestamp", None, None
             malformed += 1
         else:
-            when = ts.to_pydatetime()
+            # Keep pandas Timestamp nanoseconds so the scalar reference matches
+            # the vectorized UTC-nanosecond policy at fractional duration edges.
+            when = ts
             unexpected += int(ts.strftime("%Y-%m-%d") != "2018-11-03")
             partition, interval = assign_timestamp(when, routing)
         try:
-            duration = float(duration_raw)
             if not np.isfinite(duration) or duration < 0: raise ValueError
         except (TypeError, ValueError):
             invalid += 1; duration = None
