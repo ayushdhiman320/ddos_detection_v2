@@ -4,6 +4,8 @@
 
 **PBS compatibility note:** The HPC rejected `#PBS -d` with `qsub: invalid option -- 'd'`. That directive has been removed. The wrapper retains `cd "$PROJECT"` so commands and default PBS output run from the project directory. Do not restore the unsupported directive.
 
+**Windows checksum note:** When creating the `.sha256` sidecar from PowerShell, use `Set-Content -Encoding ascii -NoNewline`. Default Windows text output can add a UTF-8 BOM and/or CRLF; `sha256sum -c` on Linux then may parse a different filename or report a malformed checksum line. If a sidecar was created with default encoding, regenerate it using the command below, re-upload both archive and sidecar, then verify on HPC with `sha256sum -c`.
+
 ## What the corrected audit does
 
 - Reads exactly the seven CSVs under `CSV-03-11/03-11`, and only `Timestamp`, `Flow Duration`, and `Label`.
@@ -40,6 +42,8 @@ scp $Archive "${Hpc}:$Project/transfer/"
 scp hpc/transfer/phase5_support_audit_pre_submit_20261204.tar.gz.sha256 "${Hpc}:$Project/transfer/"
 Get-FileHash -Algorithm SHA256 $Archive
 ```
+
+The prior attempted upload checksum was affected by Windows line-ending/encoding behavior. The successful workaround was to write the SHA-256 sidecar as ASCII without a trailing newline (`Set-Content -Encoding ascii -NoNewline`); verify the uploaded archive on the HPC before extracting it.
 
 ## HPC login node: verify, extract, and run synthetic compatibility checks
 

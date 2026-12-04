@@ -8,6 +8,12 @@ Status: Protocol A preprocessing prototype implemented; 29 synthetic tests pass;
 
 **Protocol B (pending approval):** main BAH-CNN-BiLSTM hierarchy experiment with separate capture-aware or temporal-block train/validation/test partitions across both groups, full supervised label hierarchy, and independent preprocessing artifacts. Do not use December sources or build this split until approved. If December is later used for development, its holdout status is consumed and a replacement final holdout is required.
 
+## Phase 5 completed-flow support result (2026-12-04)
+
+The completed HPC aggregate audit supports the approved binary intervals' retained support: the conservative containment filter removes a small fraction of each assigned fit/validation population, while preserving BENIGN, ATTACK and every raw attack type that had positive support. Fold 1 remains a separate low-data/unseen-attack stress evaluation. Primary selection remains the unweighted arithmetic mean of Folds 2 and 3 validation macro-F1, with per-fold metrics and raw-label support diagnostics. The November outer tail remains a separate diagnostic and is not model-selection data.
+
+This is not fit authorization. The loader and preprocessing path do not yet enforce the audited two-scenario containment rule. First implement and synthetically verify routing/eligibility, fit-only artifact application, chunk-size invariance and row/class/raw-label conservation; then obtain owner review and explicitly activate the relevant gate. No December access, source fit, transformation, feature selection, model training or HPC run is permitted by this result. Details and exact counts are in `reports/dataset/phase5/completed_flow_support_50289.mgmt01/AUDIT_INTERPRETATION.md`.
+
 ## Preprocessing prototype status
 
 Implemented reusable config-driven chunk pipeline: schema normalization, raw-label retention, 66-feature allowlist/16 exclusions, fixed feature ordering, partition assignment, target construction, metadata sidecar, invalid-value treatment, training-only imputation, optional scaling, quality assertions, and versioned artifacts. See `src/ddos_detection_v2/data/` and `scripts/prepare_dataset.py`. Protocol B is an inactive template; protocol configs and fitted artifacts will be separate.

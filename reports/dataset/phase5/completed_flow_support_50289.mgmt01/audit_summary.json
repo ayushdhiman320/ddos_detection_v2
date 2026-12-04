@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "completed_flow_support_50289.mgmt01",
+  "status": "complete",
+  "execution_status": "successful",
+  "gate_evidence_status": "audit_complete_owner_review_required_not_gate_approved",
+  "explicit_gate_warning": "Successful audit execution is evidence for owner review only; it does not activate or freeze a manifest.",
+  "started_utc": "2026-12-04T09:03:10.215109+00:00",
+  "finished_utc": "2026-12-04T09:06:14.775468+00:00",
+  "elapsed_seconds": 184.56,
+  "chunk_rows": 20000,
+  "chunks_processed": 1022,
+  "runtime_environment": {
+    "python": "3.11.11",
+    "platform": "Linux-5.14.0-427.13.1.el9_4.x86_64-x86_64-with-glibc2.34",
+    "pandas": "1.5.3",
+    "numpy": "1.26.4"
+  },
+  "scope": "Protocol A binary only; completed-flow two-scenario containment; no fitting or training",
+  "source_files_expected": [
+    "LDAP.csv",
+    "MSSQL.csv",
+    "NetBIOS.csv",
+    "Portmap.csv",
+    "Syn.csv",
+    "UDP.csv",
+    "UDPLag.csv"
+  ],
+  "source_files_scanned": 7,
+  "source_rows": 20364525,
+  "source_csvs_modified": false,
+  "source_file_stability": {
+    "all_unchanged_by_size_and_mtime": true,
+    "per_file_checks_present": true,
+    "checks": [
+      {
+        "relative_path": "CSV-03-11/03-11/LDAP.csv",
+        "unchanged": true,
+        "bytes_before": 871398918,
+        "bytes_after": 871398918,
+        "mtime_ns_before": 1775724801000000000,
+        "mtime_ns_after": 1775724801000000000
+      },
+      {
+        "relative_path": "CSV-03-11/03-11/MSSQL.csv",
+        "unchanged": true,
+        "bytes_before": 2386225228,
+        "bytes_after": 2386225228,
+        "mtime_ns_before": 1775725009000000000,
+        "mtime_ns_after": 1775725009000000000
+      },
+      {
+        "relative_path": "CSV-03-11/03-11/NetBIOS.csv",
+        "unchanged": true,
+        "bytes_before": 1418468105,
+        "bytes_after": 1418468105,
+        "mtime_ns_before": 1775725159000000000,
+        "mtime_ns_after": 1775725159000000000
+      },
+      {
+        "relative_path": "CSV-03-11/03-11/Portmap.csv",
+        "unchanged": true,
+        "bytes_before": 78611080,
+        "bytes_after": 78611080,
+        "mtime_ns_before": 1775725166000000000,
+        "mtime_ns_after": 1775725166000000000
+      },
+      {
+        "relative_path": "CSV-03-11/03-11/Syn.csv",
+        "unchanged": true,
+        "bytes_before": 1877372065,
+        "bytes_after": 1877372065,
+        "mtime_ns_before": 1775725357000000000,
+        "mtime_ns_after": 1775725357000000000
+      },
+      {
+        "relative_path": "CSV-03-11/03-11/UDP.csv",
+        "unchanged": true,
+        "bytes_before": 1792797298,
+        "bytes_after": 1792797298,
+        "mtime_ns_before": 1775725544000000000,
+        "mtime_ns_after": 1775725544000000000
+      },
+      {
+        "relative_path": "CSV-03-11/03-11/UDPLag.csv",
+        "unchanged": true,
+        "bytes_before": 319793413,
+        "bytes_after": 319793413,
+        "mtime_ns_before": 1775725570000000000,
+        "mtime_ns_after": 1775725570000000000
+      }
+    ]
+  },
+  "required_report_files_present": true,
+  "data_quality_totals": {
+    "malformed_timestamps": 0,
+    "unexpected_timestamp_dates": 0,
+    "invalid_durations": 0,
+    "unknown_labels_by_fold": {
+      "coverage_priority_3fold-fold-1": 0,
+      "coverage_priority_3fold-fold-2": 0,
+      "coverage_priority_3fold-fold-3": 0
+    }
+  },
+  "unknown_label_raw_support": [],
+  "row_conservation_by_fold": {
+    "coverage_priority_3fold-fold-1": {
+      "source_rows": 20364525,
+      "timestamp_partition_rows": 20364525,
+      "model_fit_validation_dispositions": 5769823,
+      "checks": {
+        "timestamp_partition_rows": true,
+        "fit_validation_dispositions": true,
+        "inner_fit_before_class_conservation": true,
+        "inner_fit_before_raw_attack_conservation": true,
+        "inner_fit_after_class_conservation": true,
+        "inner_fit_after_raw_attack_conservation": true,
+        "embargo_before_class_conservation": true,
+        "embargo_before_raw_attack_conservation": true,
+        "inner_validation_before_class_conservation": true,
+        "inner_validation_before_raw_attack_conservation": true,
+        "inner_validation_after_class_conservation": true,
+        "inner_validation_after_raw_attack_conservation": true,
+        "outer_validation_before_class_conservation": true,
+        "outer_validation_before_raw_attack_conservation": true,
+        "outer_diagnostic_known_class_conservation": true,
+        "outer_diagnostic_raw_attack_conservation": true,
+        "excluded_before_class_conservation": true,
+        "excluded_before_raw_attack_conservation": true,
+        "invalid_timestamp_before_class_conservation": true,
+        "invalid_timestamp_before_raw_attack_conservation": true
+      },
+      "conserved": true
+    },
+    "coverage_priority_3fold-fold-2": {
+      "source_rows": 20364525,
+      "timestamp_partition_rows": 20364525,
+      "model_fit_validation_dispositions": 11566165,
+      "checks": {
+        "timestamp_partition_rows": true,
+        "fit_validation_dispositions": true,
+        "inner_fit_before_class_conservation": true,
+        "inner_fit_before_raw_attack_conservation": true,
+        "inner_fit_after_class_conservation": true,
+        "inner_fit_after_raw_attack_conservation": true,
+        "embargo_before_class_conservation": true,
+        "embargo_before_raw_attack_conservation": true,
+        "inner_validation_before_class_conservation": true,
+        "inner_validation_before_raw_attack_conservation": true,
+        "inner_validation_after_class_conservation": true,
+        "inner_validation_after_raw_attack_conservation": true,
+        "outer_validation_before_class_conservation": true,
+        "outer_validation_before_raw_attack_conservation": true,
+        "outer_diagnostic_known_class_conservation": true,
+        "outer_diagnostic_raw_attack_conservation": true,
+        "excluded_before_class_conservation": true,
+        "excluded_before_raw_attack_conservation": true,
+        "invalid_timestamp_before_class_conservation": true,
+        "invalid_timestamp_before_raw_attack_conservation": true
+      },
+      "conserved": true
+    },
+    "coverage_priority_3fold-fold-3": {
+      "source_rows": 20364525,
+      "timestamp_partition_rows": 20364525,
+      "model_fit_validation_dispositions": 19446335,
+      "checks": {
+        "timestamp_partition_rows": true,
+        "fit_validation_dispositions": true,
+        "inner_fit_before_class_conservation": true,
+        "inner_fit_before_raw_attack_conservation": true,
+        "inner_fit_after_class_conservation": true,
+        "inner_fit_after_raw_attack_conservation": true,
+        "embargo_before_class_conservation": true,
+        "embargo_before_raw_attack_conservation": true,
+        "inner_validation_before_class_conservation": true,
+        "inner_validation_before_raw_attack_conservation": true,
+        "inner_validation_after_class_conservation": true,
+        "inner_validation_after_raw_attack_conservation": true,
+        "outer_validation_before_class_conservation": true,
+        "outer_validation_before_raw_attack_conservation": true,
+        "outer_diagnostic_known_class_conservation": true,
+        "outer_diagnostic_raw_attack_conservation": true,
+        "excluded_before_class_conservation": true,
+        "excluded_before_raw_attack_conservation": true,
+        "invalid_timestamp_before_class_conservation": true,
+        "invalid_timestamp_before_raw_attack_conservation": true
+      },
+      "conserved": true
+    }
+  },
+  "partial_error": null,
+  "folds": [
+    {
+      "fold_id": "coverage_priority_3fold-fold-1",
+      "manifest_id": "protocol_a_inner_coverage_priority_3fold_1_v2_owner_approved_pending_causal_review",
+      "fit": [
+        {
+          "start_utc": "2018-11-03T09:15:00+00:00",
+          "end_utc": "2018-11-03T09:55:00+00:00"
+        }
+      ],
+      "embargo": [
+        {
+          "start_utc": "2018-11-03T09:55:00+00:00",
+          "end_utc": "2018-11-03T10:00:00+00:00"
+        }
+      ],
+      "validation": [
+        {
+          "start_utc": "2018-11-03T10:00:00+00:00",
+          "end_utc": "2018-11-03T10:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "fold_id": "coverage_priority_3fold-fold-2",
+      "manifest_id": "protocol_a_inner_coverage_priority_3fold_2_v2_owner_approved_pending_causal_review",
+      "fit": [
+        {
+          "start_utc": "2018-11-03T09:15:00+00:00",
+          "end_utc": "2018-11-03T10:35:00+00:00"
+        }
+      ],
+      "embargo": [
+        {
+          "start_utc": "2018-11-03T10:35:00+00:00",
+          "end_utc": "2018-11-03T10:40:00+00:00"
+        }
+      ],
+      "validation": [
+        {
+          "start_utc": "2018-11-03T10:40:00+00:00",
+          "end_utc": "2018-11-03T11:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "fold_id": "coverage_priority_3fold-fold-3",
+      "manifest_id": "protocol_a_inner_coverage_priority_3fold_3_v2_owner_approved_pending_causal_review",
+      "fit": [
+        {
+          "start_utc": "2018-11-03T09:15:00+00:00",
+          "end_utc": "2018-11-03T11:00:00+00:00"
+        }
+      ],
+      "embargo": [
+        {
+          "start_utc": "2018-11-03T11:00:00+00:00",
+          "end_utc": "2018-11-03T11:05:00+00:00"
+        }
+      ],
+      "validation": [
+        {
+          "start_utc": "2018-11-03T11:05:00+00:00",
+          "end_utc": "2018-11-03T11:40:00+00:00"
+        }
+      ]
+    }
+  ],
+  "parser_conventions": {
+    "timestamp": "vectorized pandas.to_datetime(errors='coerce', utc=True), then explicit datetime64[ns, UTC] normalization, matching the prior November boundary audit",
+    "duration": "pandas.to_numeric(errors='coerce'); finite nonnegative microseconds accepted",
+    "headers": "trim and collapse whitespace, reject normalized collisions, map normalized required names to source headers; matching the prior November boundary audit"
+  },
+  "policy": {
+    "start_scenario": "[Timestamp, Timestamp + Flow Duration]",
+    "completion_scenario": "[Timestamp - Flow Duration, Timestamp]",
+    "partition_bounds": "half-open; timestamp routed first; flow endpoints must remain strictly before exclusive end",
+    "zero_duration": "eligible at inclusive partition start after timestamp routing",
+    "boundary_counts": "primary crossing reason is unique per row; scenario failure columns are nonexclusive",
+    "raw_labels": "raw label tokens are whitespace-trimmed as in the prior November audit and preserved separately from binary targets"
+  },
+  "limitations": [
+    "event-time semantics and timezone interpretation remain unresolved",
+    "audit does not establish feature availability time, statistical independence, or Flow ID disjointness",
+    "fold counts overlap because rolling fit intervals reuse rows",
+    "source stability is checked by before/after size and mtime; this cannot detect a mutation that restores both values",
+    "no source rows or identifiers are written"
+  ],
+  "outputs": [
+    "audit_summary.json",
+    "partition_counts.csv",
+    "support_before_after.csv",
+    "exclusion_by_boundary.csv",
+    "row_dispositions.csv",
+    "unknown_labels.csv",
+    "file_scan_summary.csv",
+    "audit_output_schema_v1.json"
+  ]
+}

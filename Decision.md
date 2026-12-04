@@ -896,6 +896,20 @@ Implementation prepared: `scripts/audit_completed_flow_support.py`, `src/ddos_de
 
 Status: Approved audit design; pending HPC audit, review, and explicit row-gate activation
 
+## Decision ID: D043
+
+Date: 2026-12-04
+
+Phase: Phase 5 — completed-flow support audit result review
+
+Decision: Treat HPC audit `completed_flow_support_50289.mgmt01` as successfully completed aggregate evidence for Protocol A binary owner review. All seven November allowlisted files and 20,364,525 rows reconcile to the existing November development population plus the 7,779-row outer diagnostic. Source sizes/mtimes were stable; audited quality counters were zero; row, class and raw-label conservation passed; support keys are unique. Containment excluded 33, 688 and 726 fit/validation rows in Folds 1–3. Retain Fold 1 as stress-only and Folds 2–3 as the primary model-selection folds. The aggregate evidence supports the intervals' binary support suitability and shows no represented class or raw attack label removed by containment.
+
+Gate state: `completed_flow_row_boundary_reviewed=false`; no candidate manifest is frozen or activated. The current preprocessing iterator and fit path do not enforce the audited containment predicate. This is a blocker before the first real-data fit. Timestamp timezone/export semantics and Flow ID recurrence remain limitations; this evidence does not establish independence, Flow ID disjointness, or Phase 9/deployment readiness.
+
+Next required work: implement the shared two-scenario, half-open interval eligibility rule in partition-aware row routing; ensure fit receives eligible inner-fit rows only and validation/test transformations use the same eligibility rule with fit-only artifacts; report exclusion/conservation aggregates; validate exact boundaries, zero/invalid durations, chunk invariance and fold routing on synthetic fixtures; then obtain owner review and explicit approval. No real-data fit, transform, feature selection, model training, December access, or HPC job is authorized by this result.
+
+The interpretation is saved at `reports/dataset/phase5/completed_flow_support_50289.mgmt01/AUDIT_INTERPRETATION.md`. The raw execution logs are not committed because they contain the HPC account path. Local figure rendering was unavailable because the active Windows Python lacks NumPy, pandas and Matplotlib and package downloads could not reach PyPI; no substitute measurements or figures were fabricated.
+
 ### D042 implementation addendum — pre-submission corrections
 
 The audit's chunk processor has been vectorized, with one parse per chunk shared across folds and a scalar reference used only for synthetic equivalence tests. The support output has unique keys, explicit `NA` semantics for non-applicable containment, and separate outer-diagnostic contained support. Successful completion now requires explicit source quality/stability reporting, required report presence, and row/class/raw-label conservation. The PBS wrapper includes provenance/progress/exit logging. These are implementation and reporting clarifications; they do not change the approved conservative containment methodology or activate any gate.

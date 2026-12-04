@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
@@ -16,6 +16,12 @@ Phase 3 EDA and focused feature-quality investigation are complete and accepted.
 ## Verified split audit
 - Train: 20,356,746 rows (50,358 BENIGN; 20,306,388 ATTACK).
 - Validation: 7,779 rows (6,607 BENIGN; 1,172 ATTACK; all attack labels Syn).
+
+## Phase 5 completed-flow support audit — 2026-12-04
+
+HPC audit `completed_flow_support_50289.mgmt01` completed successfully (PBS state F, exit 0). Seven allowlisted November files yielded 20,364,525 rows: the November development pool (20,356,746) plus the outer diagnostic tail (7,779). All eight reports are present; per-file size/mtime remained stable; malformed timestamps, unexpected dates, invalid durations and unknown labels were zero; row/class/raw-label conservation passed and support keys were unique. Containment excluded 33, 688 and 726 fit/validation rows in Folds 1–3 respectively. Both binary classes and every previously present raw-label class remain represented after containment. Fold 1 remains stress-only; Folds 2–3 primary. See `reports/dataset/phase5/completed_flow_support_50289.mgmt01/AUDIT_INTERPRETATION.md`.
+
+**No gate is approved or activated.** The preprocessing loader still assigns by timestamp without enforcing both containment scenarios, so actual fits could include rows rejected by the audit. Implement and synthetically verify the shared row eligibility predicate and aggregate conservation before owner approval and any source-data fit. No December, preprocessing fit, model training or new HPC job occurred for this review. Raw HPC logs are excluded because they contain an account path. Matplotlib/NumPy/pandas are absent from the active Windows Python and package network access is unavailable, so measured figures could not be rendered in this environment. The numerical interpretation is retained; render a new versioned figure run in an environment with plotting dependencies. Existing approval flags remain unchanged.
 - Test: December 1, 50,063,112 rows (56,863 BENIGN; 50,006,249 ATTACK).
 - Candidate boundary: 2018-11-03 15:55 UTC by parser convention. Source timestamps have no explicit timezone.
 - December 1 test restriction remains active; do not access it for development.

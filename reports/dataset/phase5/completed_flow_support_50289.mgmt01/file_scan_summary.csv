@@ -1,0 +1,8 @@
+﻿relative_path,bytes_before,mtime_ns_before,rows,malformed_timestamps,invalid_durations,unexpected_timestamp_dates,bytes_after,mtime_ns_after,source_stat_unchanged,header_normalization
+CSV-03-11/03-11/LDAP.csv,871398918,1775724801000000000,2113234,0,0,0,871398918,1775724801000000000,True,trim and collapse whitespace; duplicate normalized headers rejected
+CSV-03-11/03-11/MSSQL.csv,2386225228,1775725009000000000,5775786,0,0,0,2386225228,1775725009000000000,True,trim and collapse whitespace; duplicate normalized headers rejected
+CSV-03-11/03-11/NetBIOS.csv,1418468105,1775725159000000000,3455899,0,0,0,1418468105,1775725159000000000,True,trim and collapse whitespace; duplicate normalized headers rejected
+CSV-03-11/03-11/Portmap.csv,78611080,1775725166000000000,191694,0,0,0,78611080,1775725166000000000,True,trim and collapse whitespace; duplicate normalized headers rejected
+CSV-03-11/03-11/Syn.csv,1877372065,1775725357000000000,4320541,0,0,0,1877372065,1775725357000000000,True,trim and collapse whitespace; duplicate normalized headers rejected
+CSV-03-11/03-11/UDP.csv,1792797298,1775725544000000000,3782206,0,0,0,1792797298,1775725544000000000,True,trim and collapse whitespace; duplicate normalized headers rejected
+CSV-03-11/03-11/UDPLag.csv,319793413,1775725570000000000,725165,0,0,0,319793413,1775725570000000000,True,trim and collapse whitespace; duplicate normalized headers rejected

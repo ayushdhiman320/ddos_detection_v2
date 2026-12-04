@@ -1,0 +1,66 @@
+Job ID: 50289.mgmt01
+Hostname: <COMPUTE_NODE>
+Started: 2026-12-04T14:33:07+05:30
+Working directory: <HPC_PROJECT_ROOT>
+Python executable: <HPC_PYTHON>
+Python 3.11.11
+pandas 1.5.3
+numpy 1.26.4
+[1/7] opening LDAP.csv
+  LDAP.csv: chunks=1, rows=20000, elapsed_s=0.4
+  LDAP.csv: chunks=25, rows=500000, elapsed_s=4.7
+  LDAP.csv: chunks=50, rows=1000000, elapsed_s=9.1
+  LDAP.csv: chunks=75, rows=1500000, elapsed_s=13.6
+  LDAP.csv: chunks=100, rows=2000000, elapsed_s=18.0
+[2/7] opening MSSQL.csv
+  MSSQL.csv: chunks=1, rows=20000, elapsed_s=19.3
+  MSSQL.csv: chunks=25, rows=500000, elapsed_s=23.5
+  MSSQL.csv: chunks=50, rows=1000000, elapsed_s=27.9
+  MSSQL.csv: chunks=75, rows=1500000, elapsed_s=32.3
+  MSSQL.csv: chunks=100, rows=2000000, elapsed_s=36.7
+  MSSQL.csv: chunks=125, rows=2500000, elapsed_s=41.1
+  MSSQL.csv: chunks=150, rows=3000000, elapsed_s=45.5
+  MSSQL.csv: chunks=175, rows=3500000, elapsed_s=49.9
+  MSSQL.csv: chunks=200, rows=4000000, elapsed_s=54.3
+  MSSQL.csv: chunks=225, rows=4500000, elapsed_s=58.8
+  MSSQL.csv: chunks=250, rows=5000000, elapsed_s=63.2
+  MSSQL.csv: chunks=275, rows=5500000, elapsed_s=67.6
+[3/7] opening NetBIOS.csv
+  NetBIOS.csv: chunks=1, rows=20000, elapsed_s=70.4
+  NetBIOS.csv: chunks=25, rows=500000, elapsed_s=74.7
+  NetBIOS.csv: chunks=50, rows=1000000, elapsed_s=79.4
+  NetBIOS.csv: chunks=75, rows=1500000, elapsed_s=83.9
+  NetBIOS.csv: chunks=100, rows=2000000, elapsed_s=88.5
+  NetBIOS.csv: chunks=125, rows=2500000, elapsed_s=93.0
+  NetBIOS.csv: chunks=150, rows=3000000, elapsed_s=97.5
+[4/7] opening Portmap.csv
+  Portmap.csv: chunks=1, rows=20000, elapsed_s=101.8
+[5/7] opening Syn.csv
+  Syn.csv: chunks=1, rows=20000, elapsed_s=103.7
+  Syn.csv: chunks=25, rows=500000, elapsed_s=108.0
+  Syn.csv: chunks=50, rows=1000000, elapsed_s=112.5
+  Syn.csv: chunks=75, rows=1500000, elapsed_s=117.0
+  Syn.csv: chunks=100, rows=2000000, elapsed_s=121.7
+  Syn.csv: chunks=125, rows=2500000, elapsed_s=126.2
+  Syn.csv: chunks=150, rows=3000000, elapsed_s=130.8
+  Syn.csv: chunks=175, rows=3500000, elapsed_s=135.3
+  Syn.csv: chunks=200, rows=4000000, elapsed_s=139.8
+[6/7] opening UDP.csv
+  UDP.csv: chunks=1, rows=20000, elapsed_s=142.9
+  UDP.csv: chunks=25, rows=500000, elapsed_s=147.3
+  UDP.csv: chunks=50, rows=1000000, elapsed_s=151.9
+  UDP.csv: chunks=75, rows=1500000, elapsed_s=156.4
+  UDP.csv: chunks=100, rows=2000000, elapsed_s=161.2
+  UDP.csv: chunks=125, rows=2500000, elapsed_s=165.9
+  UDP.csv: chunks=150, rows=3000000, elapsed_s=170.7
+  UDP.csv: chunks=175, rows=3500000, elapsed_s=175.3
+[7/7] opening UDPLag.csv
+  UDPLag.csv: chunks=1, rows=20000, elapsed_s=178.1
+  UDPLag.csv: chunks=25, rows=500000, elapsed_s=182.5
+Audit status: complete; rows=20364525; files=7; chunks=1022; elapsed_s=184.6; output=<HPC_PROJECT_ROOT>/reports/dataset/phase5/completed_flow_support_50289.mgmt01
+Job ID: 50289.mgmt01
+Hostname: <COMPUTE_NODE>
+Started: 2026-12-04T14:33:07+05:30
+Finished: 2026-12-04T14:36:14+05:30
+Elapsed seconds: 187
+Explicit exit status: 0

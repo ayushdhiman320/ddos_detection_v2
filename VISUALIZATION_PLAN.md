@@ -84,3 +84,7 @@ The audit was synthetically verified after fixes for one-time-per-chunk gap coun
 ## 2026-12-03 implementation status
 
 The local plotting environment now has Matplotlib 3.11.2. Corrected boundary-audit run `20261203_boundary_002` is rendered as PNG (300 DPI), PDF and SVG; its numerical inputs and provenance are under `reports/figures/data/20261203_boundary_002/`, and the three figures are registered in `FIGURE_INDEX.csv`. It is reproducible from the saved audit JSON with `scripts/plot_boundary_audit.py` and a fresh run ID. Do not overwrite existing runs.
+
+## 2026-12-04 completed-flow support audit visualization status
+
+The HPC aggregate audit completed and its figures should be rendered only from `reports/dataset/phase5/completed_flow_support_50289.mgmt01/`; never rescan the source CSVs for plotting. `scripts/plot_completed_flow_support_results.py` is the output-driven renderer and creates new versioned runs with numerical CSV inputs, captions, provenance, and FIGURE_INDEX records. This Windows session's active Python 3.14.6 does not have NumPy, pandas, or Matplotlib; package installation could not reach PyPI. Therefore this measured result has not yet been rendered and no FIGURE_INDEX entry was added. This is an environment limitation, not missing audit data. Render in a plotting environment with the declared dependencies and create a new run ID; do not overwrite an existing run. The numeric interpretation is retained in the audit report.
