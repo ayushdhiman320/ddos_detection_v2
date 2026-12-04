@@ -1,0 +1,161 @@
+{
+  "approval_checks": {
+    "binary_class_coverage_verified": true,
+    "boundary_flow_id_audit_reviewed": true,
+    "causal_sequence_boundary_reviewed": false,
+    "completed_flow_row_boundary_reviewed": true,
+    "deployment_feature_availability_verified": false,
+    "owner_approved": true,
+    "raw_attack_coverage_reviewed": true,
+    "temporal_sequence_implementation_reviewed": false
+  },
+  "artifact_isolation": "unique independent fitted artifact required for this fold; no cross-fold reuse",
+  "attack_types_absent_from_validation": [
+    "LDAP",
+    "MSSQL",
+    "NetBIOS",
+    "Portmap"
+  ],
+  "boundary_evidence": {
+    "audit_candidate_status": "provisional_not_frozen",
+    "audit_status": "boundary_evidence_only_not_split_approval",
+    "complete_gap_crossings_completion_timestamp": 0,
+    "complete_gap_crossings_start_timestamp": 0,
+    "interpretation_report": "reports/dataset/phase5/boundary_audit_20261203T093921Z_50192.mgmt01/boundary_audit_interpretation.md",
+    "limitations": [
+      "evidence only; does not prove statistical independence",
+      "timestamp timezone and event-time semantics unverified",
+      "Flow ID recurrence is a screening signal, not proof of duplicate events or leakage"
+    ],
+    "maximum_observed_duration_us": 119997515,
+    "pbs_job_id": "50192.mgmt01",
+    "rows_scanned": 20364525
+  },
+  "candidate_state": "approved_frozen",
+  "containment_policy": {
+    "audit_reference": "reports/dataset/phase5/completed_flow_support_50289.mgmt01/AUDIT_INTERPRETATION.md",
+    "sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+    "version": "protocol-a-completed-flow-v1"
+  },
+  "decision_id": "D040",
+  "deferred_independent_gates": [
+    {
+      "check": "causal_sequence_boundary_reviewed",
+      "reason": "No temporal sequence/window implementation or prediction-time policy exists to inspect. Current feature records include completed-flow aggregates; whether predictions are made at flow completion or incrementally is unresolved. Future causal-window routing cannot yet be verified to avoid look-ahead or cross-partition windows.",
+      "required_resolution": "Define the prediction event/time and observation availability; implement or specify sequence construction/routing; demonstrate chronological partition-local windows and no future-derived inputs; then review and set this check true only after evidence.",
+      "scope": "Phase 9 sequence-only; does not block Protocol A binary tabular preprocessing or fold evaluation",
+      "status": "deferred_independent_gate"
+    }
+  ],
+  "embargo_intervals": [
+    {
+      "end_utc": "2018-11-03T11:05:00+00:00",
+      "start_utc": "2018-11-03T11:00:00+00:00"
+    }
+  ],
+  "embargo_support": {
+    "attack": 874380,
+    "benign": 860,
+    "raw_label_counts": {
+      "BENIGN": 860,
+      "UDP": 874380
+    },
+    "rows": 875240
+  },
+  "evaluation_role": "primary binary model-selection fold; evaluate independently",
+  "feature_config": "configs/data/protocol_a_binary.json",
+  "fit_support": {
+    "attack": 14539256,
+    "benign": 16841,
+    "pct_of_original_november_train": 71.505028,
+    "raw_label_counts": {
+      "BENIGN": 16841,
+      "LDAP": 1915122,
+      "MSSQL": 5787453,
+      "NetBIOS": 3657497,
+      "Portmap": 186960,
+      "UDP": 2992224
+    },
+    "rows": 14556097
+  },
+  "fold_id": "coverage_priority_3fold-fold-3",
+  "freeze_approval_evidence": {
+    "decision_id": "D045",
+    "hpc_archive_identity_compared_to_local_archive": false,
+    "hpc_synthetic_verification": "reports/dataset/phase5/hpc_containment_verification_20261204.md",
+    "hpc_transfer_archive_sha256_as_reported_by_operator": "2297b8d8659790bb12444ae00a928434391abb74d5bd0b2e9672e8187690c130",
+    "owner_approval": "Explicit user approval in attached instructions dated 2026-12-04; exact existing intervals retained.",
+    "support_audit": "completed_flow_support_50289.mgmt01"
+  },
+  "freeze_gate_report": "reports/dataset/phase5/split_freeze_gate_report_20261203.md",
+  "freeze_scope": "Protocol A binary tabular preprocessing and evaluation only; no sequence or deployment authorization",
+  "gate_separation": {
+    "activation_requires_actual_read_only_support_audit_review_and_explicit_owner_approval": false,
+    "deployment_feature_availability_verified": false,
+    "phase5_completed_flow_row_boundary_reviewed": true,
+    "phase9_temporal_sequence_implementation_reviewed": false
+  },
+  "inner_fit_intervals": [
+    {
+      "end_utc": "2018-11-03T11:00:00+00:00",
+      "start_utc": "2018-11-03T09:15:00+00:00"
+    }
+  ],
+  "inner_validation_intervals": [
+    {
+      "end_utc": "2018-11-03T11:40:00+00:00",
+      "start_utc": "2018-11-03T11:05:00+00:00"
+    }
+  ],
+  "manifest_id": "protocol_a_binary_coverage_priority_3fold_fold_3_frozen_v1_20261204",
+  "manifest_parent": "protocol_a_inner_coverage_priority_3fold_v2_owner_approved_pending_causal_review",
+  "metric_threshold_policy": {
+    "calibration": "fit-only temporal/grouped out-of-fold predictions; do not tune on this fold validation labels",
+    "primary_aggregate": "unweighted arithmetic mean of Fold 2 and Fold 3 values",
+    "primary_metric": "binary validation macro-F1",
+    "required_reports": [
+      "fold macro-F1",
+      "ATTACK recall",
+      "BENIGN false-positive rate",
+      "balanced accuracy",
+      "confusion matrix",
+      "raw attack-label recall/support diagnostics"
+    ],
+    "threshold": "fixed 0.5 ATTACK probability-like score where applicable"
+  },
+  "minimum_embargo_minutes": 5,
+  "outer_cutoff_utc": "2018-11-03T15:55:00+00:00",
+  "outer_protocol": {
+    "december_1_holdout": "locked; source data must not be accessed during development or tuning",
+    "outer_november_validation_role": "separate SYN-focused diagnostic; do not use for inner-fold model selection, threshold tuning, or calibration",
+    "outer_validation_cutoff_utc": "2018-11-03T15:55:00+00:00",
+    "preserve_existing_assignment": true
+  },
+  "owner_decisions_ref": "D045_user_approved_phase5_binary_fold_freeze_20261204",
+  "protocol_id": "protocol_a_binary",
+  "role": "cross_validation",
+  "split_intervals_sha256": "343179fc13b7cd9180c03c23e37f6d0f902a52402db10e32c3533ba9404b7a17",
+  "status": "approved_frozen",
+  "temporal_sequence_safeguards": [
+    "Build sequences only within the current fold and partition; never allow a window to include rows from fit, embargo, validation, outer diagnostic, or holdout across a boundary.",
+    "Use chronological ordering and non-overlapping partition-local windows; do not shuffle rows before sequence formation.",
+    "Do not use future observations or flow-completion-derived features before they would be available operationally; source event-time and completion semantics require review.",
+    "Retain sequence construction as inactive until its separate implementation and boundary checks are reviewed."
+  ],
+  "validation_only_attack_types": [
+    "Syn",
+    "UDPLag"
+  ],
+  "validation_support": {
+    "attack": 4885230,
+    "benign": 5008,
+    "pct_of_original_november_train": 24.02269,
+    "raw_label_counts": {
+      "BENIGN": 5008,
+      "Syn": 4882806,
+      "UDP": 551,
+      "UDPLag": 1873
+    },
+    "rows": 4890238
+  }
+}

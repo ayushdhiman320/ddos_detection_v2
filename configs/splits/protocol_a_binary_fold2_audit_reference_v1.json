@@ -1,0 +1,45 @@
+{
+  "fold_id": "coverage_priority_3fold-fold-2",
+  "partitions": {
+    "inner_fit": {
+      "assigned_rows": 6473835,
+      "eligible_binary_class_rows": {
+        "ATTACK": 6461763,
+        "BENIGN": 12047
+      },
+      "eligible_raw_attack_label_rows": {
+        "LDAP": 1915122,
+        "MSSQL": 702184,
+        "NetBIOS": 3657497,
+        "Portmap": 186960
+      },
+      "eligible_rows": 6473810,
+      "excluded_rows": 25
+    },
+    "inner_validation": {
+      "assigned_rows": 5092330,
+      "eligible_binary_class_rows": {
+        "ATTACK": 5088392,
+        "BENIGN": 3275
+      },
+      "eligible_raw_attack_label_rows": {
+        "MSSQL": 2096790,
+        "UDP": 2991602
+      },
+      "eligible_rows": 5091667,
+      "excluded_rows": 663
+    }
+  },
+  "reference_id": "completed_flow_support_50289_fold2_v1",
+  "scope": "Independent aggregate expectations for fail-closed verification only; runtime observations must be calculated from input rows.",
+  "source_files": [
+    "LDAP.csv",
+    "MSSQL.csv",
+    "NetBIOS.csv",
+    "Portmap.csv",
+    "Syn.csv",
+    "UDP.csv",
+    "UDPLag.csv"
+  ],
+  "source_report": "reports/dataset/phase5/completed_flow_support_50289.mgmt01/support_before_after.csv"
+}

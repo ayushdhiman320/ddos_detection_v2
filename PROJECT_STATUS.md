@@ -4,7 +4,7 @@ Last updated: 2026-12-04
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. Phase 5 completed-flow support audit `50289.mgmt01` is accepted as evidence for interval support suitability; the reusable loader now enforces the same exact-interval, two-scenario containment before feature cleaning, fit statistics and transformation. Expanded synthetic verification passes locally, but the target HPC compatibility probe has not yet been run. No source-data fit or transform has been run. All three manifests remain pending and no approval flag was changed. Timestamp semantics and Flow ID recurrence remain limitations; Phase 9 and deployment gates remain independent. Protocol B is inactive and December source files remain unopened.
+Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. Phase 5 support audit `50289.mgmt01` and completed-flow containment are accepted for Protocol A binary. Three standalone fold manifests are now frozen with unchanged intervals and the Phase 5 row-boundary gate active; Phase 9 sequence and deployment availability gates remain false. HPC compatibility was operator-verified for commit `e0895e2`; this revision adds frozen manifests, support-reference checks and a single-pass fit optimization, so the updated package still needs its synthetic HPC probe before a real-data fit. No source-data fit or transform has been run. Timestamp semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain unopened.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -21,7 +21,7 @@ Phase 3 EDA and focused feature-quality investigation are complete and accepted.
 
 HPC audit `completed_flow_support_50289.mgmt01` completed successfully (PBS state F, exit 0). Seven allowlisted November files yielded 20,364,525 rows: the November development pool (20,356,746) plus the outer diagnostic tail (7,779). All eight reports are present; per-file size/mtime remained stable; malformed timestamps, unexpected dates, invalid durations and unknown labels were zero; row/class/raw-label conservation passed and support keys were unique. Containment excluded 33, 688 and 726 fit/validation rows in Folds 1–3 respectively. Both binary classes and every previously present raw-label class remain represented after containment. Fold 1 remains stress-only; Folds 2–3 primary. See `reports/dataset/phase5/completed_flow_support_50289.mgmt01/AUDIT_INTERPRETATION.md`.
 
-**No gate is approved or activated.** The shared containment implementation and aggregate eligibility accounting are ready for owner review. It enforces timestamp-first routing, exact half-open interval containment, known Protocol A raw labels, and eligible-only fit/transform handling. The full 63-test synthetic suite and expanded compatibility probe pass locally; the compatibility probe still needs to run on the target HPC stack before any source-data fit. All approval flags remain unchanged. No December access, preprocessing fit, model training, or HPC job occurred. Five aggregate-only research figures are rendered and indexed; raw HPC logs remain excluded because they contain the account path. See `reports/dataset/phase5/containment_implementation_checkpoint_20261204.md`.
+**Phase 5 row-boundary gate: approved and active for Protocol A binary.** The owner explicitly approved it and the three versioned manifests are `approved_frozen`. Each retains the accepted intervals, half-open routing, completed-flow policy version/hash, per-fold interval fingerprint, and audit/approval references. Phase 9 sequence and deployment availability gates remain independently false. Current local synthetic suite: 70 tests pass; compatibility fixture and compilation checks pass. The reported HPC PASS applies to commit `e0895e2`, so rerun compatibility after transferring the latest source before fit. No real-data fit, December read, model training, or HPC job occurred. Five saved-audit figures remain indexed. Raw HPC logs remain excluded because they contain the account path. See `reports/dataset/phase5/containment_implementation_checkpoint_20261204.md`, `reports/dataset/phase5/frozen_binary_split_and_fold2_fit_plan_20261204.md` and `reports/dataset/phase5/local_fold2_preparation_verification_20261204.md`.
 - Test: December 1, 50,063,112 rows (56,863 BENIGN; 50,006,249 ATTACK).
 - Candidate boundary: 2018-11-03 15:55 UTC by parser convention. Source timestamps have no explicit timezone.
 - December 1 test restriction remains active; do not access it for development.
@@ -50,11 +50,11 @@ Preprocessing package: `src/ddos_detection_v2/data/`; Protocol A config: `config
 Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. The 13 report-derived figure-data CSVs are under `reports/figures/data/20261202_001/`. The corrected boundary figures are rendered and indexed under run `20261203_boundary_002` with numerical inputs/provenance; see the dated visualization status.
 
 ## Pending decisions / dependencies
-- Owner review the containment implementation checkpoint and explicitly activate the Phase 5 completed-flow row-boundary gate only. The current manifests remain blocked; do not freeze or activate them.
-- Run the synthetic compatibility probe on the target HPC Python 3.11/pandas 1.5.3/NumPy 1.26.4 stack before any source-data fit.
+- Upload the current versioned archive, verify its local and HPC archive checksum independently, extract it, and rerun the synthetic compatibility probe on Python 3.11.11/pandas 1.5.3/NumPy 1.26.4.
+- Review the prepared Fold 2 PBS job and runbook; submission remains an operator action after the updated compatibility probe passes.
 - Keep Phase 9 temporal-sequence implementation/validation and deployment feature-availability gates independent and false.
 - Select model-experiment scaling profile; the prototype supports none/standard/robust and verification covered all three.
-- After the causal gate is resolved and manifests are frozen, use the separately gated bounded November-only preprocessing smoke plan. No preprocessing smoke fit has been submitted.
+- After updated HPC compatibility passes, submit only the prepared full eligible Fold 2 fit plus bounded 5,000-row validation preview. No preprocessing fit has been submitted.
 - Keep the `min_seg_size_forward` forward-packet association unavailable due to the audit reporting defect; it is not needed for the proposed exclusion. Avoid another full scan unless this association becomes necessary to the research decision.
 - Review `reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md` and `taxonomy_label_inventory.csv`; taxonomy mappings and Protocol B remain proposals.
 - December 1 remains locked for final testing.
@@ -62,14 +62,14 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Real-data preprocessing fit/transform, feature selection, sequences, model implementation/training, evaluation and deployment are not done. The preprocessing prototype alone is implemented.
 
 ## Immediate next action
-Review `reports/dataset/phase5/causal_review_20261203/causal_gate_review.md` and decide whether to approve the proposed gate separation and a read-only November support audit. The three owner-approved candidates remain fit-blocked; do not mark them `approved_frozen`. Preserve the approved interval endpoints and outer assignment. No December access, full cleaned dataset, preprocessing fit, or model training.
+Upload and verify `hpc/transfer/phase5_preprocessing_fold2_20261204.tar.gz`, run the refreshed synthetic HPC compatibility check, then review and submit `hpc/jobs/phase5_preprocessing_fit_fold2.pbs`. The job is prepared but has not been submitted. No December access, complete cleaned dataset, or model training.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
 - Phase 1: source inventory/profile reviewed and limitations recorded.
 - Phase 2: assignment audit reconciled; no row-level data is implied by count audit.
 - Phase 3: verified training-only EDA and focused quality investigation; 16 binary exclusions and cleaning method owner-approved.
-- Phase 5 prototype: implemented; exact Protocol A binary intervals and score policy are owner-approved; completed-flow planning contract and a 12-test synthetic availability validator are documented; timestamp/export semantics, conservative support audit, and gate separation remain unresolved, so frozen manifests and dataset-level fit/transform remain blocked.
+- Phase 5 binary split and row-boundary gate: owner-approved and frozen for tabular binary experiments. Updated HPC compatibility of the latest revision and the first Fold 2 real-data preprocessing fit remain pending.
 - Later phases: complete only after their approved artifacts, validation and reports exist.
 
 No preprocessing, feature selection or model training has been completed.
@@ -106,7 +106,7 @@ The operator reports successful HPC synthetic compatibility verification on Pyth
 
 The owner has approved the exact three fold intervals and Protocol A binary score/threshold methodology. Fold 1 is the separate stress result; Folds 2–3 form the unweighted primary macro-F1 mean. The three standalone candidates are in `configs/splits/approved_candidates/`. They are intentionally not `approved_frozen`: no sequence-window code or prediction-time policy exists to verify causal timing, so `causal_sequence_boundary_reviewed=false` remains the blocker. `PartitionPlan` rejects each candidate at the status gate, and no source-data fit is permitted. See `reports/dataset/phase5/split_freeze_gate_report_20261203.md`.
 
-## 2026-12-04 Phase 5 preparation status
+## 2026-12-04 Phase 5 preparation status — superseded by D045
 
 - Owner approved separate Phase 5 completed-flow row-boundary, Phase 9 sequence, and deployment availability gates.
 - The conservative two-timestamp-scenario support audit is implemented as a chunked, aggregate-only script with synthetic fixtures. It is restricted to the seven November 3 CSVs and columns Timestamp, Flow Duration, Label.

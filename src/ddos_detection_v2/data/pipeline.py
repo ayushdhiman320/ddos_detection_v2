@@ -6,10 +6,12 @@ import csv
 import hashlib
 import json
 import math
+import time
 from collections.abc import Iterator
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
+from collections.abc import Callable
 
 import pandas as pd
 
@@ -71,6 +73,8 @@ def iter_prepared_rows(
     only_paths: list[str | Path] | None = None,
     include_outer_diagnostic: bool = False,
     eligibility_report: EligibilityAccumulator | None = None,
+    progress_callback: Callable[[str, int, int, float], None] | None = None,
+    feature_partitions: set[str] | None = None,
 ) -> Iterator[PreparedRow]:
     if plan.protocol_id != config["protocol_id"]:
         raise PipelineInputError("split manifest protocol does not match config")
@@ -91,9 +95,13 @@ def iter_prepared_rows(
     expected = sorted(set(config["feature_allowlist"]) | set(config["excluded_features"]) | set(config["metadata_columns"]))
     seen = 0
     for path in paths:
+        file_started = time.monotonic()
         source_rel = path.relative_to(Path(dataset_root).expanduser().resolve()).as_posix()
         line_number = 1
+        chunks_seen = 0
+        rows_seen = 0
         for chunk in iter_csv_chunks(path, chunk_size, expected_schema=expected):
+            chunks_seen += 1
             parsed_timestamps = parse_timestamp_values(
                 raw_row.get(config["source"]["timestamp_column"], "") for raw_row in chunk
             )
@@ -140,7 +148,7 @@ def iter_prepared_rows(
 
                 counts = CleaningCounts()
                 features: dict[str, float | None] = {}
-                if eligible:
+                if eligible and (feature_partitions is None or part in feature_partitions):
                     duration_value = clean_numeric_feature("Flow Duration", raw_row.get("Flow Duration"), counts)
                     for name in config["feature_allowlist"]:
                         if name == "Flow Duration":
@@ -176,5 +184,10 @@ def iter_prepared_rows(
                     eligibility_report.record(row)
                 yield row
                 seen += 1
+                rows_seen += 1
                 if limit_rows is not None and seen >= limit_rows:
                     return
+            if progress_callback is not None and (chunks_seen % 25 == 0):
+                progress_callback(source_rel, chunks_seen, rows_seen, time.monotonic() - file_started)
+        if progress_callback is not None:
+            progress_callback(source_rel, chunks_seen, rows_seen, time.monotonic() - file_started)

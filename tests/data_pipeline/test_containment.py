@@ -25,7 +25,7 @@ from ddos_detection_v2.data.containment import (  # noqa: E402
 )
 from ddos_detection_v2.data.eligibility import EligibilityAccumulator  # noqa: E402
 from ddos_detection_v2.data.labels import BinaryLabelMapper  # noqa: E402
-from ddos_detection_v2.data.partitions import PartitionPlan, SplitPlanError  # noqa: E402
+from ddos_detection_v2.data.partitions import PartitionPlan, SplitPlanError, validate_fold_collection  # noqa: E402
 from ddos_detection_v2.data.pipeline import iter_prepared_rows  # noqa: E402
 from ddos_detection_v2.data.preprocessing import (  # noqa: E402
     PreparedRow, fit_preprocessor, transform_prepared_row,
@@ -198,6 +198,22 @@ class LoaderContainmentTests(unittest.TestCase):
                 for raw, count in loader_raw.items():
                     self.assertEqual(count, audit[1][(part, "after", "raw_attack", raw)])
 
+    def test_fit_feature_cleaning_can_skip_validation_without_skipping_eligibility(self):
+        config = load_config(ROOT / "configs/data/protocol_a_binary.json")
+        plan, _ = plan_for()
+        rows = fixture_rows(config)
+        with tempfile.TemporaryDirectory() as tmp:
+            dataset = Path(tmp) / "dataset"
+            source = self._write_dataset(dataset, config, rows)
+            all_rows = list(iter_prepared_rows(dataset, config, plan, only_paths=[source]))
+            fit_only = list(iter_prepared_rows(dataset, config, plan, only_paths=[source], feature_partitions={"inner_fit"}))
+        self.assertEqual([(r.partition,r.eligible,r.exclusion_reason) for r in all_rows],
+                         [(r.partition,r.eligible,r.exclusion_reason) for r in fit_only])
+        for full, optimized in zip(all_rows, fit_only):
+            if optimized.partition == "inner_validation" and optimized.eligible:
+                self.assertEqual(optimized.values, {})
+                self.assertTrue(full.values)
+
     def test_outer_transform_is_opt_in_and_december_source_rejected(self):
         config = load_config(ROOT / "configs/data/protocol_a_binary.json")
         plan, _ = plan_for()
@@ -261,6 +277,35 @@ class LoaderContainmentTests(unittest.TestCase):
         pending = json.loads((ROOT / "configs/splits/approved_candidates/coverage_priority_3fold-fold-1.json").read_text(encoding="utf-8"))
         with self.assertRaises(SplitPlanError):
             PartitionPlan.from_dict(pending)
+
+    def test_all_frozen_protocol_a_fold_manifests_load_with_independent_gates(self):
+        frozen_dir = ROOT / "configs/splits/approved_frozen"
+        candidate_dir = ROOT / "configs/splits/approved_candidates"
+        docs = []
+        for number in (1, 2, 3):
+            frozen_path = frozen_dir / f"protocol_a_binary_coverage_priority_3fold_fold_{number}_v1_20261204.approved_frozen.json"
+            frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
+            candidate_path = candidate_dir / f"coverage_priority_3fold-fold-{number}.json"
+            candidate = json.loads(candidate_path.read_text(encoding="utf-8"))
+            plan = PartitionPlan.from_dict(frozen)
+            self.assertEqual(frozen["inner_fit_intervals"], candidate["inner_fit_intervals"])
+            self.assertEqual(frozen["inner_validation_intervals"], candidate["inner_validation_intervals"])
+            self.assertEqual(frozen["embargo_intervals"], candidate["embargo_intervals"])
+            self.assertEqual(frozen["metric_threshold_policy"], candidate["metric_threshold_policy"])
+            self.assertEqual(frozen["evaluation_role"], candidate["evaluation_role"])
+            self.assertEqual(frozen["outer_protocol"], candidate["outer_protocol"])
+            self.assertTrue(frozen["approval_checks"]["completed_flow_row_boundary_reviewed"])
+            self.assertFalse(frozen["approval_checks"]["temporal_sequence_implementation_reviewed"])
+            self.assertFalse(frozen["approval_checks"]["deployment_feature_availability_verified"])
+            self.assertEqual(frozen["split_intervals_sha256"], fingerprint_intervals(plan))
+            self.assertNotEqual(frozen["manifest_id"], candidate["manifest_id"])
+            docs.append(frozen)
+        plans = validate_fold_collection(docs)
+        self.assertEqual(len(plans), 3)
+        tampered = dict(docs[1])
+        tampered["split_intervals_sha256"] = "0" * 64
+        with self.assertRaisesRegex(SplitPlanError, "interval fingerprint"):
+            PartitionPlan.from_dict(tampered)
 
 
 if __name__ == "__main__":

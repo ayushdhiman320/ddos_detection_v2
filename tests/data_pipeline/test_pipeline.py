@@ -305,6 +305,42 @@ class FittingTests(unittest.TestCase):
         self.assertEqual(state.scaler_scale["x"], 1.0)
         self.assertTrue(state.scaler_statistics["x"]["zero_variance"])
 
+    def test_standard_scaler_merges_median_imputations_in_one_source_pass(self):
+        plan = frozen_plan(manifest_id="single-pass")
+        rows = eligible_fixture_rows([
+            PreparedRow({"x":0.0},"BENIGN",0,"inner_fit"),
+            PreparedRow({"x":2.0},"Syn",1,"inner_fit"),
+            PreparedRow({"x":None},"Syn",1,"inner_fit"),
+        ], plan)
+        calls = []
+        def factory():
+            calls.append(1)
+            return iter(rows)
+        state = fit_preprocessor(factory, protocol_id="protocol_a_binary", config_version="test",
+            split_manifest_id=plan.manifest_id, feature_order=["x"], scaler_kind="standard",
+            split_plan=plan, reservoir_rows=100, max_exact_values_per_feature=100)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(state.imputation_values["x"], 1.0)
+        self.assertAlmostEqual(state.scaler_center["x"], 1.0)
+        self.assertAlmostEqual(state.scaler_statistics["x"]["variance"], 2.0 / 3.0)
+        self.assertEqual(state.scaler_statistics["x"]["imputed_count"], 1)
+
+    def test_robust_scaler_uses_single_source_pass(self):
+        rows = self.rows()
+        plan = frozen_plan(manifest_id="robust-single-pass")
+        rows = eligible_fixture_rows(rows, plan)
+        calls = []
+        def factory():
+            calls.append(1)
+            return iter(rows)
+        state = fit_preprocessor(factory, protocol_id="protocol_a_binary", config_version="test",
+            split_manifest_id=plan.manifest_id, feature_order=["x"], scaler_kind="robust",
+            split_plan=plan, reservoir_rows=100, max_exact_values_per_feature=100)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(state.imputation_values["x"], 2.0)
+        self.assertEqual(state.scaler_center["x"], 2.0)
+        self.assertEqual(state.scaler_scale["x"], 1.0)
+
     def test_robust_scaler_is_deterministic_and_handles_zero_iqr(self):
         rows = self.rows()
         a = self.fit(rows, scaler="robust", seed=13)

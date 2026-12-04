@@ -55,19 +55,12 @@ PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
 
 Save the command output under a new project-owned verification report before using this environment for a future source-data operation.
 
-## Future first-fit execution planning
+## Historical first-fit execution planning — superseded by D045
 
-No fit command is authorized by this checkpoint. After the owner activates the Phase 5 row-boundary gate and the exact fold manifest is accepted by the runtime gate, run one fold per job, one CPU, no GPU, 8 GB memory, with an 8-hour walltime ceiling subject to site policy. These are conservative planned allocations, not a runtime estimate. Benchmark the first approved fold before estimating subsequent jobs; the prior aggregate support audit runtime does not predict feature cleaning/imputation/scaling runtime.
+The initial illustrative fit command in this checkpoint predates the frozen manifests, support-reference guard and independent report-directory requirement. Do not use that old command. The owner subsequently approved the Phase 5 row gate and froze the folds. The current Fold 2 job, including all required CLI arguments and runtime checks, is `hpc/jobs/phase5_preprocessing_fit_fold2.pbs`; transfer, synthetic HPC verification, exact operator commands and resource requirements are documented in `reports/dataset/phase5/frozen_binary_split_and_fold2_fit_plan_20261204.md`. The job remains unsubmitted and must not be submitted until the updated archive passes HPC synthetic verification.
 
-The existing fit interface is intended to use an independently versioned artifact directory per fold, for example:
+## Owner approval and freeze addendum — 2026-12-04
 
-```bash
-python scripts/prepare_dataset.py fit \
-  --config configs/data/protocol_a_binary.json \
-  --split-manifest <approved-fold-manifest> \
-  --dataset-root /home/richa.kumari/ayushminor/dataset \
-  --artifact-dir /home/richa.kumari/ayushminor/ddos_detection_v2/artifacts/preprocessing/protocol_a/<fold>/<run-id> \
-  --scaler standard
-```
+This checkpoint's earlier next-approval text is superseded by D045. The owner explicitly activated the Phase 5 row-boundary gate and approved freezing Protocol A binary folds. Frozen copies are in `configs/splits/approved_frozen/`; original candidate files remain unchanged. Phase 9 and deployment gates remain false. Frozen manifest IDs and fingerprints, HPC evidence provenance, Fold 2 references, and operator commands are in `reports/dataset/phase5/frozen_binary_split_and_fold2_fit_plan_20261204.md`.
 
-The current candidate manifests remain pending, so this example is for a future approved operation and should fail closed with today's manifest state.
+The latest local implementation reduces the preprocessing fit to one full source pass for standard and robust scaling while preserving the same training-only median and population-moment/reservoir methods. Fit-time feature cleaning is limited to eligible fit rows; validation is routed/counted without cleaning until preview. Latest local checks pass 70 synthetic tests and compile checks. The operator-provided HPC compatibility PASS is for commit `e0895e2`; the updated package must be uploaded and pass its own synthetic HPC check before the prepared fit job is submitted.

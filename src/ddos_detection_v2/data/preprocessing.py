@@ -150,6 +150,10 @@ def fit_preprocessor(
     exact: dict[str, array | None] = {name: array("d") for name in feature_order}
     valid_counts: Counter[str] = Counter()
     reservoir = _RowReservoir(reservoir_rows, seed, len(feature_order))
+    robust_reservoir = _RowReservoir(reservoir_rows, seed ^ 0x5A17, len(feature_order)) if scaler_kind == "robust" else None
+    scale_counts = [0] * len(feature_order)
+    scale_means = [0.0] * len(feature_order)
+    scale_m2 = [0.0] * len(feature_order)
     eligibility = EligibilityAccumulator()
     interval_fingerprint = fingerprint_intervals(split_plan) if split_plan is not None else ""
     if protocol_id == "protocol_a_binary":
@@ -180,6 +184,10 @@ def fit_preprocessor(
         labels[row.raw_label.strip()] += 1
         values = tuple(row.values.get(name) for name in feature_order)
         reservoir.add(values)
+        if robust_reservoir is not None:
+            # Uniform row selection is value-independent. Retaining raw missing
+            # markers lets us apply the learned medians after this single pass.
+            robust_reservoir.add(values)
         for category, counts in row.cleaning_counts.items():
             dest = getattr(cleaning, category, None)
             if dest is not None:
@@ -192,6 +200,11 @@ def fit_preprocessor(
                     cleaning.missing[name] = cleaning.missing.get(name, 0) + 1
                 continue
             valid_counts[name] += 1
+            if scaler_kind == "standard":
+                scale_counts[i] += 1
+                delta = value - scale_means[i]
+                scale_means[i] += delta / scale_counts[i]
+                scale_m2[i] += delta * (value - scale_means[i])
             buffer = exact[name]
             if buffer is not None:
                 if len(buffer) < max_exact_values_per_feature:
@@ -233,39 +246,36 @@ def fit_preprocessor(
     scales = {name: 1.0 for name in feature_order}
     scale_stats: dict[str, dict[str, Any]] = {name: {"method": "none", "exact": True} for name in feature_order}
     if scaler_kind == "standard":
-        counts = [0] * len(feature_order)
-        means = [0.0] * len(feature_order)
-        m2 = [0.0] * len(feature_order)
-        for row in row_factory():
-            if not eligible_fit(row):
-                continue
-            for i, name in enumerate(feature_order):
-                value = row.values.get(name)
-                if value is None or not math.isfinite(value):
-                    value = medians[name]
-                counts[i] += 1
-                delta = value - means[i]
-                means[i] += delta / counts[i]
-                m2[i] += delta * (value - means[i])
         for i, name in enumerate(feature_order):
-            variance = max(0.0, m2[i] / counts[i])
-            centers[name] = means[i]
+            observed_n = scale_counts[i]
+            missing_n = fit_count - observed_n
+            if observed_n <= 0:
+                raise ValueError(f"feature {name!r} has no valid inner-fit observations")
+            observed_mean = scale_means[i]
+            observed_m2 = scale_m2[i]
+            if missing_n:
+                # Parallel-Welford merge with `missing_n` copies of the fitted
+                # median. This is population Welford on the exact same imputed
+                # fit population, without rereading and recleaning source rows.
+                imputed_mean = medians[name]
+                delta = imputed_mean - observed_mean
+                combined_n = observed_n + missing_n
+                mean = observed_mean + delta * missing_n / combined_n
+                m2 = observed_m2 + delta * delta * observed_n * missing_n / combined_n
+            else:
+                mean, m2 = observed_mean, observed_m2
+            variance = max(0.0, m2 / fit_count)
+            centers[name] = mean
             scales[name] = math.sqrt(variance) if variance > 0 else 1.0
-            scale_stats[name] = {"method": "incremental_welford_population", "exact": True, "count": counts[i], "variance": variance, "zero_variance": variance == 0.0}
+            scale_stats[name] = {"method": "single_pass_welford_population_with_parallel_median_imputation", "exact": True,
+                                 "count": fit_count, "observed_count": observed_n, "imputed_count": missing_n,
+                                 "variance": variance, "zero_variance": variance == 0.0}
     elif scaler_kind == "robust":
-        robust_reservoir = _RowReservoir(reservoir_rows, seed ^ 0x5A17, len(feature_order))
-        count = 0
-        for row in row_factory():
-            if not eligible_fit(row):
-                continue
-            count += 1
-            vals = []
-            for name in feature_order:
-                value = row.values.get(name)
-                vals.append(medians[name] if value is None or not math.isfinite(value) else value)
-            robust_reservoir.add(tuple(vals))
+        assert robust_reservoir is not None
+        count = fit_count
         for i, name in enumerate(feature_order):
-            vals = [r[i] for r in robust_reservoir.rows]
+            vals = [medians[name] if r[i] is None or not math.isfinite(r[i]) else r[i]
+                    for r in robust_reservoir.rows]
             q1, q2, q3 = _quantile(vals, .25), _quantile(vals, .5), _quantile(vals, .75)
             iqr = q3 - q1
             centers[name] = q2

@@ -63,3 +63,7 @@ Timestamp timezone/export semantics and recurring Flow ID interpretation remain 
 ## Figures and provenance
 
 The output-driven plotting utility renders only from the eight saved aggregate reports and never opens source CSVs. Five figures were generated with `.venv-plot` (Python 3.14.6, Matplotlib 3.11.2, NumPy 2.5.5, pandas 3.1.2) under `reports/figures/phase5_preprocessing/20261204_support_audit_002/`; machine-readable inputs, captions and provenance are under `reports/figures/data/20261204_support_audit_002/`. The first layout attempt is retained as superseded; the corrected run is indexed as pilot. No measured audit report was modified.
+
+## Subsequent owner approval — 2026-12-04
+
+After this audit interpretation, the owner explicitly activated the Phase 5 `completed_flow_row_boundary_reviewed` gate and approved freezing the accepted Protocol A binary intervals. Three independent `approved_frozen` manifest copies are recorded under `configs/splits/approved_frozen/` and in Decision D045. The audit itself remains aggregate support evidence; it does not establish statistical independence, Flow ID disjointness, sequence causality, or deployment feature availability. Phase 9 and deployment gates remain false, and December remains locked.

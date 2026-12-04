@@ -927,3 +927,23 @@ Verification: 63 local synthetic tests pass, including scalar/vector audit parit
 Gate state: This decision records implementation readiness only. `completed_flow_row_boundary_reviewed` remains false, manifests remain unfrozen, and no Phase 9 sequence or deployment availability gate is activated. No source dataset was opened or transformed. No approval is inferred from this implementation record. Timestamp timezone/export semantics and Flow ID recurrence remain limitations.
 
 Figures: five figures derived only from the saved aggregate audit reports are rendered and indexed in version `20261204_support_audit_002`; prior layout attempt `001` is superseded. No measured report was modified.
+
+## Decision ID: D045
+
+Date: 2026-12-04
+
+Phase: Phase 5 — Protocol A binary split freeze and Fold 2 preprocessing preparation
+
+Decision: Following the owner's explicit approval, activate `completed_flow_row_boundary_reviewed` for Protocol A binary tabular preprocessing and freeze three independently versioned `coverage_priority_3fold` manifests. Preserve all approved temporal endpoints, embargo intervals, outer November diagnostic assignment, Fold 1 stress role, Fold 2/3 primary selection role, unweighted Fold 2/Fold 3 binary macro-F1 mean, ATTACK score threshold 0.5 and fit-only calibration restrictions. Freeze scope is binary tabular evaluation only.
+
+Frozen manifests:
+
+- `configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_1_v1_20261204.approved_frozen.json` — `protocol_a_binary_coverage_priority_3fold_fold_1_frozen_v1_20261204` — interval fingerprint `d0c95549aef2550b6c9d905da0d879c867f5a0f88d7faaf124be2e10dd30b40f`.
+- `configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json` — `protocol_a_binary_coverage_priority_3fold_fold_2_frozen_v1_20261204` — interval fingerprint `59e1ece5d5db81bf9b1cdb7b834f5c325d8dabd219b76056ffdf36da0bed22c1`.
+- `configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_3_v1_20261204.approved_frozen.json` — `protocol_a_binary_coverage_priority_3fold_fold_3_frozen_v1_20261204` — interval fingerprint `343179fc13b7cd9180c03c23e37f6d0f902a52402db10e32c3533ba9404b7a17`.
+
+Each manifest records the current containment policy version/hash, completed-flow audit reference, approval evidence, and independent Phase 9/deployment state. `PartitionPlan` verifies embedded policy and interval fingerprints when present. The three frozen manifests load as a validated fold collection; the previous pending candidates remain unchanged and rejected. Runtime synthetic checks confirm no December access or implicit sequence/deployment approval.
+
+HPC evidence: the owner reports the `e0895e2a709eb44d1509c04fae63c86fe81315d0` commit passed 63 synthetic tests and compilation under Python 3.11.11/pandas 1.5.3/NumPy 1.26.4. This evidence is recorded in `reports/dataset/phase5/hpc_containment_verification_20261204.md`. It does not cover this follow-up's manifests, support-reference validation or single-pass calculation; rerun the current transfer bundle's synthetic compatibility probe before any data fit.
+
+No real CSV was read, no real preprocessing fit or transform was run, no model was trained, and no HPC job was submitted. Phase 9 sequence implementation and deployment feature availability remain false. Protocol B remains inactive; December remains locked.

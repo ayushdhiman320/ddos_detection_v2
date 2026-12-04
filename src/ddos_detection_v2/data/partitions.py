@@ -6,7 +6,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
-from .containment import datetime_to_utc_ns
+from .containment import (
+    CONTAINMENT_POLICY_SHA256, CONTAINMENT_POLICY_VERSION,
+    datetime_to_utc_ns, fingerprint_intervals,
+)
 
 
 class SplitPlanError(ValueError):
@@ -131,7 +134,27 @@ class PartitionPlan:
                     break
             if cursor < validation_start:
                 raise SplitPlanError("embargo intervals do not cover the complete fit-to-validation gap")
-        return cls(value["protocol_id"], value["status"], outer, fits, vals, embargos, value["manifest_id"], value.get("fold_id", ""), minimum_embargo, role)
+        plan = cls(value["protocol_id"], value["status"], outer, fits, vals, embargos, value["manifest_id"], value.get("fold_id", ""), minimum_embargo, role)
+        # Frozen Protocol A manifests carry explicit evidence that the approved
+        # row-boundary gate and exact interval/policy fingerprints were reviewed.
+        # Synthetic and legacy internal fixtures without this optional evidence
+        # continue through the mandatory gate checks above.
+        if value["protocol_id"] == "protocol_a_binary" and value.get("freeze_approval_evidence"):
+            policy = value.get("containment_policy", {})
+            gates = value.get("gate_separation", {})
+            if policy.get("version") != CONTAINMENT_POLICY_VERSION or policy.get("sha256") != CONTAINMENT_POLICY_SHA256:
+                raise SplitPlanError("frozen Protocol A manifest containment policy is missing or outdated")
+            if value.get("split_intervals_sha256") != fingerprint_intervals(plan):
+                raise SplitPlanError("frozen Protocol A manifest interval fingerprint mismatch")
+            if checks.get("completed_flow_row_boundary_reviewed") is not True or gates.get("phase5_completed_flow_row_boundary_reviewed") is not True:
+                raise SplitPlanError("frozen Protocol A manifest lacks explicit Phase 5 row-boundary approval")
+            if checks.get("temporal_sequence_implementation_reviewed") is not False or checks.get("deployment_feature_availability_verified") is not False:
+                raise SplitPlanError("Phase 9 and deployment gates must remain independent and inactive")
+            if gates.get("phase9_temporal_sequence_implementation_reviewed") is not False or gates.get("deployment_feature_availability_verified") is not False:
+                raise SplitPlanError("frozen Protocol A manifest cannot activate sequence or deployment gates")
+            if not value["freeze_approval_evidence"].get("support_audit") or not value["freeze_approval_evidence"].get("decision_id"):
+                raise SplitPlanError("frozen Protocol A manifest lacks its audit/decision references")
+        return plan
 
     def assign(self, timestamp: datetime) -> str:
         for start, end in self.embargo_intervals:

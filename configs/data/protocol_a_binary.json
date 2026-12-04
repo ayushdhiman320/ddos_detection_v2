@@ -1,7 +1,7 @@
 {
   "protocol_id": "protocol_a_binary",
-  "config_version": "1.0.0",
-  "status": "active_design_inner_split_unresolved",
+  "config_version": "1.1.0",
+  "status": "approved_frozen_fold_manifests_required",
   "source": {
     "dataset_group": "CSV-03-11/03-11",
     "relative_glob": "CSV-03-11/03-11/*.csv",
@@ -15,11 +15,10 @@
     "preserve_existing_assignment": true
   },
   "inner_split": {
-    "status": "candidate_not_frozen",
-    "target_fit_fraction": 0.85,
-    "candidate_chronological_cutoff_utc": "2018-11-03T11:35:00+00:00",
-    "candidate_note": "This is the closest 5-minute boundary to the 85% row target (actual fit fraction 91.38%) and leaves only BENIGN and Syn in validation. Candidate only; do not fit without an explicitly reviewed grouped alternative.",
-    "split_manifest_required_for_fit": true
+    "status": "frozen_external_fold_manifests",
+    "manifest_directory": "configs/splits/approved_frozen/",
+    "manifest_required_for_fit": true,
+    "note": "Use the independently versioned approved_frozen Protocol A binary coverage_priority_3fold manifests. Do not infer or substitute a single chronological cutoff."
   },
   "labels": {
     "column": "Label",

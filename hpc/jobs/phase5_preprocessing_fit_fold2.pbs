@@ -1,0 +1,120 @@
+#!/bin/bash
+# Phase 5 Protocol A binary Fold 2 preprocessing fit plus bounded validation preview.
+# This job is prepared for owner submission; it has not been submitted.
+#PBS -N ddos_v2_prep_f2
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+set -Eeuo pipefail
+
+PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
+DATASET=/home/richa.kumari/ayushminor/dataset
+PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
+MANIFEST=configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json
+CONFIG=configs/data/protocol_a_binary.json
+SUPPORT_REFERENCE=configs/splits/protocol_a_binary_fold2_audit_reference_v1.json
+RUN_ID="fold2_preprocessing_${PBS_JOBID:-unknown}"
+ARTIFACT_DIR="$PROJECT/artifacts/preprocessing/protocol_a/fold-2/$RUN_ID"
+REPORT_DIR="$PROJECT/reports/dataset/phase5/preprocessing_fit_fold2_${PBS_JOBID:-unknown}"
+PREVIEW_DIR="$REPORT_DIR/validation_preview"
+LOG="$PROJECT/logs/phase5_preprocessing_fold2_${PBS_JOBID:-unknown}.log"
+
+mkdir -p "$PROJECT/logs"
+exec > >(tee -a "$LOG") 2>&1
+START_EPOCH=$(date +%s)
+STARTED=$(date -Is)
+finish() {
+  rc=$?
+  FINISHED=$(date -Is)
+  ELAPSED=$(( $(date +%s) - START_EPOCH ))
+  printf 'Job ID: %s\nHostname: %s\nStarted: %s\nFinished: %s\nElapsed seconds: %s\nExplicit exit status: %s\n' \
+    "${PBS_JOBID:-unknown}" "$(hostname)" "$STARTED" "$FINISHED" "$ELAPSED" "$rc"
+  exit "$rc"
+}
+trap finish EXIT
+
+cd "$PROJECT"
+printf 'Job ID: %s\nHostname: %s\nStarted: %s\nProject: %s\nDataset: %s\nPython: %s\n' \
+  "${PBS_JOBID:-unknown}" "$(hostname)" "$STARTED" "$PROJECT" "$DATASET" "$PYTHON"
+[[ -x "$PYTHON" ]]
+[[ -d "$DATASET/CSV-03-11/03-11" ]]
+[[ ! -e "$ARTIFACT_DIR" ]]
+[[ ! -e "$REPORT_DIR" ]]
+[[ -f "$MANIFEST" && -f "$CONFIG" && -f "$SUPPORT_REFERENCE" ]]
+
+"$PYTHON" --version
+"$PYTHON" - <<'PY'
+import sys, numpy, pandas
+expected = ((3, 11, 11), (1, 5, 3), (1, 26, 4))
+actual = (sys.version_info[:3], tuple(map(int, pandas.__version__.split('.')[:3])), tuple(map(int, numpy.__version__.split('.')[:3])))
+print(f"Python {actual[0]} | pandas {actual[1]} | NumPy {actual[2]}")
+if actual != expected:
+    raise SystemExit(f"verified HPC environment mismatch: expected {expected}, got {actual}")
+PY
+
+printf '\nFilesystem and quota before fit:\n'
+df -h "$PROJECT"
+QUOTA_FIELDS=$(quota -s | awk '$1 == "/home" {print $2, $4}')
+[[ -n "$QUOTA_FIELDS" ]] || { echo 'Could not read /home quota; refusing to fit'; exit 2; }
+read -r HOME_USED_KB HOME_LIMIT_KB <<< "$QUOTA_FIELDS"
+[[ "$HOME_USED_KB" =~ ^[0-9]+$ && "$HOME_LIMIT_KB" =~ ^[0-9]+$ ]] || { echo 'Could not parse /home quota'; exit 2; }
+HOME_HEADROOM_KB=$((HOME_LIMIT_KB - HOME_USED_KB))
+printf 'Home quota: used=%s KB hard_limit=%s KB headroom=%s KB\n' "$HOME_USED_KB" "$HOME_LIMIT_KB" "$HOME_HEADROOM_KB"
+(( HOME_HEADROOM_KB >= 1048576 )) || { echo 'Less than 1 GiB of /home quota headroom; refusing to fit'; exit 2; }
+printf '\nVersioned inputs:\n'
+sha256sum "$MANIFEST" "$CONFIG" "$SUPPORT_REFERENCE"
+printf '\nApproved source CSV names:\n'
+find "$DATASET/CSV-03-11/03-11" -maxdepth 1 -type f -name '*.csv' -printf '%f\n' | sort
+
+export PYTHONPATH="$PROJECT/src"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+"$PYTHON" scripts/prepare_dataset.py fit \
+  --config "$CONFIG" \
+  --split-manifest "$MANIFEST" \
+  --support-reference "$SUPPORT_REFERENCE" \
+  --expected-source-file-count 7 \
+  --dataset-root "$DATASET" \
+  --artifact-dir "$ARTIFACT_DIR" \
+  --report-dir "$REPORT_DIR" \
+  --chunk-size 20000 \
+  --scaler standard \
+  --minimum-free-gb 1
+
+"$PYTHON" scripts/prepare_dataset.py transform-preview \
+  --artifact "$ARTIFACT_DIR/preprocessing_artifact.json" \
+  --split-manifest "$MANIFEST" \
+  --dataset-root "$DATASET" \
+  --output-dir "$PREVIEW_DIR" \
+  --limit-rows 5000 \
+  --partition inner_validation \
+  --chunk-size 20000
+
+printf '\nArtifact integrity checks:\n'
+cd "$ARTIFACT_DIR"
+sha256sum preprocessing_artifact.json eligibility_report.csv > SHA256SUMS
+sha256sum -c SHA256SUMS
+cd "$REPORT_DIR"
+sha256sum fit_run_report.json > SHA256SUMS
+sha256sum -c SHA256SUMS
+cd "$PREVIEW_DIR"
+sha256sum features_preview.csv metadata_preview.csv preview_report.json > SHA256SUMS
+sha256sum -c SHA256SUMS
+cd "$PROJECT"
+"$PYTHON" - <<PY
+import csv, json
+from pathlib import Path
+p = Path("$PREVIEW_DIR")
+report = json.loads((p / "preview_report.json").read_text())
+with (p / "features_preview.csv").open(newline="") as f:
+    rows = list(csv.reader(f))
+assert report["transformed_rows"] == 5000
+assert report["feature_count"] == 66 and report["feature_order_matches_config"]
+assert report["artifact_sha256_before"] == report["artifact_sha256_after"]
+assert len(rows) == 5001 and all(len(row) == 66 for row in rows)
+print("Preview verification: PASS (5000 eligible validation rows x 66 features; artifact unchanged)")
+PY
+
+printf '\nFilesystem and quota after run:\n'
+df -h "$PROJECT"
+quota -s || true
