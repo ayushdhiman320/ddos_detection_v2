@@ -15,7 +15,10 @@ class CleaningCounts:
     missing: dict[str, int] = field(default_factory=dict)
     nonnumeric: dict[str, int] = field(default_factory=dict)
     nonfinite: dict[str, int] = field(default_factory=dict)
+    positive_infinity: dict[str, int] = field(default_factory=dict)
+    negative_infinity: dict[str, int] = field(default_factory=dict)
     negative_masked: dict[str, int] = field(default_factory=dict)
+    zero_duration_undefined: dict[str, int] = field(default_factory=dict)
 
 
 def clean_numeric_feature(
@@ -38,12 +41,17 @@ def clean_numeric_feature(
             if not math.isfinite(number):
                 if counts is not None:
                     counts.nonfinite[name] = counts.nonfinite.get(name, 0) + 1
+                    destination = counts.positive_infinity if number > 0 else counts.negative_infinity if number < 0 else None
+                    if destination is not None:
+                        destination[name] = destination.get(name, 0) + 1
                 value = None
             else:
                 value = number
     if name in FLOW_RATE_FEATURES and (flow_duration is None or flow_duration == 0):
         if value is not None and counts is not None:
             counts.missing[name] = counts.missing.get(name, 0) + 1
+            if flow_duration == 0:
+                counts.zero_duration_undefined[name] = counts.zero_duration_undefined.get(name, 0) + 1
         return None
     if name == "Bwd Header Length" and value is not None and value < 0:
         if counts is not None:

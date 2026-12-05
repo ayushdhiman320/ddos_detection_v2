@@ -1,10 +1,10 @@
 # Proposed Phase 6.3 — Fit-only Statistical Feature Audit Specification
 
-**Status:** Proposal only; no Phase 6.3 source processing or collector implementation is authorized.
+**Status:** Statistical contract/settings accepted with synthetic-verification corrections recorded below. Synthetic-only collector implementation is authorized. Real November source execution remains separately gated.
 **Scope:** Protocol A binary; exact 66-feature baseline; November source allowlist only after separate approval.
 **Prepared:** 2026-12-05
 
-This specification operationalizes the Phase 6.2 semantics audit. It does not authorize a source read, fit, feature engineering/selection, model training, December access, or HPC submission. No measurement described below has been run.
+This specification operationalizes the Phase 6.2 semantics audit. Synthetic fixtures may be used to implement and verify the collector. It does not authorize real source reads or fits/transforms, feature engineering/selection, model training, December access, or HPC submission. Synthetic benchmark measurements are implementation checks, not dataset findings.
 
 ## 1. Non-negotiable boundaries
 
@@ -36,7 +36,7 @@ For each feature on each eligible fit population, produce exact streaming finite
 
 ## 3. Deterministic samples and distribution summaries
 
-Use one predeclared primary seed `20261205` and one seed-sensitivity replicate `20261206`. Seeds are proposals pending owner approval. For row sampling, compute a stable 64-bit BLAKE2b priority from UTF-8 bytes of `seed|fold_id|relative_source_path|zero_based_data_row_ordinal`; retain bottom-k (lowest hash priorities) within the declared population/stratum. The row ordinal is the data-record ordinal after the header, not a dataframe index. Sampling is independent of chunk boundaries and does not include labels in the hash input. Strata select the eligible population; never select based on feature values.
+Use primary seed `20261205` and seed-sensitivity replicate `20261206`. For row sampling, compute a stable 64-bit BLAKE2b priority from UTF-8 bytes of `seed|fold_id|relative_source_path|zero_based_data_row_ordinal`; retain bottom-k (lowest hash priorities) within the declared population/stratum. The row ordinal is the data-record ordinal after the header, not a dataframe index. Sampling is independent of chunk boundaries and does not include labels in the hash input. Strata select the eligible population; never select based on feature values. The canonical key is the four fields joined with literal `|` in the order shown, UTF-8 encoded. Fields containing `|`, absolute paths, parent traversal, and paths outside the November allowlist are rejected. Hash collisions are ordered by priority, UTF-8 relative-path bytes, then zero-based ordinal.
 
 ### Natural-population sample
 
@@ -53,6 +53,7 @@ Use one predeclared primary seed `20261205` and one seed-sensitivity replicate `
 ### Raw-label stratified sample
 
 - For each raw attack label within each fit fold, retain a deterministic bottom-k sample up to 5,000 rows. If support is smaller, retain all. BENIGN remains its own class stratum and is reported separately.
+- To support MI quotas without treating the descriptive 5,000-per-label sample as sufficient, maintain an independent per-attack-label bottom-k state with capacity up to 16,830 rows per label and seed (the maximum approved Fold 3 BENIGN census). Derive the descriptive 5,000-per-label view from that state. Realized selected count is limited by eligible support and the MI allocation.
 - For the balanced MI attack quota `Q`, allocate integer quota over observed attack labels proportional to their eligible fit support: floor `Q * n_label / N_attack`, then distribute remaining rows by descending fractional remainder, ties by raw-label UTF-8 byte order. If any quota exceeds label support, cap at support and repeat the largest-remainder allocation over remaining capacity until `Q` is met or all attack rows are exhausted. Within each label use the same bottom-k hash rule.
 - Record label support, quota, selected sample count, hash seed and allocation rule. This maintains attack-label visibility while preserving an overall equal BENIGN/ATTACK MI prior; it does not preserve the natural attack-label mixture.
 
@@ -79,7 +80,7 @@ MI is a fit-only binary relevance ranking diagnostic, not a predictive model, fe
 
 These counts use the accepted Phase 5 fit supports as maxima; verify support and containment references before the future run. The balanced prior changes class prevalence and attack-label mixture; report the exact per-label attack allocation and never present MI sample statistics as natural-prevalence findings.
 
-Use a pure NumPy discrete plug-in estimator so the previously inspected HPC environment does not require scikit-learn. Compute `I(X;Y) = sum_xy (n_xy/N) * ln(n_xy*N/(n_x*n_y))` in nats from nonzero cells. Report raw plug-in MI and Miller-Madow corrected MI `max(0, I - (Kx-1)*(Ky-1)/(2*N))`; report effective observed category counts `Kx`, `Ky`, N and correction. The correction is an approximation, especially for sparse/high-cardinality tables.
+Use a pure NumPy discrete plug-in estimator so the previously inspected HPC environment does not require scikit-learn. Compute `I(X;Y) = sum_xy (n_xy/N) * ln(n_xy*N/(n_x*n_y))` in nats from nonzero cells. Report raw plug-in MI and the nonnegative-clamped, first-order Miller–Madow-style approximation `max(0, I - (Kx-1)*(Ky-1)/(2*N))`; this is an approximate bias adjustment, not an exact or universally unbiased estimator. Report effective observed category counts `Kx`, `Ky`, N and correction. Limitations are material for sparse/high-cardinality tables, small supports, and tables with many empty cells. Missing values are median-imputed using the existing fold artifact before binning; duplicate quantile edges collapse, empty bins are discarded, and category counts/pooled mass are retained. Ranking ties follow frozen config feature order.
 
 Feature handling, fitted only using the balanced fit sample for bin edges:
 
@@ -100,7 +101,7 @@ The shared reduced schema, if later considered, must be defined from Fold 2 inne
 3. Lock the decision and its rationale in an owner-reviewed record. This is the release token for Fold 3 summaries.
 4. Only after that lock may Fold 3 ranking/statistical summaries be released for descriptive stability analysis. They cannot revise the Fold 2 decision. Fold 1 remains separate stress evidence.
 
-A one-pass multi-fold collector is acceptable only if it routes each row through the existing frozen manifest, containment, and cleaner independently and technically prevents Fold 3 outputs (tables, charts, logs, sample summaries, or ranking values) from being viewed/released before the Fold 2 schema fingerprint is locked. The collector must fail closed if the release token/fingerprint is missing or mismatched. A checksum alone is not a confidentiality gate. If adequate output segregation/release enforcement cannot be demonstrated synthetically, the safe plan is sequential: produce Fold 1/Fold 2 outputs first; freeze the Fold 2 shared schema; then perform a separately authorized Fold 3-only pass. No hidden Fold 3 values may influence a Fold 2 choice.
+The initial collector uses the conservative sequential plan: produce Fold 1/Fold 2 outputs first; review and lock the Fold 2 shared-schema decision; then obtain an owner release token and separate authorization for a Fold 3-only pass. The Fold 3 collector validates a token containing the locked decision schema and evidence fingerprint before calculation or output. This is a workflow evidence gate, not cryptographic owner authentication. No Fold 3 value may influence a Fold 2 choice. Synthetic verification checks absent, malformed, and mismatched tokens. No Fold 3 report, index entry, or aggregate value is written or printed before the gate passes.
 
 Previously reviewed Phase 5 validation previews were deterministic source-order prefixes and nonrepresentative. That prior exposure must be disclosed. No claim of total validation blindness is allowed, and no further validation-driven feature decision is allowed.
 
@@ -124,7 +125,7 @@ Do not export sampled row values or row IDs. A restricted in-memory sample may s
 
 Proposed collector: a future chunked 20,000-row reader using Python 3.11, pandas 1.5.3 and NumPy 1.26.4 from the previously inspected HPC environment; one CPU, no GPU, memory ceiling/request 8 GiB. Do not install packages. Scoring/MI routines should use NumPy only; CSV routing and feature conversion use the existing pandas-compatible pipeline. The previously inspected environment did not have scikit-learn, so do not depend on it. Local bounded aggregate/table visualization can use the existing plotting environment after results exist. Recheck exact Python/pandas/NumPy versions with a synthetic compatibility probe on the target host before any approved source read; previous environment facts are historical, not guaranteed current.
 
-The collector must reuse or exactly mirror existing `PartitionPlan`, frozen manifest loading, dual-scenario containment, feature order, binary target/raw-label preservation, and `prepare_dataset` cleaning behavior. Keep separate independent accumulators and artifacts per fold. It may not infer an interval, route by approximate cutoff, or apply a fold cleaner to another fold.
+The synthetic-only implementation reuses existing `PreparedRow` pipeline, cleaner, frozen partition/manifest definitions, feature order, target/raw-label handling, and eligibility accumulator; it has no source-path reader of its own. Construction requires `synthetic_fixture: true` metadata and rejects unsafe or December paths. The synthetic CLI exposes only self-check mode and rejects a dataset-root option. This is a guardrail, not authorization for data access. Keep fold accumulators and fitted artifact identity independent. It may not infer an interval, route by approximate cutoff, or apply a fold cleaner to another fold. Source-file size/mtime stability cannot be measured on synthetic fixtures and remains a real-run check.
 
 Before any real source execution, synthetic verification must include:
 
@@ -148,4 +149,4 @@ Planning estimate, not a promise: one verified combined scan approximately 15–
 
 ## 10. Approval required before Phase 6.3
 
-Owner approval is required for this exact specification, including the seeds, sample caps, attack-label allocation, quantile/skew formulas, Spearman support threshold, near-constant tolerance, MI estimator/correction, binning/pooling, sensitivity analysis, output release gate, and resource estimate. Also review any deviation forced by synthetic verification. Until then, do not implement the collector, read November CSVs, perform the measurements, generate measured plots, select features, or proceed to Phase 6.4–6.6 execution.
+The owner request authorizes synthetic-only implementation and verification of this corrected contract. It does not authorize November CSV reads or measurements. Before a real run, review the implementation/checkpoint, run the prepared compatibility probe on target HPC without installing dependencies, confirm current software versions, obtain separate owner authorization for the Fold 1/Fold 2 real-data pass, and retain the Fold 3 sequential release gate. Do not read December CSVs, fit/transform real rows, select features, train models, or proceed to Phase 6.4–6.6 execution without their separate gates.

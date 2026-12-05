@@ -1,10 +1,10 @@
 # Project Status
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 is accepted. Protocol A binary retains 66 features under the 16 approved exclusions. Phase 5 is **closed for the frozen binary split, completed-flow row eligibility, and fold-specific preprocessing artifact/preview readiness** under D049 and `reports/dataset/phase5/PHASE5_PREPROCESSING_FINAL_REPORT_20261205.md`. All three fold artifacts and bounded previews passed integrity, support and preprocessing acceptance. Fold 1 remains a separate low-data/unseen-attack stress role; Folds 2 and 3 are the primary model-selection folds. No model has been trained or scored. Phase 6.1 is approved and Phase 6.2 is complete under D050; see the semantic audit, 66-feature inventory and proposed Phase 6.3 statistical contract in `reports/dataset/phase6/`. **Phase 6.3 source processing and collector implementation remain unauthorized pending separate owner approval.** Phase 9 sequence and deployment availability gates remain false. Timestamp/event semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain locked.
+Phase 3 is accepted. Protocol A binary retains 66 features under the 16 approved exclusions. Phase 5 is **closed for the frozen binary split, completed-flow row eligibility, and fold-specific preprocessing artifact/preview readiness** under D049 and `reports/dataset/phase5/PHASE5_PREPROCESSING_FINAL_REPORT_20261205.md`. All three fold artifacts and bounded previews passed integrity, support and preprocessing acceptance. Fold 1 remains a separate low-data/unseen-attack stress role; Folds 2 and 3 are the primary model-selection folds. No model has been trained or scored. Phase 6.1 is approved and Phase 6.2 is complete under D050. Under D051, the Phase 6.3 contract is corrected and a synthetic-only collector is implemented and locally verified; see `reports/dataset/phase6/PHASE6_STATISTICAL_AUDIT_SPECIFICATION.md` and `reports/dataset/phase6/collector_implementation_checkpoint_20261206.md`. **Real-data Phase 6.3 source processing remains separately unauthorized.** The target-HPC compatibility probe is prepared but has not been run/transferred. Phase 9 sequence and deployment availability gates remain false. Timestamp/event semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain locked.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -54,7 +54,7 @@ Preprocessing package: `src/ddos_detection_v2/data/`; Protocol A config: `config
 Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. The 13 report-derived figure-data CSVs are under `reports/figures/data/20261202_001/`. The corrected boundary figures are rendered and indexed under run `20261203_boundary_002` with numerical inputs/provenance; see the dated visualization status.
 
 ## Pending decisions / dependencies
-- Phase 6.1 methodology is approved and Phase 6.2 semantic audit is complete (D050). The proposed Phase 6.3 statistical contract requires separate explicit approval before implementation or source-data processing; preserve the approved 66-feature baseline.
+- Synthetic Phase 6.3 collector implementation is complete under D051. Before the first real-data pass, run the prepared target-HPC compatibility probe in the existing environment, review results, and obtain separate explicit authorization for November-only Fold 1/Fold 2 measurements; preserve the approved 66-feature baseline.
 - Model-specific preprocessing/sampling and evaluation execution details must be documented before any authorized training, while preserving fit-only fold artifacts and the 14 core + 2 optional configuration budget.
 - Resolve taxonomy aliases and hierarchy questions before Protocol B; Protocol B remains inactive.
 - Keep December 1 locked for final testing until explicit holdout-unlock approval.
@@ -62,7 +62,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Timestamp timezone/event semantics, Flow ID recurrence limitations, and operational scheduler observations remain documented.
 
 ## Immediate next action
-Review `reports/dataset/phase6/PHASE6_STATISTICAL_AUDIT_SPECIFICATION.md` and explicitly approve or revise its complete Phase 6.3 measurement, sampling, MI, and evidence-release settings before collector implementation or any November source read. No source scan, fit, transform, feature selection, model training, December access, Protocol B, or sequence/deployment work is authorized by D050.
+Transfer the synthetic-only implementation to HPC and run `scripts/check_phase6_hpc_compatibility.py` in the existing environment only. This probe must report Python 3.11.11, pandas 1.5.3 and NumPy 1.26.4 and pass the synthetic suite. This does not authorize a source scan. After reviewing the probe, obtain separate approval before a November-only Fold 1/Fold 2 real-data pass. Fold 3 remains behind the sequential evidence-release token. No December access, feature selection, model training, Protocol B, or sequence/deployment work is authorized.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

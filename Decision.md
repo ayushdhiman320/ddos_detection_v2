@@ -1034,3 +1034,19 @@ No real CSV was read, no real preprocessing fit or transform was run, no model w
 **Unchanged scope:** Protocol A binary only; 66 features and 16 exclusions; frozen rolling-origin manifests and containment; Fold 1 stress-only, Folds 2/3 primary; natural validation prevalence and binary macro-F1; December locked; Protocol B inactive; Phase 9 sequence/deployment gates false; BAH-CNN-BiLSTM direction and 14 core + 2 optional configuration budget retained.
 
 **Status:** Phase 6.1 approved and Phase 6.2 completed. Phase 6.3 remains pending separate approval.
+
+## Decision ID: D051
+
+**Date:** 2026-12-06
+
+**Phase:** Phase 6.3 statistical contract correction and synthetic-only collector
+
+**Decision:** Accept the corrected Phase 6.3 statistical contract and authorize implementation and verification on synthetic fixtures only. This decision does not authorize opening November or December source CSVs, real-data fitting/transformation, feature selection/removal, figure generation from measured data, model training, HPC submission, dependency installation, or changes to frozen manifests, active configs or fitted artifacts.
+
+**Methodology clarifications:** Keep the prescribed seeds and sampling/statistical settings. The canonical stable-hash key uses literal pipe-delimited UTF-8 fields and rejects ambiguous or unsafe paths; collision order is priority, path bytes, row ordinal. Maintain bounded per-attack-label state up to the maximum MI quota, separately from the 5,000-row descriptive view. Describe the nonnegative first-order Miller–Madow-style quantity as an approximate bias adjustment with sparse-table limitations. MI rank ties use frozen feature order. The sequential Fold 3 release design is required: Fold 1/Fold 2 evidence first; owner review and lock of the Fold 2 decision; then a matching owner release token and separate Fold 3 authorization. The token is a workflow check, not cryptographic authentication.
+
+**Implementation evidence:** `reports/dataset/phase6/collector_implementation_checkpoint_20261206.md`. Twenty-two synthetic tests passed; compileall passed. A 20,000-row generated temporary CSV benchmark completed in 76.641 seconds at 261 rows/s and peak RSS 237.6 MiB on local Python 3.14.6/pandas 3.1.2/NumPy 2.5.5. This is not target-HPC compatibility evidence or a real-data runtime estimate. The target compatibility probe is prepared but not run or transferred.
+
+**Scope and gates:** No real source file was read, no dataset/artifact/manifest/config was modified, and no measured research plot was created. Before a real Fold 1/Fold 2 scan, run and review the target-HPC synthetic compatibility probe in the existing environment and obtain separate explicit authorization. Fold 3 remains separately gated after the Fold 2 decision lock. December remains locked; Protocol B, feature selection, model training, Phase 9 sequence and deployment gates are unchanged.
+
+**Status:** Synthetic implementation complete. Real-data processing remains unauthorized.

@@ -178,7 +178,11 @@ def iter_prepared_rows(
                 }
                 row = PreparedRow(features, raw_label, target, part, {
                     "missing": dict(counts.missing), "nonnumeric": dict(counts.nonnumeric),
-                    "nonfinite": dict(counts.nonfinite), "negative_masked": dict(counts.negative_masked),
+                    "nonfinite": dict(counts.nonfinite),
+                    "positive_infinity": dict(counts.positive_infinity),
+                    "negative_infinity": dict(counts.negative_infinity),
+                    "negative_masked": dict(counts.negative_masked),
+                    "zero_duration_undefined": dict(counts.zero_duration_undefined),
                 }, metadata, eligible, reason, CONTAINMENT_POLICY_VERSION)
                 if eligibility_report is not None:
                     eligibility_report.record(row)
