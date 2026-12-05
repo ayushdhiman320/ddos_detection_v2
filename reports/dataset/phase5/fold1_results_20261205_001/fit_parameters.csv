@@ -1,0 +1,67 @@
+feature,median_imputation_value,median_method,median_exact,sample_values_used,seed,valid_fit_values,imputed_fit_values,scaler_center,scaler_scale,variance,zero_variance,scaling_method,scaling_exact
+Source Port,54905.0,exact_sorted_values,True,5144,,5144,0,42796.87091757387,23464.695818995242,550591949.8779728,False,single_pass_welford_population_with_parallel_median_imputation,True
+Destination Port,443.0,exact_sorted_values,True,5144,,5144,0,13180.541018662529,21505.94194415566,462505538.9053937,False,single_pass_welford_population_with_parallel_median_imputation,True
+Protocol,6.0,exact_sorted_values,True,5144,,5144,0,10.76963452566097,5.571813383139935,31.045104376537285,False,single_pass_welford_population_with_parallel_median_imputation,True
+Flow Duration,20779.0,exact_sorted_values,True,5144,,5144,0,10458272.380054414,31208864.23747625,973993206993224.0,False,single_pass_welford_population_with_parallel_median_imputation,True
+Total Fwd Packets,2.0,exact_sorted_values,True,5144,,5144,0,10.786741835147755,285.4864545952172,81502.51575734702,False,single_pass_welford_population_with_parallel_median_imputation,True
+Total Backward Packets,2.0,exact_sorted_values,True,5144,,5144,0,12.635886469673387,442.4929775596565,195800.03518961067,False,single_pass_welford_population_with_parallel_median_imputation,True
+Total Length of Fwd Packets,76.0,exact_sorted_values,True,5144,,5144,0,780.7704121306394,3163.031120943346,10004765.872056121,False,single_pass_welford_population_with_parallel_median_imputation,True
+Total Length of Bwd Packets,12.0,exact_sorted_values,True,5144,,5144,0,14411.06881804043,814981.0426014169,664194099799.6925,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd Packet Length Max,38.0,exact_sorted_values,True,5144,,5144,0,210.76263608087123,396.58809863673184,157282.11998029816,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd Packet Length Min,6.0,exact_sorted_values,True,5144,,5144,0,103.0208009331259,217.41240114652592,47268.15217229791,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd Packet Length Mean,32.25,exact_sorted_values,True,5144,,5144,0,121.64677631997108,217.60472467687535,47351.816201698726,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd Packet Length Std,0.0,exact_sorted_values,True,5144,,5144,0,33.147996693051006,107.53049827903084,11562.808060136655,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd Packet Length Max,6.0,exact_sorted_values,True,5144,,5144,0,226.98017107309477,627.4676102093784,393715.6018618685,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd Packet Length Min,0.0,exact_sorted_values,True,5144,,5144,0,26.01458009331256,46.36489743681119,2149.703714326021,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd Packet Length Mean,6.0,exact_sorted_values,True,5144,,5144,0,77.51182799210883,192.59289262710163,37092.0222904743,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd Packet Length Std,0.0,exact_sorted_values,True,5144,,5144,0,61.2411795069722,190.5925847985094,36325.53338017699,False,single_pass_welford_population_with_parallel_median_imputation,True
+Flow Bytes/s,12719.506407214049,exact_sorted_values,True,5111,,5111,33,74026842.5377116,189694791.46340412,3.5984113908344372e+16,False,single_pass_welford_population_with_parallel_median_imputation,True
+Flow Packets/s,192.78037495782928,exact_sorted_values,True,5111,,5111,33,286026.42466745473,551307.8413748427,303940335961.38873,False,single_pass_welford_population_with_parallel_median_imputation,True
+Flow IAT Mean,6901.666666666666,exact_sorted_values,True,5144,,5144,0,327599.77550551173,1602291.079322254,2567336702875.674,False,single_pass_welford_population_with_parallel_median_imputation,True
+Flow IAT Std,11909.29268820501,exact_sorted_values,True,5144,,5144,0,872475.7760963991,2958154.8200639337,8750679939467.485,False,single_pass_welford_population_with_parallel_median_imputation,True
+Flow IAT Max,20771.0,exact_sorted_values,True,5144,,5144,0,4049673.6786547475,13255782.821033567,175715778198408.62,False,single_pass_welford_population_with_parallel_median_imputation,True
+Flow IAT Min,2.0,exact_sorted_values,True,5144,,5144,0,41117.36061430795,1044297.6281555381,1090557536171.2825,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd IAT Total,3.0,exact_sorted_values,True,5144,,5144,0,10200266.968118193,31225470.49674206,975030007742908.8,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd IAT Mean,3.0,exact_sorted_values,True,5144,,5144,0,459726.3474276692,1891310.0857878793,3577053840602.955,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd IAT Std,0.0,exact_sorted_values,True,5144,,5144,0,1083446.236177566,3739563.302346116,13984333692253.79,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd IAT Max,3.0,exact_sorted_values,True,5144,,5144,0,3914790.1314152484,13276236.86242854,176258465227306.44,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd IAT Min,2.0,exact_sorted_values,True,5144,,5144,0,39341.24144634517,1044140.747629866,1090229900861.0554,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd IAT Total,2.0,exact_sorted_values,True,5144,,5144,0,8623385.859059125,28987705.681277543,840287080664370.4,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd IAT Mean,2.0,exact_sorted_values,True,5144,,5144,0,308912.38899945444,1154489.3877878003,1332845746514.6497,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd IAT Std,0.0,exact_sorted_values,True,5144,,5144,0,844856.5698509072,3163990.8692317735,10010838220582.033,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd IAT Max,2.0,exact_sorted_values,True,5144,,5144,0,3309524.354393462,12477169.113542028,155679749087927.16,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd IAT Min,1.0,exact_sorted_values,True,5144,,5144,0,1.5559875583203748,4.149047455354234,17.21459478678144,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd PSH Flags,0.0,exact_sorted_values,True,5144,,5144,0,0.11022550544323469,0.31317062983782235,0.09807584339301834,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd Header Length,40.0,exact_sorted_values,True,5144,,5144,0,274.9377916018654,8856.816694697403,78443201.96347064,False,single_pass_welford_population_with_parallel_median_imputation,True
+Fwd Packets/s,96.36000101952042,exact_sorted_values,True,5144,,5144,0,281830.4313282726,550073.4892033152,302580843524.30975,False,single_pass_welford_population_with_parallel_median_imputation,True
+Bwd Packets/s,18.15458684238022,exact_sorted_values,True,5144,,5144,0,4194.756606605467,39740.20014484234,1579283507.5521274,False,single_pass_welford_population_with_parallel_median_imputation,True
+Min Packet Length,6.0,exact_sorted_values,True,5144,,5144,0,102.84583981337472,217.47948221584045,47297.32518487006,False,single_pass_welford_population_with_parallel_median_imputation,True
+Max Packet Length,59.0,exact_sorted_values,True,5144,,5144,0,341.62752721617426,657.2371146489768,431960.6248721122,False,single_pass_welford_population_with_parallel_median_imputation,True
+Packet Length Mean,47.4,exact_sorted_values,True,5144,,5144,0,146.65807165965302,233.83557445075962,54679.07587871675,False,single_pass_welford_population_with_parallel_median_imputation,True
+Packet Length Std,8.763560920082657,exact_sorted_values,True,5144,,5144,0,66.84804333324189,170.4374937165946,29048.939264394223,False,single_pass_welford_population_with_parallel_median_imputation,True
+Packet Length Variance,76.8,exact_sorted_values,True,5144,,5144,0,33517.60016187729,124001.37828655708,15376341816.965832,False,single_pass_welford_population_with_parallel_median_imputation,True
+SYN Flag Count,0.0,exact_sorted_values,True,5144,,5144,0,0.0033048211508553667,0.05739250219337214,0.0032938993080162265,False,single_pass_welford_population_with_parallel_median_imputation,True
+RST Flag Count,0.0,exact_sorted_values,True,5144,,5144,0,0.11022550544323469,0.31317062983782235,0.09807584339301834,False,single_pass_welford_population_with_parallel_median_imputation,True
+ACK Flag Count,0.0,exact_sorted_values,True,5144,,5144,0,0.22181181959564508,0.4154652046601666,0.17261133628331413,False,single_pass_welford_population_with_parallel_median_imputation,True
+URG Flag Count,0.0,exact_sorted_values,True,5144,,5144,0,0.3236780715396573,0.4678788064702509,0.21891057754402649,False,single_pass_welford_population_with_parallel_median_imputation,True
+CWE Flag Count,0.0,exact_sorted_values,True,5144,,5144,0,0.16874027993779173,0.37452235963198144,0.14026699786430724,False,single_pass_welford_population_with_parallel_median_imputation,True
+Down/Up Ratio,1.0,exact_sorted_values,True,5144,,5144,0,0.7603032659409011,0.9325475908061823,0.8696450091184148,False,single_pass_welford_population_with_parallel_median_imputation,True
+Average Packet Size,59.25,exact_sorted_values,True,5144,,5144,0,198.35645118918828,332.98502235900486,110879.02511542695,False,single_pass_welford_population_with_parallel_median_imputation,True
+Avg Fwd Segment Size,32.25,exact_sorted_values,True,5144,,5144,0,121.64677631997108,217.60472467687535,47351.816201698726,False,single_pass_welford_population_with_parallel_median_imputation,True
+Avg Bwd Segment Size,6.0,exact_sorted_values,True,5144,,5144,0,77.51182799210883,192.59289262710166,37092.02229047431,False,single_pass_welford_population_with_parallel_median_imputation,True
+Subflow Fwd Packets,2.0,exact_sorted_values,True,5144,,5144,0,10.786741835147755,285.4864545952172,81502.51575734702,False,single_pass_welford_population_with_parallel_median_imputation,True
+Subflow Fwd Bytes,76.0,exact_sorted_values,True,5144,,5144,0,780.7704121306394,3163.031120943346,10004765.872056121,False,single_pass_welford_population_with_parallel_median_imputation,True
+Subflow Bwd Packets,2.0,exact_sorted_values,True,5144,,5144,0,12.635886469673387,442.4929775596565,195800.03518961067,False,single_pass_welford_population_with_parallel_median_imputation,True
+Subflow Bwd Bytes,12.0,exact_sorted_values,True,5144,,5144,0,14411.06881804043,814981.0426014169,664194099799.6925,False,single_pass_welford_population_with_parallel_median_imputation,True
+Init_Win_bytes_forward,237.0,exact_sorted_values,True,5144,,5144,0,5145.875972006214,10346.978847207294,107059971.26455517,False,single_pass_welford_population_with_parallel_median_imputation,True
+Init_Win_bytes_backward,-1.0,exact_sorted_values,True,5144,,5144,0,2331.710730948675,8953.445576600705,80164187.69315074,False,single_pass_welford_population_with_parallel_median_imputation,True
+act_data_pkt_fwd,1.0,exact_sorted_values,True,5144,,5144,0,7.833786936236388,261.9065619981609,68595.04721769648,False,single_pass_welford_population_with_parallel_median_imputation,True
+Active Mean,0.0,exact_sorted_values,True,5144,,5144,0,97714.29338354817,630053.6287398196,396967575088.2145,False,single_pass_welford_population_with_parallel_median_imputation,True
+Active Std,0.0,exact_sorted_values,True,5144,,5144,0,50430.69991375157,462538.3621525927,213941736462.80298,False,single_pass_welford_population_with_parallel_median_imputation,True
+Active Max,0.0,exact_sorted_values,True,5144,,5144,0,167491.2503888022,1160918.9539576813,1347732817658.1968,False,single_pass_welford_population_with_parallel_median_imputation,True
+Active Min,0.0,exact_sorted_values,True,5144,,5144,0,65817.54335147749,542978.2970766055,294825431096.21045,False,single_pass_welford_population_with_parallel_median_imputation,True
+Idle Mean,0.0,exact_sorted_values,True,5144,,5144,0,3594691.1204700572,12660033.381800286,160276445228297.6,False,single_pass_welford_population_with_parallel_median_imputation,True
+Idle Std,0.0,exact_sorted_values,True,5144,,5144,0,226847.44324589637,2066965.572710903,4272346678772.1104,False,single_pass_welford_population_with_parallel_median_imputation,True
+Idle Max,0.0,exact_sorted_values,True,5144,,5144,0,3824157.836508561,13252775.210254243,175636050773529.4,False,single_pass_welford_population_with_parallel_median_imputation,True
+Idle Min,0.0,exact_sorted_values,True,5144,,5144,0,3396969.597783822,12397511.626871191,153698294538406.38,False,single_pass_welford_population_with_parallel_median_imputation,True
+Inbound,0.0,exact_sorted_values,True,5144,,5144,0,0.3022939346811805,0.45925190444477365,0.2109123117361515,False,single_pass_welford_population_with_parallel_median_imputation,True

@@ -20,3 +20,6 @@ phase5_upload.tar.gz
 /phase5_containment_v1.tar.gz
 /logs/ddos_v2_flow_support.o*
 /logs/phase5_flow_support_*.log
+
+# Downloaded private scheduler execution records
+/phase5_fold1_scheduler_*.txt

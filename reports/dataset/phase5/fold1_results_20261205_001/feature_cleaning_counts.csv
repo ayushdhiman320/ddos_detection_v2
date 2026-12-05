@@ -1,0 +1,5 @@
+category,feature,count
+missing,Flow Bytes/s,33
+missing,Flow Packets/s,33
+nonfinite,Flow Bytes/s,32
+nonfinite,Flow Packets/s,33

@@ -61,9 +61,9 @@ def main() -> int:
     execution_path = args.execution_summary.resolve(strict=True)
     execution = load_report(execution_path)
     fold_id = fit.get("fold_id")
-    fold_num = {"coverage_priority_3fold-fold-2": 2, "coverage_priority_3fold-fold-3": 3}.get(fold_id)
-    if fit.get("protocol_id") != "protocol_a_binary" or fold_num not in (2, 3):
-        raise ValueError("plotter accepts completed Protocol A binary Fold 2 or Fold 3 reports")
+    fold_num = {f"coverage_priority_3fold-fold-{n}": n for n in (1, 2, 3)}.get(fold_id)
+    if fit.get("protocol_id") != "protocol_a_binary" or fold_num not in (1, 2, 3):
+        raise ValueError("plotter accepts completed Protocol A binary Fold 1, Fold 2 or Fold 3 reports")
     if preview.get("partition") != "inner_validation" or preview.get("transformed_rows") != 5000:
         raise ValueError(f"preview report must contain exactly 5,000 eligible Fold {fold_num} validation transformations")
     if fit.get("split_manifest_id") != preview.get("split_manifest_id") or fit.get("split_intervals_sha256") != preview.get("split_intervals_sha256"):
@@ -245,16 +245,21 @@ def main() -> int:
     imputation_sorted=sorted(imputation_rows,key=lambda r:(int(r["sample_values_used"]),r["feature"]))
     fig,ax=plt.subplots(figsize=(10,9)); y=np.arange(len(imputation_sorted))
     ax.scatter([int(r["sample_values_used"]) for r in imputation_sorted],y,color=COLORS[0],s=24,zorder=3)
-    ax.axvline(int(fit.get("reservoir_rows",25000)),color=COLORS[3],linestyle="--",linewidth=1,
-               label=f"Reservoir row capacity = {fit.get('reservoir_rows',25000):,}")
+    approximate = any(not r["exact"] for r in imputation_rows)
+    if approximate:
+        ax.axvline(int(fit.get("reservoir_rows",25000)),color=COLORS[3],linestyle="--",linewidth=1,
+                   label=f"Reservoir row capacity = {fit.get('reservoir_rows',25000):,}")
     ax.set_yticks(y,[r["feature"] for r in imputation_sorted],fontsize=7)
     ax.set_xlabel("Valid feature values used for median estimate")
     ax.set_title("Per-feature median-estimation support")
-    ax.legend(frameon=False,loc="lower right"); ax.grid(axis="x",alpha=.25)
+    if approximate:
+        ax.legend(frameon=False,loc="lower right")
+    ax.grid(axis="x",alpha=.25)
     save(fig,"imputation_methods","Median Imputation Methods",data_dir/"imputation_methods.csv",
          "Per-feature support used to estimate the training-only median for all 66 approved candidate features.",
          f"Methods: {dict(Counter(r['method'] for r in imputation_rows))}; sample values used: {min(int(r['sample_values_used']) for r in imputation_rows):,}–{max(int(r['sample_values_used']) for r in imputation_rows):,}; seed: {fit.get('random_seed')}.",
-         "All medians are estimated from a seeded eligible-fit row reservoir; they are not exact full-population medians.")
+         ("Medians use a seeded eligible-fit row reservoir and are approximate." if approximate
+          else "All feature medians are exact over their valid eligible Fold 1 fit values; no sampling approximation was used."))
 
     scaling=fit.get("scaling_statistics",{})
     scaling_rows=[{"feature":name,**stats,"center":fit.get("scaler_center",{}).get(name),"scale":fit.get("scaler_scale",{}).get(name)} for name,stats in scaling.items()]

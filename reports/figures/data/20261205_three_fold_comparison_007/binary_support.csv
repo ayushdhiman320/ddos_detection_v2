@@ -1,0 +1,13 @@
+﻿fold,partition,partition_label,binary_class,eligible_rows
+1,inner_fit,Fit,BENIGN,3846
+1,inner_fit,Fit,ATTACK,1298
+1,inner_validation,Validation,BENIGN,6717
+1,inner_validation,Validation,ATTACK,5757929
+2,inner_fit,Fit,BENIGN,12047
+2,inner_fit,Fit,ATTACK,6461763
+2,inner_validation,Validation,BENIGN,3275
+2,inner_validation,Validation,ATTACK,5088392
+3,inner_fit,Fit,BENIGN,16830
+3,inner_fit,Fit,ATTACK,14538634
+3,inner_validation,Validation,BENIGN,4922
+3,inner_validation,Validation,ATTACK,4885223

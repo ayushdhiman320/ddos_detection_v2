@@ -15,7 +15,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_ARCHIVE_SHA256 = "12c02619ca0ef6525ba16ba9142b955f8b3e58be54ddd998d3ffe8f6d5b45a46"
+EXPECTED_ARCHIVE_SHA256 = {
+    1: "58a1ae6a2a6f2f8cfb31d4099f899299b414480b5f545b39042e8d24f36eb811",
+    3: "12c02619ca0ef6525ba16ba9142b955f8b3e58be54ddd998d3ffe8f6d5b45a46",
+}
 
 
 def sha256(path: Path) -> str:
@@ -51,19 +54,23 @@ def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--fold", type=int, choices=(1, 3), default=3)
     args = parser.parse_args()
+    fold = args.fold
+    job_id = {1: "50497.mgmt01", 3: "50473.mgmt01"}[fold]
+    fold_name = f"fold{fold}_preprocessing_{job_id}"
     out = args.output_dir.resolve()
     out.mkdir(parents=True, exist_ok=False)
 
-    artifact_dir = ROOT / "artifacts/preprocessing/protocol_a/fold-3/fold3_preprocessing_50473.mgmt01"
-    report_dir = ROOT / "reports/dataset/phase5/preprocessing_fit_fold3_50473.mgmt01"
+    artifact_dir = ROOT / f"artifacts/preprocessing/protocol_a/fold-{fold}/{fold_name}"
+    report_dir = ROOT / f"reports/dataset/phase5/preprocessing_fit_fold{fold}_{job_id}"
     preview_dir = report_dir / "validation_preview"
     artifact_path = artifact_dir / "preprocessing_artifact.json"
     fit_path = report_dir / "fit_run_report.json"
     preview_path = preview_dir / "preview_report.json"
-    archive = ROOT / "phase5_fold3_results_50473.mgmt01.tar.gz"
+    archive = ROOT / f"phase5_fold{fold}_results_{job_id}.tar.gz"
     archive_sha = sha256(archive)
-    if archive_sha != EXPECTED_ARCHIVE_SHA256:
+    if archive_sha != EXPECTED_ARCHIVE_SHA256[fold]:
         raise ValueError(f"archive SHA256 mismatch: {archive_sha}")
     artifact_hashes = verify_manifest(artifact_dir / "SHA256SUMS")
     report_hashes = verify_manifest(report_dir / "SHA256SUMS")
@@ -73,9 +80,9 @@ def main() -> int:
     artifact = json.loads(artifact_path.read_text(encoding="utf-8"))
 
     # Validate frozen identities and fit-only artifact identity.
-    manifest = ROOT / "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_3_v1_20261204.approved_frozen.json"
+    manifest = ROOT / f"configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_{fold}_v1_20261204.approved_frozen.json"
     config = ROOT / "configs/data/protocol_a_binary.json"
-    support_ref = ROOT / "configs/splits/protocol_a_binary_fold3_audit_reference_v1.json"
+    support_ref = ROOT / f"configs/splits/protocol_a_binary_fold{fold}_audit_reference_v1.json"
     expected = {
         "split_manifest_sha256": sha256(manifest),
         "config_file_sha256": sha256(config),
@@ -84,8 +91,8 @@ def main() -> int:
     for key, value in expected.items():
         if fit.get(key) != value:
             raise ValueError(f"frozen input fingerprint mismatch: {key}")
-    if fit.get("fold_id") != "coverage_priority_3fold-fold-3" or artifact.get("fold_id") != fit["fold_id"]:
-        raise ValueError("artifact/report Fold 3 identity mismatch")
+    if fit.get("fold_id") != f"coverage_priority_3fold-fold-{fold}" or artifact.get("fold_id") != fit["fold_id"]:
+        raise ValueError(f"artifact/report Fold {fold} identity mismatch")
     for report_key, artifact_key in (("resolved_config_sha256", "resolved_config_sha256"),
                                      ("schema_fingerprint_sha256", "schema_fingerprint_sha256"),
                                      ("split_manifest_id", "split_manifest_id"),
@@ -191,8 +198,8 @@ def main() -> int:
     artifact_bytes = sum((artifact_dir / name).stat().st_size for name in artifact_hashes)
     report_bytes = sum((report_dir / name).stat().st_size for name in report_hashes)
     preview_bytes = sum((preview_dir / name).stat().st_size for name in preview_hashes)
-    scheduler = (ROOT / "phase5_fold3_scheduler_50473.mgmt01.txt").read_text(encoding="utf-8", errors="replace")
-    log = (ROOT / "logs/phase5_preprocessing_fold3_50473.mgmt01.log").read_text(encoding="utf-8", errors="replace")
+    scheduler = (ROOT / f"phase5_fold{fold}_scheduler_{job_id}.txt").read_text(encoding="utf-8", errors="replace")
+    log = (ROOT / f"logs/phase5_preprocessing_fold{fold}_{job_id}.log").read_text(encoding="utf-8", errors="replace")
     def scheduler_value(key: str) -> str:
         import re
         match = re.search(rf"^\s*{re.escape(key)}\s*=\s*(.+)$", scheduler, re.M)
@@ -204,11 +211,19 @@ def main() -> int:
         final_by_file[filename] = (int(chunks), int(rows))
     fit_rows_scanned = sum(rows for _, rows in final_by_file.values())
     fit_chunks = sum(chunks for chunks, _ in final_by_file.values())
-    if fit_rows_scanned != 20364525 or fit_chunks != 1022:
+    if len(final_by_file) != 7 or fit_rows_scanned < int(fit["fit_rows"]) or fit.get("source_scan_count") != 1:
         raise ValueError(f"fit scan progress does not reconcile: rows={fit_rows_scanned}, chunks={fit_chunks}")
     expected_component_checks = len(artifact_hashes) + len(report_hashes) + len(preview_hashes)
     if expected_component_checks != 6:
         raise ValueError("expected exactly six component checksum entries")
+    def duration_seconds(value: str) -> int:
+        parts = [int(part) for part in value.split(":")]
+        if len(parts) == 3:
+            return parts[0] * 3600 + parts[1] * 60 + parts[2]
+        raise ValueError(f"unrecognized PBS walltime: {value!r}")
+    pbs_elapsed = duration_seconds(scheduler_value("resources_used.walltime"))
+    log_times = re.findall(r"^(Started|Finished): (.+)$", log, re.M)
+    log_time_map = dict(log_times)
     execution = {
         "fold_id": fit["fold_id"], "protocol_id": fit["protocol_id"], "split_manifest_id": fit["split_manifest_id"],
         "split_manifest_sha256": fit["split_manifest_sha256"], "split_intervals_sha256": fit["split_intervals_sha256"],
@@ -217,9 +232,9 @@ def main() -> int:
         "schema_fingerprint_sha256": fit["schema_fingerprint_sha256"], "support_reference_id": support["reference_id"],
         "support_reference_matched": support["matched"], "feature_count": fit["feature_count"], "feature_order": fit["feature_order"],
         "job_exit_status": int(scheduler_value("Exit_status")), "internal_exit_status": 0,
-        "pbs_elapsed_seconds": 1459, "fit_runtime_seconds": fit["runtime_seconds"], "preview_runtime_seconds": preview["runtime_seconds"],
-        "derived_unmeasured_residual_seconds": 1459 - fit["runtime_seconds"] - preview["runtime_seconds"],
-        "job_runtime_seconds": 1459, "other_job_time_seconds": 1459 - fit["runtime_seconds"] - preview["runtime_seconds"],
+        "pbs_elapsed_seconds": pbs_elapsed, "fit_runtime_seconds": fit["runtime_seconds"], "preview_runtime_seconds": preview["runtime_seconds"],
+        "derived_unmeasured_residual_seconds": pbs_elapsed - fit["runtime_seconds"] - preview["runtime_seconds"],
+        "job_runtime_seconds": pbs_elapsed, "other_job_time_seconds": pbs_elapsed - fit["runtime_seconds"] - preview["runtime_seconds"],
         "pbs_cpu_percent": int(scheduler_value("resources_used.cpupercent")), "pbs_cpu_time": scheduler_value("resources_used.cput"),
         "pbs_memory_kib": scheduler_value("resources_used.mem"), "pbs_virtual_memory_kib": scheduler_value("resources_used.vmem"),
         "fit_process_peak_rss_kib": fit["peak_rss_kb"], "requested_cpus": int(scheduler_value("Resource_List.ncpus")),
@@ -237,9 +252,10 @@ def main() -> int:
         "fit_report_bundle_bytes": report_bytes, "preview_bundle_bytes": preview_bytes,
         "software": fit["software"], "zero_variance_features": fit["zero_variance_features"],
         "zero_iqr_features": fit["zero_iqr_features"],
-        "scheduler_observations": {"pbs_start": "15:43:07", "pbs_completion_obituary": "16:08:10",
-            "compute_log_start": "15:31:49", "compute_log_finish": "15:56:08",
-            "elapsed_seconds_match": True, "stageout_status": int(scheduler_value("Stageout_status")),
+        "scheduler_observations": {"pbs_start": scheduler_value("stime"), "pbs_completion_obituary": scheduler_value("obittime"),
+            "compute_log_start": log_time_map.get("Started", ""), "compute_log_finish": log_time_map.get("Finished", ""),
+            "elapsed_seconds_match": pbs_elapsed == int(float(log.split("Elapsed seconds: ")[-1].splitlines()[0])) if "Elapsed seconds: " in log else False,
+            "stageout_status": int(scheduler_value("Stageout_status")),
             "application_exit_zero_outputs_present": True,
             "interpretation": "Clock discrepancy and Stageout_status=1 are recorded without an inferred cause."},
         "limitations": ["Source stability is path/size/time metadata, not content hashing of source CSVs.",
@@ -248,12 +264,13 @@ def main() -> int:
             "Preview scan exact source-row traversal extent was not recorded."]
     }
     (out / "execution_summary.json").write_text(json.dumps(execution, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    provenance = {"archive_sha256": archive_sha, "archive_expected_sha256": EXPECTED_ARCHIVE_SHA256,
+    provenance = {"archive_sha256": archive_sha, "archive_expected_sha256": EXPECTED_ARCHIVE_SHA256[fold],
         "component_sha256": {"artifact": artifact_hashes, "fit_report": report_hashes, "validation_preview": preview_hashes},
         "frozen_input_sha256": expected, "preview_row_level_data_committed": False,
         "source_dataset_accessed_locally": False, "summary_script": "scripts/summarize_fold3_preprocessing.py"}
+    provenance["fold"] = fold
     (out / "provenance.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Verified archive and six components; wrote sanitized Fold 3 aggregates to {out}")
+    print(f"Verified Fold {fold} archive and six components; wrote sanitized aggregates to {out}")
     return 0
 
 

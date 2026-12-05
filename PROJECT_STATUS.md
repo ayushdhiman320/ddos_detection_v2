@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are accepted. For Protocol A binary, 16 of 82 candidate features are excluded and 66 retained. The Phase 5 completed-flow support audit and row-boundary gate are approved; three standalone manifests are frozen. Fold 2 (D046) and Fold 3 (D048) preprocessing artifacts and bounded validation previews have passed acceptance. Fold 1's independent fit remains pending as a separate low-data/unseen-attack stress check. Phase 5 is open; no model has been trained. Phase 9 sequence and deployment availability gates remain false. Timestamp semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain unopened.
+Phase 3 is accepted. Protocol A binary retains 66 features under the 16 approved exclusions. Phase 5 is **closed for the frozen binary split, completed-flow row eligibility, and fold-specific preprocessing artifact/preview readiness** under D049 and `reports/dataset/phase5/PHASE5_PREPROCESSING_FINAL_REPORT_20261205.md`. All three fold artifacts and bounded previews passed integrity, support and preprocessing acceptance. Fold 1 remains a separate low-data/unseen-attack stress role; Folds 2 and 3 are the primary model-selection folds. No model has been trained or scored. Phase 9 sequence and deployment availability gates remain false. Timestamp/event semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain locked.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -19,11 +19,13 @@ Phase 3 EDA and focused feature-quality investigation are accepted. For Protocol
 
 ## Phase 5 completed-flow support audit — 2026-12-04
 
+*The following was the interim status before Fold 1 review. D049 and the final Phase 5 report supersede its references to Fold 1 as unrun and Phase 5 as open.*
+
 HPC audit `completed_flow_support_50289.mgmt01` completed successfully (PBS state F, exit 0). Seven allowlisted November files yielded 20,364,525 rows: the November development pool (20,356,746) plus the outer diagnostic tail (7,779). All eight reports are present; per-file size/mtime remained stable; malformed timestamps, unexpected dates, invalid durations and unknown labels were zero; row/class/raw-label conservation passed and support keys were unique. Containment excluded 33, 688 and 726 fit/validation rows in Folds 1–3 respectively. Both binary classes and every previously present raw-label class remain represented after containment. Fold 1 remains stress-only; Folds 2–3 primary. See `reports/dataset/phase5/completed_flow_support_50289.mgmt01/AUDIT_INTERPRETATION.md`.
 
 **Phase 5 row-boundary gate: approved and active for Protocol A binary.** Fold 2 fit/preview acceptance is recorded in `reports/dataset/phase5/FOLD2_PREPROCESSING_RESULTS_20261205.md`; nine measured figures are indexed under run `20261205_fold2_results_001`. The result used one CPU, no GPU, a single full fit scan, and fit-process peak RSS of 431,960 KiB; details and limits are in the report. Raw source-order previews, fitted artifacts, original downloads and HPC logs remain local and excluded from GitHub. See D046 and the result report.
 
-Fold 3 fit/preview acceptance is recorded in `reports/dataset/phase5/FOLD3_PREPROCESSING_RESULTS_20261205.md`; nine figures are indexed under `20261205_fold3_results_002`, with a five-figure preliminary Fold 2/Fold 3 comparison under `20261205_fold2_fold3_comparison_001`. Exact support-reference parity, six component checksums, artifact loading, the 66-feature order and bounded preview checks passed. Fold 3's run used one CPU/no GPU, one full fit scan and fit-process peak RSS of 427,656 KiB. Raw reports, archive, artifact, scheduler data and preview row records remain local/uncommitted. Fold 1 has not been run.
+Fold 3 fit/preview acceptance is recorded in `reports/dataset/phase5/FOLD3_PREPROCESSING_RESULTS_20261205.md`; nine figures are indexed under `20261205_fold3_results_002`, with a five-figure preliminary Fold 2/Fold 3 comparison under `20261205_fold2_fold3_comparison_001`. Exact support-reference parity, six component checksums, artifact loading, the 66-feature order and bounded preview checks passed. Fold 3's run used one CPU/no GPU, one full fit scan and fit-process peak RSS of 427,656 KiB. Raw reports, archives, artifacts, scheduler data and preview row records remain local/uncommitted. Fold 1 result acceptance was completed later under D049; see the final report.
 - Test: December 1, 50,063,112 rows (56,863 BENIGN; 50,006,249 ATTACK).
 - Candidate boundary: 2018-11-03 15:55 UTC by parser convention. Source timestamps have no explicit timezone.
 - December 1 test restriction remains active; do not access it for development.
@@ -52,25 +54,22 @@ Preprocessing package: `src/ddos_detection_v2/data/`; Protocol A config: `config
 Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. The 13 report-derived figure-data CSVs are under `reports/figures/data/20261202_001/`. The corrected boundary figures are rendered and indexed under run `20261203_boundary_002` with numerical inputs/provenance; see the dated visualization status.
 
 ## Pending decisions / dependencies
-- Fold 1 independent preprocessing fit and scientific review remain pending; retain its stress-only interpretation and do not include it in the primary Fold 2/Fold 3 score.
-- Before Fold 1 submission, verify the current bundle's target-HPC synthetic/compile/shell/storage evidence from a current transcript and obtain explicit execution authorization.
-- Keep Phase 9 temporal-sequence implementation/validation and deployment feature-availability gates independent and false.
-- Select and document any model-experiment scaling profile before future model fitting; Fold 2 currently has a verified standard-scaling artifact.
-- Keep the `min_seg_size_forward` forward-packet association unavailable due to the audit reporting defect; it is not needed for the proposed exclusion. Avoid another full scan unless this association becomes necessary to the research decision.
-- Review `reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md` and `taxonomy_label_inventory.csv`; taxonomy mappings and Protocol B remain proposals.
-- December 1 remains locked for final testing.
-- Protocol B label mappings/split and December access remain pending; full taxonomy is not finalized.
-- Fold 2 real-data preprocessing fit/preview is complete and accepted. Fold 1/Fold 3 fits, feature selection, sequences, model implementation/training, evaluation and deployment are not done.
+- Phase 6 feature engineering/selection plan requires review before implementation; preserve the approved 66-feature baseline until a new decision.
+- Model-specific preprocessing/sampling and evaluation execution details must be documented before any authorized training, while preserving fit-only fold artifacts and the 14 core + 2 optional configuration budget.
+- Resolve taxonomy aliases and hierarchy questions before Protocol B; Protocol B remains inactive.
+- Keep December 1 locked for final testing until explicit holdout-unlock approval.
+- Phase 9 temporal sequence construction/causality and deployment feature availability are separate gates and remain false.
+- Timestamp timezone/event semantics, Flow ID recurrence limitations, and operational scheduler observations remain documented.
 
 ## Immediate next action
-Review the Fold 3 acceptance report and comparison. The remaining Phase 5 preprocessing step is the already prepared Fold 1 stress fit, after confirming current target-HPC compatibility, compilation, PBS syntax and storage preflight evidence and obtaining explicit execution approval. Fold 3 is complete; do not rerun it. No Fold 1 fit or qsub occurred in this review. No December access, full cleaned dataset, or model training has occurred.
+Phase 5 review and preprocessing readiness are complete. Prepare a reviewed Phase 6 feature engineering/selection plan without changing the 66-feature baseline or fitting transformations. Do not train models, access December, activate Protocol B, or begin sequence/deployment implementation without their separate approvals.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
 - Phase 1: source inventory/profile reviewed and limitations recorded.
 - Phase 2: assignment audit reconciled; no row-level data is implied by count audit.
 - Phase 3: verified training-only EDA and focused quality investigation; 16 binary exclusions and cleaning method owner-approved.
-- Phase 5 binary split and row-boundary gate: owner-approved and frozen for tabular binary experiments. Fold 2 and Fold 3 preprocessing artifacts and bounded previews accepted; Fold 1 stress fit remains pending. Phase 5 stays open until all agreed preprocessing and later experiment gates are handled.
+- Phase 5 Protocol A binary split, completed-flow eligibility, and independent preprocessing artifacts/bounded previews: closed under D049. This does not close future model-selection, model evaluation, Phase 9 sequence, deployment or Protocol B gates.
 - Later phases: complete only after their approved artifacts, validation and reports exist.
 
 No full cleaned dataset, feature selection or model training has been completed.

@@ -1,0 +1,3 @@
+binary_class,raw_label,rows
+BENIGN,BENIGN,8
+ATTACK,NetBIOS,4992

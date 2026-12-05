@@ -996,3 +996,21 @@ No real CSV was read, no real preprocessing fit or transform was run, no model w
 **Next gate:** Fold 1 remains the separately reported low-data/unseen-attack stress fit. Confirm current target-HPC verification evidence and obtain explicit execution approval before submitting its prepared job. Do not include Fold 1 in the primary Fold 2/Fold 3 macro-F1 mean. Protocol B, December source access, sequence/deployment gates and training remain outside this decision.
 
 **Status:** Fold 3 preprocessing artifact and bounded preview accepted; Phase 5 remains open; Fold 1 and model experiments remain pending.
+
+## Decision ID: D049
+
+**Date:** 2026-12-05
+
+**Phase:** Phase 5 — Protocol A binary preprocessing acceptance and closure
+
+**Decision:** Accept the independently fitted Fold 1 preprocessing artifact and bounded 5,000-row validation preview for artifact readiness only. Fold 1 remains a separately reported low-data/unseen-attack stress evaluation; Folds 2 and 3 remain the primary model-selection folds. Close Phase 5 for the frozen Protocol A binary split, completed-flow row eligibility, and all three independent fit-only preprocessing artifacts/bounded previews.
+
+**Fold 1 evidence:** Download archive SHA256 and all six component checksums passed. The project artifact loader verified fitted-state integrity and all stored quality flags. Frozen manifest, config, schema, interval, containment policy and independent support reference fingerprints matched. Fit support was 5,167 assigned / 23 excluded / 5,144 eligible (3,846 BENIGN; 1,298 ATTACK). Validation support was 5,764,656 / 10 / 5,764,646 (6,717 BENIGN; 5,757,929 ATTACK). Raw label support and row/class conservation matched the independent audit. All 66 ordered features remain. All 66 Fold 1 medians were exact where values existed; there were no all-missing, zero-variance or zero-IQR features. All scale parameters were finite and scales positive. The finite, ordered 5,000 × 66 validation preview had unique aligned metadata keys and left artifact/eligibility fingerprints unchanged.
+
+**Consolidated disposition:** Fold 2 and Fold 3 remain accepted under D046/D048. All three support references, manifest/artifact identities and preview invariants passed. Fold 2/3 medians are approximate seeded row-reservoir estimates; Fold 1 medians are exact over valid fit observations. The 66-feature baseline and approved cleaning rules are unchanged. The final report is `reports/dataset/phase5/PHASE5_PREPROCESSING_FINAL_REPORT_20261205.md`; Fold 1 and three-fold aggregate reports/figures are linked there. The Fold 3 normalized missing-cell rate prose was corrected to 70,198.38395 and 64,356.58801 feature cells per million fit rows for Folds 2/3 respectively; no artifact or methodology changed.
+
+**Limitations:** Fold 1 is not a model generalization result. Timestamp semantics and timezone remain unresolved; the five-minute gaps do not establish independence; Flow ID recurrence is not proof of duplicates/leakage. Bounded previews are deterministic traversal prefixes, including an all-Syn Fold 3 preview. Fold 1 scheduler timestamps differ from compute-log timestamps and `Stageout_status = 1` is unresolved, although PBS/application exits are zero and downloaded outputs pass checksums. HPC preflight compatibility and 84-test evidence are operator-reported; downloaded results independently verify runtime and output records.
+
+**Scope exclusions:** No feature selection, full transformed dataset, model training, performance evaluation, Protocol B work, December source access, Phase 9 sequence implementation, or deployment availability approval. The approved 14 core plus 2 optional configuration budget and BAH-CNN-BiLSTM direction are unchanged. The December holdout remains locked; Phase 9 and deployment gates remain false.
+
+**Status:** Phase 5 preprocessing closure complete. Phase 6 planning is the next handover; do not implement new transformations or feature selection until separately reviewed/authorized.

@@ -1,0 +1,5 @@
+partition,partition_label,raw_attack_label,eligible_rows
+inner_fit,Fit,Portmap,1298
+inner_validation,Validation,LDAP,1914811
+inner_validation,Validation,NetBIOS,3657497
+inner_validation,Validation,Portmap,185621

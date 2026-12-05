@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-12-05T11:59:05.499123+00:00",
+  "input_sha256": {
+    "reports\\dataset\\phase5\\fold1_results_20261205_001\\execution_summary.json": "6dcc233458fc44801bec4b699a0ab6ec038c54a60fec1268c0e531fe164a630e",
+    "reports\\dataset\\phase5\\fold2_results_20261205_001\\execution_summary.json": "7866993d4ac5a54383d2a8acccee1272d58c6651775d776cf3caa864cb42d001",
+    "reports\\dataset\\phase5\\fold3_results_20261205_001\\execution_summary.json": "7c9ae97701ad7c91bae673ee20136e6ec508593c439378a842884f3b87c1abe8",
+    "reports\\figures\\data\\20261205_fold1_results_001\\partition_row_support.csv": "da68dd9f61aa9a2dfcfb18d1e1cef6949bfe9456d1d44d9f1b059a7edb50b0d1",
+    "reports\\figures\\data\\20261205_fold2_results_001\\partition_row_support.csv": "de98b505aa72fced796ce9a488c0ffc374d44df6f1d3da29c915bfee3fa16f4a",
+    "reports\\figures\\data\\20261205_fold3_results_001\\partition_row_support.csv": "edd4f6521cdd333a7fb5feae5bbd7ebbde5454c81a6544f8371108a44c06fef7"
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "run_id": "20261205_three_fold_comparison_007",
+  "scope": "saved sanitized aggregates and bounded preview summaries only; no source CSVs"
+}

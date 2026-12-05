@@ -142,7 +142,7 @@ The eligible fit ATTACK:BENIGN ratios are 536.38:1 in Fold 2 and 863.85:1 in Fol
 
 Fold 2 validation contains MSSQL and UDP; Fold 3 fit has no Syn/UDPLag while validation contains 4,882,800 Syn and 1,873 UDPLag. These are temporal/attack-label composition facts, not claims of model performance. Binary BENIGN/ATTACK support for each partition is in `binary_class_support.csv` for both fold result runs.
 
-Fold 2 and Fold 3 both use the same approximate-reservoir median method, seed and capacity, and standard scaler; their per-feature parameters are independently fitted. Missing counter rates per million eligible fit rows are about 70.2 for Fold 2 and 64.4 for Fold 3 when category counts are totaled; the total includes overlapping counters and must not be read as unique affected records.
+Fold 2 and Fold 3 both use the same approximate-reservoir median method, seed and capacity, and standard scaler; their per-feature parameters are independently fitted. Correction (reporting units only; no fitted artifacts or preprocessing decisions changed): the normalized missing-feature-cell rate is 454,451 / 6,473,810 × 1,000,000 = 70,198.38395 cells per million eligible Fold 2 fit rows and 936,740 / 14,555,464 × 1,000,000 = 64,356.58801 cells per million eligible Fold 3 fit rows. The earlier values 70.2 and 64.4 were approximately per thousand, not per million. These are missing feature cells, not unique affected flows; cleaning counters/categories can overlap. The comparison plotting code and its backing per-million values already used the correct unit.
 
 ## Figures and numerical outputs
 

@@ -1,0 +1,9 @@
+# Consolidated three-fold figure captions
+
+- **Three-fold Partition and Binary Support:** Assigned, eligible, excluded and binary class support in each frozen fold. Limitations: Rolling-origin partitions can overlap in source events. Counts across folds are not unique-flow totals; no model scores are shown.
+- **Raw-label Coverage and Containment:** Validation attack-label support and completed-flow containment exclusion rates by rolling-origin fold. Limitations: Raw aliases are not resolved here; the folds are not independent and counts are not model generalization evidence.
+- **Normalized Feature Cleaning Counters:** Per-feature cleaning counters normalized by eligible fit rows. Limitations: Counter categories can overlap; counts are feature cells/events, not unique affected rows.
+- **Median Estimation and Fold-specific Scaling:** Median method and fitted standard-scale distributions across independently fit folds. Limitations: No fold-specific feature is removed from the common 66-feature schema. Numerical per-feature parameters are supplied in fold_feature_parameters.csv.
+- **Largest Fold-specific Scaling Differences:** Fifteen features with the largest range ratio in independently fitted standard scales across the three folds. Limitations: Ranked by largest-to-smallest scale ratio for display only; this does not select or remove features.
+- **Bounded Preview Composition and Extremes:** Composition and standardized-value diagnostics in deterministic 5,000-row validation preview prefixes. Limitations: Prefixes are not representative random samples; counts cover 330,000 transformed feature values per fold, not full validation partitions.
+- **Runtime Throughput and Memory Scopes:** Observed whole-job and subprocess runtimes, scan throughput, and separate memory metrics. Limitations: Three runs do not establish linear scalability or constant memory complexity. Excludes queue waiting, previous audits, development, transfer and review.
