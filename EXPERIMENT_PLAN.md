@@ -8,6 +8,12 @@ The first real-data Protocol A binary Fold 2 preprocessing fit and bounded valid
 
 Fold 1 and Fold 3 real-data preprocessing fits remain to be run after owner review/approval. Preserve Fold 1 as a separately reported low-data/unseen-attack stress evaluation and Folds 2–3 as primary model-selection folds. Keep Protocol B and December sources locked. The preview and scale extremes motivate Phase 6 diagnostics only; they do not authorize clipping or feature removal.
 
+## Fold 1/Fold 3 preparation — 2026-12-05 (D047)
+
+Independent support references are prepared from the saved completed-flow audit and match the frozen manifest IDs/fingerprints, class/raw-label support and unique exclusion reasons. Fold-specific PBS jobs reuse the successful Fold 2 implementation; all 66 features remain, and each fit uses its own eligible inner-fit rows. Fold 1's 5,144-row fit is below the configured exact median threshold; the existing implementation will use exact medians for features with observed values, handles zero variance with scale 1, and fails on all-missing features without fallback. No implementation method, split, containment policy or feature set changed.
+
+Local synthetic verification passed 84 tests, the compatibility checker and compilation. Windows-local `bash -n` could not run: Git Bash failed during MSYS initialization with `NtCreateDirectoryObject ... 0xC0000022`, and WSL returned `Wsl/E_ACCESSDENIED`. Therefore the runbook requires `bash -n` on the target HPC after upload. No real CSV was read and neither job was submitted. See `reports/dataset/phase5/fold1_fold3_preprocessing_preparation_20261205.md` for exact tables, transfer and operator commands.
+
 ## Evaluation protocols
 
 **Protocol A (approved direction):** November-only development, the existing December temporal-generalization test, binary detection. Do not silently change the existing outer assignment. Freeze preprocessing, feature selection, model selection and evaluation decisions before opening December. The existing November validation tail remains intact (7,779 rows; all attack positives are Syn). The proposed 85/15 inner target was evaluated against existing five-minute blocks; the closest cutoff is 11:35 and leaves validation with only BENIGN and Syn. It is not frozen. Review a grouped temporal-block alternative before any dataset fit. The outer late validation tail remains a separate diagnostic, not the tuning set.

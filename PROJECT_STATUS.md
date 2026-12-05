@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are accepted. For Protocol A binary, 16 of 82 candidate features are excluded and 66 retained. The Phase 5 completed-flow support audit and row-boundary gate are approved; three standalone manifests are frozen. The first real-data Fold 2 preprocessing fit and bounded validation preview completed on HPC and passed the local acceptance review (D046). Fold 2 has an immutable, verified artifact; no model was trained. Fold 1 and Fold 3 fits remain pending owner approval. Phase 9 sequence and deployment availability gates remain false. Timestamp semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain unopened.
+Phase 3 EDA and focused feature-quality investigation are accepted. For Protocol A binary, 16 of 82 candidate features are excluded and 66 retained. The Phase 5 completed-flow support audit and row-boundary gate are approved; three standalone manifests are frozen. Fold 2 preprocessing passed acceptance (D046). Fold 1 and Fold 3 jobs and independent support references are now prepared and synthetic-verified (D047); no real-data fit or qsub has occurred for either. Wait for explicit real-data execution approval, run Fold 3 first, review its operational result, then obtain approval before Fold 1. Phase 9 sequence and deployment availability gates remain false. Timestamp semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain unopened.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -61,14 +61,14 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Fold 2 real-data preprocessing fit/preview is complete and accepted. Fold 1/Fold 3 fits, feature selection, sequences, model implementation/training, evaluation and deployment are not done.
 
 ## Immediate next action
-Wait for owner review of the Fold 2 result report. After approval, prepare independent Fold 1 stress and Fold 3 primary preprocessing jobs against their already frozen manifests, verify each output bundle, and return results for review before any model training. No remaining-fold job is submitted or authorized by D046 alone. No December access, full cleaned dataset, or model training has occurred.
+Upload and verify `hpc/transfer/phase5_preprocessing_fold1_fold3_v1_20261205.tar.gz`; run the target-HPC synthetic compatibility, compile, test, quota and `bash -n` checks. Then await explicit real-data submission approval. Proposed order is Fold 3 first, followed by a review of that operational result and separate authorization before Fold 1. No source-data fit or qsub has occurred for Folds 1/3; no December access, full cleaned dataset, or model training has occurred.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
 - Phase 1: source inventory/profile reviewed and limitations recorded.
 - Phase 2: assignment audit reconciled; no row-level data is implied by count audit.
 - Phase 3: verified training-only EDA and focused quality investigation; 16 binary exclusions and cleaning method owner-approved.
-- Phase 5 binary split and row-boundary gate: owner-approved and frozen for tabular binary experiments. Fold 2 preprocessing artifact and bounded preview accepted; Fold 1/Fold 3 fits remain pending.
+- Phase 5 binary split and row-boundary gate: owner-approved and frozen for tabular binary experiments. Fold 2 preprocessing artifact and bounded preview accepted; Fold 1/Fold 3 jobs and references prepared, but target-HPC verification and real-data execution remain pending.
 - Later phases: complete only after their approved artifacts, validation and reports exist.
 
 No full cleaned dataset, feature selection or model training has been completed.

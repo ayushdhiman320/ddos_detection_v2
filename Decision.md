@@ -962,3 +962,17 @@ No real CSV was read, no real preprocessing fit or transform was run, no model w
 **Next gate:** owner review/approval is required before preparing and submitting independent Fold 1 and Fold 3 preprocessing jobs. Preserve Fold 1's stress role and Folds 2/3's primary model-selection roles. No remaining-fold job was submitted.
 
 **Status:** Fold 2 preprocessing result accepted; remaining fold fits and all training gates remain pending.
+
+## Decision ID: D047
+
+**Date:** 2026-12-05
+
+**Phase:** Phase 5 — preparation of remaining Protocol A binary preprocessing fits
+
+**Decision:** The owner approved the Fold 2 acceptance and authorized preparation of independent Fold 1 and Fold 3 preprocessing jobs. Preserve the frozen manifests, 66 ordered candidates, existing exclusions, completed-flow containment, fit-only median/scaler fitting, standard scaling, seed, chunk size and 5,000-row validation preview. Do not reuse Fold 2 fitted parameters. Fold 1 remains a separate low-data/unseen-attack stress evaluation; Fold 3 remains a primary model-selection fold.
+
+**Evidence:** New references derived from the saved completed-flow support audit exactly match the user-provided assigned/excluded/eligible and BENIGN/ATTACK counts for all four fit/validation partitions, as well as raw-label support, unique exclusion reasons, frozen manifest IDs and interval fingerprints. Two fold-specific PBS wrappers reuse the Fold 2 implementation. Synthetic tests cover reference-to-audit parity, wrong-fold rejection, cross-fold artifact isolation, exact medians for a 5,144-row synthetic fit, zero-variance scaling and fail-closed all-missing features.
+
+**Execution gate:** This decision authorizes preparation and synthetic verification only. It does not authorize a real-data fit or qsub. Obtain explicit approval for Fold 3 execution, review its operational result, and obtain approval before Fold 1 execution. No job was submitted. No source data, December source, Protocol B, feature selection or model training was accessed/run.
+
+**Status:** Fold 1/Fold 3 preparation complete; target-HPC compatibility verification and owner authorization for real-data execution remain pending.

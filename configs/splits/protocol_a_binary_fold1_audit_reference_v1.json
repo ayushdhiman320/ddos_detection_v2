@@ -1,0 +1,74 @@
+{
+  "audit_reconciliation": {
+    "inner_fit": {
+      "excluded_binary_class_rows": {
+        "ATTACK": 2,
+        "BENIGN": 21
+      },
+      "excluded_raw_attack_label_rows": {
+        "Portmap": 2
+      },
+      "primary_unique_exclusions_by_reason": {
+        "flow_start_scenario_completion_at_or_after_exclusive_end": 23
+      }
+    },
+    "inner_validation": {
+      "excluded_binary_class_rows": {
+        "ATTACK": 2,
+        "BENIGN": 8
+      },
+      "excluded_raw_attack_label_rows": {
+        "LDAP": 1,
+        "Portmap": 1
+      },
+      "primary_unique_exclusions_by_reason": {
+        "flow_completion_scenario_start_before_inclusive_start": 1,
+        "flow_start_scenario_completion_at_or_after_exclusive_end": 9
+      }
+    }
+  },
+  "fold_id": "coverage_priority_3fold-fold-1",
+  "manifest_id": "protocol_a_binary_coverage_priority_3fold_fold_1_frozen_v1_20261204",
+  "partitions": {
+    "inner_fit": {
+      "assigned_rows": 5167,
+      "eligible_binary_class_rows": {
+        "ATTACK": 1298,
+        "BENIGN": 3846
+      },
+      "eligible_raw_attack_label_rows": {
+        "Portmap": 1298
+      },
+      "eligible_rows": 5144,
+      "excluded_rows": 23
+    },
+    "inner_validation": {
+      "assigned_rows": 5764656,
+      "eligible_binary_class_rows": {
+        "ATTACK": 5757929,
+        "BENIGN": 6717
+      },
+      "eligible_raw_attack_label_rows": {
+        "LDAP": 1914811,
+        "NetBIOS": 3657497,
+        "Portmap": 185621
+      },
+      "eligible_rows": 5764646,
+      "excluded_rows": 10
+    }
+  },
+  "reference_id": "completed_flow_support_50289_fold1_v1",
+  "scope": "Independent aggregate expectations from the reviewed completed-flow audit; fit execution must calculate observations from source rows and fail closed on mismatch.",
+  "source_exclusion_report": "reports/dataset/phase5/completed_flow_support_50289.mgmt01/exclusion_by_boundary.csv",
+  "source_files": [
+    "LDAP.csv",
+    "MSSQL.csv",
+    "NetBIOS.csv",
+    "Portmap.csv",
+    "Syn.csv",
+    "UDP.csv",
+    "UDPLag.csv"
+  ],
+  "source_report": "reports/dataset/phase5/completed_flow_support_50289.mgmt01/support_before_after.csv",
+  "split_intervals_sha256": "d0c95549aef2550b6c9d905da0d879c867f5a0f88d7faaf124be2e10dd30b40f"
+}

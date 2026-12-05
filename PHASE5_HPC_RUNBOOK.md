@@ -1,6 +1,6 @@
 # Phase 5 boundary audit: HPC handoff
 
-This is an operator runbook; nothing submits a job automatically. **Status update (2026-12-03):** the boundary audit completed as job `50192.mgmt01` and its output is reviewed. The operator also reports successful synthetic compatibility verification in Python 3.11.11/pandas 1.5.3/NumPy 1.26.4/SQLite 3.45.3 with 29 tests passed. Codex did not independently rerun the checker. The commands below document the historical procedure; do not resubmit the completed boundary audit. The split remains unfrozen pending owner review.
+This is an operator runbook; nothing submits a job automatically. **Current status (2026-12-05):** the support audit and Protocol A binary fold manifests are approved/frozen; Fold 2 preprocessing has been reviewed and accepted. Fold 1/Fold 3 job preparation is complete, but no real-data fit or qsub has occurred for either. The detailed fit preparation, independent support references, transfer archive/checksum, exact Windows/HPC commands and proposed Fold 3-first order are in `reports/dataset/phase5/fold1_fold3_preprocessing_preparation_20261205.md`. Historical notes below are dated checkpoints and must be read with this current status.
 
 ## Scope
 

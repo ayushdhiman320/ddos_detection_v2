@@ -355,6 +355,21 @@ class FittingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no valid inner-fit"):
             fit_preprocessor(lambda: iter(rows), protocol_id="protocol_a_binary", config_version="1", split_manifest_id="s", feature_order=["x"], split_plan=plan)
 
+    def test_fold1_sized_population_uses_exact_medians_and_zero_variance_scale_one(self):
+        plan = frozen_plan(manifest_id="fold1-small-fit-fixture")
+        rows = [PreparedRow({"x":float(i), "constant":7.0}, "BENIGN", 0, "inner_fit") for i in range(5144)]
+        rows = eligible_fixture_rows(rows, plan)
+        state = fit_preprocessor(
+            lambda: iter(rows), protocol_id="protocol_a_binary", config_version="test",
+            split_manifest_id=plan.manifest_id, feature_order=["x", "constant"],
+            scaler_kind="standard", split_plan=plan, reservoir_rows=25000,
+            max_exact_values_per_feature=25000,
+        )
+        self.assertTrue(all(state.imputation_methods[name]["exact"] for name in state.feature_order))
+        self.assertEqual(state.imputation_values["x"], 2571.5)
+        self.assertEqual(state.scaler_statistics["constant"]["zero_variance"], True)
+        self.assertEqual(state.scaler_scale["constant"], 1.0)
+
     def test_transform_order_and_finiteness(self):
         state = self.fit(self.rows(), scaler="standard")
         transformed = transform_row({"x":None,"Bwd Header Length":-3.0,"Init_Win_bytes_forward":-1.0}, state)

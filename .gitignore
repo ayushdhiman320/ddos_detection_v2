@@ -8,3 +8,11 @@ phase5_upload.tar.gz
 /reports/dataset/phase5/preprocessing_fit_fold2_50426.mgmt01/
 /logs/phase5_preprocessing_fold2_50426.mgmt01.log
 /phase5_fold2_results_50426.mgmt01.tar.gz*
+/artifacts/preprocessing/protocol_a/fold-1/fold1_preprocessing_*/
+/artifacts/preprocessing/protocol_a/fold-3/fold3_preprocessing_*/
+/reports/dataset/phase5/preprocessing_fit_fold1_*/
+/reports/dataset/phase5/preprocessing_fit_fold3_*/
+/logs/phase5_preprocessing_fold1_*.log
+/logs/phase5_preprocessing_fold3_*.log
+/phase5_fold1_results_*.tar.gz*
+/phase5_fold3_results_*.tar.gz*
