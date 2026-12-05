@@ -1,0 +1,7 @@
+﻿category,feature,count
+missing,Bwd Header Length,46
+missing,Flow Bytes/s,468347
+missing,Flow Packets/s,468347
+negative_masked,Bwd Header Length,46
+nonfinite,Flow Bytes/s,468316
+nonfinite,Flow Packets/s,468347

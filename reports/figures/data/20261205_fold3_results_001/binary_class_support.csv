@@ -1,0 +1,5 @@
+﻿partition,partition_label,binary_class,eligible_rows
+inner_fit,Fit,BENIGN,16830
+inner_fit,Fit,ATTACK,14538634
+inner_validation,Validation,BENIGN,4922
+inner_validation,Validation,ATTACK,4885223

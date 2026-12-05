@@ -1,18 +1,20 @@
 # Experiment Plan
 
-Status: Protocol A preprocessing prototype implemented; no training experiment has run. Fold 2 real-data preprocessing and its bounded validation preview are accepted under D046; Fold 1 and Fold 3 preprocessing remain pending. Phase 3 is accepted complete and Protocol A cleaning is approved. The 14 core configurations and two optional variants below are configurations, not individual classifier jobs. Protocol B taxonomy/split and any December source access remain gated by explicit approval. Follow the permanent [VISUALIZATION_PLAN.md](VISUALIZATION_PLAN.md) at every phase.
+Status: Protocol A preprocessing prototype implemented; no training experiment has run. Fold 2 and Fold 3 real-data preprocessing artifacts and bounded previews are accepted under D046/D048; Fold 1 stress-fit remains pending. Phase 3 is accepted complete and Protocol A cleaning is approved. The 14 core configurations and two optional variants below are configurations, not individual classifier jobs. Protocol B taxonomy/split and any December source access remain gated by explicit approval. Follow the permanent [VISUALIZATION_PLAN.md](VISUALIZATION_PLAN.md) at every phase.
 
 ## Current Phase 5 result — 2026-12-05
 
 The first real-data Protocol A binary Fold 2 preprocessing fit and bounded validation preview have been accepted for artifact readiness under D046. It processed 6,473,810 eligible fit rows across all 66 approved features, with exact support-reference parity, fit-only approximate reservoir medians, standard scaling, one fit source scan and a finite unchanged-artifact 5,000-row preview. No model training or feature selection occurred. See [the formal Fold 2 result report](reports/dataset/phase5/FOLD2_PREPROCESSING_RESULTS_20261205.md).
 
-Fold 1 and Fold 3 real-data preprocessing fits remain to be run after owner review/approval. Preserve Fold 1 as a separately reported low-data/unseen-attack stress evaluation and Folds 2–3 as primary model-selection folds. Keep Protocol B and December sources locked. The preview and scale extremes motivate Phase 6 diagnostics only; they do not authorize clipping or feature removal.
+Fold 3 was subsequently accepted under D048 after matching archive/component checksums, artifact loading, frozen fingerprints, exact support parity and a finite unchanged-artifact 5,000-row preview. Its report is [FOLD3_PREPROCESSING_RESULTS_20261205.md](reports/dataset/phase5/FOLD3_PREPROCESSING_RESULTS_20261205.md). Fold 1 remains to be run as a separately reported low-data/unseen-attack stress evaluation; Folds 2–3 remain primary model-selection folds. Keep Protocol B and December sources locked. Preview extremes motivate Phase 6 diagnostics only; they do not authorize clipping or feature removal.
 
 ## Fold 1/Fold 3 preparation — 2026-12-05 (D047)
 
 Independent support references are prepared from the saved completed-flow audit and match the frozen manifest IDs/fingerprints, class/raw-label support and unique exclusion reasons. Fold-specific PBS jobs reuse the successful Fold 2 implementation; all 66 features remain, and each fit uses its own eligible inner-fit rows. Fold 1's 5,144-row fit is below the configured exact median threshold; the existing implementation will use exact medians for features with observed values, handles zero variance with scale 1, and fails on all-missing features without fallback. No implementation method, split, containment policy or feature set changed.
 
 Local synthetic verification passed 84 tests, the compatibility checker and compilation. Windows-local `bash -n` could not run: Git Bash failed during MSYS initialization with `NtCreateDirectoryObject ... 0xC0000022`, and WSL returned `Wsl/E_ACCESSDENIED`. Therefore the runbook requires `bash -n` on the target HPC after upload. No real CSV was read and neither job was submitted. See `reports/dataset/phase5/fold1_fold3_preprocessing_preparation_20261205.md` for exact tables, transfer and operator commands.
+
+The Fold 3 real-data artifact and bounded preview are now accepted; see D048. The existing Fold 1 job remains prepared but unrun. The latest 84-test result is recorded as operator-reported; the target-HPC shell/storage verification should be supported by an actual current transcript before Fold 1 submission. No model has been trained.
 
 ## Evaluation protocols
 
@@ -38,7 +40,7 @@ The dedicated one-CPU/8-GB/eight-hour PBS job is prepared but not submitted. It 
 
 Implemented reusable config-driven chunk pipeline: schema normalization, raw-label retention, 66-feature allowlist/16 exclusions, fixed feature ordering, partition assignment, target construction, metadata sidecar, invalid-value treatment, training-only imputation, optional scaling, quality assertions, and versioned artifacts. See `src/ddos_detection_v2/data/` and `scripts/prepare_dataset.py`. Protocol B is an inactive template; protocol configs and fitted artifacts will be separate.
 
-For Protocol A, an approved frozen fold manifest is required before fitting. Each fold receives an independent preprocessing artifact; median imputation (and selected scaler) fits on that fold's inner-fit rows only and transforms validation using saved parameters. Fold IDs are stored in artifacts; cross-fold reuse is rejected. Fold 2 now has a reviewed artifact and bounded preview; Fold 1/Fold 3 remain pending. No full cleaned dataset or model fitting has occurred.
+For Protocol A, an approved frozen fold manifest is required before fitting. Each fold receives an independent preprocessing artifact; median imputation (and selected scaler) fits on that fold’s inner-fit rows only and transforms validation using saved parameters. Fold IDs are stored in artifacts; cross-fold reuse is rejected. Fold 2 and Fold 3 now have reviewed artifacts and bounded previews; Fold 1 stress preprocessing remains pending. No full cleaned dataset or model fitting has occurred.
 
 **Scaling remains configurable.** The implementation supports `none`, standard and robust scaling; tests use all three. Choose and freeze a model-specific profile before training, then fit it only on inner-fit rows. Proposed baseline profiles in the Protocol A config do not add mandatory model experiments.
 

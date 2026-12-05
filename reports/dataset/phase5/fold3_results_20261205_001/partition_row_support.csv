@@ -1,0 +1,3 @@
+partition,assigned_rows,eligible_rows,excluded_rows,excluded_percent
+inner_fit,14556097,14555464,633,0.004348693197084356
+inner_validation,4890238,4890145,93,0.00190174793128678

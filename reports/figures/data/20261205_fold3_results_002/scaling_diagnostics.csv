@@ -1,0 +1,67 @@
+﻿feature,method,exact,count,observed_count,imputed_count,variance,zero_variance,zero_iqr,center,scale
+ACK Flag Count,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.00027418604786641433,False,,0.00027426126710905653,0.016558564184929028
+Active Max,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,1912870052.4575524,False,,183.2417254441536,43736.36990489211
+Active Mean,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,885516523.3865093,False,,113.21210171894037,29757.629666801575
+Active Min,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,772079211.0479864,False,,81.6576972743841,27786.313376336675
+Active Std,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,256838701.52851444,False,,50.42693920720817,16026.187991176019
+Average Packet Size,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,373633.7141759431,False,,817.2628787568929,611.2558500136772
+Avg Bwd Segment Size,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,68.21427561208863,False,,0.11244379954115646,8.259193399605595
+Avg Fwd Segment Size,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,162723.66631389468,False,,552.341269982712,403.3902159372419
+Bwd Header Length,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555418,46,29721.336141189982,False,,0.3119725348501527,172.39877070672512
+Bwd IAT Max,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,143326622663.25345,False,,3280.3940362876306,378585.026992951
+Bwd IAT Mean,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,1889633641.9617705,False,,393.28500806325917,43469.91651661837
+Bwd IAT Min,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.151172728546841,False,,0.004376500810967017,0.38880937301824525
+Bwd IAT Std,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,10709722547.304829,False,,937.5333540046968,103487.78936331005
+Bwd IAT Total,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,740014956884.7607,False,,7996.265459006264,860241.2201730168
+Bwd Packet Length Max,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,679.6859802421872,False,,0.3281169875450232,26.070787871527532
+Bwd Packet Length Mean,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,68.21427561208863,False,,0.11244379954115646,8.259193399605595
+Bwd Packet Length Min,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,4.001884098985587,False,,0.031223326168101907,2.000470969293378
+Bwd Packet Length Std,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,61.566170634703,False,,0.09217490448915654,7.846411322044173
+Bwd Packets/s,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,6549300.995399637,False,,8.776747054080017,2559.1602129213475
+CWE Flag Count,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.0002416377597340926,False,,0.0002416961767759402,0.015544701982800847
+Destination Port,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,356374510.524616,False,,32889.89762930913,18877.88416440296
+Down/Up Ratio,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.0018320667167991012,False,,0.0009952963368258577,0.042802648478792775
+Flow Bytes/s,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14087117,468347,7.421627141828741e+17,False,,868058807.8310899,861488661.6682045
+Flow Duration,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,1397421012542.719,False,,39725.62512813219,1182125.6331467985
+Flow IAT Max,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,661896653660.4972,False,,27688.675379564636,813570.3126715583
+Flow IAT Mean,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,55818614081.98675,False,,8414.05171314763,236259.63278136778
+Flow IAT Min,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,544121712.4419317,False,,35.46292237746923,23326.416622403274
+Flow IAT Std,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,171027098829.28998,False,,14317.913250619069,413554.22719310946
+Flow Packets/s,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14087117,468347,685015686807.1215,False,,1466937.7150947624,827656.7445548435
+Fwd IAT Max,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,660258907962.5583,False,,27527.228083419228,812563.1716750141
+Fwd IAT Mean,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,57148474278.69902,False,,8587.21393947332,239057.47066071586
+Fwd IAT Min,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,544315032.2490991,False,,34.26125007076103,23330.560050052358
+Fwd IAT Std,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,176390053807.72687,False,,14547.197150185491,419988.1591280007
+Fwd IAT Total,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,1391509129458.3528,False,,39431.40292992163,1179622.4520830184
+Fwd PSH Flags,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.00022199789326229232,False,,0.00022204719822054443,0.01489959372809515
+Fwd Packet Length Max,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,161629.9384684248,False,,555.7143340122774,402.03226048219665
+Fwd Packet Length Mean,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,162723.66631389468,False,,552.341269982712,403.3902159372419
+Fwd Packet Length Min,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,163869.45907931746,False,,549.6477193032599,404.8079286270434
+Fwd Packet Length Std,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,118.46204912778286,False,,3.1737352050818846,10.884027247658969
+Fwd Packets/s,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,740983507098.0708,False,,1402575.5106584828,860803.988779136
+Idle Max,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,657049612824.5197,False,,16055.381619507289,810585.968805604
+Idle Mean,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,640690809284.9424,False,,15837.189023690042,800431.6393577545
+Idle Min,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,632374999358.4756,False,,15640.705863514044,795220.0949161657
+Idle Std,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,4503306863.0314245,False,,230.84248056717362,67106.68270024547
+Inbound,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.001178988170075263,False,,0.9988196185295388,0.03433639716212612
+Init_Win_bytes_backward,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,109981.85585222466,False,,1.9938544040921915,331.635124575526
+Init_Win_bytes_forward,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,214260.68458644772,False,,6.856871756201313,462.8830139316496
+Max Packet Length,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,161953.22276307183,False,,555.9027233346151,402.4341222648396
+Min Packet Length,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,163869.7926792557,False,,549.6457001302192,404.8083406740228
+Packet Length Mean,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,162882.5933325119,False,,551.925543314454,403.5871570460486
+Packet Length Std,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,139.80066534290322,False,,3.0809505533871047,11.823733139026068
+Packet Length Variance,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,31670666.263742104,False,,149.29292165530396,5627.669701016763
+Protocol,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.12211371393663191,False,,16.989243077375665,0.3494477270445923
+RST Flag Count,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.00022199789326229232,False,,0.00022204719822054443,0.01489959372809515
+SYN Flag Count,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,8.99997561002405e-06,False,,9.00005661104487e-06,0.0029999959350012545
+Source Port,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,580206709.373748,False,,26022.99303952197,24087.480345061995
+Subflow Bwd Bytes,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,242738479.16947868,False,,10.497476205497806,15580.06672545014
+Subflow Bwd Packets,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,72.24550742307109,False,,0.012404139091682548,8.49973572666063
+Subflow Fwd Bytes,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,947189.8971834282,False,,1233.011833356801,973.2368145438335
+Subflow Fwd Packets,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,29189.857135044454,False,,2.726382546100956,170.8503940148938
+Total Backward Packets,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,72.24550742307109,False,,0.012404139091682548,8.49973572666063
+Total Fwd Packets,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,29189.857135044454,False,,2.726382546100956,170.8503940148938
+Total Length of Bwd Packets,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,242738479.16947868,False,,10.497476205497806,15580.06672545014
+Total Length of Fwd Packets,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,947189.8971834282,False,,1233.011833356801,973.2368145438335
+URG Flag Count,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,0.0006480644622618655,False,,0.0006484849950505883,0.025457110249630956
+act_data_pkt_fwd,single_pass_welford_population_with_parallel_median_imputation,True,14555464,14555464,0,27.890093896468095,False,,1.3640595037024745,5.281107260458558

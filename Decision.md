@@ -976,3 +976,23 @@ No real CSV was read, no real preprocessing fit or transform was run, no model w
 **Execution gate:** This decision authorizes preparation and synthetic verification only. It does not authorize a real-data fit or qsub. Obtain explicit approval for Fold 3 execution, review its operational result, and obtain approval before Fold 1 execution. No job was submitted. No source data, December source, Protocol B, feature selection or model training was accessed/run.
 
 **Status:** Fold 1/Fold 3 preparation complete; target-HPC compatibility verification and owner authorization for real-data execution remain pending.
+
+## Decision ID: D048
+
+**Date:** 2026-12-05
+
+**Phase:** Phase 5 — Protocol A binary Fold 3 preprocessing result acceptance
+
+**Decision:** Accept the independently fitted Fold 3 preprocessing artifact and bounded 5,000-row validation transformation preview for preprocessing readiness only. Do not treat this as model evaluation or Phase 5 completion.
+
+**Evidence:** The downloaded archive SHA256 matched the supplied value; all six artifact/report/preview component checksums passed. The project artifact loader verified fitted-state integrity and stored quality flags. Frozen Fold 3 manifest, interval, configuration, schema and containment fingerprints matched. The independent completed-flow support reference matched exactly, including row/class/raw-label conservation. All 66 ordered features were retained; fit-only approximate median imputation and standard scaling were finite with positive scales. The 5,000 × 66 validation preview was finite, ordered, metadata-aligned with unique row keys, and left the artifact and eligibility report unchanged.
+
+**Measured support:** Fit: 14,556,097 assigned, 633 excluded, 14,555,464 eligible (16,830 BENIGN; 14,538,634 ATTACK). Validation: 4,890,238 assigned, 93 excluded, 4,890,145 eligible (4,922 BENIGN; 4,885,223 ATTACK). Syn and UDPLag are absent from fit but present in validation; this is an attack-label shift relevant to later binary generalization assessment, not evidence of model performance.
+
+**Caveats:** Medians are approximate seeded reservoir estimates. The deterministic validation preview is nonrandom and its 5,000 rows are all Syn; its extreme-value counts are not full-validation estimates. Exact zero-duration rate and initial-window sentinel prevalence were not separately reported. Timestamp semantics and Flow ID recurrence remain limitations. PBS logs show a timestamp offset and `Stageout_status = 1` alongside PBS/application exit 0 and verified outputs; cause remains unresolved. The 84-test/current-HPC verification is operator-reported in the supplied project checkpoint, while no raw transcript for that latest check is in the downloaded result bundle. No model was trained or scored.
+
+**Artifacts:** Formal review `reports/dataset/phase5/FOLD3_PREPROCESSING_RESULTS_20261205.md`; safe aggregate tables `reports/dataset/phase5/fold3_results_20261205_001/`; nine figures `20261205_fold3_results_002`; preliminary five-figure Fold 2/Fold 3 comparison `20261205_fold2_fold3_comparison_001`.
+
+**Next gate:** Fold 1 remains the separately reported low-data/unseen-attack stress fit. Confirm current target-HPC verification evidence and obtain explicit execution approval before submitting its prepared job. Do not include Fold 1 in the primary Fold 2/Fold 3 macro-F1 mean. Protocol B, December source access, sequence/deployment gates and training remain outside this decision.
+
+**Status:** Fold 3 preprocessing artifact and bounded preview accepted; Phase 5 remains open; Fold 1 and model experiments remain pending.

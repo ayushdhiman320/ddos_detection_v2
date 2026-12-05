@@ -1,0 +1,9 @@
+partition,partition_label,raw_attack_label,eligible_rows
+inner_fit,Fit,LDAP,1915122
+inner_fit,Fit,MSSQL,5787453
+inner_fit,Fit,NetBIOS,3657497
+inner_fit,Fit,Portmap,186960
+inner_fit,Fit,UDP,2991602
+inner_validation,Validation,Syn,4882800
+inner_validation,Validation,UDP,550
+inner_validation,Validation,UDPLag,1873

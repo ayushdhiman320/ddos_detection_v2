@@ -1,0 +1,21 @@
+﻿fold,measure,value,scope
+2,PBS elapsed seconds,915,whole PBS job
+2,Fit runtime seconds,795.4374899305403,fit subprocess
+2,Preview runtime seconds,112.96570607274771,preview subprocess
+2,Fit source rows scanned,20364525,one full allowlisted pass
+2,Fit source rows per second,25601.666074072375,rows scanned / fit subprocess runtime
+2,Fit-process peak RSS KiB,431960,fit subprocess only
+2,PBS-reported memory KiB,not measured,PBS scheduler memory metric
+2,Artifact bundle bytes,75417,extracted artifact files
+2,Report and preview bundle bytes,8186693,extracted report and preview files
+2,Downloaded archive bytes,698094,compressed transferred archive
+3,PBS elapsed seconds,1459,whole PBS job
+3,Fit runtime seconds,1203.257017955184,fit subprocess
+3,Preview runtime seconds,249.3512977734208,preview subprocess
+3,Fit source rows scanned,20364525,one full allowlisted pass
+3,Fit source rows per second,16924.501329406325,rows scanned / fit subprocess runtime
+3,Fit-process peak RSS KiB,427656,fit subprocess only
+3,PBS-reported memory KiB,433116kb,PBS scheduler memory metric
+3,Artifact bundle bytes,75479,extracted artifact files
+3,Report and preview bundle bytes,7904088,extracted report and preview files
+3,Downloaded archive bytes,779401,compressed transferred archive

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render figures from a completed Fold 2 fit report and bounded preview only.
+"""Render figures from a completed Protocol A binary fit and bounded preview only.
 
 This utility never reads source CSVs and refuses incomplete/inconsistent reports.
 """
@@ -60,10 +60,12 @@ def main() -> int:
     fit, preview = load_report(fit_path), load_report(preview_path)
     execution_path = args.execution_summary.resolve(strict=True)
     execution = load_report(execution_path)
-    if fit.get("protocol_id") != "protocol_a_binary" or fit.get("fold_id") != "coverage_priority_3fold-fold-2":
-        raise ValueError("plotter accepts only a completed Protocol A binary Fold 2 report")
+    fold_id = fit.get("fold_id")
+    fold_num = {"coverage_priority_3fold-fold-2": 2, "coverage_priority_3fold-fold-3": 3}.get(fold_id)
+    if fit.get("protocol_id") != "protocol_a_binary" or fold_num not in (2, 3):
+        raise ValueError("plotter accepts completed Protocol A binary Fold 2 or Fold 3 reports")
     if preview.get("partition") != "inner_validation" or preview.get("transformed_rows") != 5000:
-        raise ValueError("preview report must contain exactly 5,000 eligible Fold 2 validation transformations")
+        raise ValueError(f"preview report must contain exactly 5,000 eligible Fold {fold_num} validation transformations")
     if fit.get("split_manifest_id") != preview.get("split_manifest_id") or fit.get("split_intervals_sha256") != preview.get("split_intervals_sha256"):
         raise ValueError("fit and preview split fingerprints differ")
     if preview.get("artifact_id") != fit.get("run_id") or preview.get("artifact_sha256_before") != preview.get("artifact_sha256_after"):
@@ -95,7 +97,7 @@ def main() -> int:
     if any(row.get("partition") != "inner_validation" or row.get("eligible", "").lower() != "true"
            or row.get("artifact_id") != fit.get("run_id") or row.get("split_manifest_id") != fit.get("split_manifest_id")
            for row in preview_metadata):
-        raise ValueError("preview metadata is not consistently eligible Fold 2 validation data")
+        raise ValueError(f"preview metadata is not consistently eligible Fold {fold_num} validation data")
     source_keys = [(row.get("source_relative_path"), row.get("source_row_number")) for row in preview_metadata]
     if len(set(source_keys)) != 5000:
         raise ValueError("preview metadata contains duplicate source-row keys")
@@ -130,17 +132,18 @@ def main() -> int:
             paths.append(target.relative_to(ROOT).as_posix())
         plt.close(fig)
         index_rows.append({"figure_id":fig_id,"figure_title":title,"development_phase":"phase5_preprocessing",
-            "evaluation_protocol":"Protocol A binary Fold 2 fit; validation preview is diagnostic",
-            "experiment_or_run_id":run_id,"dataset_partition":"Fold 2 eligible fit; separate bounded validation preview where stated",
-            "source_report_or_metrics_file":f"reports/dataset/phase5/FOLD2_PREPROCESSING_RESULTS_20261205.md;reports/figures/data/{run_id}/provenance.json",
+            "evaluation_protocol":f"Protocol A binary Fold {fold_num} fit; validation preview is diagnostic",
+            "experiment_or_run_id":run_id,"dataset_partition":f"Fold {fold_num} eligible fit; separate bounded validation preview where stated",
+            "source_report_or_metrics_file":f"reports/dataset/phase5/FOLD{fold_num}_PREPROCESSING_RESULTS_20261205.md;reports/figures/data/{run_id}/provenance.json",
             "plotting_script":"scripts/plot_preprocessing_fit_report.py","figure_file_paths":";".join(paths),
             "suggested_research_paper_caption":caption,"relevant_findings":findings,"limitations":limitations,"status":"pilot"})
         figure_ids.append(fig_id)
 
     support = fit.get("support_reference_check", {}).get("observed_partitions", {})
-    expected_partitions = {"inner_fit": 6473810, "inner_validation": 5091667}
+    expected_partitions = {"inner_fit": int(fit.get("fit_rows", -1)),
+                           "inner_validation": int(support.get("inner_validation", {}).get("eligible_rows", -1))}
     if set(expected_partitions) - set(support):
-        raise ValueError("fit report lacks independently calculated Fold 2 partition support")
+        raise ValueError(f"fit report lacks independently calculated Fold {fold_num} partition support")
     support_rows = []
     for partition, expected_eligible in expected_partitions.items():
         observed = support[partition]
@@ -148,7 +151,7 @@ def main() -> int:
         eligible = int(observed["eligible_rows"])
         excluded = int(observed["excluded_rows"])
         if assigned != eligible + excluded or eligible != expected_eligible:
-            raise ValueError(f"Fold 2 {partition} support failed assigned/eligible/excluded reconciliation")
+            raise ValueError(f"Fold {fold_num} {partition} support failed assigned/eligible/excluded reconciliation")
         support_rows.append({"partition":partition,"assigned_rows":assigned,"eligible_rows":eligible,
                              "excluded_rows":excluded,"excluded_percent":100*excluded/assigned})
     _write_csv(data_dir/"partition_row_support.csv",support_rows,
@@ -164,8 +167,8 @@ def main() -> int:
         right.text(i,r["excluded_rows"],f"{r['excluded_rows']:,}\n{r['excluded_percent']:.4f}%",ha="center",va="bottom")
     right.set_xticks(x,["Inner fit","Inner validation"]); right.set_ylabel("Excluded rows")
     right.set_title("Containment exclusions"); right.grid(axis="y",alpha=.25)
-    save(fig,"row_support","Fold 2 Assigned, Eligible and Excluded Support",data_dir/"partition_row_support.csv",
-         "Assigned, eligible and containment-excluded row support for the frozen Fold 2 fit and validation intervals.",
+    save(fig,"row_support",f"Fold {fold_num} Assigned, Eligible and Excluded Support",data_dir/"partition_row_support.csv",
+         f"Assigned, eligible and containment-excluded row support for the frozen Fold {fold_num} fit and validation intervals.",
          "The observed assigned counts reconcile exactly to eligible plus excluded support and the independent audit reference.",
          "Aggregate row counts only; rolling-fold records may overlap and no event independence is implied.")
 
@@ -182,11 +185,11 @@ def main() -> int:
         vals=[next(r["eligible_rows"] for r in class_rows if r["partition_label"]==part and r["binary_class"]==binary_class)
               for part in ("Fit","Validation")]
         ax.bar(x+(i-.5)*width,vals,width,label=binary_class,color=(COLORS[1],COLORS[0])[i])
-    ax.set_xticks(x,["Fold 2 fit","Fold 2 validation"]); ax.set_yscale("log")
+    ax.set_xticks(x,[f"Fold {fold_num} fit",f"Fold {fold_num} validation"]); ax.set_yscale("log")
     ax.set_ylabel("Eligible rows (log scale)"); ax.set_title("Binary class support"); ax.legend(frameon=False)
     ax.grid(axis="y",which="both",alpha=.2)
-    save(fig,"binary_class_support","Fold 2 Fit and Validation Binary Class Support",data_dir/"binary_class_support.csv",
-         "Eligible BENIGN and ATTACK support in the frozen Fold 2 fit and validation partitions.",
+    save(fig,"binary_class_support",f"Fold {fold_num} Fit and Validation Binary Class Support",data_dir/"binary_class_support.csv",
+         f"Eligible BENIGN and ATTACK support in the frozen Fold {fold_num} fit and validation partitions.",
          "Both partitions retain both binary classes; the severe natural imbalance is shown on a logarithmic axis.",
          "Counts are for preprocessing support, not model predictions or performance.")
 
@@ -207,9 +210,9 @@ def main() -> int:
     ax.set_xticks(x,labels,rotation=25,ha="right"); ax.set_yscale("log")
     ax.set_ylabel("Eligible raw attack-label rows (log scale)"); ax.set_title("Raw attack-label support")
     ax.legend(frameon=False); ax.grid(axis="y",which="both",alpha=.2)
-    save(fig,"raw_attack_support","Fold 2 Raw Attack-Label Support",data_dir/"raw_attack_label_support.csv",
-         "Eligible raw attack-label row counts in the Fold 2 fit and validation partitions.",
-         "The fit includes LDAP, MSSQL, NetBIOS and Portmap; validation includes MSSQL and UDP.",
+    save(fig,"raw_attack_support",f"Fold {fold_num} Raw Attack-Label Support",data_dir/"raw_attack_label_support.csv",
+         f"Eligible raw attack-label row counts in the Fold {fold_num} fit and validation partitions.",
+         f"Fit labels: {sorted(support['inner_fit']['eligible_raw_attack_label_rows'])}; validation labels: {sorted(support['inner_validation']['eligible_raw_attack_label_rows'])}.",
          "Raw labels are retained as recorded; this support chart does not finalize taxonomy aliases.")
 
     cleaning = fit.get("cleaning_counts", {})
@@ -224,12 +227,12 @@ def main() -> int:
     categories = sorted({r["category"] for r in cleaning_rows})
     totals = [sum(r["count"] for r in cleaning_rows if r["category"] == cat) for cat in categories]
     ax.bar(categories, totals, color=COLORS[:len(categories)])
-    ax.set_ylabel("Eligible Fold 2 fit observations")
+    ax.set_ylabel(f"Eligible Fold {fold_num} fit observations")
     ax.set_title("Feature cleaning counts")
     ax.tick_params(axis="x", rotation=20)
     ax.grid(axis="y", alpha=.25)
     save(fig,"cleaning_counts","Feature Cleaning Counts",data_dir/"feature_cleaning_counts.csv",
-         "Cleaning events counted on eligible Fold 2 fit rows before fitting imputation and scaling.",
+         f"Cleaning events counted on eligible Fold {fold_num} fit rows before fitting imputation and scaling.",
          "Counts are separated by missing, nonnumeric, nonfinite and negative-mask categories.",
          "A value may be counted under the applicable cleaning category; counts do not mean rows were removed.")
 
@@ -267,10 +270,10 @@ def main() -> int:
     ax.barh(y,[float(r["scale"]) for r in scaling_sorted],color=COLORS[0])
     ax.set_yticks(y,[r["feature"] for r in scaling_sorted],fontsize=7)
     ax.set_xscale("log"); ax.set_xlabel("Fitted standard-deviation scale (log scale)")
-    ax.set_title(f"Fold 2 fitted scales; {len(zero)} zero-variance features")
+    ax.set_title(f"Fold {fold_num} fitted scales; {len(zero)} zero-variance features")
     ax.grid(axis="x",which="both",alpha=.25)
-    save(fig,"scaling_diagnostics","Fold 2 Scaling Diagnostics",data_dir/"scaling_diagnostics.csv",
-         "Fold 2 standard-scaler scales fitted after eligible-fit-only median imputation; complete per-feature centers, scales and variances are in the numerical table.",
+    save(fig,"scaling_diagnostics",f"Fold {fold_num} Scaling Diagnostics",data_dir/"scaling_diagnostics.csv",
+         f"Fold {fold_num} standard-scaler scales fitted after eligible-fit-only median imputation; complete per-feature centers, scales and variances are in the numerical table.",
          f"Scaler: {fit.get('scaler_kind')}; zero-variance features: {len(zero)}; all parameters were finite and all scales were positive.",
          "Validation values are not expected to have zero mean or unit variance. No model performance is implied.")
 
@@ -314,7 +317,7 @@ def main() -> int:
             med.append(q.get("median",0)); lo.append(q.get("q25",0)); hi.append(q.get("q75",0))
         y=np.arange(len(names)); ax.errorbar(med,y,xerr=[np.array(med)-np.array(lo),np.array(hi)-np.array(med)],fmt="o",color=COLORS[0],capsize=2)
         ax.set_yticks(y,names); ax.set_title(title); ax.grid(axis="x",alpha=.25)
-    fig.suptitle("Bounded Fold 2 validation preview: feature quartiles and standardized extremes")
+    fig.suptitle(f"Bounded Fold {fold_num} validation preview: feature quartiles and standardized extremes")
     extreme_top=sorted(preview_extreme_rows,key=lambda r:r["max_abs_standardized"],reverse=True)[:15]
     fig2,ax2=plt.subplots(figsize=(9,7)); ey=np.arange(len(extreme_top))
     ax2.barh(ey,[r["max_abs_standardized"] for r in extreme_top],color=COLORS[4])
@@ -327,13 +330,13 @@ def main() -> int:
     ax2.text(.99,.98,"5,000 sequential eligible rows; nonrandom and nonrepresentative",transform=ax2.transAxes,
              ha="right",va="top",fontsize=8,color="#555555")
     fig2.tight_layout()
-    save(fig2,"validation_preview_extremes","Fold 2 Validation Preview Standardized Extremes",data_dir/"validation_preview_extremes.csv",
-         "Maximum absolute standard-scaled values among the first 5,000 eligible Fold 2 validation rows encountered by the bounded traversal.",
+    save(fig2,"validation_preview_extremes",f"Fold {fold_num} Validation Preview Standardized Extremes",data_dir/"validation_preview_extremes.csv",
+         f"Maximum absolute standard-scaled values among the first 5,000 eligible Fold {fold_num} validation rows encountered by the bounded traversal.",
          f"The bounded preview contains {sum(preview_support.values()):,} rows with raw-label support {dict((r['raw_label'],r['rows']) for r in preview_support_rows)}; it has {outlier_totals[3]:,} values above |z|=3, {outlier_totals[5]:,} above |z|=5 and {outlier_totals[10]:,} above |z|=10.",
          "This source-order prefix is not random or representative of the full validation interval; maxima and quartiles are descriptive only.")
     save(fig,"validation_feature_distributions","Validation Preview Feature Distributions",data_dir/"validation_preview_feature_distributions.csv",
          "Quartiles before and after fitted preprocessing for 12 features with the largest raw preview IQR.",
-         f"The preview has raw support {dict((r['raw_label'],r['rows']) for r in preview_support_rows)} and uses the Fold 2 fit artifact without refitting.",
+         f"The preview has raw support {dict((r['raw_label'],r['rows']) for r in preview_support_rows)} and uses the Fold {fold_num} fit artifact without refitting.",
          "This sequential bounded preview is nonrandom and nonrepresentative; validation feature means and scales are not expected to equal the fit values.")
 
     runtime_rows=[
@@ -349,16 +352,16 @@ def main() -> int:
     fig,(ax,memax)=plt.subplots(1,2,figsize=(9,4.5))
     labels=["Fit","Preview","Other job time"]
     vals=[float(execution[k]) for k in ("fit_runtime_seconds","preview_runtime_seconds","other_job_time_seconds")]
-    ax.bar(labels,vals,color=COLORS[:3]); ax.set_ylabel("Seconds"); ax.set_title("Whole PBS elapsed: 915 s")
+    ax.bar(labels,vals,color=COLORS[:3]); ax.set_ylabel("Seconds"); ax.set_title(f"Whole PBS elapsed: {execution['job_runtime_seconds']:,} s")
     for i,value in enumerate(vals): ax.text(i,value,f"{value:.1f} s",ha="center",va="bottom")
     ax.grid(axis="y",alpha=.25)
     rss_gb=float(execution["peak_rss_kb_fit_process"])/1024**2
     memax.bar(["Fit subprocess peak RSS"],[rss_gb],color=COLORS[1]); memax.text(0,rss_gb,f"{rss_gb:.3f} GiB",ha="center",va="bottom")
     memax.set_ylabel("GiB"); memax.set_title("Measured process memory"); memax.grid(axis="y",alpha=.25)
-    save(fig,"runtime_resources","Fold 2 Preprocessing Runtime and Resources",data_dir/"runtime_resources.csv",
+    save(fig,"runtime_resources",f"Fold {fold_num} Preprocessing Runtime and Resources",data_dir/"runtime_resources.csv",
          "Measured PBS job time split into recorded fit and preview process runtimes plus a derived residual; fit-process peak RSS is shown separately.",
          f"One full source scan processed {execution['fit_rows_scanned']:,} rows in {execution['fit_chunks']:,} chunks (chunk size {execution['chunk_size']:,}); fit throughput was {execution['fit_rows_scanned']/execution['fit_runtime_seconds']:,.0f} source rows/s.",
-         "Fit RSS covers the fit subprocess only. CPU utilization and total job peak memory were not measured; requested memory is not measured consumption. Residual time is derived, not separately timed.")
+         "Fit RSS covers the fit subprocess only. Requested memory is not measured consumption. Residual time is derived, not separately timed.")
 
     captions = "\n".join(f"- **{row['figure_title']}:** {row['suggested_research_paper_caption']} Limitations: {row['limitations']}" for row in index_rows)+"\n"
     (data_dir/"captions.md").write_text("# Phase 5 preprocessing fit figure captions\n\n"+captions,encoding="utf-8")

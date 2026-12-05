@@ -1,0 +1,13 @@
+﻿fold,category,feature,count,eligible_fit_rows,events_per_million_fit_rows
+2,missing,Bwd Header Length,17,6473810,2.625965235309655
+2,missing,Flow Bytes/s,227217,6473810,35097.87899243258
+2,missing,Flow Packets/s,227217,6473810,35097.87899243258
+2,negative_masked,Bwd Header Length,17,6473810,2.625965235309655
+2,nonfinite,Flow Bytes/s,227196,6473810,35094.63515302426
+2,nonfinite,Flow Packets/s,227217,6473810,35097.87899243258
+3,missing,Bwd Header Length,46,14555464,3.160325222198344
+3,missing,Flow Bytes/s,468347,14555464,32176.713844367998
+3,missing,Flow Packets/s,468347,14555464,32176.713844367998
+3,negative_masked,Bwd Header Length,46,14555464,3.160325222198344
+3,nonfinite,Flow Bytes/s,468316,14555464,32174.584059979126
+3,nonfinite,Flow Packets/s,468347,14555464,32176.713844367998

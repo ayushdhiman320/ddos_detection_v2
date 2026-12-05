@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are accepted. For Protocol A binary, 16 of 82 candidate features are excluded and 66 retained. The Phase 5 completed-flow support audit and row-boundary gate are approved; three standalone manifests are frozen. Fold 2 preprocessing passed acceptance (D046). Fold 1 and Fold 3 jobs and independent support references are now prepared and synthetic-verified (D047); no real-data fit or qsub has occurred for either. Wait for explicit real-data execution approval, run Fold 3 first, review its operational result, then obtain approval before Fold 1. Phase 9 sequence and deployment availability gates remain false. Timestamp semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain unopened.
+Phase 3 EDA and focused feature-quality investigation are accepted. For Protocol A binary, 16 of 82 candidate features are excluded and 66 retained. The Phase 5 completed-flow support audit and row-boundary gate are approved; three standalone manifests are frozen. Fold 2 (D046) and Fold 3 (D048) preprocessing artifacts and bounded validation previews have passed acceptance. Fold 1's independent fit remains pending as a separate low-data/unseen-attack stress check. Phase 5 is open; no model has been trained. Phase 9 sequence and deployment availability gates remain false. Timestamp semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain unopened.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -22,6 +22,8 @@ Phase 3 EDA and focused feature-quality investigation are accepted. For Protocol
 HPC audit `completed_flow_support_50289.mgmt01` completed successfully (PBS state F, exit 0). Seven allowlisted November files yielded 20,364,525 rows: the November development pool (20,356,746) plus the outer diagnostic tail (7,779). All eight reports are present; per-file size/mtime remained stable; malformed timestamps, unexpected dates, invalid durations and unknown labels were zero; row/class/raw-label conservation passed and support keys were unique. Containment excluded 33, 688 and 726 fit/validation rows in Folds 1–3 respectively. Both binary classes and every previously present raw-label class remain represented after containment. Fold 1 remains stress-only; Folds 2–3 primary. See `reports/dataset/phase5/completed_flow_support_50289.mgmt01/AUDIT_INTERPRETATION.md`.
 
 **Phase 5 row-boundary gate: approved and active for Protocol A binary.** Fold 2 fit/preview acceptance is recorded in `reports/dataset/phase5/FOLD2_PREPROCESSING_RESULTS_20261205.md`; nine measured figures are indexed under run `20261205_fold2_results_001`. The result used one CPU, no GPU, a single full fit scan, and fit-process peak RSS of 431,960 KiB; details and limits are in the report. Raw source-order previews, fitted artifacts, original downloads and HPC logs remain local and excluded from GitHub. See D046 and the result report.
+
+Fold 3 fit/preview acceptance is recorded in `reports/dataset/phase5/FOLD3_PREPROCESSING_RESULTS_20261205.md`; nine figures are indexed under `20261205_fold3_results_002`, with a five-figure preliminary Fold 2/Fold 3 comparison under `20261205_fold2_fold3_comparison_001`. Exact support-reference parity, six component checksums, artifact loading, the 66-feature order and bounded preview checks passed. Fold 3's run used one CPU/no GPU, one full fit scan and fit-process peak RSS of 427,656 KiB. Raw reports, archive, artifact, scheduler data and preview row records remain local/uncommitted. Fold 1 has not been run.
 - Test: December 1, 50,063,112 rows (56,863 BENIGN; 50,006,249 ATTACK).
 - Candidate boundary: 2018-11-03 15:55 UTC by parser convention. Source timestamps have no explicit timezone.
 - December 1 test restriction remains active; do not access it for development.
@@ -50,8 +52,8 @@ Preprocessing package: `src/ddos_detection_v2/data/`; Protocol A config: `config
 Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. The 13 report-derived figure-data CSVs are under `reports/figures/data/20261202_001/`. The corrected boundary figures are rendered and indexed under run `20261203_boundary_002` with numerical inputs/provenance; see the dated visualization status.
 
 ## Pending decisions / dependencies
-- Owner review/approval of the Fold 2 result report before any remaining-fold preprocessing job.
-- After approval, prepare Fold 1 and Fold 3 independent preprocessing fits and review each result before training.
+- Fold 1 independent preprocessing fit and scientific review remain pending; retain its stress-only interpretation and do not include it in the primary Fold 2/Fold 3 score.
+- Before Fold 1 submission, verify the current bundle's target-HPC synthetic/compile/shell/storage evidence from a current transcript and obtain explicit execution authorization.
 - Keep Phase 9 temporal-sequence implementation/validation and deployment feature-availability gates independent and false.
 - Select and document any model-experiment scaling profile before future model fitting; Fold 2 currently has a verified standard-scaling artifact.
 - Keep the `min_seg_size_forward` forward-packet association unavailable due to the audit reporting defect; it is not needed for the proposed exclusion. Avoid another full scan unless this association becomes necessary to the research decision.
@@ -61,14 +63,14 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Fold 2 real-data preprocessing fit/preview is complete and accepted. Fold 1/Fold 3 fits, feature selection, sequences, model implementation/training, evaluation and deployment are not done.
 
 ## Immediate next action
-Upload and verify `hpc/transfer/phase5_preprocessing_fold1_fold3_v1_20261205.tar.gz`; run the target-HPC synthetic compatibility, compile, test, quota and `bash -n` checks. Then await explicit real-data submission approval. Proposed order is Fold 3 first, followed by a review of that operational result and separate authorization before Fold 1. No source-data fit or qsub has occurred for Folds 1/3; no December access, full cleaned dataset, or model training has occurred.
+Review the Fold 3 acceptance report and comparison. The remaining Phase 5 preprocessing step is the already prepared Fold 1 stress fit, after confirming current target-HPC compatibility, compilation, PBS syntax and storage preflight evidence and obtaining explicit execution approval. Fold 3 is complete; do not rerun it. No Fold 1 fit or qsub occurred in this review. No December access, full cleaned dataset, or model training has occurred.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
 - Phase 1: source inventory/profile reviewed and limitations recorded.
 - Phase 2: assignment audit reconciled; no row-level data is implied by count audit.
 - Phase 3: verified training-only EDA and focused quality investigation; 16 binary exclusions and cleaning method owner-approved.
-- Phase 5 binary split and row-boundary gate: owner-approved and frozen for tabular binary experiments. Fold 2 preprocessing artifact and bounded preview accepted; Fold 1/Fold 3 jobs and references prepared, but target-HPC verification and real-data execution remain pending.
+- Phase 5 binary split and row-boundary gate: owner-approved and frozen for tabular binary experiments. Fold 2 and Fold 3 preprocessing artifacts and bounded previews accepted; Fold 1 stress fit remains pending. Phase 5 stays open until all agreed preprocessing and later experiment gates are handled.
 - Later phases: complete only after their approved artifacts, validation and reports exist.
 
 No full cleaned dataset, feature selection or model training has been completed.

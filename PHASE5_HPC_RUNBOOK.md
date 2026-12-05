@@ -1,6 +1,6 @@
 # Phase 5 boundary audit: HPC handoff
 
-This is an operator runbook; nothing submits a job automatically. **Current status (2026-12-05):** the support audit and Protocol A binary fold manifests are approved/frozen; Fold 2 preprocessing has been reviewed and accepted. Fold 1/Fold 3 job preparation is complete, but no real-data fit or qsub has occurred for either. The detailed fit preparation, independent support references, transfer archive/checksum, exact Windows/HPC commands and proposed Fold 3-first order are in `reports/dataset/phase5/fold1_fold3_preprocessing_preparation_20261205.md`. Historical notes below are dated checkpoints and must be read with this current status.
+This is an operator runbook; nothing submits a job automatically. **Current status (2026-12-05):** the support audit and Protocol A binary fold manifests are approved/frozen. Fold 2 and Fold 3 preprocessing artifacts and bounded previews are accepted (D046/D048). Fold 1 remains prepared but unrun as the separate low-data/unseen-attack stress check. Before its submission, confirm current target-HPC synthetic/compile/PBS syntax/storage-preflight evidence from a current transcript and obtain explicit execution approval. The preparation archive and operator commands are in `reports/dataset/phase5/fold1_fold3_preprocessing_preparation_20261205.md`; Fold 3's result is in `FOLD3_PREPROCESSING_RESULTS_20261205.md`. Historical notes below are dated checkpoints and must be read with this current status.
 
 ## Scope
 

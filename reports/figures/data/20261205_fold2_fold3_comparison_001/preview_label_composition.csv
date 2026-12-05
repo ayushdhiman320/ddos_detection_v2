@@ -1,0 +1,4 @@
+﻿fold,raw_label,binary_class,rows
+2,MSSQL,ATTACK,4997
+2,BENIGN,BENIGN,3
+3,Syn,ATTACK,5000
