@@ -1,7 +1,7 @@
 # Phase 6.3 synthetic collector implementation checkpoint
 
-**Date:** 2026-12-06  
-**Scope:** Synthetic-only implementation verification for Protocol A binary.  
+**Date:** 2026-12-06
+**Scope:** Synthetic-only implementation verification for Protocol A binary.
 **Status:** Implementation and local synthetic checks complete. Real-data execution remains separately unauthorized.
 
 ## Implemented
