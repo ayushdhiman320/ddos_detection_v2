@@ -947,3 +947,18 @@ Each manifest records the current containment policy version/hash, completed-flo
 HPC evidence: the owner reports the `e0895e2a709eb44d1509c04fae63c86fe81315d0` commit passed 63 synthetic tests and compilation under Python 3.11.11/pandas 1.5.3/NumPy 1.26.4. This evidence is recorded in `reports/dataset/phase5/hpc_containment_verification_20261204.md`. It does not cover this follow-up's manifests, support-reference validation or single-pass calculation; rerun the current transfer bundle's synthetic compatibility probe before any data fit.
 
 No real CSV was read, no real preprocessing fit or transform was run, no model was trained, and no HPC job was submitted. Phase 9 sequence implementation and deployment feature availability remain false. Protocol B remains inactive; December remains locked.
+## Decision ID: D046
+
+**Date:** 2026-12-05
+
+**Phase:** Phase 5 — Protocol A binary Fold 2 preprocessing result acceptance
+
+**Decision:** Accept the first real-data Fold 2 preprocessing artifact and bounded 5,000-row validation transformation preview. The run exited 0; downloaded component checksums and artifact integrity verification passed; frozen config/manifest/containment fingerprints matched; independent support reference parity was exact; all 66 imputation/scaler parameter sets were finite with positive scales; the preview was finite, correctly ordered, and did not mutate the artifact or eligibility report. Accept this result for preprocessing-artifact readiness only.
+
+**Measured support:** fit 6,473,835 assigned, 25 excluded, 6,473,810 eligible (12,047 BENIGN; 6,461,763 ATTACK); validation 5,092,330 assigned, 663 excluded, 5,091,667 eligible (3,275 BENIGN; 5,088,392 ATTACK). The full interpretation and label/exclusion tables are in `reports/dataset/phase5/FOLD2_PREPROCESSING_RESULTS_20261205.md`.
+
+**Caveats:** all medians are approximate seeded reservoir estimates; validation figures are a nonrandom source-order prefix; Flow Bytes/s/Flow Packets/s medians and the observed preview extremes are Phase 6 diagnostics only. No feature was removed or clipped. Exact fold-specific zero-duration rate counts and initial-window sentinel prevalence were not emitted. Timestamp semantics and Flow ID recurrence remain limitations. This decision does not complete Phase 5, authorize model training, approve hierarchical/Protocol B work, or unlock December.
+
+**Next gate:** owner review/approval is required before preparing and submitting independent Fold 1 and Fold 3 preprocessing jobs. Preserve Fold 1's stress role and Folds 2/3's primary model-selection roles. No remaining-fold job was submitted.
+
+**Status:** Fold 2 preprocessing result accepted; remaining fold fits and all training gates remain pending.

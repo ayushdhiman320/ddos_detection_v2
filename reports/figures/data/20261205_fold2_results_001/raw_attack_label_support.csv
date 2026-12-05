@@ -1,0 +1,11 @@
+﻿raw_attack_label,partition,eligible_rows
+LDAP,Fit,1915122
+LDAP,Validation,0
+MSSQL,Fit,702184
+MSSQL,Validation,2096790
+NetBIOS,Fit,3657497
+NetBIOS,Validation,0
+Portmap,Fit,186960
+Portmap,Validation,0
+UDP,Fit,0
+UDP,Validation,2991602

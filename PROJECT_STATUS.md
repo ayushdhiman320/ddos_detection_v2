@@ -1,10 +1,10 @@
 # Project Status
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 EDA and focused feature-quality investigation are complete and accepted. The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66. Phase 5 support audit `50289.mgmt01` and completed-flow containment are accepted for Protocol A binary. Three standalone fold manifests are now frozen with unchanged intervals and the Phase 5 row-boundary gate active; Phase 9 sequence and deployment availability gates remain false. HPC compatibility was operator-verified for commit `e0895e2`; this revision adds frozen manifests, support-reference checks and a single-pass fit optimization, so the updated package still needs its synthetic HPC probe before a real-data fit. No source-data fit or transform has been run. Timestamp semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain unopened.
+Phase 3 EDA and focused feature-quality investigation are accepted. For Protocol A binary, 16 of 82 candidate features are excluded and 66 retained. The Phase 5 completed-flow support audit and row-boundary gate are approved; three standalone manifests are frozen. The first real-data Fold 2 preprocessing fit and bounded validation preview completed on HPC and passed the local acceptance review (D046). Fold 2 has an immutable, verified artifact; no model was trained. Fold 1 and Fold 3 fits remain pending owner approval. Phase 9 sequence and deployment availability gates remain false. Timestamp semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain unopened.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -21,7 +21,7 @@ Phase 3 EDA and focused feature-quality investigation are complete and accepted.
 
 HPC audit `completed_flow_support_50289.mgmt01` completed successfully (PBS state F, exit 0). Seven allowlisted November files yielded 20,364,525 rows: the November development pool (20,356,746) plus the outer diagnostic tail (7,779). All eight reports are present; per-file size/mtime remained stable; malformed timestamps, unexpected dates, invalid durations and unknown labels were zero; row/class/raw-label conservation passed and support keys were unique. Containment excluded 33, 688 and 726 fit/validation rows in Folds 1–3 respectively. Both binary classes and every previously present raw-label class remain represented after containment. Fold 1 remains stress-only; Folds 2–3 primary. See `reports/dataset/phase5/completed_flow_support_50289.mgmt01/AUDIT_INTERPRETATION.md`.
 
-**Phase 5 row-boundary gate: approved and active for Protocol A binary.** The owner explicitly approved it and the three versioned manifests are `approved_frozen`. Each retains the accepted intervals, half-open routing, completed-flow policy version/hash, per-fold interval fingerprint, and audit/approval references. Phase 9 sequence and deployment availability gates remain independently false. Current local synthetic suite: 80 tests pass; the compatibility fixture and compilation checks pass. Commit `ca101ff` corrected the PBS quota preflight to distinguish filesystem availability from per-user Lustre quota; the updated helper fails closed on unknown output and enforces 1 GiB under both applicable limits. Its actual output format and refreshed compatibility still require HPC verification before fit. No real-data fit, December read, model training, or HPC job occurred. Five saved-audit figures remain indexed. Raw HPC logs remain excluded because they contain the account path. See `reports/dataset/phase5/containment_implementation_checkpoint_20261204.md`, `reports/dataset/phase5/frozen_binary_split_and_fold2_fit_plan_20261204.md` and `reports/dataset/phase5/local_fold2_preparation_verification_20261204.md`.
+**Phase 5 row-boundary gate: approved and active for Protocol A binary.** Fold 2 fit/preview acceptance is recorded in `reports/dataset/phase5/FOLD2_PREPROCESSING_RESULTS_20261205.md`; nine measured figures are indexed under run `20261205_fold2_results_001`. The result used one CPU, no GPU, a single full fit scan, and fit-process peak RSS of 431,960 KiB; details and limits are in the report. Raw source-order previews, fitted artifacts, original downloads and HPC logs remain local and excluded from GitHub. See D046 and the result report.
 - Test: December 1, 50,063,112 rows (56,863 BENIGN; 50,006,249 ATTACK).
 - Candidate boundary: 2018-11-03 15:55 UTC by parser convention. Source timestamps have no explicit timezone.
 - December 1 test restriction remains active; do not access it for development.
@@ -50,29 +50,28 @@ Preprocessing package: `src/ddos_detection_v2/data/`; Protocol A config: `config
 Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. The 13 report-derived figure-data CSVs are under `reports/figures/data/20261202_001/`. The corrected boundary figures are rendered and indexed under run `20261203_boundary_002` with numerical inputs/provenance; see the dated visualization status.
 
 ## Pending decisions / dependencies
-- Upload the current versioned archive, verify its local and HPC archive checksum independently, extract it, and rerun the synthetic compatibility probe on Python 3.11.11/pandas 1.5.3/NumPy 1.26.4.
-- Review the prepared Fold 2 PBS job and runbook; submission remains an operator action after the updated compatibility probe passes.
+- Owner review/approval of the Fold 2 result report before any remaining-fold preprocessing job.
+- After approval, prepare Fold 1 and Fold 3 independent preprocessing fits and review each result before training.
 - Keep Phase 9 temporal-sequence implementation/validation and deployment feature-availability gates independent and false.
-- Select model-experiment scaling profile; the prototype supports none/standard/robust and verification covered all three.
-- After updated HPC compatibility passes, submit only the prepared full eligible Fold 2 fit plus bounded 5,000-row validation preview. No preprocessing fit has been submitted.
+- Select and document any model-experiment scaling profile before future model fitting; Fold 2 currently has a verified standard-scaling artifact.
 - Keep the `min_seg_size_forward` forward-packet association unavailable due to the audit reporting defect; it is not needed for the proposed exclusion. Avoid another full scan unless this association becomes necessary to the research decision.
 - Review `reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md` and `taxonomy_label_inventory.csv`; taxonomy mappings and Protocol B remain proposals.
 - December 1 remains locked for final testing.
 - Protocol B label mappings/split and December access remain pending; full taxonomy is not finalized.
-- Real-data preprocessing fit/transform, feature selection, sequences, model implementation/training, evaluation and deployment are not done. The preprocessing prototype alone is implemented.
+- Fold 2 real-data preprocessing fit/preview is complete and accepted. Fold 1/Fold 3 fits, feature selection, sequences, model implementation/training, evaluation and deployment are not done.
 
 ## Immediate next action
-Upload and verify `hpc/transfer/phase5_preprocessing_fold2_quota_v3_20261204.tar.gz`, run the refreshed synthetic HPC compatibility check and read-only `df`/Lustre quota parser, then review the logged quota output before considering `hpc/jobs/phase5_preprocessing_fit_fold2.pbs`. The positional `quota -s` check and incompatible `df -P --output` combination have been corrected; no fit job has been submitted. No December access, complete cleaned dataset, or model training.
+Wait for owner review of the Fold 2 result report. After approval, prepare independent Fold 1 stress and Fold 3 primary preprocessing jobs against their already frozen manifests, verify each output bundle, and return results for review before any model training. No remaining-fold job is submitted or authorized by D046 alone. No December access, full cleaned dataset, or model training has occurred.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
 - Phase 1: source inventory/profile reviewed and limitations recorded.
 - Phase 2: assignment audit reconciled; no row-level data is implied by count audit.
 - Phase 3: verified training-only EDA and focused quality investigation; 16 binary exclusions and cleaning method owner-approved.
-- Phase 5 binary split and row-boundary gate: owner-approved and frozen for tabular binary experiments. Updated HPC compatibility of the latest revision and the first Fold 2 real-data preprocessing fit remain pending.
+- Phase 5 binary split and row-boundary gate: owner-approved and frozen for tabular binary experiments. Fold 2 preprocessing artifact and bounded preview accepted; Fold 1/Fold 3 fits remain pending.
 - Later phases: complete only after their approved artifacts, validation and reports exist.
 
-No preprocessing, feature selection or model training has been completed.
+No full cleaned dataset, feature selection or model training has been completed.
 
 ## Phase 5 completed-flow causal review — 2026-12-03
 

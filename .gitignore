@@ -2,3 +2,9 @@
 __pycache__/
 *.py[cod]
 phase5_upload.tar.gz
+
+# Downloaded HPC Fold 2 private execution outputs. Commit only sanitized aggregate review products.
+/artifacts/preprocessing/protocol_a/fold-2/fold2_preprocessing_50426.mgmt01/
+/reports/dataset/phase5/preprocessing_fit_fold2_50426.mgmt01/
+/logs/phase5_preprocessing_fold2_50426.mgmt01.log
+/phase5_fold2_results_50426.mgmt01.tar.gz*

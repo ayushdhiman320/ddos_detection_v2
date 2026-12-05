@@ -1,0 +1,27 @@
+{
+  "containment_policy_sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+  "containment_policy_version": "protocol-a-completed-flow-v1",
+  "created_utc": "2026-12-05T09:03:57.626036+00:00",
+  "feature_count": 66,
+  "artifact_sha256": "ed919521df1f13314a225bbfa2a728f05aaa192795a7c9756c00a42d2b16f4e1",
+  "fit_parameters_table": "reports/dataset/phase5/fold2_results_20261205_001/fit_parameters.csv",
+  "fit_parameters_table_sha256": "f46b299bae4372c5b054533de3da66596f20e10add6a5fe338bc3d3f8715ad0f",
+  "execution_summary": "reports/dataset/phase5/fold2_results_20261205_001/execution_summary.json",
+  "input_sha256": {
+    "execution_summary": "7866993d4ac5a54383d2a8acccee1272d58c6651775d776cf3caa864cb42d001",
+    "fit_report": "c9f7ae22821423d027bbbdb9ff43621b83efc01ae416d45b4c5f7316d137bc38",
+    "preview_report": "888f5b80ca822ca33f3f916870286ea9d7520ae92afb0453be5a86c05cdab275"
+  },
+  "limitations": "Aggregate fit metrics and a bounded validation preview only; no inference about model quality.",
+  "plotting_script": "scripts/plot_preprocessing_fit_report.py",
+  "run_id": "20261205_fold2_results_001",
+  "seed": 20261202,
+  "split_intervals_sha256": "59e1ece5d5db81bf9b1cdb7b834f5c325d8dabd219b76056ffdf36da0bed22c1",
+  "split_manifest_id": "protocol_a_binary_coverage_priority_3fold_fold_2_frozen_v1_20261204",
+  "versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]"
+  }
+}

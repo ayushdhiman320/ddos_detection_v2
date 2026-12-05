@@ -1,0 +1,8 @@
+﻿measure,value,measurement_scope
+fit_runtime_seconds,795.4374899305403,fit subprocess
+validation_preview_runtime_seconds,112.96570607274771,preview subprocess
+other_job_time_seconds,6.596803046918,derived residual from total PBS elapsed minus fit and preview
+total_pbs_elapsed_seconds,915,whole PBS job
+fit_peak_rss_kb,431960,fit subprocess only
+source_rows_scanned,20364525,one full allowlisted source pass
+source_chunks,1022,one full allowlisted source pass

@@ -1,0 +1,40 @@
+{
+  "implementation_commit": "ae29c452faf7b0ecedb8d267abbc233e5d6066fc",
+  "job_runtime_seconds": 915,
+  "fit_runtime_seconds": 795.4374899305403,
+  "preview_runtime_seconds": 112.96570607274771,
+  "other_job_time_seconds": 6.596803046918,
+  "source_scan_count": 1,
+  "fit_rows_scanned": 20364525,
+  "fit_chunks": 1022,
+  "chunk_size": 20000,
+  "fit_rows_eligible": 6473810,
+  "preview_transformed_rows": 5000,
+  "preview_last_progress_checkpoint_source_rows": 5613234,
+  "preview_last_progress_checkpoint_chunks": 281,
+  "preview_progress_files": 2,
+  "preview_exact_input_rows_recorded": false,
+  "peak_rss_kb_fit_process": 431960,
+  "cpu_utilization_measured": false,
+  "pbs_resources_requested": {
+    "cpus": 1,
+    "memory_gib": 8,
+    "walltime_hours": 8,
+    "gpus": 0
+  },
+  "extracted_artifact_output_bytes": 75417,
+  "extracted_report_and_preview_output_bytes": 8186693,
+  "downloaded_archive_bytes": 698094,
+  "downloaded_archive_sha256": "8fb2993eb8dcbcae259394d13d321cba9ee500f2d50ed7a17c0ced30542fa429",
+  "fit_report_sha256": "c9f7ae22821423d027bbbdb9ff43621b83efc01ae416d45b4c5f7316d137bc38",
+  "preview_report_sha256": "888f5b80ca822ca33f3f916870286ea9d7520ae92afb0453be5a86c05cdab275",
+  "artifact_sha256": "ed919521df1f13314a225bbfa2a728f05aaa192795a7c9756c00a42d2b16f4e1",
+  "host_and_job_ids_redacted_in_public_record": true,
+  "limitations": [
+    "CPU utilization was not recorded.",
+    "Peak RSS is for the fit subprocess only, not the entire PBS job.",
+    "The time outside fit and preview is a derived residual, not a separately timed phase.",
+    "The preview traversal log records progress checkpoints, not the exact final source rows read.",
+    "Filesystem available-space delta is not attributed to this job because concurrent filesystem activity cannot be excluded."
+  ]
+}

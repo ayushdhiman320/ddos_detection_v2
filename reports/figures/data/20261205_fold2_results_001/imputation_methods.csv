@@ -1,0 +1,67 @@
+﻿feature,method,valid_fit_values,imputed_fit_values,sample_values_used,exact,seed,reservoir_rows_seen
+ACK Flag Count,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Active Max,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Active Mean,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Active Min,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Active Std,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Average Packet Size,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Avg Bwd Segment Size,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Avg Fwd Segment Size,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd Header Length,approximate_uniform_row_reservoir_median,6473793,17,25000,False,20261202,6473810
+Bwd IAT Max,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd IAT Mean,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd IAT Min,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd IAT Std,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd IAT Total,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd Packet Length Max,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd Packet Length Mean,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd Packet Length Min,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd Packet Length Std,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Bwd Packets/s,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+CWE Flag Count,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Destination Port,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Down/Up Ratio,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Flow Bytes/s,approximate_uniform_row_reservoir_median,6246593,227217,24078,False,20261202,6473810
+Flow Duration,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Flow IAT Max,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Flow IAT Mean,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Flow IAT Min,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Flow IAT Std,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Flow Packets/s,approximate_uniform_row_reservoir_median,6246593,227217,24078,False,20261202,6473810
+Fwd IAT Max,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd IAT Mean,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd IAT Min,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd IAT Std,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd IAT Total,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd PSH Flags,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd Packet Length Max,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd Packet Length Mean,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd Packet Length Min,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd Packet Length Std,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Fwd Packets/s,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Idle Max,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Idle Mean,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Idle Min,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Idle Std,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Inbound,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Init_Win_bytes_backward,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Init_Win_bytes_forward,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Max Packet Length,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Min Packet Length,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Packet Length Mean,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Packet Length Std,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Packet Length Variance,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Protocol,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+RST Flag Count,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+SYN Flag Count,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Source Port,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Subflow Bwd Bytes,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Subflow Bwd Packets,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Subflow Fwd Bytes,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Subflow Fwd Packets,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Total Backward Packets,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Total Fwd Packets,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Total Length of Bwd Packets,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+Total Length of Fwd Packets,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+URG Flag Count,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810
+act_data_pkt_fwd,approximate_uniform_row_reservoir_median,6473810,0,25000,False,20261202,6473810

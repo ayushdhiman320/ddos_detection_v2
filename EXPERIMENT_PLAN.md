@@ -1,6 +1,12 @@
 # Experiment Plan
 
-Status: Protocol A preprocessing prototype implemented; 29 synthetic tests pass; no training experiment has run. Phase 3 is accepted complete and Protocol A cleaning is approved. The 14 core configurations and two optional variants below are configurations, not individual classifier jobs. Protocol B taxonomy/split and any December source access remain gated by explicit approval. Follow the permanent [VISUALIZATION_PLAN.md](VISUALIZATION_PLAN.md) at every phase.
+Status: Protocol A preprocessing prototype implemented; no training experiment has run. Fold 2 real-data preprocessing and its bounded validation preview are accepted under D046; Fold 1 and Fold 3 preprocessing remain pending. Phase 3 is accepted complete and Protocol A cleaning is approved. The 14 core configurations and two optional variants below are configurations, not individual classifier jobs. Protocol B taxonomy/split and any December source access remain gated by explicit approval. Follow the permanent [VISUALIZATION_PLAN.md](VISUALIZATION_PLAN.md) at every phase.
+
+## Current Phase 5 result — 2026-12-05
+
+The first real-data Protocol A binary Fold 2 preprocessing fit and bounded validation preview have been accepted for artifact readiness under D046. It processed 6,473,810 eligible fit rows across all 66 approved features, with exact support-reference parity, fit-only approximate reservoir medians, standard scaling, one fit source scan and a finite unchanged-artifact 5,000-row preview. No model training or feature selection occurred. See [the formal Fold 2 result report](reports/dataset/phase5/FOLD2_PREPROCESSING_RESULTS_20261205.md).
+
+Fold 1 and Fold 3 real-data preprocessing fits remain to be run after owner review/approval. Preserve Fold 1 as a separately reported low-data/unseen-attack stress evaluation and Folds 2–3 as primary model-selection folds. Keep Protocol B and December sources locked. The preview and scale extremes motivate Phase 6 diagnostics only; they do not authorize clipping or feature removal.
 
 ## Evaluation protocols
 
@@ -26,13 +32,13 @@ The dedicated one-CPU/8-GB/eight-hour PBS job is prepared but not submitted. It 
 
 Implemented reusable config-driven chunk pipeline: schema normalization, raw-label retention, 66-feature allowlist/16 exclusions, fixed feature ordering, partition assignment, target construction, metadata sidecar, invalid-value treatment, training-only imputation, optional scaling, quality assertions, and versioned artifacts. See `src/ddos_detection_v2/data/` and `scripts/prepare_dataset.py`. Protocol B is an inactive template; protocol configs and fitted artifacts will be separate.
 
-For Protocol A, an approved frozen fold manifest is required before fitting. Each fold receives an independent preprocessing artifact; median imputation (and selected scaler) fits on that fold's inner-fit rows only and transforms validation using saved parameters. Fold IDs are stored in artifacts; cross-fold reuse is rejected. No source data fit, full cleaned dataset or model fitting has occurred.
+For Protocol A, an approved frozen fold manifest is required before fitting. Each fold receives an independent preprocessing artifact; median imputation (and selected scaler) fits on that fold's inner-fit rows only and transforms validation using saved parameters. Fold IDs are stored in artifacts; cross-fold reuse is rejected. Fold 2 now has a reviewed artifact and bounded preview; Fold 1/Fold 3 remain pending. No full cleaned dataset or model fitting has occurred.
 
 **Scaling remains configurable.** The implementation supports `none`, standard and robust scaling; tests use all three. Choose and freeze a model-specific profile before training, then fit it only on inner-fit rows. Proposed baseline profiles in the Protocol A config do not add mandatory model experiments.
 
 ## Artifact versioning and storage
 
-The immutable artifact writer stores resolved config and split manifest, schema fingerprint, feature order, cleaning policy, imputer/scaler parameters, fit class/label counts, software versions, method/seed metadata and quality checks under `artifacts/preprocessing/protocol_a/<config-version>/<run-id>/`. It refuses overwrites. No fitted real-data artifact exists yet; transform-preview saves metadata separately and is capped at 5,000 November rows.
+The immutable artifact writer stores resolved config and split manifest, schema fingerprint, feature order, cleaning policy, imputer/scaler parameters, fit class/label counts, software versions, method/seed metadata and quality checks under `artifacts/preprocessing/protocol_a/<config-version>/<run-id>/`. It refuses overwrites. The reviewed Fold 2 artifact is retained locally and excluded from the public repository; transform-preview saves metadata separately and is capped at 5,000 November rows.
 
 ## Tests and HPC use
 
@@ -109,7 +115,7 @@ Record experiment ID/configuration, data/label mapping version, split protocol, 
 
 ## Decisions still open
 
-- The owner-approved Protocol A binary intervals are recorded in three per-fold candidates under `configs/splits/approved_candidates/`; they remain non-frozen pending causal sequence/prediction-time review.
+- The owner-approved Protocol A binary intervals are recorded in three frozen per-fold manifests under `configs/splits/approved_frozen/`; the earlier pending candidates are historical and unchanged.
 - Scaling profile for the model experiments (`none`, standard or robust).
 - Final canonical attack taxonomy, Protocol B grouping/split and treatment of low-support WebDDoS.
 - Approved project-owned artifact/scratch path and production output-retention policy before any full transformed data is written.
@@ -118,13 +124,13 @@ Record experiment ID/configuration, data/label mapping version, split protocol, 
 
 The owner approved the exact `coverage_priority_3fold` intervals for Protocol A binary detection only. Fold 1 is a low-data/unseen-attack stress check; Folds 2–3 are primary model-selection folds. Report every fold independently, exclude Fold 1 from the primary aggregate, and do not add Fold 4.
 
-The owner also approved binary validation macro-F1 and its unweighted arithmetic mean across Fold 2 and Fold 3, plus the required fold diagnostics and a fixed 0.5 ATTACK probability-like score threshold where applicable. Calibration or an alternate threshold must use fit-only temporal/grouped OOF data and never held-out fold-validation labels. These approvals do not extend to multiclass/Protocol B. `causal_sequence_boundary_reviewed` remains false because prediction-time and sequence routing cannot yet be verified; no preprocessing fit is allowed.
+The owner also approved binary validation macro-F1 and its unweighted arithmetic mean across Fold 2 and Fold 3, plus the required fold diagnostics and a fixed 0.5 ATTACK probability-like score threshold where applicable. Calibration or an alternate threshold must use fit-only temporal/grouped OOF data and never held-out fold-validation labels. These approvals do not extend to multiclass/Protocol B. `causal_sequence_boundary_reviewed` remains false for future Phase 9 sequence work; the separate Phase 5 row-boundary gate was approved and activated in D045, permitting binary tabular preprocessing under its frozen manifests.
 
 For a first bounded pilot, the current sampling proposal fits preprocessing artifacts over every eligible inner-fit row, then samples the model input deterministically with a cap of 50,000 rows per fold (Fold 1 uses all 5,167). Protect up to 10,000 BENIGN examples and at least 500 examples for each available raw ATTACK label; allocate remaining capacity using a deterministic, pre-registered rule. Save source row keys, seed, available/selected counts and resulting binary/raw-label ratios. This is intended to retain meaningful benign support and attack diversity; exact allocation is not yet frozen. Score primary validation on every natural-prevalence row in Folds 2 and 3, streaming predictions by chunks. A sampled validation subset is permitted only for a pilot runtime check and must never replace the primary metric.
 
 ## HPC handoff
 
-`PHASE5_HPC_RUNBOOK.md` preserves the PowerShell upload/download and historical PBS commands. The boundary audit completed on 2026-12-03. The operator reports successful synthetic HPC compatibility verification, but no preprocessing fit has run; any fit still requires owner-approved frozen per-fold manifests. No source data was read locally for this review.
+`PHASE5_HPC_RUNBOOK.md` preserves the PowerShell upload/download and historical PBS commands. The boundary audit completed on 2026-12-03. Fold 2 preprocessing ran and was accepted under D046; any additional fit requires owner review and authorization. No source data was read locally during the Fold 2 result review.
 
 ## Actual boundary audit result — 2026-12-03
 
