@@ -1,0 +1,14 @@
+feature_category,feature_count
+Flow key: ports and protocol,3
+Flow duration and traffic volume,5
+Packet-length statistics,13
+Flow and directional packet rates,4
+Inter-arrival-time statistics,14
+TCP flag observations,6
+Header-length statistic,1
+Directional ratios and aggregate sizes,4
+Subflow summaries,4
+Initial TCP window fields,2
+Forward payload activity count,1
+Active and idle periods,8
+Capture direction indicator,1

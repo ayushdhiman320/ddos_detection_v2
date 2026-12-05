@@ -1,0 +1,9 @@
+{
+  "run_id": "20261205_phase6_semantics_001",
+  "source": "reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv",
+  "source_rows": 66,
+  "source_config": "configs/data/protocol_a_binary.json (order validated when inventory was built)",
+  "purpose": "Evidence-classification inventory; not traffic measurements or deployment validation.",
+  "availability_note": "Three flow-key fields are observable in principle; 62 are completed-flow statistics; Inbound remains unresolved. The project model contract still consumes completed-flow records.",
+  "created_by": "scripts/plot_feature_semantics_inventory.py"
+}

@@ -1,0 +1,1 @@
+Classification of the 66 retained Protocol A binary features by semantic family and earliest plausible observation. This is an evidence inventory, not a measured traffic distribution or deployment validation; all model inputs remain governed by the completed-flow prediction contract.

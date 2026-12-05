@@ -1014,3 +1014,23 @@ No real CSV was read, no real preprocessing fit or transform was run, no model w
 **Scope exclusions:** No feature selection, full transformed dataset, model training, performance evaluation, Protocol B work, December source access, Phase 9 sequence implementation, or deployment availability approval. The approved 14 core plus 2 optional configuration budget and BAH-CNN-BiLSTM direction are unchanged. The December holdout remains locked; Phase 9 and deployment gates remain false.
 
 **Status:** Phase 5 preprocessing closure complete. Phase 6 planning is the next handover; do not implement new transformations or feature selection until separately reviewed/authorized.
+
+## Decision ID: D050
+
+**Date:** 2026-12-05
+
+**Phase:** Phase 6.1 approval and Phase 6.2 semantics/availability audit
+
+**Decision:** Approve the Phase 6.1 methodology with the refinements recorded in `reports/dataset/phase6/PHASE6_FEATURE_ENGINEERING_SELECTION_PLAN.md`. Authorize Phase 6.2 documentation/inventory only. Accept Phase 6.2 as complete after its structural inventory check: 66 unique feature rows in exact frozen-config order, all 24 required fields populated. No feature list, order, cleaning, artifact, split, model, or experiment budget changed.
+
+**Selection methodology approved in principle for future gated work:** semantic/operational screening; Spearman redundancy investigation where `abs(rho) >= 0.95` is an investigation cue only; fit-only class-balanced mutual information; and descriptive Fold 2/Fold 3 ranking stability only after a shared schema selected from Fold 2 inner-fit evidence is frozen. No model-based importance, RFE, PCA, genetic algorithm, SHAP-based selection, engineered feature, or final subset is approved.
+
+**Cross-fold and exposure controls:** A shared reduced schema, if later approved, must be derived from Fold 2 inner-fit evidence only, fingerprinted and frozen before Fold 2 validation outcomes or Fold 3 summaries are opened. Fold 3 is descriptive stability evidence only after the freeze and cannot revise the Fold 2 choice. Previous Phase 5 bounded validation preview diagnostics were exposed in reports; do not claim complete validation blindness or use further validation-driven feature selection/tuning. Independent fold preprocessing remains mandatory.
+
+**Phase 6.2 record:** `reports/dataset/phase6/PHASE6_FEATURE_SEMANTICS_AUDIT.md` and `reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv`. The audit distinguishes public current-source interpretations from unverified historical CICFlowMeter-V3 exporter semantics, and dataset export availability from deployment availability. Inbound, initial-window `-1`, flag behavior, exact rate formulas/zero-duration behavior, byte layer/direction, and historical publication time remain unresolved where evidence is insufficient.
+
+**Phase 6.3 status:** The proposed statistical contract is `reports/dataset/phase6/PHASE6_STATISTICAL_AUDIT_SPECIFICATION.md`. It is not approved for execution. No collector was implemented; no source CSV or statistical feature calculation was accessed/run; no feature engineering/selection, model training, December access, or HPC job occurred. Obtain a separate owner approval of the exact specification and any synthetic-verification-driven changes before implementation or source-data work.
+
+**Unchanged scope:** Protocol A binary only; 66 features and 16 exclusions; frozen rolling-origin manifests and containment; Fold 1 stress-only, Folds 2/3 primary; natural validation prevalence and binary macro-F1; December locked; Protocol B inactive; Phase 9 sequence/deployment gates false; BAH-CNN-BiLSTM direction and 14 core + 2 optional configuration budget retained.
+
+**Status:** Phase 6.1 approved and Phase 6.2 completed. Phase 6.3 remains pending separate approval.

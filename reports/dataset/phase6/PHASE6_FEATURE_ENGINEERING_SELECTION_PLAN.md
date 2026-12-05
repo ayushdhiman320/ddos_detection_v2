@@ -1,17 +1,17 @@
 # Phase 6.1 — Feature Engineering and Feature Selection Methodology Plan
 
-**Status:** Planning proposal; owner review and explicit approval required before Phase 6.2 work or any new source-data processing.
+**Status:** Phase 6.1 methodology approved; Phase 6.2 semantic audit completed. Phase 6.3 remains proposed and unauthorized pending separate owner approval.
 **Scope:** Protocol A binary only, based on existing November evidence.
 **Prepared:** 2026-12-05
 **Phase 5 closure reference:** commit 29545f9f1e9a98c1777bc9004c3a486ec7ab39d3 and reports/dataset/phase5/PHASE5_PREPROCESSING_FINAL_REPORT_20261205.md.
 
 ## 1. Purpose and guardrails
 
-This document proposes a measured, leakage-aware path from the accepted Phase 5 baseline toward a feature configuration freeze. This is not a feature approval, new cleaning decision, implementation, or authorization to read data. No source CSV, December source, fitted artifact, model, feature selector, or HPC job was accessed or run to prepare this plan.
+This document records the owner-approved Phase 6.1 methodology and its gated path from the accepted Phase 5 baseline toward a feature configuration freeze. It is not approval of a feature change, new cleaning decision, collector implementation, or source-data read. The Phase 6.2 semantic audit used repository/public documentation only; no source CSV, December source, statistical feature calculation, model, feature selector, or HPC job was accessed or run.
 
 The baseline remains the exact 66 ordered features in configs/data/protocol_a_binary.json, following the 16 approved exclusions recorded in Decision.md and the Phase 3 decision table. Keep the three approved-frozen manifests, dual-scenario completed-flow eligibility, independent fold artifacts, fit-only fitting, Fold 1 stress role, Folds 2–3 primary model-selection role, natural validation prevalence, binary macro-F1 mean over Folds 2 and 3, and the November outer diagnostic unchanged. Do not inspect December source CSVs, activate Protocol B, train a model, build sequences, or claim deployment availability. Phase 9 sequence and deployment gates remain separate.
 
-All methods below are proposals. No proposed transform, feature removal, selector, threshold, sample, or budget change is approved by inclusion here. For implementation and real-data analysis, obtain the approval identified at each gate.
+The semantic-screening/Spearman/fit-only balanced-MI methodology is approved in principle with the refinements in the owner-approval addendum. Exact Phase 6.3 measurement settings remain proposals in `PHASE6_STATISTICAL_AUDIT_SPECIFICATION.md`. No transform, feature removal, new feature, final subset, or experiment-budget change is approved. Obtain explicit approval before collector implementation or real-data analysis.
 
 ## 2. Current evidence and its limits
 
@@ -38,7 +38,7 @@ The estimates below are planning estimates, not measured runtimes. They assume o
 - **Outputs:** this plan; proposal status in PROJECT_STATUS.md and RESEARCH_LOG.md.
 - **Acceptance:** all six later subphases have objectives, methods, outputs, criteria, costs and gates; no new method is represented as approved.
 - **Cost:** local documentation work; no source scan/HPC job.
-- **Gate:** owner review of this plan before Phase 6.2.
+- **Gate:** Approved by owner on 2026-12-05 with refinements recorded in the owner-approval addendum below.
 
 ### Phase 6.2 — Feature semantics and availability audit
 
@@ -48,7 +48,7 @@ The estimates below are planning estimates, not measured runtimes. They assume o
 - **Outputs:** versioned 66-row semantics/availability table and uncertainty/verification log; references to source evidence.
 - **Acceptance:** every retained feature maps exactly once to the 66-feature order; units and known unknowns are explicit; dataset meaning, completed-flow availability, shortcut possibility, and deployment status are separate fields; claims do not exceed evidence.
 - **Estimated cost:** approximately 1–3 researcher-days; negligible CPU/storage and no source pass.
-- **Gate:** owner accepts the semantic audit scope/findings before any Phase 6.3 source scan. Unresolved deployment questions remain open; they do not authorize dropping a feature.
+- **Gate:** Phase 6.2 completed under the owner authorization dated 2026-12-05. See `PHASE6_FEATURE_SEMANTICS_AUDIT.md` and the 66-row inventory. Unresolved deployment questions remain open; they do not authorize dropping a feature. Separate approval is required before Phase 6.3 source processing.
 
 ### Phase 6.3 — Fit-only statistical feature audit
 
@@ -59,7 +59,7 @@ The estimates below are planning estimates, not measured runtimes. They assume o
 - **Outputs:** fold-separated aggregate CSV/JSON, method/sample provenance, reconciliation against frozen fit support and Phase 5 counters, and approved research figures.
 - **Acceptance:** source allowlist/date/labels/row counts match; source files remain unchanged; fold/partition containment and conservation reconcile; no validation/outer/December values enter any statistic; seeds, sampling rules, denominators, quantile/correlation methods and software versions are recorded; no row-level data enters Git; figures derive only from saved aggregates.
 - **Estimated cost:** target one November pass with the multi-fold aggregate collector. Past one-fold Phase 5 jobs ranged from 7.4 to 20.1 minutes of fit-subprocess time for 20.36 million scanned rows; a support audit took about 3.1 minutes. Rank/sample work and multi-fold routing are additional and unmeasured. Budget provisionally 15–60 minutes compute for one comprehensive pass, plus queue wait and review. The fallback of three sequential single-fold passes could cost about 45–180 minutes at that same planning estimate. Cap each PBS request at the previously used one CPU/8 GiB/eight-hour ceiling unless an updated probe says otherwise. These are not guarantees.
-- **Gate:** do not run this scan until owner approves Phase 6.2 and this exact measurement/sample plan. Review output quality and provenance before Phase 6.4/6.5 methods are authorized.
+- **Gate:** Phase 6.2 is complete. Do not implement or run this scan until the owner separately approves the exact measurement/sample plan in `PHASE6_STATISTICAL_AUDIT_SPECIFICATION.md`. Review output quality and provenance before Phase 6.4/6.5 execution.
 
 ### Phase 6.4 — Feature engineering candidate assessment
 
@@ -147,8 +147,8 @@ The first assessment should compare (a) existing standard scaling, (b) log-norma
 ## 7. Minimal feature selection proposal
 
 1. **Semantic/availability screen:** classify each feature as clear, uncertain, or deployment-unverified. This produces flags and open questions, not automatic deletions. The 16 exclusions remain fixed for this Protocol A baseline.
-2. **Redundancy screen:** compute sample-based Spearman correlation from each fold’s own fit data. Use |rho| >= 0.95 only as a proposed “inspect this pair/group” flag; do not automatically discard one member. Review pairwise support, class-conditional correlation, semantics, and duplication evidence. The threshold needs approval before computation.
-3. **Nonlinear relevance screen:** estimate binary mutual information with a deterministic k-nearest-neighbor estimator on a fit-only, class-balanced sample. MI is ranking evidence only, not a performance estimate. Run a small prespecified seed/sample sensitivity check; report rank variability. Keep raw attack-label identity for stratified sampling and a label-specific descriptive table; do not collapse taxonomy aliases.
+2. **Redundancy screen:** compute sample-based Spearman correlation from each fold’s own fit data. The owner-approved |rho| >= 0.95 value is an “inspect this pair/group” cue only; it must not automatically discard a feature. Review pairwise support, class-conditional correlation, semantics, and duplication evidence. Exact sample and computation settings remain pending Phase 6.3 approval.
+3. **Nonlinear relevance screen:** estimate binary mutual information with a deterministic fit-only, class-balanced sample. The Phase 6.3 proposal specifies a pure-NumPy binned plug-in estimator because scikit-learn was absent in the previously inspected HPC environment; this estimator and its bins/correction remain pending explicit approval. MI is ranking evidence only, not a performance estimate. Keep raw attack-label identity for stratified sampling and report allocation; do not collapse taxonomy aliases.
 4. **Optional supervised model importance:** not part of the minimal plan. Tree/linear model-based importance or temporal OOF selection requires model fitting or extra predictions and would consume/reconcile with the frozen experiment budget. It needs separate owner approval and may not use held-out validation labels.
 5. **Selection decision:** recommend no removal unless evidence is consistent across the predeclared method, semantic audit, and independently fitted primary-fold analyses. Any proposed reduced configuration is separate from the unchanged 66-feature baseline and requires later approved evaluation.
 
@@ -210,7 +210,7 @@ Create plots only in the phase that produced the values, from saved aggregate ta
 ## 11. Recommended minimum experiment strategy
 
 1. Keep the existing 66-feature binary configuration as the reference in all folds.
-2. Approve and complete the semantics/availability audit and one combined fit-only statistical pass.
+2. Complete the semantics/availability audit (completed under D050); separately approve the proposed Phase 6.3 fit-only statistical pass before execution.
 3. Assess only the small interpretable candidate set above; favor no transform unless fit-only evidence gives a reason and later approved validation comparison can test it fairly.
 4. Start with semantic flags + correlation investigation + fit-only MI rankings. Do not add model-based selection to Phase 6 unless separately approved and reconciled with the 14 core + 2 optional budget.
 5. Keep Fold 1 descriptive/stress only; use fold-local F2/F3 methods, then report stability without feedback.
@@ -218,15 +218,12 @@ Create plots only in the phase that produced the values, from saved aggregate ta
 
 ## 12. Decisions and approvals still required
 
-Owner approval is needed for:
+The following decisions remain for owner review; items resolved by D050 are recorded below:
 
-1. This plan and permission to begin Phase 6.2.
-2. Semantics-audit source/reference scope and acceptance of unresolved historical exporter details.
-3. The one-pass Phase 6.3 November-only fit audit and exact deterministic sampling/near-constant/correlation parameters before any source access.
-4. Whether to assess the listed transformations; especially whether an initial-window sentinel indicator may even be constructed after semantics review.
-5. Whether a correlation screening cue of |rho| >= 0.95, balanced-sample MI, and seed-sensitivity check are accepted for later assessment.
-6. Which candidate configurations may occupy the existing 14 core + 2 optional budget; no budget expansion is assumed.
-7. Any eventual subset/configuration freeze before training.
+1. Approve the exact Phase 6.3 statistical measurement/sampling/MI/evidence-release specification before any collector implementation or source access.
+2. Approve any specific engineered candidate assessment, especially any future initial-window sentinel indicator; no indicator is currently approved.
+3. Decide which candidate configurations, if any, may occupy the existing 14 core + 2 optional budget; no budget expansion is assumed.
+4. Approve any eventual subset/configuration freeze before training.
 
 No approval is sought or presumed for December access, Protocol B, temporal sequences, full-dataset materialization, model training, or deployment validation; those remain separately gated.
 
@@ -243,4 +240,14 @@ No approval is sought or presumed for December access, Protocol B, temporal sequ
 - Phase 5 artifacts are baseline-only. New transforms or selection decisions need independently fitted and fingerprinted parameters; reuse would violate fit-only separation.
 - HPC run times vary substantially; stated resource/runtime estimates are planning bounds, not guarantees.
 
-**Current blocker:** Phase 6.1 is a proposal awaiting owner approval. Phase 6.2 and all source-data passes/feature calculations remain unstarted and unauthorized until the owner approves the applicable scope.
+**Current gate:** Phase 6.1 is approved and Phase 6.2 is complete. Phase 6.3 implementation, source reads and feature calculations remain unauthorized pending explicit approval of its exact specification.
+
+## 14. Owner approval and Phase 6.2 completion addendum — 2026-12-05
+
+The owner approved the Phase 6.1 methodology with the refinements in the Phase 6.2 authorization. This supersedes the earlier pending-approval text above. Scope is Protocol A binary only. The ordered 66-feature config and its 16 exclusions, frozen manifests, completed-flow containment, independent fit-only fold preprocessing, Fold 1 stress role, Fold 2/3 primary roles, natural validation prevalence, binary macro-F1, locked December holdout, inactive Protocol B, separate Phase 9 gates, BAH-CNN-BiLSTM direction, and 14 core + 2 optional configuration budget remain in force.
+
+Approved in principle for later, separately gated analysis: semantic/operational screening, Spearman investigation with `abs(rho) >= 0.95` only as an investigation cue, fit-only balanced MI, and descriptive cross-fold ranking stability only after the Fold 2 shared schema is frozen. No model-based importance, RFE, PCA, genetic algorithm, SHAP selection, new feature, or final subset is approved. Prior Phase 5 source-order validation preview diagnostics were exposed and must be disclosed; no claim of complete validation blindness or further validation-guided tuning is allowed.
+
+Phase 6.2 is completed with `PHASE6_FEATURE_SEMANTICS_AUDIT.md` and `feature_semantics_availability_inventory_v1.csv`. Structural acceptance is 66 unique rows in exact config order, with all 24 fields populated. The audit distinguishes project rules, public current-source interpretation, historical exporter uncertainty, dataset export availability, and deployment availability. No source CSV was read and no statistical calculation was performed.
+
+The exact proposed Phase 6.3 contract is in `PHASE6_STATISTICAL_AUDIT_SPECIFICATION.md`. It includes proposed samples, seeds, counters, estimators, bins, technical parity checks, and a Fold 2 evidence-release gate before Fold 3 output release. Phase 6.3 remains unauthorized: do not implement its collector, read source data, calculate statistics, select/transform features, train, access December, or submit a job until the owner separately approves the exact contract and any required revisions.
