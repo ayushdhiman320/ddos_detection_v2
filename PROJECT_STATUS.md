@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-Phase 3 is accepted. Protocol A binary retains 66 features under the 16 approved exclusions. Phase 5 is **closed for the frozen binary split, completed-flow row eligibility, and fold-specific preprocessing artifact/preview readiness** under D049 and `reports/dataset/phase5/PHASE5_PREPROCESSING_FINAL_REPORT_20261205.md`. All three fold artifacts and bounded previews passed integrity, support and preprocessing acceptance. Fold 1 remains a separate low-data/unseen-attack stress role; Folds 2 and 3 are the primary model-selection folds. No model has been trained or scored. Phase 9 sequence and deployment availability gates remain false. Timestamp/event semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain locked.
+Phase 3 is accepted. Protocol A binary retains 66 features under the 16 approved exclusions. Phase 5 is **closed for the frozen binary split, completed-flow row eligibility, and fold-specific preprocessing artifact/preview readiness** under D049 and `reports/dataset/phase5/PHASE5_PREPROCESSING_FINAL_REPORT_20261205.md`. All three fold artifacts and bounded previews passed integrity, support and preprocessing acceptance. Fold 1 remains a separate low-data/unseen-attack stress role; Folds 2 and 3 are the primary model-selection folds. No model has been trained or scored. Phase 6.1 methodology planning is documented in `reports/dataset/phase6/PHASE6_FEATURE_ENGINEERING_SELECTION_PLAN.md` and **awaits owner approval**; no Phase 6 source scan, feature engineering, or selection has begun. Phase 9 sequence and deployment availability gates remain false. Timestamp/event semantics and Flow ID recurrence remain limitations. Protocol B is inactive and December source files remain locked.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -62,7 +62,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Timestamp timezone/event semantics, Flow ID recurrence limitations, and operational scheduler observations remain documented.
 
 ## Immediate next action
-Phase 5 review and preprocessing readiness are complete. Prepare a reviewed Phase 6 feature engineering/selection plan without changing the 66-feature baseline or fitting transformations. Do not train models, access December, activate Protocol B, or begin sequence/deployment implementation without their separate approvals.
+Review and explicitly approve or revise the Phase 6.1 plan before beginning Phase 6.2. The plan does not authorize a November source scan, fit, transformation, feature selection, model training, December access, Protocol B, or sequence/deployment work.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
