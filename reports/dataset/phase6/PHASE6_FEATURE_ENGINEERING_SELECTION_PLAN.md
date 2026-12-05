@@ -1,8 +1,8 @@
 # Phase 6.1 — Feature Engineering and Feature Selection Methodology Plan
 
-**Status:** Planning proposal; owner review and explicit approval required before Phase 6.2 work or any new source-data processing.  
-**Scope:** Protocol A binary only, based on existing November evidence.  
-**Prepared:** 2026-12-05  
+**Status:** Planning proposal; owner review and explicit approval required before Phase 6.2 work or any new source-data processing.
+**Scope:** Protocol A binary only, based on existing November evidence.
+**Prepared:** 2026-12-05
 **Phase 5 closure reference:** commit 29545f9f1e9a98c1777bc9004c3a486ec7ab39d3 and reports/dataset/phase5/PHASE5_PREPROCESSING_FINAL_REPORT_20261205.md.
 
 ## 1. Purpose and guardrails
