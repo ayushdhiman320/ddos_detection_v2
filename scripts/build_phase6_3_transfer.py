@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Build the versioned Phase 6.3 source/test/HPC transfer archive only."""
+from __future__ import annotations
+
+import hashlib
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE_NAME = "phase6_3_final_v4_20261208.zip"
+STAGING_ROOT = "phase6_3_final_v4_20261208"
+
+
+def selected_files() -> list[Path]:
+    result: set[Path] = set()
+    top_docs = ("AGENTS.md", "MASTER_BLUEPRINT.md", "PROJECT_STATUS.md", "Decision.md",
+        "VISUALIZATION_PLAN.md", "RESEARCH_LOG.md", "EXPERIMENT_PLAN.md",
+        "CAUSAL_PREDICTION_CONTRACT.md", "flow.md", "important_paper.md")
+    for name in top_docs:
+        path = ROOT / name
+        if path.is_file(): result.add(path)
+    result.add(ROOT / "configs/data/protocol_a_binary.json")
+    result.update(path for path in (ROOT / "configs/splits").rglob("*.json") if path.is_file())
+    result.update(path for path in (ROOT / "src/ddos_detection_v2").rglob("*.py") if path.is_file())
+    result.update(path for folder in ("tests/data_pipeline", "tests/phase6")
+        for path in (ROOT / folder).rglob("*.py") if path.is_file())
+    script_names = ("benchmark_phase6_synthetic.py", "benchmark_phase6_3_synthetic.py",
+        "build_phase6_3_transfer.py", "check_phase6_hpc_compatibility.py",
+        "check_storage_headroom.py", "run_phase6_real_audit.py")
+    result.update(ROOT / "scripts" / name for name in script_names if (ROOT / "scripts" / name).is_file())
+    result.update(ROOT / "hpc/jobs" / name for name in (
+        "phase6_3_synthetic_benchmark.pbs", "phase6_3_fold12_real_audit.pbs",
+        "phase6_3_fold12_audit_gated.pbs") if (ROOT / "hpc/jobs" / name).is_file())
+    result.update(ROOT / "reports/dataset/phase5" / name for name in (
+        "completed_flow_support_schema_v1.json",
+        "completed_flow_support_50289.mgmt01/support_before_after.csv",
+        "completed_flow_support_50289.mgmt01/exclusion_by_boundary.csv")
+        if (ROOT / "reports/dataset/phase5" / name).is_file())
+    for name in ("PHASE6_FEATURE_SEMANTICS_AUDIT.md", "PHASE6_STATISTICAL_AUDIT_SPECIFICATION.md",
+                 "feature_semantics_availability_inventory_v1.csv"):
+        path = ROOT / "reports/dataset/phase6" / name
+        if path.is_file(): result.add(path)
+    runbook = ROOT / "runbooks/phase6_3_hpc_preparation_runbook_20261208.md"
+    if runbook.is_file(): result.add(runbook)
+    forbidden_parts = {"__pycache__", ".venv", "venv", "artifacts", "datasets"}
+    for path in result:
+        rel = path.relative_to(ROOT)
+        if any(part.lower() in forbidden_parts for part in rel.parts):
+            raise RuntimeError(f"forbidden path selected for transfer: {rel}")
+    return sorted(result, key=lambda path: path.relative_to(ROOT).as_posix())
+
+
+def main() -> int:
+    output = ROOT / "hpc/transfers" / ARCHIVE_NAME
+    sidecar = Path(str(output) + ".sha256")
+    if output.exists() or sidecar.exists():
+        raise SystemExit(f"refusing to overwrite immutable archive: {output}")
+    files = selected_files()
+    if not files:
+        raise SystemExit("transfer allowlist selected no files")
+    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        for path in files:
+            member = f"{STAGING_ROOT}/{path.relative_to(ROOT).as_posix()}"
+            archive.write(path, member)
+    with zipfile.ZipFile(output, "r") as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)):
+            raise SystemExit("archive has duplicate member names")
+        if archive.testzip() is not None:
+            raise SystemExit("archive CRC/integrity validation failed")
+        banned = (".csv",)  # only the explicitly approved aggregate support CSV files are permitted.
+        permitted_csv = {f"{STAGING_ROOT}/reports/dataset/phase5/completed_flow_support_50289.mgmt01/support_before_after.csv",
+            f"{STAGING_ROOT}/reports/dataset/phase5/completed_flow_support_50289.mgmt01/exclusion_by_boundary.csv",
+            f"{STAGING_ROOT}/reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv"}
+        unexpected_csv = [name for name in names if name.lower().endswith(banned) and name not in permitted_csv]
+        if unexpected_csv:
+            raise SystemExit(f"unexpected CSV/data member: {unexpected_csv}")
+        required = (f"{STAGING_ROOT}/scripts/benchmark_phase6_3_synthetic.py",
+            f"{STAGING_ROOT}/scripts/run_phase6_real_audit.py",
+            f"{STAGING_ROOT}/src/ddos_detection_v2/data/phase6_source_adapter.py",
+            f"{STAGING_ROOT}/tests/phase6/test_phase6_execution_wiring.py",
+            f"{STAGING_ROOT}/hpc/jobs/phase6_3_synthetic_benchmark.pbs")
+        missing = [name for name in required if name not in names]
+        if missing:
+            raise SystemExit(f"archive missing required release files: {missing}")
+    digest = hashlib.sha256(output.read_bytes()).hexdigest()
+    sidecar.write_text(f"{digest}  {output.name}\n", encoding="ascii", newline="\n")
+    print(f"Archive: {output.relative_to(ROOT)}")
+    print(f"Members: {len(files)}; size_bytes: {output.stat().st_size}")
+    print(f"SHA256: {digest}")
+    print(f"Sidecar: {sidecar.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

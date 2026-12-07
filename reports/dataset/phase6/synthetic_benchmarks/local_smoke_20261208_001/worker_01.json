@@ -1,0 +1,194 @@
+{
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.14.6"
+  },
+  "exit_status": 0,
+  "finished_utc": "2026-12-07T18:52:49.171699+00:00",
+  "folds": [
+    {
+      "eligible_fit_rows": 95,
+      "fold_assigned_rows": 120,
+      "fold_eligible_rows": 105,
+      "fold_excluded_rows": 15,
+      "fold_id": "coverage_priority_3fold-fold-2",
+      "sample_state_capacities": {
+        "class_attack_cap": 25000,
+        "mi_per_raw_label_state_cap": 16830,
+        "natural_cap": 100000,
+        "raw_attack_label_descriptive_cap": 5000,
+        "realized_sample_sizes_by_seed": {
+          "20261205": {
+            "attack_population_n": 76,
+            "attack_sample_n": 76,
+            "benign_census_n": 19,
+            "natural_population_n": 95,
+            "natural_sample_n": 95,
+            "raw_attack_label_descriptive_sample_n": {
+              "LDAP": 17,
+              "MSSQL": 18,
+              "NetBIOS": 16,
+              "Portmap": 17,
+              "Syn": 8
+            },
+            "raw_attack_label_population_n": {
+              "LDAP": 17,
+              "MSSQL": 18,
+              "NetBIOS": 16,
+              "Portmap": 17,
+              "Syn": 8
+            },
+            "raw_attack_label_state_n": {
+              "LDAP": 17,
+              "MSSQL": 18,
+              "NetBIOS": 16,
+              "Portmap": 17,
+              "Syn": 8
+            }
+          },
+          "20261206": {
+            "attack_population_n": 76,
+            "attack_sample_n": 76,
+            "benign_census_n": 19,
+            "natural_population_n": 95,
+            "natural_sample_n": 95,
+            "raw_attack_label_descriptive_sample_n": {
+              "LDAP": 17,
+              "MSSQL": 18,
+              "NetBIOS": 16,
+              "Portmap": 17,
+              "Syn": 8
+            },
+            "raw_attack_label_population_n": {
+              "LDAP": 17,
+              "MSSQL": 18,
+              "NetBIOS": 16,
+              "Portmap": 17,
+              "Syn": 8
+            },
+            "raw_attack_label_state_n": {
+              "LDAP": 17,
+              "MSSQL": 18,
+              "NetBIOS": 16,
+              "Portmap": 17,
+              "Syn": 8
+            }
+          }
+        }
+      },
+      "unique_source_rows_traversed": 120
+    }
+  ],
+  "peak_rss_bytes": 85975040,
+  "peak_rss_source": "Windows PeakWorkingSetSize",
+  "provenance": "synthetic_fixture_only",
+  "sample_state_capacities": {
+    "coverage_priority_3fold-fold-2": {
+      "class_attack_cap": 25000,
+      "mi_per_raw_label_state_cap": 16830,
+      "natural_cap": 100000,
+      "raw_attack_label_descriptive_cap": 5000,
+      "realized_sample_sizes_by_seed": {
+        "20261205": {
+          "attack_population_n": 76,
+          "attack_sample_n": 76,
+          "benign_census_n": 19,
+          "natural_population_n": 95,
+          "natural_sample_n": 95,
+          "raw_attack_label_descriptive_sample_n": {
+            "LDAP": 17,
+            "MSSQL": 18,
+            "NetBIOS": 16,
+            "Portmap": 17,
+            "Syn": 8
+          },
+          "raw_attack_label_population_n": {
+            "LDAP": 17,
+            "MSSQL": 18,
+            "NetBIOS": 16,
+            "Portmap": 17,
+            "Syn": 8
+          },
+          "raw_attack_label_state_n": {
+            "LDAP": 17,
+            "MSSQL": 18,
+            "NetBIOS": 16,
+            "Portmap": 17,
+            "Syn": 8
+          }
+        },
+        "20261206": {
+          "attack_population_n": 76,
+          "attack_sample_n": 76,
+          "benign_census_n": 19,
+          "natural_population_n": 95,
+          "natural_sample_n": 95,
+          "raw_attack_label_descriptive_sample_n": {
+            "LDAP": 17,
+            "MSSQL": 18,
+            "NetBIOS": 16,
+            "Portmap": 17,
+            "Syn": 8
+          },
+          "raw_attack_label_population_n": {
+            "LDAP": 17,
+            "MSSQL": 18,
+            "NetBIOS": 16,
+            "Portmap": 17,
+            "Syn": 8
+          },
+          "raw_attack_label_state_n": {
+            "LDAP": 17,
+            "MSSQL": 18,
+            "NetBIOS": 16,
+            "Portmap": 17,
+            "Syn": 8
+          }
+        }
+      }
+    }
+  },
+  "started_utc": "2026-12-07T18:52:48.298918+00:00",
+  "timing_seconds": {
+    "cleaning_and_statistical_collection_profile_seconds": {
+      "distribution_quantiles_skew_and_flags": 0.17275070000323467,
+      "exact_streaming_aggregation": 0.0043873999966308475,
+      "finalization_wall_seconds": 0.34866990000591613,
+      "hashing_and_bottom_k_maintenance": 0.005345099925762042,
+      "mutual_information_encoding_and_scoring": 0.06866779999108985,
+      "pairwise_complete_spearman": 0.09462740001617931
+    },
+    "collection_wall_including_finalize_seconds": 0.13997950000339188,
+    "distribution_summary_seconds": 0.17275070000323467,
+    "mutual_information_seconds": 0.06866779999108985,
+    "serialization_seconds": 0.34598590002860874,
+    "source_pipeline_stage_seconds": {
+      "csv_open_and_header_read": 0.0783483000122942,
+      "csv_row_chunk_to_dict": 0.003438600047957152,
+      "feature_cleaning": 0.010005099989939481,
+      "header_normalization": 0.00188309999066405,
+      "label_partition_containment_routing": 0.003585000231396407,
+      "schema_validation": 0.00038040001527406275,
+      "timestamp_parsing": 0.01090180003666319
+    },
+    "source_stream_wall_seconds": 0.13997950000339188,
+    "spearman_seconds": 0.09462740001617931,
+    "statistical_finalization_seconds": 0.34866990000591613,
+    "synthetic_fixture_generation": 0.028408000012859702,
+    "synthetic_support_reference_preparation": 0.0,
+    "total_elapsed_seconds": 0.8727731000108179
+  },
+  "unique_source_rows_traversed": 120,
+  "workload": {
+    "chunk_size": 20000,
+    "eligible_fit_fold_rows_per_second": 678.6708053514839,
+    "end_to_end_collection_eligible_fit_fold_rows_per_second": 678.6708053514839,
+    "end_to_end_collection_unique_source_rows_per_second": 857.2683857071374,
+    "mode": "collector",
+    "source_file_count": 7,
+    "source_stream_unique_rows_per_second": 857.2683857071374,
+    "synthetic_source_rows": 120,
+    "throughput_note": "adapter fit throughput sums overlapping fold populations; source throughput counts unique source records once"
+  }
+}

@@ -25,7 +25,7 @@ class LustreQuota:
 
 
 def parse_df_available_kib(output: str) -> int:
-    """Parse the single-column output of GNU ``df -Pk --output=avail``."""
+    """Parse the single-column output of GNU ``df -k --output=avail``."""
     lines = [line.split() for line in output.splitlines() if line.strip()]
     if len(lines) != 2 or len(lines[0]) != 1 or lines[0][0].lower() not in {"avail", "available"}:
         raise StorageProbeError(f"unrecognized df output; expected one Avail column and one value: {output!r}")

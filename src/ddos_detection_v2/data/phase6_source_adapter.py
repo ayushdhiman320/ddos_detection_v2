@@ -166,7 +166,9 @@ def _collect_fold_pair(dataset_root: Path, config: dict[str, Any], plans: dict[s
                        initial_snapshot: dict[str, dict[str, int]] | None = None,
                        source_schema_sha256: str = "",
                        synthetic_fixture: bool = False,
-                       progress_callback: Callable[[str, int, int, float], None] | None = None
+                       progress_callback: Callable[[str, int, int, float], None] | None = None,
+                       pipeline_timing_metrics: dict[str, float] | None = None,
+                       collector_timing_metrics: dict[str, float] | None = None
                        ) -> tuple[dict[str, dict[str, Any]], int]:
     if set(plans) != set(FOLD_IDS) or set(references) != set(FOLD_IDS):
         raise Phase6SourceAdapterError("the source adapter requires exactly frozen Fold 1 and Fold 2")
@@ -185,14 +187,16 @@ def _collect_fold_pair(dataset_root: Path, config: dict[str, Any], plans: dict[s
         raise Phase6SourceAdapterError("source file size/mtime changed before row traversal began")
     collectors = {
         fold_id: Phase6AuditCollector(plan=plans[fold_id], feature_order=config["feature_allowlist"],
-            config=config, synthetic_only=synthetic_fixture)
+            config=config, synthetic_only=synthetic_fixture, profile_metrics=collector_timing_metrics)
         for fold_id in FOLD_IDS
     }
     traversed = 0
+    source_stream_started = __import__("time").perf_counter()
     try:
         for rows_by_fold in iter_prepared_rows_multi_fold(
                 dataset_root, config, [plans[fold_id] for fold_id in FOLD_IDS],
-                chunk_size=chunk_size, progress_callback=progress_callback):
+                chunk_size=chunk_size, progress_callback=progress_callback,
+                timing_metrics=pipeline_timing_metrics):
             traversed += 1
             for fold_id in FOLD_IDS:
                 row = rows_by_fold[fold_id]
@@ -203,6 +207,9 @@ def _collect_fold_pair(dataset_root: Path, config: dict[str, Any], plans: dict[s
                 collectors[fold_id].observe(row)
     except (PipelineInputError, OSError, ValueError) as exc:
         raise Phase6SourceAdapterError(f"source traversal failed closed: {exc}") from exc
+    source_stream_wall_seconds = __import__("time").perf_counter() - source_stream_started
+    if collector_timing_metrics is not None:
+        collector_timing_metrics["source_stream_wall_seconds"] = source_stream_wall_seconds
     after = _snapshot(paths, dataset_root.resolve())
     if before != after:
         raise Phase6SourceAdapterError("source file size/mtime changed during the streaming audit")
@@ -210,6 +217,7 @@ def _collect_fold_pair(dataset_root: Path, config: dict[str, Any], plans: dict[s
         raise Phase6SourceAdapterError("no source data rows were traversed")
 
     reports = {}
+    finalization_started = __import__("time").perf_counter()
     for fold_id in FOLD_IDS:
         is_fold2 = fold_id == FOLD_IDS[1]
         report = collectors[fold_id].finalize(
@@ -220,6 +228,10 @@ def _collect_fold_pair(dataset_root: Path, config: dict[str, Any], plans: dict[s
         if report["support_reference_check"].get("matched") is not True:
             raise Phase6SourceAdapterError(f"support reconciliation failed for {fold_id}")
         reports[fold_id] = report
+    if collector_timing_metrics is not None:
+        collector_timing_metrics["statistical_finalization_wall_seconds"] = (
+            collector_timing_metrics.get("statistical_finalization_wall_seconds", 0.0)
+            + __import__("time").perf_counter() - finalization_started)
     # A source record is traversed once. Fold populations are overlapping views
     # and deliberately remain separate; their counts must not be summed as unique rows.
     traversal = {"unique_source_records_traversed_once": traversed,

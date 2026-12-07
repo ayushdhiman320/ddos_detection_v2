@@ -1,0 +1,41 @@
+#!/bin/bash
+# Synthetic-only Phase 6.3 collector + Fold 1/Fold 2 adapter benchmark.
+# One CPU, no GPU, 8 GiB, 30 minutes. Does not open real dataset or fitted artifacts.
+#PBS -N ddos_p6syn_bench
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+set -Eeuo pipefail
+
+PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
+CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_final_v4_20261208/phase6_3_final_v4_20261208"
+PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
+cd "$CODE_ROOT"
+export PYTHONPATH="$CODE_ROOT/src"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+
+START_EPOCH=$(date +%s)
+START_ISO=$(date -Is)
+EXIT_STATUS=0
+finish() {
+  EXIT_STATUS=$?
+  FINISH_EPOCH=$(date +%s)
+  printf 'BENCHMARK_EXIT_STATUS=%s\nBENCHMARK_FINISHED=%s\nBENCHMARK_ELAPSED_SECONDS=%s\n' \
+    "$EXIT_STATUS" "$(date -Is)" "$((FINISH_EPOCH-START_EPOCH))"
+  if [[ $EXIT_STATUS -eq 0 ]]; then
+    printf 'COMPLETION_MARKER phase6_3_synthetic_benchmark_complete\n'
+  else
+    printf 'FAILURE_MARKER phase6_3_synthetic_benchmark_failed\n'
+  fi
+}
+trap finish EXIT
+
+printf 'SYNTHETIC_ONLY=true\nJOB_ID=%s\nHOST=%s\nBENCHMARK_STARTED=%s\n' \
+  "${PBS_JOBID:-unknown}" "$(hostname)" "$START_ISO"
+"$PYTHON" --version
+"$PYTHON" -c 'import pandas,numpy; print("pandas", pandas.__version__); print("NumPy", numpy.__version__)'
+RUN_SUFFIX=$(printf '%s' "${PBS_JOBID:-manual}" | tr -c 'A-Za-z0-9_-' '_')
+OUTPUT_DIR="$PROJECT/reports/dataset/phase6/synthetic_benchmarks/phase6_3_${RUN_SUFFIX}_001"
+mkdir -p "$(dirname "$OUTPUT_DIR")"
+"$PYTHON" "$CODE_ROOT/scripts/benchmark_phase6_3_synthetic.py" --output-dir "$OUTPUT_DIR" --chunksize 20000

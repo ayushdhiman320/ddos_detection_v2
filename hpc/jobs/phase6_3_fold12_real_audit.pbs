@@ -1,0 +1,42 @@
+#!/bin/bash
+# Phase 6.3 Protocol A Fold 1/Fold 2 real audit; code gate is CLOSED by default.
+# Submit only after HPC synthetic benchmark review, a separately reviewed owner
+# authorization record, and a dedicated reviewed code change enables the runner.
+#PBS -N ddos_p6real_f12
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+set -Eeuo pipefail
+
+PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
+CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_final_v4_20261208/phase6_3_final_v4_20261208"
+PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
+: "${DATASET_ROOT:?Set DATASET_ROOT to the approved November dataset root}"
+: "${FOLD2_ARTIFACT:?Set FOLD2_ARTIFACT to the verified Fold 2 artifact file}"
+: "${OUTPUT_DIR:?Set OUTPUT_DIR to a new project-owned versioned report path}"
+: "${AUTHORIZATION_FILE:?Set AUTHORIZATION_FILE to the separately reviewed run-specific owner record}"
+: "${TRANSFER_ARCHIVE:?Set TRANSFER_ARCHIVE to the checksum-verified v4 archive}"
+cd "$PROJECT"
+export PYTHONPATH="$CODE_ROOT/src"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+
+START_EPOCH=$(date +%s)
+START_ISO=$(date -Is)
+finish() {
+  status=$?
+  finished=$(date -Is)
+  elapsed=$(($(date +%s)-START_EPOCH))
+  printf 'AUDIT_JOB_ID=%s\nAUDIT_HOST=%s\nAUDIT_STARTED=%s\nAUDIT_FINISHED=%s\nAUDIT_ELAPSED_SECONDS=%s\nAUDIT_EXIT_STATUS=%s\n' \
+    "${PBS_JOBID:-unknown}" "$(hostname)" "$START_ISO" "$finished" "$elapsed" "$status"
+  if [[ $status -eq 0 ]]; then printf 'COMPLETION_MARKER phase6_3_fold12_aggregate_audit_complete\n';
+  else printf 'FAILURE_MARKER phase6_3_fold12_audit_failed_or_gate_closed\n'; fi
+}
+trap finish EXIT
+
+printf 'REAL_DATA_AUDIT_REQUESTED=true; runner code gate may still refuse.\n'
+"$PYTHON" --version
+"$PYTHON" "$CODE_ROOT/scripts/run_phase6_real_audit.py" --real-data \
+  --dataset-root "$DATASET_ROOT" --fold2-artifact "$FOLD2_ARTIFACT" \
+  --output-dir "$OUTPUT_DIR" --authorization-file "$AUTHORIZATION_FILE" \
+  --release-archive "$TRANSFER_ARCHIVE" --chunk-size 20000
