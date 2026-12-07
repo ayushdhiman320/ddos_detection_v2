@@ -18,15 +18,18 @@ sys.path.insert(0, str(ROOT / "src"))
 from ddos_detection_v2.data.cleaning import CleaningCounts, clean_numeric_feature
 from ddos_detection_v2.data.config import load_config
 from ddos_detection_v2.data.containment import CONTAINMENT_POLICY_SHA256, CONTAINMENT_POLICY_VERSION, fingerprint_intervals
+from ddos_detection_v2.data.artifacts import save_new_artifact
 from ddos_detection_v2.data.partitions import PartitionPlan
 from ddos_detection_v2.data.phase6_statistics import (
-    BottomKSampler, Phase6AuditCollector, Phase6AuditError, adjusted_fisher_pearson,
+    BottomKSampler, Phase6AuditCollector, Phase6AuditError, _VectorMoments, adjusted_fisher_pearson,
     average_ranks, encode_mi_feature, largest_remainder_attack_quotas,
     mutual_information_from_codes, rank_mi_scores, spearman_pairwise,
     type7_quantile, validate_fold3_release_token, write_aggregate_reports,
+    load_verified_phase5_medians,
 )
 from ddos_detection_v2.data.pipeline import iter_prepared_rows
-from ddos_detection_v2.data.preprocessing import PreparedRow
+from ddos_detection_v2.data.preprocessing import FittedState, PreparedRow
+from ddos_detection_v2.data.preprocessing import _cleaning_snapshot
 
 
 def plan_for(fold_id: str = "coverage_priority_3fold-fold-1") -> PartitionPlan:
@@ -67,6 +70,61 @@ def prepared(plan: PartitionPlan, config: dict, *, label: str = "BENIGN", partit
 
 
 class SamplingAndStatisticsTests(unittest.TestCase):
+    def test_batch_welford_matches_scalar_across_batch_boundaries(self):
+        rng = np.random.default_rng(8675309)
+        values = rng.normal(size=(4097, 3))
+        values[::13, 0] = np.nan
+        values[::17, 1] = -1.0
+        values[::19, 2] = 0.0
+        cleanings = [{"missing_token": {"f0": int(i % 101 == 0)},
+                      "nonnumeric": {"f1": int(i % 103 == 0)}} for i in range(len(values))]
+        scalar = _VectorMoments(3)
+        scalar.set_feature_order(["f0", "f1", "f2"])
+        for row, cleaning in zip(values, cleanings):
+            scalar.add(row, cleaning)
+        for batch_size in (1, 17, 1024):
+            batched = _VectorMoments(3)
+            batched.set_feature_order(["f0", "f1", "f2"])
+            for start in range(0, len(values), batch_size):
+                end = min(start + batch_size, len(values))
+                batched.add_batch(values[start:end], cleanings[start:end])
+            np.testing.assert_array_equal(batched.count, scalar.count)
+            np.testing.assert_array_equal(batched.missing, scalar.missing)
+            np.testing.assert_array_equal(batched.zeros, scalar.zeros)
+            np.testing.assert_array_equal(batched.negatives, scalar.negatives)
+            np.testing.assert_array_equal(batched.minus_one, scalar.minus_one)
+            np.testing.assert_array_equal(batched.minimum, scalar.minimum)
+            np.testing.assert_array_equal(batched.maximum, scalar.maximum)
+            np.testing.assert_array_equal(batched.missing_token, scalar.missing_token)
+            np.testing.assert_array_equal(batched.nonnumeric, scalar.nonnumeric)
+            np.testing.assert_allclose(batched.mean, scalar.mean, rtol=1e-12, atol=1e-12)
+            np.testing.assert_allclose(batched.m2, scalar.m2, rtol=1e-12, atol=1e-10)
+
+    def test_semantic_inventory_uses_byte_units_for_byte_totals(self):
+        path = ROOT / "reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv"
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            units = {row["exact_feature_name"]: row["units"] for row in csv.DictReader(stream)}
+        for feature in ("Total Length of Fwd Packets", "Total Length of Bwd Packets",
+                        "Subflow Fwd Bytes", "Subflow Bwd Bytes"):
+            self.assertIn("bytes", units[feature].lower())
+            self.assertNotEqual(units[feature], "packet/flag count")
+
+    def test_vectorized_average_ranks_match_scalar_reference(self):
+        rng = np.random.default_rng(904)
+        fixtures = [np.array([3., 1., 1., 2., 3., 3.]), rng.integers(-7, 8, size=25_000).astype(float),
+                    np.arange(257, dtype=float), np.zeros(100, dtype=float)]
+        for values in fixtures:
+            expected = np.empty(len(values), dtype=float)
+            order = np.argsort(values, kind="mergesort")
+            start = 0
+            while start < len(order):
+                end = start + 1
+                while end < len(order) and values[order[end]] == values[order[start]]:
+                    end += 1
+                expected[order[start:end]] = (start + 1 + end) / 2.0
+                start = end
+            np.testing.assert_array_equal(average_ranks(values), expected)
+
     def test_bottom_k_is_order_and_chunk_independent(self):
         rows = [(np.asarray([float(i)]), "CSV-03-11/03-11/synthetic.csv", i) for i in range(100)]
         a = BottomKSampler(9, 20261205, "fold-1", 1)
@@ -87,6 +145,17 @@ class SamplingAndStatisticsTests(unittest.TestCase):
         sampler.add_with_key(np.asarray([2.0]), (7, b"CSV-03-11/03-11/a.csv", 9))
         sampler.add_with_key(np.asarray([3.0]), (7, b"CSV-03-11/03-11/a.csv", 2))
         np.testing.assert_array_equal(sampler.matrix(), np.asarray([[3.0]]))
+
+    def test_max_planned_per_label_state_capacity_saturates_deterministically(self):
+        sampler = BottomKSampler(16_830, 20261205, "coverage_priority_3fold-fold-2", 1)
+        repeat = BottomKSampler(16_830, 20261205, "coverage_priority_3fold-fold-2", 1)
+        for ordinal in range(16_835):
+            value = np.asarray([float(ordinal)])
+            sampler.add(value, "CSV-03-11/03-11/saturated.csv", ordinal)
+            repeat.add(value, "CSV-03-11/03-11/saturated.csv", ordinal)
+        self.assertEqual(sampler.seen, 16_835)
+        self.assertEqual(len(sampler._heap), 16_830)
+        np.testing.assert_array_equal(sampler.matrix(), repeat.matrix())
 
     def test_hash_key_rejects_absolute_parent_and_december_paths(self):
         sampler = BottomKSampler(1, 20261205, "fold-1", 1)
@@ -226,6 +295,9 @@ class GateAndCollectorTests(unittest.TestCase):
         identity = {"fold_id": plan2.fold_id, "split_manifest_id": plan2.manifest_id,
             "feature_order": self.features, "resolved_config_sha256": config_sha,
             "containment_policy_sha256": CONTAINMENT_POLICY_SHA256,
+            "split_intervals_sha256": fingerprint_intervals(plan2),
+            "artifact_file_sha256": "c" * 64,
+            "artifact_verification_mode": "synthetic_fixture",
             "fitted_state_sha256": "a" * 64, "schema_fingerprint_sha256": "b" * 64}
         report = collector.finalize(medians=medians, preprocessing_artifact_identity=identity)
         self.assertEqual(report["mi_status"], "calculated_synthetic_fixture_only")
@@ -235,6 +307,15 @@ class GateAndCollectorTests(unittest.TestCase):
         self.assertNotIn("Inbound", {r["feature"] for r in report["mi"]})
         self.assertEqual(sum(report["mi"][0]["attack_label_quotas"].values()), 2)
         self.assertEqual(report["preprocessing_artifact_identity"]["fitted_state_sha256"], "a" * 64)
+        self.assertEqual(report["mi_seed_sensitivity"]["status"], "measured")
+        self.assertEqual(report["mi_seed_sensitivity"]["common_feature_n"], 65)
+        natural = next(x for x in report["feature_distribution_sampled"]
+                       if x["scope"] == "natural" and x["feature"] == "Flow Bytes/s")
+        self.assertEqual(natural["sample_rows_n"], 4)
+        self.assertEqual(natural["sample_n"], 3)
+        self.assertEqual(natural["sample_fraction"], 1.0)
+        self.assertEqual(report["sample_manifest"]["sample_composition_by_seed"]["20261205"]["natural_binary_raw_label_counts"],
+                         {"BENIGN": 2, "Syn": 1, "UDP": 1})
 
     def test_MI_rejects_wrong_fold_or_missing_phase5_artifact_fingerprint(self):
         plan2 = plan_for("coverage_priority_3fold-fold-2")
@@ -243,6 +324,34 @@ class GateAndCollectorTests(unittest.TestCase):
         medians = {name: 1.0 for name in self.features}
         with self.assertRaisesRegex(Phase6AuditError, "artifact identity"):
             collector.finalize(medians=medians)
+
+    def test_verified_artifact_loader_binds_medians_to_artifact_and_identities(self):
+        split_path = ROOT / "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json"
+        split_doc = json.loads(split_path.read_text(encoding="utf-8"))
+        actual_plan = PartitionPlan.from_dict(split_doc)
+        with tempfile.TemporaryDirectory() as tmp:
+            state = FittedState(
+                protocol_id="protocol_a_binary", config_version=self.config["config_version"],
+                split_manifest_id=actual_plan.manifest_id, feature_order=self.features,
+                imputation_values={name: 1.0 for name in self.features},
+                imputation_methods={name: {"method": "synthetic_fixture"} for name in self.features},
+                scaler_kind="standard", scaler_center={name: 0.0 for name in self.features},
+                scaler_scale={name: 1.0 for name in self.features}, scaler_statistics={name: {} for name in self.features},
+                fit_row_count=1, fit_target_counts={"BENIGN": 1}, fit_raw_label_counts={"BENIGN": 1},
+                cleaning_counts={}, random_seed=1, containment_policy_version=CONTAINMENT_POLICY_VERSION,
+                containment_policy_sha256=CONTAINMENT_POLICY_SHA256,
+                split_intervals_sha256=fingerprint_intervals(actual_plan),
+                eligibility_report={"aggregate_rows": [{}], "aggregate_sha256": "c" * 64},
+            )
+            artifact = save_new_artifact(Path(tmp) / "artifact", state, config=self.config,
+                split_manifest=split_doc, schema_fingerprint="b" * 64)
+            medians, identity = load_verified_phase5_medians(artifact, plan=actual_plan,
+                feature_order=self.features, config=self.config, expected_schema_fingerprint_sha256="b" * 64)
+            self.assertEqual(medians, state.imputation_values)
+            self.assertEqual(identity["artifact_file_sha256"], hashlib.sha256(artifact.read_bytes()).hexdigest())
+            with self.assertRaisesRegex(Phase6AuditError, "schema/interval/containment"):
+                load_verified_phase5_medians(artifact, plan=actual_plan, feature_order=self.features,
+                    config=self.config, expected_schema_fingerprint_sha256="d" * 64)
 
     def test_support_reference_is_checked_before_report_acceptance(self):
         collector = self.collector()
@@ -270,6 +379,8 @@ class GateAndCollectorTests(unittest.TestCase):
 
     def test_pipeline_cleaning_counters_preserve_behavior_and_infinity_signs(self):
         counts = CleaningCounts()
+        self.assertIsNone(clean_numeric_feature("Flow Bytes/s", "", counts, flow_duration=0.0))
+        self.assertEqual(counts.missing_token["Flow Bytes/s"], 1)
         self.assertIsNone(clean_numeric_feature("Flow Bytes/s", "Infinity", counts, flow_duration=0.0))
         self.assertEqual(counts.nonfinite["Flow Bytes/s"], 1)
         self.assertEqual(counts.positive_infinity["Flow Bytes/s"], 1)
@@ -280,6 +391,11 @@ class GateAndCollectorTests(unittest.TestCase):
         self.assertEqual(counts.zero_duration_undefined["Flow Bytes/s"], 1)
         self.assertEqual(clean_numeric_feature("Fwd Packets/s", "3.0", counts, flow_duration=0.0), 3.0)
         self.assertIsNone(clean_numeric_feature("Bwd Header Length", "-1", counts, flow_duration=1.0))
+        snapshot = _cleaning_snapshot(counts)
+        self.assertEqual(set(snapshot), {"missing", "nonnumeric", "nonfinite", "negative_masked"})
+        self.assertNotIn("positive_infinity", snapshot)
+        self.assertNotIn("negative_infinity", snapshot)
+        self.assertNotIn("zero_duration_undefined", snapshot)
 
     def test_existing_reader_cleaner_parity_and_chunk_invariance(self):
         headers = self.config["metadata_columns"] + self.features + self.config["excluded_features"]
@@ -300,7 +416,7 @@ class GateAndCollectorTests(unittest.TestCase):
                 row = {name: "1" for name in headers}
                 row.update({"Timestamp": timestamp, "Label": label, "Flow ID": f"private-{i}",
                     "Source IP": "192.0.2.1", "Destination IP": "192.0.2.2", "Flow Duration": duration,
-                    "Flow Bytes/s": "Infinity" if i == 0 else "2", "Flow Packets/s": "-Infinity" if i == 0 else "3",
+                    "Flow Bytes/s": "" if i == 0 else "2", "Flow Packets/s": "-Infinity" if i == 0 else "3",
                     "Fwd Packets/s": "5", "Bwd Header Length": "-4" if i == 1 else "4",
                     "Init_Win_bytes_forward": "-1"})
                 rows.append(row)
@@ -327,6 +443,11 @@ class GateAndCollectorTests(unittest.TestCase):
             self.assertEqual(result["invalid_duration_excluded_rows"], 1)
             self.assertEqual(result["invalid_duration_by_support"][0]["rows"], 1)
             self.assertEqual(result["class_support"], {"ATTACK": 1, "BENIGN": 1})
+            benign_rates = [r for r in result["rate_duration_audit"] if r["raw_label"] == "BENIGN"]
+            self.assertEqual({r["feature"] for r in benign_rates}, {"Flow Bytes/s", "Flow Packets/s", "Fwd Packets/s", "Bwd Packets/s"})
+            self.assertEqual({r["zero_duration_rows"] for r in benign_rates}, {1})
+            bytes_rate = next(r for r in benign_rates if r["feature"] == "Flow Bytes/s")
+            self.assertEqual(bytes_rate["missing_token_at_zero_duration"], 1)
             bwd = next(row for row in result["feature_quality_exact"]
                        if row["scope"] == "all_fit" and row["feature"] == "Bwd Header Length")
             self.assertEqual(bwd["negative_masked_n"], 1)

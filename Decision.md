@@ -1050,3 +1050,23 @@ No real CSV was read, no real preprocessing fit or transform was run, no model w
 **Scope and gates:** No real source file was read, no dataset/artifact/manifest/config was modified, and no measured research plot was created. Before a real Fold 1/Fold 2 scan, run and review the target-HPC synthetic compatibility probe in the existing environment and obtain separate explicit authorization. Fold 3 remains separately gated after the Fold 2 decision lock. December remains locked; Protocol B, feature selection, model training, Phase 9 sequence and deployment gates are unchanged.
 
 **Status:** Synthetic implementation complete. Real-data processing remains unauthorized.
+
+## Decision ID: D052
+
+**Date:** 2026-12-07
+
+**Phase:** Phase 6.3 collector hardening and HPC preparation
+
+**Disposition:** Preserve all approved methodology and frozen project assets. Record the exact-rank vectorization, synthetic benchmark coverage, verified-artifact loading helper, strict support/MI completeness guards, expanded report provenance and unit corrections described in `reports/dataset/phase6/collector_hardening_checkpoint_20261207.md`. Prepare, but do not run, the HPC synthetic compatibility probe and fail-closed PBS wrapper.
+
+**Verification:** The current Phase 5 suite has 84 passing tests and Phase 6 suite has 27 passing tests locally. The target-HPC probe has not run; local software versions differ. Generated synthetic 20,000- and 100,000-row benchmarks were run with Fold 2 routing, four attack labels, missingness, categories, MI, Spearman and report serialization. Batched Chan/Welford moment accumulation passed scalar-reference parity. The 100k case saturated the planned per-label sampler states at 16,830 and used 899.7 MiB peak local RSS. These are synthetic engineering checks, not real-data runtime evidence. See checkpoint for stage timings, comparison caveat and run commands.
+
+**Artifact and report gates:** MI medians must be obtained from `load_verified_phase5_medians`, which uses the project's actual integrity-checking artifact loader and binds file, state, schema, configuration, feature order, interval and containment fingerprints. Strict primary-fold mode requires matching independent support, expected BENIGN census and complete MI for both seeds. Synthetic fixtures have their own explicit identity mode and cannot satisfy strict production verification.
+
+**Semantic inventory:** Unit labels for `Total Length of Fwd Packets`, `Total Length of Bwd Packets`, `Subflow Fwd Bytes`, `Subflow Bwd Bytes`, and `Average Packet Size` now reflect bytes/byte-volume with exporter-layer uncertainty retained. No figure was regenerated because existing derived figures do not encode units.
+
+**HPC preparation:** The transfer archive/checksum and upload/synthetic-verification instructions are recorded in `runbooks/phase6_3_hpc_preparation_runbook_20261207.md`. The PBS wrapper is preparation-only and requests one CPU, 8 GiB/no GPU, eight hours; it stops before source paths. It must not be submitted.
+
+**Blockers and non-actions:** The source-enabled row adapter has not been implemented; this is a blocker before any November scan. No archive was uploaded, HPC was accessed, packages were installed, jobs submitted, source data opened, real preprocessing/stats run, manifests/configs/artifacts changed, features selected, or models trained. Obtain target-HPC synthetic compatibility evidence and separate owner authorization before later production implementation/execution. No Fold 3 job exists; its sequential token gate remains. December remains locked.
+
+**Status:** Synthetic hardening/transfer preparation complete; real-data Phase 6.3 remains unauthorized and not executable.

@@ -23,8 +23,10 @@ from typing import Any, Iterable
 import numpy as np
 import pandas as pd
 
+from .artifacts import ArtifactError, load_artifact
 from .containment import CONTAINMENT_POLICY_SHA256, CONTAINMENT_POLICY_VERSION, fingerprint_intervals
 from .eligibility import EligibilityAccumulator
+from .partitions import PartitionPlan
 from .preprocessing import PreparedRow
 from .support_reference import verify_support_reference
 
@@ -61,20 +63,65 @@ def validate_preprocessing_artifact_identity(identity: dict[str, Any] | None, *,
         "feature_order": feature_order,
         "resolved_config_sha256": _canonical_json_sha256(config),
         "containment_policy_sha256": CONTAINMENT_POLICY_SHA256,
+        "split_intervals_sha256": fingerprint_intervals(plan),
     }
     for key, value in expected.items():
         if identity.get(key) != value:
             raise Phase6AuditError(f"Phase 5 artifact identity mismatch: {key}")
-    for key in ("fitted_state_sha256", "schema_fingerprint_sha256"):
+    for key in ("artifact_file_sha256", "fitted_state_sha256", "schema_fingerprint_sha256"):
         value = identity.get(key)
         if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
             raise Phase6AuditError(f"Phase 5 artifact identity lacks a valid {key}")
-    return {key: identity[key] for key in (*expected.keys(), "fitted_state_sha256", "schema_fingerprint_sha256")}
+    if identity.get("artifact_verification_mode") not in {"synthetic_fixture", "verified_phase5_artifact"}:
+        raise Phase6AuditError("Phase 5 artifact identity lacks an explicit verification mode")
+    return {key: identity[key] for key in (*expected.keys(), "artifact_file_sha256", "fitted_state_sha256", "schema_fingerprint_sha256", "artifact_verification_mode")}
 
 
 def _canonical_json_sha256(value: Any) -> str:
     raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
+
+
+def load_verified_phase5_medians(artifact_path: str | Path, *, plan: Any,
+                                 feature_order: list[str], config: dict[str, Any],
+                                 expected_schema_fingerprint_sha256: str) -> tuple[dict[str, float], dict[str, Any]]:
+    """Load medians from the integrity-checked Phase 5 artifact and bind all identities."""
+    path = Path(artifact_path).resolve(strict=True)
+    if not path.is_file() or not isinstance(expected_schema_fingerprint_sha256, str) or not re.fullmatch(
+            r"[0-9a-f]{64}", expected_schema_fingerprint_sha256):
+        raise Phase6AuditError("verified artifact path and expected schema fingerprint are required")
+    try:
+        state, manifest = load_artifact(path)
+    except (ArtifactError, OSError, ValueError, KeyError) as exc:
+        raise Phase6AuditError(f"Phase 5 artifact verification failed: {exc}") from exc
+    saved_plan = PartitionPlan.from_dict(manifest.get("split_definition", {}))
+    intervals_sha256 = fingerprint_intervals(plan)
+    if (state.protocol_id != "protocol_a_binary" or state.split_manifest_id != plan.manifest_id
+            or saved_plan.fold_id != plan.fold_id or saved_plan.manifest_id != plan.manifest_id
+            or manifest.get("fold_id") != plan.fold_id
+            or manifest.get("feature_allowlist_and_order") != feature_order
+            or state.feature_order != feature_order
+            or manifest.get("resolved_config") != config
+            or manifest.get("resolved_config_sha256") != _canonical_json_sha256(config)
+            or manifest.get("schema_fingerprint_sha256") != expected_schema_fingerprint_sha256
+            or state.split_intervals_sha256 != intervals_sha256
+            or manifest.get("containment_policy", {}).get("split_intervals_sha256") != intervals_sha256
+            or state.containment_policy_sha256 != CONTAINMENT_POLICY_SHA256):
+        raise Phase6AuditError("Phase 5 artifact does not match fold/config/schema/interval/containment identities")
+    medians = state.imputation_values
+    if set(medians) != set(feature_order) or any(not math.isfinite(float(medians[name])) for name in feature_order):
+        raise Phase6AuditError("verified Phase 5 artifact has incomplete or nonfinite fit medians")
+    identity = {
+        "fold_id": plan.fold_id, "split_manifest_id": plan.manifest_id,
+        "feature_order": feature_order, "resolved_config_sha256": _canonical_json_sha256(config),
+        "containment_policy_sha256": CONTAINMENT_POLICY_SHA256,
+        "artifact_file_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "fitted_state_sha256": manifest["fitted_state_sha256"],
+        "schema_fingerprint_sha256": manifest["schema_fingerprint_sha256"],
+        "split_intervals_sha256": intervals_sha256,
+        "artifact_verification_mode": "verified_phase5_artifact",
+    }
+    return {name: float(medians[name]) for name in feature_order}, identity
 
 
 def _source_key(seed: int, fold_id: str, relative_path: str, row_ordinal: int) -> tuple[int, bytes, int]:
@@ -115,7 +162,7 @@ class BottomKSampler:
             raise ValueError("sampler capacity and feature width must be positive")
         self.capacity, self.seed, self.fold_id, self.width = capacity, seed, fold_id, width
         self.seen = 0
-        self._heap: list[tuple[_WorstFirst, int, np.ndarray]] = []
+        self._heap: list[tuple[_WorstFirst, int, np.ndarray, str | None]] = []
         self._serial = 0
 
     def add(self, values: np.ndarray, relative_path: str, row_ordinal: int) -> None:
@@ -124,20 +171,23 @@ class BottomKSampler:
         key = _source_key(self.seed, self.fold_id, relative_path, row_ordinal)
         self.add_with_key(values, key)
 
-    def add_with_key(self, values: np.ndarray, key: tuple[int, bytes, int]) -> None:
+    def add_with_key(self, values: np.ndarray, key: tuple[int, bytes, int], label: str | None = None) -> None:
         """Key injection is exposed for deterministic hash-collision fixtures only."""
         self.seen += 1
         if len(self._heap) < self.capacity:
-            heapq.heappush(self._heap, (_WorstFirst(key), self._serial, np.array(values, dtype=np.float64, copy=True)))
+            heapq.heappush(self._heap, (_WorstFirst(key), self._serial, np.array(values, dtype=np.float64, copy=True), label))
             self._serial += 1
             return
         worst_key = self._heap[0][0].key
         if key < worst_key:
-            heapq.heapreplace(self._heap, (_WorstFirst(key), self._serial, np.array(values, dtype=np.float64, copy=True)))
+            heapq.heapreplace(self._heap, (_WorstFirst(key), self._serial, np.array(values, dtype=np.float64, copy=True), label))
             self._serial += 1
 
     def ordered(self) -> list[np.ndarray]:
         return [value for _key, value in sorted(((entry[0].key, entry[2]) for entry in self._heap), key=lambda pair: pair[0])]
+
+    def ordered_labels(self) -> list[str | None]:
+        return [label for _key, label in sorted(((entry[0].key, entry[3]) for entry in self._heap), key=lambda pair: pair[0])]
 
     def matrix(self) -> np.ndarray:
         rows = self.ordered()
@@ -216,14 +266,15 @@ def average_ranks(values: np.ndarray) -> np.ndarray:
     if values.ndim != 1:
         raise ValueError("rank input must be one-dimensional")
     order = np.argsort(values, kind="mergesort")
+    sorted_values = values[order]
+    if not len(order):
+        return np.empty(0, dtype=np.float64)
+    starts = np.r_[0, np.flatnonzero(sorted_values[1:] != sorted_values[:-1]) + 1]
+    ends = np.r_[starts[1:], len(order)]
+    # Midranks are exactly (one-based first rank + one-based last rank) / 2.
+    group_ranks = (starts.astype(np.float64) + 1.0 + ends.astype(np.float64)) / 2.0
     ranks = np.empty(len(values), dtype=np.float64)
-    start = 0
-    while start < len(order):
-        end = start + 1
-        while end < len(order) and values[order[end]] == values[order[start]]:
-            end += 1
-        ranks[order[start:end]] = (start + 1 + end) / 2.0
-        start = end
+    ranks[order] = np.repeat(group_ranks, ends - starts)
     return ranks
 
 
@@ -341,6 +392,25 @@ def rank_mi_scores(scores: list[dict[str, Any]], feature_order: list[str]) -> li
     return [{**row, "rank": rank} for rank, row in enumerate(ranked, start=1)]
 
 
+def _mi_seed_sensitivity(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    by_seed = {seed: {row["feature"]: int(row["rank"]) for row in rows if row["seed"] == seed} for seed in SEEDS}
+    common = sorted(set(by_seed[SEEDS[0]]) & set(by_seed[SEEDS[1]]))
+    if len(common) < 2:
+        return {"status": "insufficient_mi_rankings", "common_feature_n": len(common),
+                "rank_spearman": None, "top10_jaccard": None}
+    a = np.asarray([by_seed[SEEDS[0]][name] for name in common], dtype=np.float64)
+    b = np.asarray([by_seed[SEEDS[1]][name] for name in common], dtype=np.float64)
+    rho = float(np.corrcoef(a, b)[0, 1]) if np.std(a) > 0 and np.std(b) > 0 else None
+    top_a = set(sorted(by_seed[SEEDS[0]], key=by_seed[SEEDS[0]].get)[:10])
+    top_b = set(sorted(by_seed[SEEDS[1]], key=by_seed[SEEDS[1]].get)[:10])
+    union = top_a | top_b
+    return {"status": "measured", "seed_a": SEEDS[0], "seed_b": SEEDS[1],
+            "common_feature_n": len(common), "rank_spearman": rho,
+            "rank_spearman_status": "measured" if rho is not None else "constant_rank_vector",
+            "top10_jaccard": len(top_a & top_b) / len(union) if union else None,
+            "top10_intersection_n": len(top_a & top_b), "top10_union_n": len(union)}
+
+
 def validate_fold3_release_token(token: dict[str, Any] | None, *, expected_schema_sha256: str,
                                  expected_fold2_evidence_sha256: str) -> dict[str, Any]:
     """Require an explicit owner-locked Fold 2 decision before Fold 3 release.
@@ -376,6 +446,7 @@ class _VectorMoments:
     zeros: np.ndarray = field(init=False)
     negatives: np.ndarray = field(init=False)
     missing: np.ndarray = field(init=False)
+    missing_token: np.ndarray = field(init=False)
     nonnumeric: np.ndarray = field(init=False)
     nonfinite: np.ndarray = field(init=False)
     positive_infinity: np.ndarray = field(init=False)
@@ -392,6 +463,7 @@ class _VectorMoments:
         self.zeros = np.zeros(self.width, dtype=np.int64)
         self.negatives = np.zeros(self.width, dtype=np.int64)
         self.missing = np.zeros(self.width, dtype=np.int64)
+        self.missing_token = np.zeros(self.width, dtype=np.int64)
         self.nonnumeric = np.zeros(self.width, dtype=np.int64)
         self.nonfinite = np.zeros(self.width, dtype=np.int64)
         self.positive_infinity = np.zeros(self.width, dtype=np.int64)
@@ -418,6 +490,7 @@ class _VectorMoments:
         self.negatives += finite & (values < 0.0)
         self.minus_one += finite & (values == -1.0)
         categories = {
+            "missing_token": self.missing_token,
             "nonnumeric": self.nonnumeric,
             "nonfinite": self.nonfinite,
             "positive_infinity": self.positive_infinity,
@@ -427,6 +500,54 @@ class _VectorMoments:
         for category, destination in categories.items():
             for feature, n in cleaning.get(category, {}).items():
                 destination[self._index(feature)] += int(n)
+
+    def add_batch(self, values: np.ndarray, cleanings: list[dict[str, dict[str, int]]]) -> None:
+        """Merge a bounded row batch with vectorized Chan/Welford moments."""
+        batch = np.asarray(values, dtype=np.float64)
+        if batch.ndim != 2 or batch.shape[1] != self.width or batch.shape[0] != len(cleanings):
+            raise Phase6AuditError("moment batch and cleaning-counter rows are not aligned")
+        if not len(batch):
+            return
+        finite = np.isfinite(batch)
+        count = finite.sum(axis=0, dtype=np.int64)
+        safe_values = np.where(finite, batch, 0.0)
+        with np.errstate(over="raise", invalid="raise", divide="raise"):
+            batch_mean = np.divide(safe_values.sum(axis=0, dtype=np.float64), count,
+                                   out=np.zeros(self.width, dtype=np.float64), where=count > 0)
+            centered = np.where(finite, batch - batch_mean, 0.0)
+            batch_m2 = np.sum(centered * centered, axis=0, dtype=np.float64)
+            old_count = self.count.copy()
+            combined = old_count + count
+            delta = batch_mean - self.mean
+            mean_delta = np.divide(delta * count, combined, out=np.zeros(self.width), where=combined > 0)
+            cross = np.divide(delta * delta * old_count * count, combined,
+                              out=np.zeros(self.width), where=combined > 0)
+            merged_mean = self.mean + mean_delta
+            merged_m2 = self.m2 + batch_m2 + cross
+        has_values = count > 0
+        self.mean[has_values] = merged_mean[has_values]
+        self.m2[has_values] = merged_m2[has_values]
+        self.count = combined
+        self.missing += (~finite).sum(axis=0, dtype=np.int64)
+        batch_min = np.min(np.where(finite, batch, np.inf), axis=0)
+        batch_max = np.max(np.where(finite, batch, -np.inf), axis=0)
+        np.minimum(self.minimum, batch_min, out=self.minimum)
+        np.maximum(self.maximum, batch_max, out=self.maximum)
+        self.zeros += np.sum(finite & (batch == 0.0), axis=0, dtype=np.int64)
+        self.negatives += np.sum(finite & (batch < 0.0), axis=0, dtype=np.int64)
+        self.minus_one += np.sum(finite & (batch == -1.0), axis=0, dtype=np.int64)
+        categories = {
+            "missing_token": self.missing_token,
+            "nonnumeric": self.nonnumeric,
+            "nonfinite": self.nonfinite,
+            "positive_infinity": self.positive_infinity,
+            "negative_infinity": self.negative_infinity,
+            "negative_masked": self.negative_masked,
+        }
+        for cleaning in cleanings:
+            for category, destination in categories.items():
+                for feature, n in cleaning.get(category, {}).items():
+                    destination[self._index(feature)] += int(n)
 
     def _index(self, feature_name: str) -> int:
         return self._feature_index[feature_name]  # assigned by owner
@@ -443,7 +564,9 @@ class _VectorMoments:
             sd = math.sqrt(variance) if variance is not None and variance >= 0 else None
             out.append({
                 "fold_id": fold_id, "scope": scope, "feature_index": i + 1, "feature": name,
-                "finite_n": n, "missing_n": int(self.missing[i]), "nonnumeric_to_missing_n": int(self.nonnumeric[i]),
+                "total_cells_n": int(self.count[i] + self.missing[i]),
+                "finite_n": n, "missing_n": int(self.missing[i]), "missing_token_n": int(self.missing_token[i]),
+                "nonnumeric_to_missing_n": int(self.nonnumeric[i]),
                 "nonfinite_n": int(self.nonfinite[i]), "positive_infinity_n": int(self.positive_infinity[i]),
                 "negative_infinity_n": int(self.negative_infinity[i]), "negative_masked_n": int(self.negative_masked[i]),
                 "zero_n": int(self.zeros[i]), "negative_n": int(self.negatives[i]),
@@ -461,7 +584,8 @@ class Phase6AuditCollector:
     def __init__(self, *, plan: Any, feature_order: list[str], config: dict[str, Any],
                  seed: int = SEEDS[0], capacities: dict[str, int] | None = None,
                  release_token: dict[str, Any] | None = None,
-                 expected_fold2_schema_sha256: str = "", expected_fold2_evidence_sha256: str = "") -> None:
+                 expected_fold2_schema_sha256: str = "", expected_fold2_evidence_sha256: str = "",
+                 profile_metrics: dict[str, float] | None = None) -> None:
         if plan.protocol_id != "protocol_a_binary" or not plan.fold_id or not plan.manifest_id:
             raise Phase6AuditError("collector requires a frozen Protocol A binary plan")
         if len(feature_order) != 66 or len(set(feature_order)) != 66:
@@ -483,6 +607,7 @@ class Phase6AuditCollector:
                 raise Phase6AuditError("Fold 3 release tokens are invalid for Fold 1/Fold 2 collection")
             self.release_evidence = None
         self._synthetic_only = True
+        self.profile_metrics = profile_metrics
         self.eligibility = EligibilityAccumulator()
         self.partition_counts: Counter[tuple[str, str]] = Counter()
         self.rate_duration_counts: Counter[tuple[str, str, str]] = Counter()
@@ -503,6 +628,11 @@ class Phase6AuditCollector:
             }
         self.benign_census: list[np.ndarray] = []
         self.rows_by_scope = Counter()
+        self._pending_vectors: list[np.ndarray] = []
+        self._pending_labels: list[str] = []
+        self._pending_targets: list[int] = []
+        self._pending_cleanings: list[dict[str, dict[str, int]]] = []
+        self._moment_batch_size = 2048
         self._finalized = False
         self._started_utc = datetime.now(timezone.utc)
         self._started_monotonic = time.perf_counter()
@@ -565,11 +695,14 @@ class Phase6AuditCollector:
         self.raw_support[label] += 1
         self.class_support[binary] += 1
         self.rows_by_scope["all_fit"] += 1
-        self._moments_for("all_fit").add(vector, cleaning)
         self.rows_by_scope[binary] += 1
-        self._moments_for(binary).add(vector, cleaning)
         self.rows_by_scope[f"raw::{label}"] += 1
-        self._moments_for(f"raw::{label}").add(vector, cleaning)
+        self._pending_vectors.append(vector)
+        self._pending_labels.append(label)
+        self._pending_targets.append(row.target)
+        self._pending_cleanings.append(cleaning)
+        if len(self._pending_vectors) >= self._moment_batch_size:
+            self._flush_pending_moments()
         duration = row.values["Flow Duration"]
         if duration is None or not math.isfinite(float(duration)) or float(duration) < 0:
             raise Phase6AuditError("eligible fit row has an invalid Flow Duration")
@@ -580,26 +713,52 @@ class Phase6AuditCollector:
                 value = row.values[rate]
                 if value is None:
                     self.rate_duration_counts[(duration_scope, rate, "cleaned_missing_at_zero_duration")] += 1
-                for category in ("missing", "nonnumeric", "nonfinite", "positive_infinity", "negative_infinity", "zero_duration_undefined"):
+                for category in ("missing_token", "missing", "nonnumeric", "nonfinite", "positive_infinity", "negative_infinity", "zero_duration_undefined"):
                     n = int(cleaning.get(category, {}).get(rate, 0))
                     if n:
                         self.rate_duration_counts[(duration_scope, rate, category)] += n
         if row.target == 0:
             self.benign_census.append(vector.copy())
+        sampling_started = time.perf_counter() if self.profile_metrics is not None else 0.0
         for active_seed in SEEDS:
             sample_state = self.samplers[active_seed]
             stable_key = _source_key(active_seed, self.fold_id, source_path, row_ordinal)
-            sample_state["natural"].add_with_key(vector, stable_key)
+            sample_state["natural"].add_with_key(vector, stable_key, label)
             if row.target == 1:
                 sample_state["attack"].add_with_key(vector, stable_key)
                 per_label = sample_state["raw_labels"].setdefault(
                     label, BottomKSampler(self.capacity["label"], active_seed, self.fold_id, 66))
                 per_label.add_with_key(vector, stable_key)
+        if self.profile_metrics is not None:
+            self.profile_metrics["hashing_and_bottom_k_maintenance"] = self.profile_metrics.get("hashing_and_bottom_k_maintenance", 0.0) + time.perf_counter() - sampling_started
+
+    def _flush_pending_moments(self) -> None:
+        if not self._pending_vectors:
+            return
+        started = time.perf_counter() if self.profile_metrics is not None else 0.0
+        matrix = np.vstack(self._pending_vectors)
+        labels = np.asarray(self._pending_labels, dtype=object)
+        targets = np.asarray(self._pending_targets, dtype=np.int8)
+        cleanings = self._pending_cleanings
+        self._moments_for("all_fit").add_batch(matrix, cleanings)
+        for scope, mask in (("BENIGN", targets == 0), ("ATTACK", targets == 1)):
+            if np.any(mask):
+                self._moments_for(scope).add_batch(matrix[mask], [c for c, keep in zip(cleanings, mask) if keep])
+        for label in sorted(set(labels.tolist()), key=lambda value: value.encode("utf-8")):
+            mask = labels == label
+            self._moments_for(f"raw::{label}").add_batch(matrix[mask], [c for c, keep in zip(cleanings, mask) if keep])
+        if self.profile_metrics is not None:
+            self.profile_metrics["exact_streaming_aggregation"] = self.profile_metrics.get("exact_streaming_aggregation", 0.0) + time.perf_counter() - started
+        self._pending_vectors.clear()
+        self._pending_labels.clear()
+        self._pending_targets.clear()
+        self._pending_cleanings.clear()
 
     def _sample_summaries(self, active_seed: int) -> dict[str, Any]:
         state = self.samplers[active_seed]
         return {"natural": state["natural"].matrix(), "attack": state["attack"].matrix(),
                 "benign": np.vstack(self.benign_census) if self.benign_census else np.empty((0, 66)),
+                "natural_labels": state["natural"].ordered_labels(),
                 "raw_labels": {label: sampler.matrix() for label, sampler in state["raw_labels"].items()}}
 
     def _balanced_mi_sample(self, active_seed: int, medians: dict[str, float]) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
@@ -637,10 +796,12 @@ class Phase6AuditCollector:
 
     def finalize(self, *, medians: dict[str, float] | None = None,
                  support_reference: dict[str, Any] | None = None,
-                 preprocessing_artifact_identity: dict[str, Any] | None = None) -> dict[str, Any]:
+                 preprocessing_artifact_identity: dict[str, Any] | None = None,
+                 require_complete_primary_audit: bool = False) -> dict[str, Any]:
         if self._finalized:
             raise Phase6AuditError("collector can only be finalized once")
         self._finalized = True
+        self._flush_pending_moments()
         if self.fit_rows == 0:
             raise Phase6AuditError("no eligible inner-fit synthetic rows")
         if self.partition_counts[("inner_fit", "assigned")] != (
@@ -658,6 +819,16 @@ class Phase6AuditCollector:
             artifact_identity = validate_preprocessing_artifact_identity(
                 preprocessing_artifact_identity, plan=self.plan,
                 feature_order=self.feature_order, config=self.config)
+        if require_complete_primary_audit and not self.fold_id.endswith("fold-1"):
+            if support_reference is None or support_check is None or support_check.get("matched") is not True:
+                raise Phase6AuditError("primary-fold audit requires a matching independent support reference")
+            if medians is None or artifact_identity is None:
+                raise Phase6AuditError("primary-fold MI requires medians and identity from the verified Phase 5 artifact")
+            if artifact_identity.get("artifact_verification_mode") != "verified_phase5_artifact":
+                raise Phase6AuditError("primary-fold audit refuses synthetic or caller-supplied artifact medians")
+            expected_benign = 12_047 if self.fold_id.endswith("fold-2") else 16_830
+            if self.class_support.get("BENIGN", 0) != expected_benign:
+                raise Phase6AuditError("primary-fold BENIGN census differs from the frozen Phase 5 fit reference")
         exact = []
         for scope, agg in self.moments.items():
             exact.extend(agg.rows(self.fold_id, scope, self.feature_order))
@@ -666,6 +837,7 @@ class Phase6AuditCollector:
         for active_seed in SEEDS:
             samples = self._sample_summaries(active_seed)
             summaries_by_seed[active_seed] = samples
+            distribution_started = time.perf_counter() if self.profile_metrics is not None else 0.0
             for scope in ("natural", "benign", "attack"):
                 matrix = samples[scope]
                 population_n = {"natural": self.fit_rows,
@@ -685,6 +857,7 @@ class Phase6AuditCollector:
                     exact_sd = math.sqrt(exact_variance) if exact_variance is not None and exact_variance >= 0 else None
                     distributions.append({"fold_id": self.fold_id, "seed": active_seed, "scope": scope,
                         "feature_index": i + 1, "feature": feature, "eligible_population_n": population_n,
+                        "sample_rows_n": int(len(matrix)), "sample_fraction": (len(matrix) / population_n if population_n else None),
                         "sample_n": int(len(finite)), **q, "adjusted_fisher_pearson_skewness": adjusted_fisher_pearson(finite),
                         "near_constant_sd_flag": bool(exact_sd <= NEAR_CONSTANT_TOLERANCE * max(1.0, abs(exact_mean))) if exact_sd is not None else None,
                         "sample_iqr_zero_flag": bool(q25 == q75) if q25 is not None else None})
@@ -704,15 +877,22 @@ class Phase6AuditCollector:
                     exact_sd = math.sqrt(exact_variance) if exact_variance is not None and exact_variance >= 0 else None
                     distributions.append({"fold_id": self.fold_id, "seed": active_seed, "scope": f"raw::{label}",
                         "feature_index": i + 1, "feature": feature, "eligible_population_n": support_n,
+                        "sample_rows_n": int(len(matrix)), "sample_fraction": (len(matrix) / support_n if support_n else None),
                         "sample_n": int(len(finite)), **q, "adjusted_fisher_pearson_skewness": adjusted_fisher_pearson(finite),
                         "near_constant_sd_flag": bool(exact_sd <= NEAR_CONSTANT_TOLERANCE * max(1.0, abs(exact_mean))) if exact_sd is not None else None,
                         "sample_iqr_zero_flag": bool(q25 == q75) if q25 is not None else None})
+            if self.profile_metrics is not None:
+                self.profile_metrics["distribution_quantiles_skew_and_flags"] = self.profile_metrics.get("distribution_quantiles_skew_and_flags", 0.0) + time.perf_counter() - distribution_started
             # Pairwise class-conditional correlation only; no mixed-class matrix.
+            spearman_started = time.perf_counter() if self.profile_metrics is not None else 0.0
             for class_name in ("BENIGN", "ATTACK"):
                 matrix = samples["benign"] if class_name == "BENIGN" else samples["attack"]
                 for pair in spearman_pairwise(matrix, self.feature_order):
                     spearman_rows.append({"fold_id": self.fold_id, "seed": active_seed, "binary_class": class_name, **pair})
+            if self.profile_metrics is not None:
+                self.profile_metrics["pairwise_complete_spearman"] = self.profile_metrics.get("pairwise_complete_spearman", 0.0) + time.perf_counter() - spearman_started
             if medians is not None and not self.fold_id.endswith("fold-1"):
+                mi_started = time.perf_counter() if self.profile_metrics is not None else 0.0
                 balanced, y, sample_info = self._balanced_mi_sample(active_seed, medians)
                 encoded_by_feature = []
                 for i, feature in enumerate(self.feature_order):
@@ -724,6 +904,8 @@ class Phase6AuditCollector:
                 ranked = rank_mi_scores(encoded_by_feature, self.feature_order)
                 for row in ranked:
                     mi_rows.append({"fold_id": self.fold_id, "seed": active_seed, **sample_info, **row})
+                if self.profile_metrics is not None:
+                    self.profile_metrics["mutual_information_encoding_and_scoring"] = self.profile_metrics.get("mutual_information_encoding_and_scoring", 0.0) + time.perf_counter() - mi_started
         if medians is None and not self.fold_id.endswith("fold-1"):
             mi_status = "not_calculated_no_phase5_fit_artifact_medians_supplied"
         elif self.fold_id.endswith("fold-1"):
@@ -731,7 +913,11 @@ class Phase6AuditCollector:
         else:
             mi_status = "calculated_synthetic_fixture_only"
         sample_sizes = {}
+        sample_composition = {}
         for active_seed, state in self.samplers.items():
+            natural_labels = state["natural"].ordered_labels()
+            natural_composition = Counter(label for label in natural_labels if label is not None)
+            raw_state_sizes = {k: len(v._heap) for k, v in sorted(state["raw_labels"].items())}
             sample_sizes[str(active_seed)] = {
                 "natural_population_n": state["natural"].seen,
                 "natural_sample_n": len(state["natural"]._heap),
@@ -739,8 +925,52 @@ class Phase6AuditCollector:
                 "attack_population_n": state["attack"].seen,
                 "attack_sample_n": len(state["attack"]._heap),
                 "raw_attack_label_population_n": {k: v.seen for k, v in sorted(state["raw_labels"].items())},
-                "raw_attack_label_state_n": {k: len(v._heap) for k, v in sorted(state["raw_labels"].items())},
+                "raw_attack_label_state_n": raw_state_sizes,
+                "raw_attack_label_descriptive_sample_n": {k: min(RAW_LABEL_CAP, n) for k, n in raw_state_sizes.items()},
             }
+            natural_n = len(natural_labels)
+            sample_composition[str(active_seed)] = {
+                "natural_total_rows_n": natural_n,
+                "natural_binary_raw_label_counts": dict(sorted(natural_composition.items())),
+                "natural_sample_fraction": natural_n / self.fit_rows if self.fit_rows else None,
+                "attack_sample_rows_n": len(state["attack"]._heap),
+                "attack_sample_fraction": len(state["attack"]._heap) / self.class_support.get("ATTACK", 1),
+                "benign_sample_rows_n": len(self.benign_census),
+                "benign_is_census": True,
+                "raw_attack_label_descriptive": {
+                    label: {"population_n": int(self.raw_support[label]), "sample_rows_n": min(RAW_LABEL_CAP, state["raw_labels"][label].seen),
+                            "sample_fraction": min(RAW_LABEL_CAP, state["raw_labels"][label].seen) / self.raw_support[label]}
+                    for label in sorted(state["raw_labels"], key=lambda x: x.encode("utf-8"))
+                },
+            }
+
+        mi_sensitivity = _mi_seed_sensitivity(mi_rows)
+        if require_complete_primary_audit and not self.fold_id.endswith("fold-1"):
+            if mi_status != "calculated_synthetic_fixture_only" or len(mi_rows) != 130 or mi_sensitivity.get("status") != "measured":
+                raise Phase6AuditError("primary-fold MI or two-seed sensitivity output is incomplete")
+            if any(int(row["benign_n"]) != expected_benign or int(row["attack_n"]) != expected_benign for row in mi_rows):
+                raise Phase6AuditError("primary-fold balanced MI sample support is unexpected")
+        rate_rows = []
+        benign_label = self.config["labels"]["benign_raw_label"]
+        for label, label_n in sorted(self.raw_support.items()):
+            binary = "BENIGN" if label == benign_label else "ATTACK"
+            scope = f"{binary}|{label}"
+            zero_n = self.rate_duration_counts.get((scope, "Flow Duration", "zero_duration"), 0)
+            for feature in RATE_FEATURES:
+                def count(counter: str) -> int:
+                    return int(self.rate_duration_counts.get((scope, feature, counter), 0))
+                rate_rows.append({
+                    "fold_id": self.fold_id, "binary_class": binary, "raw_label": label,
+                    "eligible_fit_rows": int(label_n), "feature": feature,
+                    "zero_duration_rows": int(zero_n),
+                    "cleaned_missing_at_zero_duration": count("cleaned_missing_at_zero_duration"),
+                    "missing_token_at_zero_duration": count("missing_token"),
+                    "nonnumeric_at_zero_duration": count("nonnumeric"),
+                    "nonfinite_at_zero_duration": count("nonfinite"),
+                    "positive_infinity_at_zero_duration": count("positive_infinity"),
+                    "negative_infinity_at_zero_duration": count("negative_infinity"),
+                    "finite_rate_made_undefined_by_zero_duration": count("zero_duration_undefined"),
+                })
         finished_utc = datetime.now(timezone.utc)
         return {
             "fold_id": self.fold_id, "manifest_id": self.plan.manifest_id,
@@ -755,13 +985,22 @@ class Phase6AuditCollector:
             "invalid_duration_excluded_rows": self.invalid_duration_rows,
             "invalid_duration_by_support": [{"partition": part, "binary_class": binary, "raw_label": raw, "rows": n}
                                             for (part, binary, raw), n in sorted(self.invalid_duration_by_support.items())],
-            "rate_duration_audit": [{"scope": scope, "feature": feature, "counter": counter, "rows": count}
-                                     for (scope, feature, counter), count in sorted(self.rate_duration_counts.items())],
+            "rate_duration_audit": rate_rows,
             "class_support": dict(sorted(self.class_support.items())),
             "raw_label_support": dict(sorted(self.raw_support.items())),
             "eligibility": eligibility, "support_reference_check": support_check,
             "feature_quality_exact": exact, "feature_distribution_sampled": distributions,
             "spearman_pairwise": spearman_rows, "mi": mi_rows, "mi_status": mi_status,
+            "mi_seed_sensitivity": mi_sensitivity,
+            "fit_artifact_medians": dict(medians) if medians is not None else None,
+            "counter_semantics": {
+                "finite_n_and_missing_n": "post-cleaning feature values; missing_n includes every nonfinite or missing cleaned value",
+                "missing_token_n": "pre-cleaning recognized blank/NA text tokens; overlaps post-cleaning missing_n",
+                "nonnumeric_to_missing_n": "pre-cleaning parse conversion failures only; may overlap missing_n",
+                "nonfinite_n_and_signed_infinity_n": "pre-cleaning nonfinite numeric values; may overlap missing_n",
+                "negative_masked_n": "pre-cleaning Bwd Header Length values rejected by the approved negative mask; included in post-cleaning missing_n",
+                "zero_duration_undefined_n": "finite Flow Bytes/s or Flow Packets/s values made missing by the approved zero-duration rule",
+            },
             "sample_manifest": {
                 "sampling": "BLAKE2b digest_size=8, unsigned big-endian priority; bottom-k",
                 "key_serialization": "UTF-8 decimal_seed|fold_id|POSIX_relative_source_path|zero_based_data_record_ordinal",
@@ -772,6 +1011,7 @@ class Phase6AuditCollector:
                 "mi_per_raw_label_state_cap": self.capacity["label"],
                 "raw_label_sample_state": "one independent bottom-k sampler per raw label and seed; capacity is max(5000, maximum MI quota); descriptive cap is selected from this sampler and MI quotas use the full retained state",
                 "sample_sizes_by_seed": sample_sizes,
+                "sample_composition_by_seed": sample_composition,
                 "mi_status": mi_status,
                 "benign_is_census": True,
                 "flow_id_ip_or_feature_values_in_priority": False,
@@ -796,7 +1036,7 @@ def write_aggregate_reports(report: dict[str, Any], output_dir: str | Path) -> P
                "started_utc", "finished_utc", "runtime_seconds",
                "invalid_duration_excluded_rows", "invalid_duration_by_support", "rate_duration_audit", "class_support", "raw_label_support", "eligibility",
                "support_reference_check", "feature_quality_exact", "feature_distribution_sampled",
-               "spearman_pairwise", "mi", "mi_status", "sample_manifest", "fold3_release",
+               "spearman_pairwise", "mi", "mi_status", "mi_seed_sensitivity", "fit_artifact_medians", "counter_semantics", "sample_manifest", "fold3_release",
                "preprocessing_artifact_identity", "synthetic_only"}
     if set(report) - allowed:
         raise Phase6AuditError("report contains non-allowlisted fields")
@@ -811,6 +1051,7 @@ def write_aggregate_reports(report: dict[str, Any], output_dir: str | Path) -> P
     _write_csv(target / "feature_distribution_sampled.csv", report["feature_distribution_sampled"])
     _write_csv(target / "spearman_pairwise.csv", report["spearman_pairwise"])
     _write_csv(target / "mi_balanced_fit_only.csv", report["mi"])
+    (target / "mi_seed_sensitivity.json").write_text(json.dumps(report["mi_seed_sensitivity"], indent=2, sort_keys=True) + "\n", encoding="utf-8")
     sample_manifest = {**report["sample_manifest"], "fold_id": report["fold_id"],
                        "manifest_id": report["manifest_id"], "fit_rows": report["fit_rows"],
                        "source_paths_seen": report["source_paths_seen"]}

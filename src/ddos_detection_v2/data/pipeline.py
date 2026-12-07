@@ -75,6 +75,7 @@ def iter_prepared_rows(
     eligibility_report: EligibilityAccumulator | None = None,
     progress_callback: Callable[[str, int, int, float], None] | None = None,
     feature_partitions: set[str] | None = None,
+    timing_metrics: dict[str, float] | None = None,
 ) -> Iterator[PreparedRow]:
     if plan.protocol_id != config["protocol_id"]:
         raise PipelineInputError("split manifest protocol does not match config")
@@ -100,13 +101,17 @@ def iter_prepared_rows(
         line_number = 1
         chunks_seen = 0
         rows_seen = 0
-        for chunk in iter_csv_chunks(path, chunk_size, expected_schema=expected):
+        for chunk in iter_csv_chunks(path, chunk_size, expected_schema=expected, timing_metrics=timing_metrics):
             chunks_seen += 1
+            timestamp_started = time.perf_counter() if timing_metrics is not None else 0.0
             parsed_timestamps = parse_timestamp_values(
                 raw_row.get(config["source"]["timestamp_column"], "") for raw_row in chunk
             )
+            if timing_metrics is not None:
+                timing_metrics["timestamp_parsing"] = timing_metrics.get("timestamp_parsing", 0.0) + time.perf_counter() - timestamp_started
             for raw_row, timestamp in zip(chunk, parsed_timestamps):
                 line_number += 1
+                routing_started = time.perf_counter() if timing_metrics is not None else 0.0
                 timestamp_raw = raw_row.get(config["source"]["timestamp_column"], "")
                 timestamp_valid = not pd.isna(timestamp)
                 timestamp_ns = int(timestamp.value) if timestamp_valid else None
@@ -146,8 +151,12 @@ def iter_prepared_rows(
                     eligible = decision.eligible
                     reason = "invalid_duration" if decision.primary_boundary == "invalid_duration" else (decision.primary_reason or "eligible")
 
+                if timing_metrics is not None:
+                    timing_metrics["label_partition_containment_routing"] = timing_metrics.get("label_partition_containment_routing", 0.0) + time.perf_counter() - routing_started
+
                 counts = CleaningCounts()
                 features: dict[str, float | None] = {}
+                cleaning_started = time.perf_counter() if timing_metrics is not None else 0.0
                 if eligible and (feature_partitions is None or part in feature_partitions):
                     duration_value = clean_numeric_feature("Flow Duration", raw_row.get("Flow Duration"), counts)
                     for name in config["feature_allowlist"]:
@@ -155,6 +164,8 @@ def iter_prepared_rows(
                             features[name] = duration_value
                         else:
                             features[name] = clean_numeric_feature(name, raw_row.get(name), counts, flow_duration=duration_value)
+                if timing_metrics is not None:
+                    timing_metrics["feature_cleaning"] = timing_metrics.get("feature_cleaning", 0.0) + time.perf_counter() - cleaning_started
                 metadata = {
                     "source_relative_path": source_rel,
                     "source_row_number": line_number,
@@ -177,7 +188,8 @@ def iter_prepared_rows(
                     "partition": part,
                 }
                 row = PreparedRow(features, raw_label, target, part, {
-                    "missing": dict(counts.missing), "nonnumeric": dict(counts.nonnumeric),
+                    "missing": dict(counts.missing), "missing_token": dict(counts.missing_token),
+                    "nonnumeric": dict(counts.nonnumeric),
                     "nonfinite": dict(counts.nonfinite),
                     "positive_infinity": dict(counts.positive_infinity),
                     "negative_infinity": dict(counts.negative_infinity),

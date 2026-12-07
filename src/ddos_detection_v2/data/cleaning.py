@@ -13,6 +13,7 @@ FLOW_RATE_FEATURES = {"Flow Bytes/s", "Flow Packets/s"}
 @dataclass
 class CleaningCounts:
     missing: dict[str, int] = field(default_factory=dict)
+    missing_token: dict[str, int] = field(default_factory=dict)
     nonnumeric: dict[str, int] = field(default_factory=dict)
     nonfinite: dict[str, int] = field(default_factory=dict)
     positive_infinity: dict[str, int] = field(default_factory=dict)
@@ -29,6 +30,7 @@ def clean_numeric_feature(
     if text.casefold() in MISSING_TOKENS:
         if counts is not None:
             counts.missing[name] = counts.missing.get(name, 0) + 1
+            counts.missing_token[name] = counts.missing_token.get(name, 0) + 1
         value = None
     else:
         try:

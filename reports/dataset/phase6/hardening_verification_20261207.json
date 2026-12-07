@@ -1,0 +1,152 @@
+{
+  "checkpoint_date": "2026-12-07",
+  "scope": "synthetic-only Phase 6.3 collector hardening; read-only local artifact verification",
+  "dataset_source_csvs_opened": false,
+  "hpc_accessed_or_job_submitted": false,
+  "software_environment": {
+    "python": "3.14.6",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "platform": "Windows",
+    "target_hpc_expected": {
+      "python": "3.11.11",
+      "pandas": "1.5.3",
+      "numpy": "1.26.4"
+    },
+    "target_hpc_compatibility_verified": false,
+    "local_compatibility_probe_exit_code": 2,
+    "local_probe_disposition": "expected version mismatch; both suites passed separately and within the combined probe"
+  },
+  "tests": {
+    "phase5_data_pipeline": {
+      "count": 84,
+      "passed": 84,
+      "failed": 0,
+      "elapsed_seconds": 0.49
+    },
+    "phase6_synthetic": {
+      "count": 27,
+      "passed": 27,
+      "failed": 0,
+      "elapsed_seconds": 1.64
+    },
+    "compileall": "passed"
+  },
+  "average_midrank_equivalence": {
+    "input": "100000 generated continuous float64 values",
+    "scalar_seconds": 0.1019,
+    "vectorized_seconds": 0.0111,
+    "exact_array_equality": true
+  },
+  "synthetic_benchmarks": [
+    {
+      "rows": 20000,
+      "chunk_size": 20000,
+      "fold_manifest": "coverage_priority_3fold-fold-2",
+      "attack_labels": 4,
+      "benign_fraction": 0.12,
+      "collection_seconds": 3.303,
+      "collection_eligible_rows_per_second": 6056,
+      "finalization_seconds": 20.895,
+      "serialization_seconds": 0.216,
+      "peak_rss_mib": 333.5,
+      "stage_seconds": {
+        "csv_open_and_header_read": 0.008,
+        "header_normalization": 0.0001,
+        "schema_validation": 0.00003,
+        "csv_row_chunk_to_dict": 0.235,
+        "timestamp_parse": 0.018,
+        "label_partition_containment_routing": 0.350,
+        "feature_cleaning": 0.766,
+        "exact_streaming_aggregation": 0.207,
+        "hash_bottom_k": 0.700,
+        "distribution_summaries": 5.820,
+        "pairwise_complete_spearman": 13.798,
+        "mutual_information": 0.942
+      },
+      "sample_sizes_per_seed": {
+        "natural": 20000,
+        "attack": 17600,
+        "benign_census": 2400,
+        "raw_label_state": {
+          "LDAP": 4404,
+          "MSSQL": 4392,
+          "NetBIOS": 4392,
+          "Portmap": 4412
+        }
+      }
+    },
+    {
+      "rows": 100000,
+      "chunk_size": 20000,
+      "fold_manifest": "coverage_priority_3fold-fold-2",
+      "attack_labels": 4,
+      "benign_fraction": 0.12,
+      "collection_seconds": 17.416,
+      "collection_eligible_rows_per_second": 5742,
+      "finalization_seconds": 44.032,
+      "serialization_seconds": 0.196,
+      "peak_rss_mib": 899.7,
+      "stage_seconds": {
+        "csv_open_and_header_read": 0.008,
+        "header_normalization": 0.0002,
+        "schema_validation": 0.00003,
+        "csv_row_chunk_to_dict": 1.496,
+        "timestamp_parse": 0.088,
+        "label_partition_containment_routing": 1.660,
+        "feature_cleaning": 3.763,
+        "exact_streaming_aggregation": 1.021,
+        "hash_bottom_k": 4.444,
+        "distribution_summaries": 15.726,
+        "pairwise_complete_spearman": 21.783,
+        "mutual_information": 4.561
+      },
+      "sample_sizes_per_seed": {
+        "natural": 100000,
+        "attack": 25000,
+        "benign_census": 12000,
+        "raw_label_state_capacity": {
+          "LDAP": 16830,
+          "MSSQL": 16830,
+          "NetBIOS": 16830,
+          "Portmap": 16830
+        },
+        "descriptive_raw_label_sample": 5000
+      }
+    }
+  ],
+  "local_phase5_artifacts_read_only": [
+    {
+      "fold": 1,
+      "loader_checksum": "passed",
+      "artifact_sha256": "a142f949c11fb95bc925acc3bf250c8a0b693d239c9066d5b84179e28d90ce8a",
+      "fitted_state_sha256": "cad56b4ab996648e33502ad7391065ffec3b8089521ac452132b20885d79d78f",
+      "schema_sha256": "1f40a6a3c755ef0fe81585b51992f586a51ef996f50c21805c3e3d4281a82405",
+      "resolved_config_sha256": "d2039d2a8bad568bb1b12939835851f68af98de58986a5008f1d65ca67202b7e",
+      "split_intervals_sha256": "d0c95549aef2550b6c9d905da0d879c867f5a0f88d7faaf124be2e10dd30b40f",
+      "fit_rows": 5144,
+      "medians_loaded": 66
+    },
+    {
+      "fold": 2,
+      "loader_checksum": "passed",
+      "artifact_sha256": "ed919521df1f13314a225bbfa2a728f05aaa192795a7c9756c00a42d2b16f4e1",
+      "fitted_state_sha256": "09d8ef1db0f46887b00c79602bd221d52ea03908156d6c769b4c1b23937f8cff",
+      "schema_sha256": "1f40a6a3c755ef0fe81585b51992f586a51ef996f50c21805c3e3d4281a82405",
+      "resolved_config_sha256": "d2039d2a8bad568bb1b12939835851f68af98de58986a5008f1d65ca67202b7e",
+      "split_intervals_sha256": "59e1ece5d5db81bf9b1cdb7b834f5c325d8dabd219b76056ffdf36da0bed22c1",
+      "fit_rows": 6473810,
+      "medians_loaded": 66
+    }
+  ],
+  "artifact_source_schema_note": "Saved schema fingerprints matched artifact metadata. CSV headers were not rescanned, so current-source schema identity remains to be checked by the gated production adapter.",
+  "transfer_archive": {
+    "path": "hpc/transfers/phase6_3_hardening_v2_20261207.zip",
+    "files": 57,
+    "bytes": 153686,
+    "sha256": "8735143bdb4c8e488318cf1c75f916af761dcfc216536710fa4a34ddd0e676df",
+    "zip_integrity": "passed",
+    "dataset_or_artifact_files_included": false
+  },
+  "statistical_scope": "Benchmark fixture values and fake median/artifact identity are explicitly synthetic. No row IDs, IPs or Flow IDs were written. The 20k benchmark differs from the earlier 76.641-second fixture, which had two attack labels and omitted MI; this is not a strict before/after whole-pipeline comparison. Batched Chan/Welford exact moments were checked against scalar reference accumulation."
+}
