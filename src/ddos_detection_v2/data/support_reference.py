@@ -33,14 +33,23 @@ def verify_support_reference(eligibility_report: dict[str, Any], reference: dict
         excluded = sum(int(r["rows"]) for r in rows if r.get("disposition") == "excluded")
         binary: Counter[str] = Counter()
         raw: Counter[str] = Counter()
+        assigned_binary: Counter[str] = Counter()
+        assigned_raw: Counter[str] = Counter()
+        excluded_binary: Counter[str] = Counter()
+        excluded_raw: Counter[str] = Counter()
         for row in rows:
-            if row.get("disposition") != "eligible":
-                continue
             n = int(row["rows"])
-            binary[str(row["binary_class"])] += n
-            raw_name = str(row.get("raw_attack_label", ""))
-            if raw_name:
-                raw[raw_name] += n
+            binary_name = str(row["binary_class"])
+            label_name = str(row.get("raw_label", ""))
+            assigned_binary[binary_name] += n
+            assigned_raw[label_name] += n
+            if row.get("disposition") == "eligible":
+                binary[binary_name] += n
+                if row.get("raw_attack_label"):
+                    raw[str(row["raw_attack_label"])] += n
+            elif row.get("disposition") == "excluded":
+                excluded_binary[binary_name] += n
+                excluded_raw[label_name] += n
         actual = {
             "assigned_rows": assigned,
             "eligible_rows": eligible,
@@ -56,10 +65,30 @@ def verify_support_reference(eligibility_report: dict[str, Any], reference: dict
                 raise SupportReferenceError(
                     f"support reference mismatch for {partition}.{key}: expected {expected_value!r}, observed {actual_value!r}"
                 )
+        eligible_raw = Counter()
+        for row in rows:
+            if row.get("disposition") == "eligible":
+                eligible_raw[str(row.get("raw_label", ""))] += int(row["rows"])
+        optional_counters = {
+            "assigned_binary_class_rows": assigned_binary,
+            "assigned_raw_label_rows": assigned_raw,
+            "eligible_raw_label_rows": eligible_raw,
+            "excluded_binary_class_rows": excluded_binary,
+            "excluded_raw_label_rows": excluded_raw,
+        }
+        for key, observed_counter in optional_counters.items():
+            if key not in expected:
+                continue
+            expected_counter = {str(label): int(n) for label, n in expected[key].items() if int(n) > 0}
+            observed_map = {str(label): int(n) for label, n in observed_counter.items() if int(n) > 0}
+            if observed_map != dict(sorted(expected_counter.items())):
+                raise SupportReferenceError(
+                    f"support reference mismatch for {partition}.{key}: expected {expected_counter!r}, observed {observed_map!r}")
         observed[partition] = actual
     return {
         "reference_id": reference.get("reference_id", ""),
         "source_report": reference.get("source_report", ""),
+        "source_report_sha256": reference.get("source_report_sha256", ""),
         "fold_id": fold_id,
         "matched": True,
         "observed_partitions": observed,

@@ -1,17 +1,17 @@
 # Phase 6.3 HPC preparation runbook (2026-12-07)
 
-**Status:** Upload and synthetic-verification instructions only. No archive was uploaded, no HPC command was run, and the PBS wrapper was not submitted. The source-data execution gate is closed.
+**Status:** The previous hardening archive v2 was transferred and checked on HPC according to the owner's report. This updated adapter archive has not been transferred or tested there. No source-data audit ran, no real-data execution is authorized, and the PBS wrapper must not be submitted.
 
 ## Local archive
 
-Archive: `hpc/transfers/phase6_3_hardening_v2_20261207.zip`
-Checksum: `hpc/transfers/phase6_3_hardening_v2_20261207.zip.sha256`
+Archive: `hpc/transfers/phase6_3_adapter_v3_20261207.zip`
+Checksum: `hpc/transfers/phase6_3_adapter_v3_20261207.zip.sha256`
 
 Verify locally in PowerShell from the project root:
 
 ```powershell
-Get-FileHash .\hpc\transfers\phase6_3_hardening_v2_20261207.zip -Algorithm SHA256
-Get-Content .\hpc\transfers\phase6_3_hardening_v2_20261207.zip.sha256
+Get-FileHash .\hpc\transfers\phase6_3_adapter_v3_20261207.zip -Algorithm SHA256
+Get-Content .\hpc\transfers\phase6_3_adapter_v3_20261207.zip.sha256
 ```
 
 The archive contains a staging-root directory, Python source modules, the frozen Protocol A config/manifests, Fold 1/Fold 2 aggregate support references, Phase 5 and Phase 6 synthetic tests, benchmark/compatibility scripts, storage preflight helper, runbook and gated PBS wrapper. It excludes source CSVs, fitted artifacts, validation previews, raw logs, credentials, caches, virtual environments and model files.
@@ -21,8 +21,8 @@ The archive contains a staging-root directory, Python source modules, the frozen
 From Windows PowerShell, use the approved host/account and transfer the archive and sidecar to the existing project root:
 
 ```powershell
-scp "E:\ddos_detection_v2\hpc\transfers\phase6_3_hardening_v2_20261207.zip" "richa.kumari@10.16.1.50:/home/richa.kumari/ayushminor/ddos_detection_v2/"
-scp "E:\ddos_detection_v2\hpc\transfers\phase6_3_hardening_v2_20261207.zip.sha256" "richa.kumari@10.16.1.50:/home/richa.kumari/ayushminor/ddos_detection_v2/"
+scp "E:\ddos_detection_v2\hpc\transfers\phase6_3_adapter_v3_20261207.zip" "richa.kumari@10.16.1.50:/home/richa.kumari/ayushminor/ddos_detection_v2/"
+scp "E:\ddos_detection_v2\hpc\transfers\phase6_3_adapter_v3_20261207.zip.sha256" "richa.kumari@10.16.1.50:/home/richa.kumari/ayushminor/ddos_detection_v2/"
 ```
 
 The host is a private address and requires the authorized university network/VPN. Do not copy dataset or artifact directories into the archive.
@@ -40,7 +40,18 @@ export PYTHONPATH="$PWD/src"
 /home/soft/anaconda3/envs/pandas1.5.3/bin/python scripts/benchmark_phase6_synthetic.py --rows 20000 --chunksize 20000
 ```
 
-The compatibility script requires Python 3.11.11, pandas 1.5.3 and NumPy 1.26.4; it runs the full 84-test Phase 5 data-pipeline regression suite and Phase 6 synthetic suite. Any version mismatch or failed test returns nonzero. Then run the 100,000-row bounded synthetic scenario if the 20,000-row check finishes within the accepted resource budget:
+The owner reported that v2's remote checksum, ZIP integrity, isolated extraction, Python 3.11.11/pandas 1.5.3/NumPy 1.26.4, compilation and PBS syntax checks passed. Both suites passed when run separately (84 Phase 5 and 27 Phase 6 tests, twice). The combined wrapper failed during second discovery with `AssertionError: Path must be within the project`; the wrapper in this archive now uses independent `TestLoader` instances and includes a discovery regression test. The updated adapter and wrapper have not been HPC-tested; these are owner-reported historical results, not verification of this archive.
+
+On the extracted updated archive, run:
+
+```bash
+/home/soft/anaconda3/envs/pandas1.5.3/bin/python scripts/check_phase6_hpc_compatibility.py
+/home/soft/anaconda3/envs/pandas1.5.3/bin/python -m compileall -q src scripts tests
+bash -n hpc/jobs/phase6_3_fold12_audit_gated.pbs
+/home/soft/anaconda3/envs/pandas1.5.3/bin/python scripts/run_phase6_real_audit.py --assert-disabled
+```
+
+The updated compatibility probe requires Python 3.11.11, pandas 1.5.3 and NumPy 1.26.4; it should run the Phase 5 regression suite (84 tests) and complete Phase 6 synthetic suite (43 tests). Test failures return 1; software-version mismatch returns 2. Then run the bounded synthetic benchmark only if desired and within the accepted resource budget:
 
 ```bash
 /home/soft/anaconda3/envs/pandas1.5.3/bin/python scripts/benchmark_phase6_synthetic.py --rows 100000 --chunksize 20000
@@ -50,6 +61,8 @@ The benchmark creates and removes synthetic CSV/report fixtures in a temporary d
 
 ## PBS and real-data gate
 
-`hpc/jobs/phase6_3_fold12_audit_gated.pbs` is preparation-only. It requests one CPU, 8 GiB RAM, no GPU, and an eight-hour walltime. It has no unsupported `#PBS -d` directive and begins with an explicit `cd`. It runs compatibility checks and verifies that the real-data gate is closed. It will stop before dataset paths and site storage preflight unless `PHASE63_REAL_DATA_APPROVED=OWNER_APPROVED` is set; even with that variable the included runner's code-level gate remains false and refuses before path access. **Do not submit this wrapper.**
+The source adapter in `src/ddos_detection_v2/data/phase6_source_adapter.py` scans exactly the seven November allowlisted CSVs once, routes each row into independent Fold 1/Fold 2 collectors, and checks source size/mtime before and after. It uses the shared Phase 5 reader/router/cleaner, verified Fold 2 artifact medians, and independently reconciled assigned/eligible/excluded binary/raw-label references. Validation feature values are not sent to that fold's feature statistics; rows fit-eligible in another fold may be cleaned once and are routed only to that fold's collector. Fold populations overlap and must not be summed as unique source rows.
 
-The production source-row adapter is not yet implemented. Enabling real execution requires a separate reviewed code change, owner approval, exact seven-file November allowlist, source size/mtime before/after checks, frozen manifest and independent support-reference validation, verified fold-specific Phase 5 artifact loaded through `load_artifact`, artifact/config/schema/interval/containment/file checksums, mandatory MI/support checks for Folds 2, and a separate Fold 3 post-freeze token/approval. Existing site quota preflight (`df -k --output=avail` plus `lfs quota -u USER /home` and `scripts/check_storage_headroom.py`) is included after the execution guard in the PBS wrapper. No December path is allowed.
+`scripts/run_phase6_real_audit.py` remains code-disabled with `REAL_DATA_EXECUTION_ENABLED = False`; it cannot be enabled by an environment variable or token. `--assert-disabled` performs no path access. `--real-data` returns before touching supplied paths. `hpc/jobs/phase6_3_fold12_audit_gated.pbs` remains preparation-only, requests one CPU, 8 GiB RAM, no GPU, eight hours, uses explicit `cd`, and has no unsupported `#PBS -d`. It runs the compatibility check and closed-gate assertion, then stops with exit 3. **Do not submit this wrapper.**
+
+Implementation readiness does not grant execution authorization. Before any November scan, the current archive must pass target-HPC synthetic compatibility, compilation and PBS syntax checks, then receive separate explicit owner authorization for that real-data audit. No owner token is fabricated. Fold 3 remains unavailable until its sequential evidence-release gate is satisfied. No December path is allowed. Do not run real-data source scans, feature selection, model training or `qsub` as part of this verification step.

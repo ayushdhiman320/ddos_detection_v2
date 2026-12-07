@@ -1,8 +1,7 @@
-"""Synthetic-only Phase 6.3 statistical audit primitives.
+"""Phase 6.3 aggregate statistics collector and report writer.
 
-This module deliberately has no dataset-path reader and no real-data switch.
-Every accepted row must carry the test-fixture marker. Real source processing
-requires a separately reviewed, future implementation and owner authorization.
+The collector defaults to synthetic-fixture-only mode. Production source traversal
+is isolated in the disabled Phase 6.3 runner and must receive separate authorization.
 """
 from __future__ import annotations
 
@@ -49,7 +48,7 @@ RATE_FEATURES = ("Flow Bytes/s", "Flow Packets/s", "Fwd Packets/s", "Bwd Packets
 
 
 class Phase6AuditError(ValueError):
-    """Invalid synthetic audit input or a closed evidence gate."""
+    """Invalid audit input or a closed evidence gate."""
 
 
 def validate_preprocessing_artifact_identity(identity: dict[str, Any] | None, *, plan: Any,
@@ -80,6 +79,42 @@ def validate_preprocessing_artifact_identity(identity: dict[str, Any] | None, *,
 def _canonical_json_sha256(value: Any) -> str:
     raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
+
+
+def preflight_phase5_artifact_identity(artifact_path: str | Path, *, plan: Any,
+                                       feature_order: list[str], config: dict[str, Any]) -> dict[str, Any]:
+    """Validate artifact/fold/config identity before opening any source CSV header."""
+    path = Path(artifact_path).resolve(strict=True)
+    if not path.is_file():
+        raise Phase6AuditError("Phase 5 artifact path must be a regular file")
+    try:
+        state, manifest = load_artifact(path)
+        saved_plan = PartitionPlan.from_dict(manifest.get("split_definition", {}))
+    except (ArtifactError, OSError, ValueError, KeyError) as exc:
+        raise Phase6AuditError(f"Phase 5 artifact preflight failed: {exc}") from exc
+    schema_sha = manifest.get("schema_fingerprint_sha256")
+    if not isinstance(schema_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", schema_sha):
+        raise Phase6AuditError("Phase 5 artifact lacks a valid schema fingerprint")
+    if (state.protocol_id != "protocol_a_binary" or state.split_manifest_id != plan.manifest_id
+            or saved_plan.fold_id != plan.fold_id or saved_plan.manifest_id != plan.manifest_id
+            or manifest.get("fold_id") != plan.fold_id
+            or manifest.get("feature_allowlist_and_order") != feature_order
+            or state.feature_order != feature_order
+            or manifest.get("resolved_config") != config
+            or manifest.get("resolved_config_sha256") != _canonical_json_sha256(config)
+            or state.split_intervals_sha256 != fingerprint_intervals(plan)
+            or state.containment_policy_sha256 != CONTAINMENT_POLICY_SHA256):
+        raise Phase6AuditError("Phase 5 artifact fold/config/feature/interval/containment identity mismatch")
+    identity = {"fold_id": plan.fold_id, "split_manifest_id": plan.manifest_id,
+        "feature_order": feature_order, "resolved_config_sha256": _canonical_json_sha256(config),
+        "containment_policy_sha256": CONTAINMENT_POLICY_SHA256,
+        "artifact_file_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "fitted_state_sha256": manifest["fitted_state_sha256"],
+        "schema_fingerprint_sha256": schema_sha,
+        "split_intervals_sha256": fingerprint_intervals(plan),
+        "artifact_verification_mode": "verified_phase5_artifact"}
+    return validate_preprocessing_artifact_identity(identity, plan=plan,
+        feature_order=feature_order, config=config)
 
 
 def load_verified_phase5_medians(artifact_path: str | Path, *, plan: Any,
@@ -579,13 +614,13 @@ class _VectorMoments:
 
 
 class Phase6AuditCollector:
-    """Fold-isolated synthetic-only streaming statistics collector."""
+    """Fold-isolated streaming statistics collector; fixture-only by default."""
 
     def __init__(self, *, plan: Any, feature_order: list[str], config: dict[str, Any],
                  seed: int = SEEDS[0], capacities: dict[str, int] | None = None,
                  release_token: dict[str, Any] | None = None,
                  expected_fold2_schema_sha256: str = "", expected_fold2_evidence_sha256: str = "",
-                 profile_metrics: dict[str, float] | None = None) -> None:
+                 profile_metrics: dict[str, float] | None = None, synthetic_only: bool = True) -> None:
         if plan.protocol_id != "protocol_a_binary" or not plan.fold_id or not plan.manifest_id:
             raise Phase6AuditError("collector requires a frozen Protocol A binary plan")
         if len(feature_order) != 66 or len(set(feature_order)) != 66:
@@ -606,7 +641,9 @@ class Phase6AuditCollector:
             if release_token is not None:
                 raise Phase6AuditError("Fold 3 release tokens are invalid for Fold 1/Fold 2 collection")
             self.release_evidence = None
-        self._synthetic_only = True
+        if not isinstance(synthetic_only, bool):
+            raise Phase6AuditError("collector mode must be an explicit boolean")
+        self._synthetic_only = synthetic_only
         self.profile_metrics = profile_metrics
         self.eligibility = EligibilityAccumulator()
         self.partition_counts: Counter[tuple[str, str]] = Counter()
@@ -647,7 +684,7 @@ class Phase6AuditCollector:
     def observe(self, row: PreparedRow) -> None:
         if self._finalized:
             raise Phase6AuditError("cannot append rows after finalization")
-        if not self._synthetic_only or row.metadata.get("synthetic_fixture") is not True:
+        if self._synthetic_only and row.metadata.get("synthetic_fixture") is not True:
             raise Phase6AuditError("synthetic-only collector rejects rows without a synthetic-fixture marker")
         meta = row.metadata
         source_path = str(meta.get("source_relative_path", ""))
@@ -910,6 +947,8 @@ class Phase6AuditCollector:
             mi_status = "not_calculated_no_phase5_fit_artifact_medians_supplied"
         elif self.fold_id.endswith("fold-1"):
             mi_status = "descriptive_only_fold1"
+        elif artifact_identity and artifact_identity.get("artifact_verification_mode") == "verified_phase5_artifact":
+            mi_status = "calculated_from_verified_phase5_artifact"
         else:
             mi_status = "calculated_synthetic_fixture_only"
         sample_sizes = {}
@@ -946,7 +985,7 @@ class Phase6AuditCollector:
 
         mi_sensitivity = _mi_seed_sensitivity(mi_rows)
         if require_complete_primary_audit and not self.fold_id.endswith("fold-1"):
-            if mi_status != "calculated_synthetic_fixture_only" or len(mi_rows) != 130 or mi_sensitivity.get("status") != "measured":
+            if mi_status != "calculated_from_verified_phase5_artifact" or len(mi_rows) != 130 or mi_sensitivity.get("status") != "measured":
                 raise Phase6AuditError("primary-fold MI or two-seed sensitivity output is incomplete")
             if any(int(row["benign_n"]) != expected_benign or int(row["attack_n"]) != expected_benign for row in mi_rows):
                 raise Phase6AuditError("primary-fold balanced MI sample support is unexpected")
@@ -1018,17 +1057,22 @@ class Phase6AuditCollector:
             },
             "fold3_release": self.release_evidence,
             "preprocessing_artifact_identity": artifact_identity,
-            "synthetic_only": True,
+            "synthetic_only": self._synthetic_only,
         }
 
 
 def write_aggregate_reports(report: dict[str, Any], output_dir: str | Path) -> Path:
-    """Write JSON aggregates only; refuse overwrite and reject non-synthetic reports."""
-    if report.get("synthetic_only") is not True:
-        raise Phase6AuditError("public report writer accepts synthetic-only audit output in this implementation")
+    """Write allowlisted aggregate-only output under a new immutable run directory."""
+    synthetic_only = report.get("synthetic_only")
+    if not isinstance(synthetic_only, bool):
+        raise Phase6AuditError("report must explicitly identify synthetic versus production mode")
+    if not synthetic_only and (report.get("production_audit_complete") is not True
+            or report.get("source_stability") != "stable_before_after"):
+        raise Phase6AuditError("production output requires completed support gates and stable source snapshots")
     target = Path(output_dir)
-    if not re.fullmatch(r"phase6_synthetic_[A-Za-z0-9_-]+_\d{3}", target.name):
-        raise Phase6AuditError("synthetic report destination must use an immutable versioned run ID")
+    run_pattern = r"phase6_synthetic_[A-Za-z0-9_-]+_\d{3}" if synthetic_only else r"phase6_audit_[A-Za-z0-9_-]+_\d{3}"
+    if not re.fullmatch(run_pattern, target.name):
+        raise Phase6AuditError("report destination must use an immutable, mode-specific versioned run ID")
     target.mkdir(parents=True, exist_ok=False)
     # Explicit allowlist: metadata, sampled vectors, and identifiers are not serialized.
     allowed = {"fold_id", "manifest_id", "split_intervals_sha256", "containment_policy_version",
@@ -1037,10 +1081,12 @@ def write_aggregate_reports(report: dict[str, Any], output_dir: str | Path) -> P
                "invalid_duration_excluded_rows", "invalid_duration_by_support", "rate_duration_audit", "class_support", "raw_label_support", "eligibility",
                "support_reference_check", "feature_quality_exact", "feature_distribution_sampled",
                "spearman_pairwise", "mi", "mi_status", "mi_seed_sensitivity", "fit_artifact_medians", "counter_semantics", "sample_manifest", "fold3_release",
-               "preprocessing_artifact_identity", "synthetic_only"}
+               "preprocessing_artifact_identity", "synthetic_only", "source_traversal",
+               "source_file_snapshots", "source_schema_fingerprint_sha256", "source_stability",
+               "production_audit_complete"}
     if set(report) - allowed:
         raise Phase6AuditError("report contains non-allowlisted fields")
-    output = target / "synthetic_audit_aggregates.json"
+    output = target / ("synthetic_audit_aggregates.json" if synthetic_only else "phase6_audit_aggregates.json")
     with output.open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(report, stream, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
@@ -1057,7 +1103,7 @@ def write_aggregate_reports(report: dict[str, Any], output_dir: str | Path) -> P
                        "source_paths_seen": report["source_paths_seen"]}
     (target / "sample_manifest.json").write_text(json.dumps(sample_manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     provenance = {
-        "run_id": target.name, "status": "synthetic_fixture_only",
+        "run_id": target.name, "status": "synthetic_fixture_only" if synthetic_only else "production_aggregate_audit_complete",
         "started_utc": report["started_utc"], "finished_utc": report["finished_utc"],
         "runtime_seconds": report["runtime_seconds"],
         "python": sys.version, "platform": platform.platform(), "pandas": pd.__version__, "numpy": np.__version__,
@@ -1065,15 +1111,22 @@ def write_aggregate_reports(report: dict[str, Any], output_dir: str | Path) -> P
         "split_intervals_sha256": report["split_intervals_sha256"],
         "containment_policy_sha256": report["containment_policy_sha256"],
         "source_paths": report["source_paths_seen"],
-        "source_stability": "not measured: synthetic-only fixture; no real source was opened",
-        "real_source_csv_accessed": False, "private_row_samples_written": False,
-        "synthetic_only": True,
+        "source_stability": report.get("source_stability", "not measured: synthetic-only fixture; no real source was opened"),
+        "source_traversal": report.get("source_traversal"),
+        "source_file_snapshots": report.get("source_file_snapshots"),
+        "source_schema_fingerprint_sha256": report.get("source_schema_fingerprint_sha256"),
+        "real_source_csv_accessed": not synthetic_only, "private_row_samples_written": False,
+        "synthetic_only": synthetic_only,
     }
     (target / "run_provenance.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (target / "AUDIT_INTERPRETATION.md").write_text(
-        "# Synthetic Phase 6.3 collector output\n\n"
-        "This versioned output was generated from synthetic fixtures only. It is not evidence about CIC-DDoS2019 traffic, "
-        "feature distributions, MI relevance, correlation, model performance, or HPC compatibility. No real source CSV was opened.\n",
+        ("# Synthetic Phase 6.3 collector output\n\n"
+         "This versioned output was generated from synthetic fixtures only. It is not evidence about CIC-DDoS2019 traffic, "
+         "feature distributions, MI relevance, correlation, model performance, or HPC compatibility. No real source CSV was opened.\n"
+         if synthetic_only else
+         "# Protocol A Phase 6.3 aggregate audit\n\n"
+         "This report contains aggregates only. It reconciles row, binary-class and raw-label support to the frozen independent references. "
+         "Source stability is recorded in run_provenance.json. It is an audit, not feature selection, model evaluation, or evidence of statistical independence.\n"),
         encoding="utf-8")
     return output
 

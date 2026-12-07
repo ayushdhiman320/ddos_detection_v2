@@ -1070,3 +1070,17 @@ No real CSV was read, no real preprocessing fit or transform was run, no model w
 **Blockers and non-actions:** The source-enabled row adapter has not been implemented; this is a blocker before any November scan. No archive was uploaded, HPC was accessed, packages were installed, jobs submitted, source data opened, real preprocessing/stats run, manifests/configs/artifacts changed, features selected, or models trained. Obtain target-HPC synthetic compatibility evidence and separate owner authorization before later production implementation/execution. No Fold 3 job exists; its sequential token gate remains. December remains locked.
 
 **Status:** Synthetic hardening/transfer preparation complete; real-data Phase 6.3 remains unauthorized and not executable.
+
+## Decision ID: D053
+
+**Date:** 2026-12-07
+
+**Phase:** Phase 6.3 production-adapter integration and HPC verification preparation
+
+**Disposition:** Implement a bounded one-pass Fold 1/Fold 2 source adapter using only existing Protocol A parsing, schema normalization, routing, completed-flow eligibility and feature-cleaning code. Preserve fold-isolated collectors, exact 66-feature ordering, all 16 exclusions, existing preprocessing artifacts, MI settings, frozen manifests and source allowlist. The work is authorized for synthetic fixtures and implementation only; no real November or December source read, audit, feature selection, model training, or HPC job is authorized.
+
+**HPC evidence scope:** The owner reports that archive v2 SHA256 `8735143bdb4c8e488318cf1c75f916af761dcfc216536710fa4a34ddd0e676df` passed remote checksum, ZIP integrity, isolated extraction, compilation and PBS syntax checks on Python 3.11.11/pandas 1.5.3/NumPy 1.26.4. The combined compatibility wrapper failed due reused unittest discovery state; Phase 5 (84) and Phase 6 (27) suites each passed when run independently, twice. These are owner-reported results for the previous revision only. They do not verify the corrected wrapper or new adapter.
+
+**Verification:** The wrapper now uses independent unittest loaders and reports suite counts. The adapter reads source rows once for both selected folds, reuses cleaned values only when at least one fold needs fit features, sends values only to each fold's eligible inner-fit collector, snapshots exact source sizes/mtimes, verifies the full assigned/eligible/excluded class/raw-label support from the frozen JSON and aggregate CSV evidence, and binds Fold 2 MI to the integrity-checked existing artifact. It has synthetic multi-file parity, chunk-invariance, validation-mutation, boundary, source-identity, artifact, support, December and disabled-runner checks. Local Phase 5 and Phase 6 totals and archive checksum are in `reports/dataset/phase6/phase6_3_production_adapter_checkpoint_20261207.md`.
+
+**Execution gate:** `REAL_DATA_EXECUTION_ENABLED` remains false; no environment variable or fake owner token can enable it. The PBS wrapper remains preparation-only and must not be submitted. The updated source adapter still requires target-HPC synthetic verification and separate explicit owner authorization before any November scan. Fold 3, December, Protocol B, feature selection, training, Phase 9 sequence and deployment gates remain unchanged.

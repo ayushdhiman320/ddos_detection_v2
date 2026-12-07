@@ -352,6 +352,11 @@ class GateAndCollectorTests(unittest.TestCase):
             with self.assertRaisesRegex(Phase6AuditError, "schema/interval/containment"):
                 load_verified_phase5_medians(artifact, plan=actual_plan, feature_order=self.features,
                     config=self.config, expected_schema_fingerprint_sha256="d" * 64)
+            fold1_doc = json.loads((ROOT / "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_1_v1_20261204.approved_frozen.json").read_text(encoding="utf-8"))
+            fold1_plan = PartitionPlan.from_dict(fold1_doc)
+            with self.assertRaisesRegex(Phase6AuditError, "fold/config/schema/interval/containment"):
+                load_verified_phase5_medians(artifact, plan=fold1_plan, feature_order=self.features,
+                    config=self.config, expected_schema_fingerprint_sha256="b" * 64)
 
     def test_support_reference_is_checked_before_report_acceptance(self):
         collector = self.collector()

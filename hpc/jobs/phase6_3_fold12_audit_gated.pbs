@@ -1,7 +1,8 @@
 #!/bin/bash
 # Phase 6.3 Fold 1/Fold 2 November audit preparation wrapper.
 # PREPARATION ONLY: this revision intentionally fails closed before source paths.
-# Do not submit until the real-data adapter and owner approval gates are complete.
+# Do not submit until target-HPC synthetic verification of this adapter, review,
+# and separate owner authorization are complete.
 #PBS -N ddos_v2_p6f12
 #PBS -q workq
 #PBS -l select=1:ncpus=1:mem=8gb
@@ -20,20 +21,5 @@ printf 'PREPARATION ONLY; source read is prohibited by closed code gate.\nJob ID
 "$PYTHON" --version
 "$PYTHON" scripts/check_phase6_hpc_compatibility.py
 "$PYTHON" scripts/run_phase6_real_audit.py --assert-disabled
-if [[ "${PHASE63_REAL_DATA_APPROVED:-}" != "OWNER_APPROVED" ]]; then
-  echo 'No owner execution token; stopping before dataset or filesystem preflight.'
-  exit 3
-fi
-
-# These site preflight commands are intentionally unreachable until a separately
-# reviewed source-enabled runner replaces the closed gate above.
-command -v df >/dev/null || { echo 'df unavailable'; exit 2; }
-command -v lfs >/dev/null || { echo 'Lustre lfs unavailable'; exit 2; }
-QUOTA_USER=$(id -un)
-[[ "$QUOTA_USER" == richa.kumari ]] || { echo "Unexpected account: $QUOTA_USER"; exit 2; }
-DF_AVAILABLE_OUTPUT=$(df -k --output=avail "$PROJECT")
-LFS_QUOTA_OUTPUT=$(lfs quota -u "$QUOTA_USER" /home)
-export DF_AVAILABLE_OUTPUT LFS_QUOTA_OUTPUT
-"$PYTHON" scripts/check_storage_headroom.py --filesystem /home --minimum-gib 1
-
-"$PYTHON" scripts/run_phase6_real_audit.py --real-data
+echo 'Source execution is code-disabled. Stop without dataset access; do not submit this preparation wrapper for a real audit.'
+exit 3

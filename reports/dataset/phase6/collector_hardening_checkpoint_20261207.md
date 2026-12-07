@@ -4,6 +4,8 @@
 **Scope:** Synthetic-only correctness, performance, report and HPC-preparation review.
 **Status:** Synthetic hardening and transfer preparation only. Real November/December execution remains unauthorized.
 
+**Checkpoint boundary:** This is the D052 hardening record. The owner-reported transfer/test results for archive v2 and the later production-adapter implementation are documented in `phase6_3_production_adapter_checkpoint_20261207.md`; that later evidence does not mean this adapter revision has passed on target HPC.
+
 ## 1. Profiling and optimization
 
 A local `cProfile` run on 1,000 generated rows (Python 3.14.6/pandas 3.1.2/NumPy 2.5.5, Windows) showed finalization dominated that small run: `finalize` 5.982 s; pairwise-complete Spearman 5.720 s; `average_ranks` was called 15,128 times and consumed 5.138 s. The collector's 1,000 `observe` calls consumed 0.262 s and the existing row pipeline 0.243 s. This profile includes interpreter/library imports and is a function-level synthetic profile, not an HPC estimate.
