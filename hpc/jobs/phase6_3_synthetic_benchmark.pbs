@@ -9,7 +9,7 @@
 set -Eeuo pipefail
 
 PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
-CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_final_v4_20261208/phase6_3_final_v4_20261208"
+CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_final_v5_20261209/phase6_3_final_v5_20261209"
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
 cd "$CODE_ROOT"
 export PYTHONPATH="$CODE_ROOT/src"

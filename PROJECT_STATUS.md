@@ -121,3 +121,11 @@ The first audit draft was corrected before any HPC submission. Chunk-level times
 ### PBS `-d` site incompatibility correction
 
 The HPC rejected `#PBS -d /home/richa.kumari/ayushminor/ddos_detection_v2` as an unsupported qsub directive. Removed `-d`; the wrapper retains its explicit `cd "$PROJECT"`. The transfer archive and checksum were regenerated. No audit job was submitted.
+
+## 2026-12-09 checkpoint — Phase 6.3 v4 packaging failure, v5 prepared
+
+Owner-reported v4 HPC evidence: checksum, ZIP/extraction, target versions, compilation, three Phase 6 PBS syntax checks, disabled runner and 120-row synthetic collector/adapter smoke passed. The compatibility probe failed because the archive lacked the Phase 5 audit module, Fold 1 preprocessing PBS wrapper and inactive Protocol B config template. Discovery was Phase 5=64 rather than 84, Phase 6=48, combined 112 tests with four errors and exit 1. The v4 two-mode smoke counts, times and peak RSS are retained in the detailed checkpoint. The corrected v5 archive enforces the 84/48 counts and absence of `_FailedTest` before packaging and expands the selected closure. Target-HPC verification of v5 remains pending. No real-data operation or HPC job was performed for this correction; gates and methodology are unchanged.
+
+## Phase 6.3 packaging correction status — 2026-12-09
+
+The owner reports that the v4 compatibility suite failed on HPC because required Phase 5 code and test fixture files were absent from the archive, while the bounded v4 synthetic smoke passed. D055 authorizes a targeted packaging correction only. V5 must pass the 84 Phase 5 / 48 Phase 6 discovery gate and contain no `_FailedTest` nodes; the v5 archive is not target-HPC verified until the operator transfers it and reviews the full command results. See `reports/dataset/phase6/phase6_3_v4_hpc_failure_v5_packaging_checkpoint_20261209.md` and `runbooks/phase6_3_hpc_preparation_runbook_20261209.md`. No source processing, training, or HPC job is part of the correction.

@@ -7,7 +7,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from check_phase6_hpc_compatibility import discover_project_suites, probe_exit_code
+from check_phase6_hpc_compatibility import (
+    EXPECTED_PHASE5_TESTS, EXPECTED_PHASE6_TESTS, discover_project_suites,
+    failed_discovery_entries, probe_exit_code,
+)
 
 
 def case_ids(suite: unittest.TestSuite):
@@ -23,8 +26,10 @@ class CompatibilityProbeDiscoveryTests(unittest.TestCase):
         phase5, phase6 = discover_project_suites(ROOT)
         phase5_ids = list(case_ids(phase5))
         phase6_ids = list(case_ids(phase6))
-        self.assertGreater(len(phase5_ids), 0)
-        self.assertGreater(len(phase6_ids), 0)
+        self.assertEqual(len(phase5_ids), EXPECTED_PHASE5_TESTS)
+        self.assertEqual(len(phase6_ids), EXPECTED_PHASE6_TESTS)
+        self.assertEqual(list(failed_discovery_entries(phase5)), [])
+        self.assertEqual(list(failed_discovery_entries(phase6)), [])
         self.assertTrue(all("data_pipeline" in test_id for test_id in phase5_ids))
         self.assertTrue(all("phase6" in test_id for test_id in phase6_ids))
         self.assertFalse(set(phase5_ids) & set(phase6_ids))

@@ -12,6 +12,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+EXPECTED_PHASE5_TESTS = 84
+EXPECTED_PHASE6_TESTS = 48
 
 
 def discover_project_suites(root: Path = ROOT) -> tuple[unittest.TestSuite, unittest.TestSuite]:
@@ -34,18 +36,37 @@ def probe_exit_code(tests_passed: bool, found: tuple[str, str, str],
     return 0
 
 
+def failed_discovery_entries(suite: unittest.TestSuite):
+    """Yield unittest discovery failures rather than counting them as real tests."""
+    for test in suite:
+        if isinstance(test, unittest.TestSuite):
+            yield from failed_discovery_entries(test)
+        elif isinstance(test, unittest.loader._FailedTest):
+            yield test
+
+
 def main() -> int:
     print(f"Python {platform.python_version()} | pandas {pd.__version__} | NumPy {np.__version__}")
     expected = ("3.11.11", "1.5.3", "1.26.4")
     found = (platform.python_version(), pd.__version__, np.__version__)
     phase5, phase6 = discover_project_suites()
     phase5_count, phase6_count = phase5.countTestCases(), phase6.countTestCases()
+    discovery_failures = [*failed_discovery_entries(phase5), *failed_discovery_entries(phase6)]
     print(f"Discovered Phase 5 data-pipeline tests: {phase5_count}")
     print(f"Discovered Phase 6 synthetic tests: {phase6_count}")
+    expected_counts = (EXPECTED_PHASE5_TESTS, EXPECTED_PHASE6_TESTS)
+    found_counts = (phase5_count, phase6_count)
+    if discovery_failures:
+        print("Discovery failures (_FailedTest):")
+        for failure in discovery_failures:
+            print(f"  {failure.id()}: {failure._exception.__class__.__name__}: {failure._exception}")
+    if found_counts != expected_counts:
+        print(f"TEST DISCOVERY COUNT MISMATCH: expected Phase 5/6={expected_counts}; found={found_counts}")
     print("Running Phase 5 data-pipeline regression suite and Phase 6 synthetic suite.")
     suites = unittest.TestSuite((phase5, phase6))
     result = unittest.TextTestRunner(verbosity=2).run(suites)
-    status = probe_exit_code(result.wasSuccessful(), found, expected)
+    successful = result.wasSuccessful() and not discovery_failures and found_counts == expected_counts
+    status = probe_exit_code(successful, found, expected)
     if status == 1:
         print("Synthetic/regression compatibility probe FAILED.")
         return status

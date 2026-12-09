@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import sys
+import unittest
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE_NAME = "phase6_3_final_v4_20261208.zip"
-STAGING_ROOT = "phase6_3_final_v4_20261208"
+ARCHIVE_NAME = "phase6_3_final_v5_20261209.zip"
+STAGING_ROOT = "phase6_3_final_v5_20261209"
 
 
 def selected_files() -> list[Path]:
@@ -19,18 +21,13 @@ def selected_files() -> list[Path]:
     for name in top_docs:
         path = ROOT / name
         if path.is_file(): result.add(path)
-    result.add(ROOT / "configs/data/protocol_a_binary.json")
+    result.update(path for path in (ROOT / "configs/data").glob("*.json") if path.is_file())
     result.update(path for path in (ROOT / "configs/splits").rglob("*.json") if path.is_file())
     result.update(path for path in (ROOT / "src/ddos_detection_v2").rglob("*.py") if path.is_file())
     result.update(path for folder in ("tests/data_pipeline", "tests/phase6")
         for path in (ROOT / folder).rglob("*.py") if path.is_file())
-    script_names = ("benchmark_phase6_synthetic.py", "benchmark_phase6_3_synthetic.py",
-        "build_phase6_3_transfer.py", "check_phase6_hpc_compatibility.py",
-        "check_storage_headroom.py", "run_phase6_real_audit.py")
-    result.update(ROOT / "scripts" / name for name in script_names if (ROOT / "scripts" / name).is_file())
-    result.update(ROOT / "hpc/jobs" / name for name in (
-        "phase6_3_synthetic_benchmark.pbs", "phase6_3_fold12_real_audit.pbs",
-        "phase6_3_fold12_audit_gated.pbs") if (ROOT / "hpc/jobs" / name).is_file())
+    result.update(path for path in (ROOT / "scripts").glob("*.py") if path.is_file())
+    result.update(path for path in (ROOT / "hpc/jobs").glob("*.pbs") if path.is_file())
     result.update(ROOT / "reports/dataset/phase5" / name for name in (
         "completed_flow_support_schema_v1.json",
         "completed_flow_support_50289.mgmt01/support_before_after.csv",
@@ -40,7 +37,7 @@ def selected_files() -> list[Path]:
                  "feature_semantics_availability_inventory_v1.csv"):
         path = ROOT / "reports/dataset/phase6" / name
         if path.is_file(): result.add(path)
-    runbook = ROOT / "runbooks/phase6_3_hpc_preparation_runbook_20261208.md"
+    runbook = ROOT / "runbooks/phase6_3_hpc_preparation_runbook_20261209.md"
     if runbook.is_file(): result.add(runbook)
     forbidden_parts = {"__pycache__", ".venv", "venv", "artifacts", "datasets"}
     for path in result:
@@ -48,6 +45,22 @@ def selected_files() -> list[Path]:
         if any(part.lower() in forbidden_parts for part in rel.parts):
             raise RuntimeError(f"forbidden path selected for transfer: {rel}")
     return sorted(result, key=lambda path: path.relative_to(ROOT).as_posix())
+
+
+def validate_test_closure() -> None:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from check_phase6_hpc_compatibility import (  # noqa: PLC0415
+        EXPECTED_PHASE5_TESTS, EXPECTED_PHASE6_TESTS, discover_project_suites,
+        failed_discovery_entries,
+    )
+    phase5, phase6 = discover_project_suites(ROOT)
+    counts = (phase5.countTestCases(), phase6.countTestCases())
+    failures = [*failed_discovery_entries(phase5), *failed_discovery_entries(phase6)]
+    expected = (EXPECTED_PHASE5_TESTS, EXPECTED_PHASE6_TESTS)
+    if counts != expected or failures:
+        names = [test.id() for test in failures]
+        raise SystemExit(f"refusing archive: test closure discovery expected {expected}, got {counts}; _FailedTest={names}")
+    print(f"Validated test closure discovery: Phase 5={counts[0]}, Phase 6={counts[1]}, no _FailedTest")
 
 
 def main() -> int:
@@ -58,6 +71,7 @@ def main() -> int:
     files = selected_files()
     if not files:
         raise SystemExit("transfer allowlist selected no files")
+    validate_test_closure()
     with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in files:
             member = f"{STAGING_ROOT}/{path.relative_to(ROOT).as_posix()}"
@@ -75,7 +89,11 @@ def main() -> int:
         unexpected_csv = [name for name in names if name.lower().endswith(banned) and name not in permitted_csv]
         if unexpected_csv:
             raise SystemExit(f"unexpected CSV/data member: {unexpected_csv}")
-        required = (f"{STAGING_ROOT}/scripts/benchmark_phase6_3_synthetic.py",
+        required = (f"{STAGING_ROOT}/scripts/audit_completed_flow_support.py",
+            f"{STAGING_ROOT}/configs/data/protocol_b_hierarchical.template.json",
+            f"{STAGING_ROOT}/hpc/jobs/phase5_preprocessing_fit_fold1.pbs",
+            f"{STAGING_ROOT}/hpc/jobs/phase5_preprocessing_fit_fold3.pbs",
+            f"{STAGING_ROOT}/scripts/benchmark_phase6_3_synthetic.py",
             f"{STAGING_ROOT}/scripts/run_phase6_real_audit.py",
             f"{STAGING_ROOT}/src/ddos_detection_v2/data/phase6_source_adapter.py",
             f"{STAGING_ROOT}/tests/phase6/test_phase6_execution_wiring.py",
@@ -83,6 +101,8 @@ def main() -> int:
         missing = [name for name in required if name not in names]
         if missing:
             raise SystemExit(f"archive missing required release files: {missing}")
+        if set(names) != {f"{STAGING_ROOT}/{path.relative_to(ROOT).as_posix()}" for path in files}:
+            raise SystemExit("archive member set differs from the selected source closure")
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     sidecar.write_text(f"{digest}  {output.name}\n", encoding="ascii", newline="\n")
     print(f"Archive: {output.relative_to(ROOT)}")
