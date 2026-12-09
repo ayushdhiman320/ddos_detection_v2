@@ -10,13 +10,13 @@
 set -Eeuo pipefail
 
 PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
-CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_final_v5_20261209/phase6_3_final_v5_20261209"
+CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_real_audit_prepared_v6_20261209/phase6_3_real_audit_prepared_v6_20261209"
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
 : "${DATASET_ROOT:?Set DATASET_ROOT to the approved November dataset root}"
 : "${FOLD2_ARTIFACT:?Set FOLD2_ARTIFACT to the verified Fold 2 artifact file}"
 : "${OUTPUT_DIR:?Set OUTPUT_DIR to a new project-owned versioned report path}"
 : "${AUTHORIZATION_FILE:?Set AUTHORIZATION_FILE to the separately reviewed run-specific owner record}"
-: "${TRANSFER_ARCHIVE:?Set TRANSFER_ARCHIVE to the checksum-verified v5 archive}"
+: "${TRANSFER_ARCHIVE:?Set TRANSFER_ARCHIVE to the checksum-verified reviewed archive bound by the owner authorization}"
 cd "$PROJECT"
 export PYTHONPATH="$CODE_ROOT/src"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1

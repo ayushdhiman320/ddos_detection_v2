@@ -9,15 +9,16 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE_NAME = "phase6_3_final_v5_20261209.zip"
-STAGING_ROOT = "phase6_3_final_v5_20261209"
+ARCHIVE_NAME = "phase6_3_real_audit_prepared_v6_20261209.zip"
+STAGING_ROOT = "phase6_3_real_audit_prepared_v6_20261209"
 
 
 def selected_files() -> list[Path]:
     result: set[Path] = set()
     top_docs = ("AGENTS.md", "MASTER_BLUEPRINT.md", "PROJECT_STATUS.md", "Decision.md",
         "VISUALIZATION_PLAN.md", "RESEARCH_LOG.md", "EXPERIMENT_PLAN.md",
-        "CAUSAL_PREDICTION_CONTRACT.md", "flow.md", "important_paper.md")
+        "CAUSAL_PREDICTION_CONTRACT.md", "flow.md", "important_paper.md",
+        "reports/figures/FIGURE_INDEX.csv")
     for name in top_docs:
         path = ROOT / name
         if path.is_file(): result.add(path)
@@ -37,8 +38,15 @@ def selected_files() -> list[Path]:
                  "feature_semantics_availability_inventory_v1.csv"):
         path = ROOT / "reports/dataset/phase6" / name
         if path.is_file(): result.add(path)
-    runbook = ROOT / "runbooks/phase6_3_hpc_preparation_runbook_20261209.md"
+    for name in ("PHASE6_SYNTHETIC_BENCHMARK_RESULTS_20261209.md",):
+        path = ROOT / "reports/dataset/phase6" / name
+        if path.is_file(): result.add(path)
+    runbook = ROOT / "runbooks/phase6_3_real_audit_preparation_runbook_20261209.md"
     if runbook.is_file(): result.add(runbook)
+    run_id = "20261209_phase6_3_synthetic_benchmark_51193_001"
+    for folder in (ROOT / "reports/figures/data" / run_id,
+                   ROOT / "reports/figures/phase6_feature_engineering" / run_id):
+        result.update(path for path in folder.rglob("*") if path.is_file())
     forbidden_parts = {"__pycache__", ".venv", "venv", "artifacts", "datasets"}
     for path in result:
         rel = path.relative_to(ROOT)
@@ -82,14 +90,19 @@ def main() -> int:
             raise SystemExit("archive has duplicate member names")
         if archive.testzip() is not None:
             raise SystemExit("archive CRC/integrity validation failed")
-        banned = (".csv",)  # only the explicitly approved aggregate support CSV files are permitted.
+        banned = (".csv",)  # only explicit aggregate support and sanitized benchmark CSVs are permitted.
         permitted_csv = {f"{STAGING_ROOT}/reports/dataset/phase5/completed_flow_support_50289.mgmt01/support_before_after.csv",
             f"{STAGING_ROOT}/reports/dataset/phase5/completed_flow_support_50289.mgmt01/exclusion_by_boundary.csv",
-            f"{STAGING_ROOT}/reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv"}
+            f"{STAGING_ROOT}/reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv",
+            f"{STAGING_ROOT}/reports/figures/FIGURE_INDEX.csv",
+            f"{STAGING_ROOT}/reports/figures/data/20261209_phase6_3_synthetic_benchmark_51193_001/benchmark_workloads.csv",
+            f"{STAGING_ROOT}/reports/figures/data/20261209_phase6_3_synthetic_benchmark_51193_001/fold_support.csv",
+            f"{STAGING_ROOT}/reports/figures/data/20261209_phase6_3_synthetic_benchmark_51193_001/sampling_capacity.csv"}
         unexpected_csv = [name for name in names if name.lower().endswith(banned) and name not in permitted_csv]
         if unexpected_csv:
             raise SystemExit(f"unexpected CSV/data member: {unexpected_csv}")
         required = (f"{STAGING_ROOT}/scripts/audit_completed_flow_support.py",
+            f"{STAGING_ROOT}/scripts/prepare_phase6_3_benchmark_results.py",
             f"{STAGING_ROOT}/configs/data/protocol_b_hierarchical.template.json",
             f"{STAGING_ROOT}/hpc/jobs/phase5_preprocessing_fit_fold1.pbs",
             f"{STAGING_ROOT}/hpc/jobs/phase5_preprocessing_fit_fold3.pbs",
@@ -97,7 +110,9 @@ def main() -> int:
             f"{STAGING_ROOT}/scripts/run_phase6_real_audit.py",
             f"{STAGING_ROOT}/src/ddos_detection_v2/data/phase6_source_adapter.py",
             f"{STAGING_ROOT}/tests/phase6/test_phase6_execution_wiring.py",
-            f"{STAGING_ROOT}/hpc/jobs/phase6_3_synthetic_benchmark.pbs")
+            f"{STAGING_ROOT}/hpc/jobs/phase6_3_synthetic_benchmark.pbs",
+            f"{STAGING_ROOT}/reports/dataset/phase6/PHASE6_SYNTHETIC_BENCHMARK_RESULTS_20261209.md",
+            f"{STAGING_ROOT}/runbooks/phase6_3_real_audit_preparation_runbook_20261209.md")
         missing = [name for name in required if name not in names]
         if missing:
             raise SystemExit(f"archive missing required release files: {missing}")

@@ -1,0 +1,7 @@
+mode,synthetic_source_rows,unique_source_rows_traversed_once,fold_number,fold_id,assigned_rows,eligible_rows,excluded_rows,eligible_inner_fit_rows,conservation_pass,overlapping_fold_views,provenance
+adapter,20000,20000,1,coverage_priority_3fold-fold-1,20000,14000,6000,12000,True,True,synthetic_fixture_only
+adapter,20000,20000,2,coverage_priority_3fold-fold-2,20000,17000,3000,15000,True,True,synthetic_fixture_only
+collector,20000,20000,2,coverage_priority_3fold-fold-2,20000,17000,3000,15000,True,False,synthetic_fixture_only
+adapter,100000,100000,1,coverage_priority_3fold-fold-1,100000,70000,30000,60000,True,True,synthetic_fixture_only
+adapter,100000,100000,2,coverage_priority_3fold-fold-2,100000,85000,15000,75000,True,True,synthetic_fixture_only
+collector,100000,100000,2,coverage_priority_3fold-fold-2,100000,85000,15000,75000,True,False,synthetic_fixture_only

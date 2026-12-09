@@ -23,3 +23,9 @@ phase5_upload.tar.gz
 
 # Downloaded private scheduler execution records
 /phase5_fold1_scheduler_*.txt
+
+# Downloaded private HPC execution evidence; use only sanitized reports in Git.
+/hpc/results/
+
+# Unapproved run-specific owner authorization drafts stay local and out of archives.
+/hpc/authorization/
