@@ -1,7 +1,8 @@
 """Phase 6.3 aggregate statistics collector and report writer.
 
 The collector defaults to synthetic-fixture-only mode. Production source traversal
-is isolated in the disabled Phase 6.3 runner and must receive separate authorization.
+is isolated in the Phase 6.3 runner and requires verified release identity and a
+separate run-specific owner authorization.
 """
 from __future__ import annotations
 
@@ -1115,6 +1116,7 @@ def write_aggregate_reports(report: dict[str, Any], output_dir: str | Path) -> P
         "source_traversal": report.get("source_traversal"),
         "source_file_snapshots": report.get("source_file_snapshots"),
         "source_schema_fingerprint_sha256": report.get("source_schema_fingerprint_sha256"),
+        "execution_release_identity": report.get("execution_release_identity"),
         "real_source_csv_accessed": not synthetic_only, "private_row_samples_written": False,
         "synthetic_only": synthetic_only,
     }

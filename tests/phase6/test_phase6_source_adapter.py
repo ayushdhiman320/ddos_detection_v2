@@ -234,13 +234,15 @@ class Phase6ProductionAdapterSyntheticTests(unittest.TestCase):
                 write_aggregate_reports(reports[FOLD_IDS[0]], output_dir)
             self.assertEqual(first_bytes, {path.name: path.read_bytes() for path in output_dir.iterdir() if path.is_file()})
 
-    def test_cli_real_execution_is_rejected_before_path_access(self):
+    def test_cli_requires_release_authorization_before_path_access(self):
         sys.path.insert(0, str(ROOT / "scripts"))
         import run_phase6_real_audit
         absent = Path(tempfile.gettempdir()) / "phase6-must-not-open-this-dataset"
         with patch.object(sys, "argv", ["run_phase6_real_audit.py", "--real-data", "--dataset-root", str(absent),
                 "--fold2-artifact", str(absent / "artifact.json"), "--output-dir", str(absent / "reports")]), redirect_stderr(StringIO()):
-            self.assertEqual(run_phase6_real_audit.main(), 3)
+            with self.assertRaises(SystemExit) as error:
+                run_phase6_real_audit.main()
+            self.assertEqual(error.exception.code, 2)
         self.assertFalse(absent.exists())
 
     def test_december_candidate_is_rejected_without_opening_it(self):

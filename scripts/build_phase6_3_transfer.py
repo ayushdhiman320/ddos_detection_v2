@@ -3,14 +3,21 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import subprocess
 import sys
 import unittest
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE_NAME = "phase6_3_real_audit_prepared_v6_20261209.zip"
-STAGING_ROOT = "phase6_3_real_audit_prepared_v6_20261209"
+sys.path.insert(0, str(ROOT / "src"))
+from ddos_detection_v2.data.release_identity import (  # noqa: E402
+    CHECKSUM_INDEX_NAME, MANIFEST_NAME, create_release_checksum_file, create_release_manifest,
+)
+
+ARCHIVE_NAME = "phase6_3_real_audit_activation_v7_20261217.zip"
+STAGING_ROOT = "phase6_3_real_audit_activation_v7_20261217"
 
 
 def selected_files() -> list[Path]:
@@ -41,7 +48,7 @@ def selected_files() -> list[Path]:
     for name in ("PHASE6_SYNTHETIC_BENCHMARK_RESULTS_20261209.md",):
         path = ROOT / "reports/dataset/phase6" / name
         if path.is_file(): result.add(path)
-    runbook = ROOT / "runbooks/phase6_3_real_audit_preparation_runbook_20261209.md"
+    runbook = ROOT / "runbooks/phase6_3_activation_v7_runbook_20261217.md"
     if runbook.is_file(): result.add(runbook)
     run_id = "20261209_phase6_3_synthetic_benchmark_51193_001"
     for folder in (ROOT / "reports/figures/data" / run_id,
@@ -80,10 +87,23 @@ def main() -> int:
     if not files:
         raise SystemExit("transfer allowlist selected no files")
     validate_test_closure()
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
+                            capture_output=True, text=True, check=True).stdout
+    if status.strip():
+        raise SystemExit("refusing release build from a dirty source tree; commit the reviewed source before packaging")
+    source_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                   capture_output=True, text=True, check=True).stdout.strip()
+    relative_paths = [path.relative_to(ROOT).as_posix() for path in files]
+    manifest = create_release_manifest(ROOT, relative_paths,
+        source_commit_sha=source_commit, release_id=STAGING_ROOT)
+    manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    checksum_bytes = create_release_checksum_file(manifest)
     with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in files:
             member = f"{STAGING_ROOT}/{path.relative_to(ROOT).as_posix()}"
             archive.write(path, member)
+        archive.writestr(f"{STAGING_ROOT}/{MANIFEST_NAME}", manifest_bytes)
+        archive.writestr(f"{STAGING_ROOT}/{CHECKSUM_INDEX_NAME}", checksum_bytes)
     with zipfile.ZipFile(output, "r") as archive:
         names = archive.namelist()
         if len(names) != len(set(names)):
@@ -108,15 +128,20 @@ def main() -> int:
             f"{STAGING_ROOT}/hpc/jobs/phase5_preprocessing_fit_fold3.pbs",
             f"{STAGING_ROOT}/scripts/benchmark_phase6_3_synthetic.py",
             f"{STAGING_ROOT}/scripts/run_phase6_real_audit.py",
+            f"{STAGING_ROOT}/scripts/verify_phase6_release.py",
+            f"{STAGING_ROOT}/scripts/verify_phase6_fold2_artifact.py",
+            f"{STAGING_ROOT}/{MANIFEST_NAME}",
+            f"{STAGING_ROOT}/{CHECKSUM_INDEX_NAME}",
             f"{STAGING_ROOT}/src/ddos_detection_v2/data/phase6_source_adapter.py",
             f"{STAGING_ROOT}/tests/phase6/test_phase6_execution_wiring.py",
             f"{STAGING_ROOT}/hpc/jobs/phase6_3_synthetic_benchmark.pbs",
             f"{STAGING_ROOT}/reports/dataset/phase6/PHASE6_SYNTHETIC_BENCHMARK_RESULTS_20261209.md",
-            f"{STAGING_ROOT}/runbooks/phase6_3_real_audit_preparation_runbook_20261209.md")
+            f"{STAGING_ROOT}/runbooks/phase6_3_activation_v7_runbook_20261217.md")
         missing = [name for name in required if name not in names]
         if missing:
             raise SystemExit(f"archive missing required release files: {missing}")
-        if set(names) != {f"{STAGING_ROOT}/{path.relative_to(ROOT).as_posix()}" for path in files}:
+        if set(names) != ({f"{STAGING_ROOT}/{path.relative_to(ROOT).as_posix()}" for path in files}
+                          | {f"{STAGING_ROOT}/{MANIFEST_NAME}", f"{STAGING_ROOT}/{CHECKSUM_INDEX_NAME}"}):
             raise SystemExit("archive member set differs from the selected source closure")
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     sidecar.write_text(f"{digest}  {output.name}\n", encoding="ascii", newline="\n")

@@ -1,8 +1,8 @@
 """One-pass Protocol A Fold 1/Fold 2 source adapter for Phase 6.3.
 
-The executable command remains fail-closed in ``scripts/run_phase6_real_audit.py``.
-This module is implementation only; callers must obtain separate execution
-authorization before invoking its source-reading entry point.
+The executable command in ``scripts/run_phase6_real_audit.py`` verifies release
+identity and a run-specific authorization before invoking this source-reading
+entry point. Direct module callers remain outside that command-level guard.
 """
 from __future__ import annotations
 
@@ -22,6 +22,8 @@ from .pipeline import PipelineInputError, iter_prepared_rows_multi_fold, schema_
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 FOLD_IDS = ("coverage_priority_3fold-fold-1", "coverage_priority_3fold-fold-2")
 SOURCE_DIRECTORY = "CSV-03-11/03-11"
+EXPECTED_NOVEMBER_SOURCE_ROWS = 20_364_525
+EXPECTED_INNER_FIT_ROWS = {FOLD_IDS[0]: 5_144, FOLD_IDS[1]: 6_473_810}
 # Reviewed Phase 5 report whose assigned/eligible/excluded raw-label rows enrich
 # the frozen JSON support references (which otherwise omit some exclusion splits).
 SUPPORT_REPORT_SHA256 = "6fc6c7bfd7b1a767acb40cc16311cdef0a0cf1e78457015294baa0e2183882d3"
@@ -269,6 +271,7 @@ def write_fold12_aggregate_reports(reports: dict[str, dict[str, Any]], output_di
                   for fold_id in FOLD_IDS},
         "private_row_samples_written": False,
         "December_source_accessed": False,
+        "execution_release_identity": reports[FOLD_IDS[0]].get("execution_release_identity"),
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return target
 
@@ -276,9 +279,13 @@ def write_fold12_aggregate_reports(reports: dict[str, dict[str, Any]], output_di
 def run_protocol_a_fold12_source_audit(*, dataset_root: str | Path, output_dir: str | Path,
                                       fold2_artifact_path: str | Path, chunk_size: int = 20_000,
                                       project_root: str | Path = PROJECT_ROOT,
+                                      execution_release_identity: dict[str, str] | None = None,
+                                      expected_artifact_sha256: str | None = None,
+                                      expected_source_rows: int | None = None,
+                                      expected_fit_rows: dict[str, int] | None = None,
                                       progress_callback: Callable[[str, int, int, float], None] | None = None
                                       ) -> Path:
-    """Production-ready source adapter; not called by the disabled CLI by default."""
+    """One-pass production adapter; the CLI verifies its release and authorization first."""
     project = Path(project_root).resolve(strict=True)
     source = Path(dataset_root).resolve(strict=True)
     output = Path(output_dir).expanduser().resolve()
@@ -286,18 +293,39 @@ def run_protocol_a_fold12_source_audit(*, dataset_root: str | Path, output_dir: 
         raise Phase6SourceAdapterError("report output and original dataset roots must be disjoint")
     config = load_config(project / "configs/data/protocol_a_binary.json")
     plans, references = _load_plans(project), _load_references(project)
-    paths = _approved_source_paths(source, config, references)
-    initial_snapshot = _snapshot(paths, source)
     preflight_identity = preflight_phase5_artifact_identity(
         fold2_artifact_path, plan=plans[FOLD_IDS[1]],
         feature_order=config["feature_allowlist"], config=config)
+    if execution_release_identity is None:
+        raise Phase6SourceAdapterError("production source audit must be entered through the verified release authorization CLI")
+    if expected_artifact_sha256 is None:
+        raise Phase6SourceAdapterError("authorized production audit requires the bound Fold 2 artifact SHA256")
+    if expected_artifact_sha256 is not None and preflight_identity["artifact_file_sha256"] != expected_artifact_sha256:
+        raise Phase6SourceAdapterError("Fold 2 artifact changed or differs from the run authorization")
+    medians, identity = load_verified_phase5_medians(
+        fold2_artifact_path, plan=plans[FOLD_IDS[1]], feature_order=config["feature_allowlist"],
+        config=config, expected_schema_fingerprint_sha256=preflight_identity["schema_fingerprint_sha256"])
+    if expected_artifact_sha256 is not None and identity["artifact_file_sha256"] != expected_artifact_sha256:
+        raise Phase6SourceAdapterError("Fold 2 artifact changed during read-only identity verification")
+    paths = _approved_source_paths(source, config, references)
+    initial_snapshot = _snapshot(paths, source)
     schema_sha = schema_fingerprint(paths)
     if preflight_identity["schema_fingerprint_sha256"] != schema_sha:
         raise Phase6SourceAdapterError("Fold 2 Phase 5 artifact schema fingerprint differs from current source headers")
-    medians, identity = load_verified_phase5_medians(
-        fold2_artifact_path, plan=plans[FOLD_IDS[1]], feature_order=config["feature_allowlist"],
-        config=config, expected_schema_fingerprint_sha256=schema_sha)
     reports, _ = _collect_fold_pair(source, config, plans, references, chunk_size=chunk_size,
         medians=medians, artifact_identity=identity, initial_snapshot=initial_snapshot,
         source_schema_sha256=schema_sha, progress_callback=progress_callback)
+    if execution_release_identity is not None:
+        if expected_source_rows != EXPECTED_NOVEMBER_SOURCE_ROWS:
+            raise Phase6SourceAdapterError("authorized production audit lacks the accepted seven-file source row count")
+        if expected_fit_rows != EXPECTED_INNER_FIT_ROWS:
+            raise Phase6SourceAdapterError("authorized production audit lacks the accepted Fold 1/Fold 2 fit supports")
+        traversed = reports[FOLD_IDS[0]]["source_traversal"]["unique_source_records_traversed_once"]
+        if traversed != expected_source_rows:
+            raise Phase6SourceAdapterError(f"November source row count differs from the accepted support: {traversed}")
+        for fold_id, expected_fit in expected_fit_rows.items():
+            if reports[fold_id].get("fit_rows") != expected_fit:
+                raise Phase6SourceAdapterError(f"eligible fit support differs from the accepted count for {fold_id}")
+        for report in reports.values():
+            report["execution_release_identity"] = dict(execution_release_identity)
     return write_fold12_aggregate_reports(reports, output)
