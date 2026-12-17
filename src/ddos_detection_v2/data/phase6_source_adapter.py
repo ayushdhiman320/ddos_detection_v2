@@ -1,8 +1,8 @@
 """One-pass Protocol A Fold 1/Fold 2 source adapter for Phase 6.3.
 
-The executable command in ``scripts/run_phase6_real_audit.py`` verifies release
-identity and a run-specific authorization before invoking this source-reading
-entry point. Direct module callers remain outside that command-level guard.
+Both the command-line runner and this source adapter reload and validate the
+private run authorization. Synthetic fixtures use a separate temporary-root
+marker path and cannot opt into the real dataset execution context.
 """
 from __future__ import annotations
 
@@ -10,10 +10,12 @@ import csv
 import hashlib
 import json
 import re
+import tempfile
 from pathlib import Path
 from typing import Any, Callable
 
 from .config import load_config
+from .phase6_authorization import authorize_real_audit_from_file
 from .phase6_statistics import (Phase6AuditCollector, Phase6AuditError,
     load_verified_phase5_medians, preflight_phase5_artifact_identity)
 from .partitions import PartitionPlan, validate_fold_collection
@@ -162,16 +164,53 @@ def _snapshot(paths: list[Path], root: Path) -> dict[str, dict[str, int]]:
     return dict(sorted(result.items()))
 
 
+def _require_synthetic_fixture_root(dataset_root: str | Path) -> Path:
+    """Permit only marked generated fixtures rooted inside the OS temp area."""
+    root = Path(dataset_root).resolve(strict=True)
+    temp_root = Path(tempfile.gettempdir()).resolve(strict=True)
+    try:
+        root.relative_to(temp_root)
+    except ValueError as exc:
+        raise Phase6SourceAdapterError("synthetic mode is restricted to generated fixtures under the temporary directory") from exc
+    marker = root / ".phase6_synthetic_fixture.json"
+    try:
+        payload = json.loads(marker.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise Phase6SourceAdapterError("synthetic source root lacks its fixture marker") from exc
+    expected = {"schema": "phase6-synthetic-fixture-v1",
+                "source_files": sorted(["LDAP.csv", "MSSQL.csv", "NetBIOS.csv", "Portmap.csv", "Syn.csv", "UDP.csv", "UDPLag.csv"])}
+    if payload != expected:
+        raise Phase6SourceAdapterError("synthetic source fixture marker is invalid")
+    return root
+
+
 def _collect_fold_pair(dataset_root: Path, config: dict[str, Any], plans: dict[str, PartitionPlan],
                        references: dict[str, dict[str, Any]], *, chunk_size: int,
                        medians: dict[str, float] | None = None, artifact_identity: dict[str, Any] | None = None,
+                       fold2_artifact_path: str | Path | None = None,
                        initial_snapshot: dict[str, dict[str, int]] | None = None,
                        source_schema_sha256: str = "",
                        synthetic_fixture: bool = False,
+                       authorization_file: str | Path | None = None,
+                       release_archive_path: str | Path | None = None,
+                       release_id: str | None = None,
+                       reviewed_commit_sha: str | None = None,
+                       project_root: str | Path = PROJECT_ROOT,
+                       output_dir: str | Path | None = None,
                        progress_callback: Callable[[str, int, int, float], None] | None = None,
                        pipeline_timing_metrics: dict[str, float] | None = None,
                        collector_timing_metrics: dict[str, float] | None = None
                        ) -> tuple[dict[str, dict[str, Any]], int]:
+    if synthetic_fixture:
+        dataset_root = _require_synthetic_fixture_root(dataset_root)
+    else:
+        if not all((authorization_file, release_archive_path, release_id, reviewed_commit_sha,
+                    output_dir, fold2_artifact_path)):
+            raise Phase6SourceAdapterError("source collection requires a private authorization file and exact release context")
+        authorize_real_audit_from_file(authorization_file=authorization_file, dataset_root=dataset_root,
+            artifact_path=fold2_artifact_path,
+            output_dir=output_dir, release_archive_path=release_archive_path, code_root=project_root,
+            expected_release_id=release_id, expected_commit_sha=reviewed_commit_sha)
     if set(plans) != set(FOLD_IDS) or set(references) != set(FOLD_IDS):
         raise Phase6SourceAdapterError("the source adapter requires exactly frozen Fold 1 and Fold 2")
     for fold_id in FOLD_IDS:
@@ -250,7 +289,8 @@ def _collect_fold_pair(dataset_root: Path, config: dict[str, Any], plans: dict[s
     return reports, traversed
 
 
-def write_fold12_aggregate_reports(reports: dict[str, dict[str, Any]], output_dir: str | Path) -> Path:
+def write_fold12_aggregate_reports(reports: dict[str, dict[str, Any]], output_dir: str | Path,
+                                   release_identity: dict[str, Any] | None = None) -> Path:
     """Write both accepted fold reports beneath one new aggregate-only run directory."""
     if set(reports) != set(FOLD_IDS) or any(report.get("production_audit_complete") is not True for report in reports.values()):
         raise Phase6SourceAdapterError("both fold reports must pass production support/stability gates before writing")
@@ -271,7 +311,7 @@ def write_fold12_aggregate_reports(reports: dict[str, dict[str, Any]], output_di
                   for fold_id in FOLD_IDS},
         "private_row_samples_written": False,
         "December_source_accessed": False,
-        "execution_release_identity": reports[FOLD_IDS[0]].get("execution_release_identity"),
+        "execution_release_identity": dict(release_identity) if release_identity is not None else None,
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return target
 
@@ -279,27 +319,43 @@ def write_fold12_aggregate_reports(reports: dict[str, dict[str, Any]], output_di
 def run_protocol_a_fold12_source_audit(*, dataset_root: str | Path, output_dir: str | Path,
                                       fold2_artifact_path: str | Path, chunk_size: int = 20_000,
                                       project_root: str | Path = PROJECT_ROOT,
-                                      execution_release_identity: dict[str, str] | None = None,
-                                      expected_artifact_sha256: str | None = None,
-                                      expected_source_rows: int | None = None,
-                                      expected_fit_rows: dict[str, int] | None = None,
+                                      authorization_file: str | Path | None = None,
+                                      release_archive_path: str | Path | None = None,
+                                      release_id: str | None = None,
+                                      reviewed_commit_sha: str | None = None,
+                                      synthetic_fixture: bool = False,
                                       progress_callback: Callable[[str, int, int, float], None] | None = None
                                       ) -> Path:
-    """One-pass production adapter; the CLI verifies its release and authorization first."""
+    """One-pass adapter; real execution reloads authorization at each source boundary."""
+    if synthetic_fixture:
+        source = _require_synthetic_fixture_root(dataset_root)
+        authorization = None
+        release_identity = None
+    else:
+        if not all((authorization_file, release_archive_path, release_id, reviewed_commit_sha)):
+            raise Phase6SourceAdapterError("real source access requires a private authorization file and exact release context")
+        authorization, release_identity = authorize_real_audit_from_file(
+            authorization_file=authorization_file, dataset_root=dataset_root,
+            artifact_path=fold2_artifact_path, output_dir=output_dir,
+            release_archive_path=release_archive_path, code_root=project_root,
+            expected_release_id=release_id, expected_commit_sha=reviewed_commit_sha)
+        source = Path(dataset_root).resolve(strict=True)
     project = Path(project_root).resolve(strict=True)
-    source = Path(dataset_root).resolve(strict=True)
     output = Path(output_dir).expanduser().resolve()
     if output == source or source in output.parents or output in source.parents:
         raise Phase6SourceAdapterError("report output and original dataset roots must be disjoint")
     config = load_config(project / "configs/data/protocol_a_binary.json")
     plans, references = _load_plans(project), _load_references(project)
+    if not synthetic_fixture:
+        authorization, release_identity = authorize_real_audit_from_file(
+            authorization_file=authorization_file, dataset_root=source,
+            artifact_path=fold2_artifact_path, output_dir=output,
+            release_archive_path=release_archive_path, code_root=project,
+            expected_release_id=release_id, expected_commit_sha=reviewed_commit_sha)
     preflight_identity = preflight_phase5_artifact_identity(
         fold2_artifact_path, plan=plans[FOLD_IDS[1]],
         feature_order=config["feature_allowlist"], config=config)
-    if execution_release_identity is None:
-        raise Phase6SourceAdapterError("production source audit must be entered through the verified release authorization CLI")
-    if expected_artifact_sha256 is None:
-        raise Phase6SourceAdapterError("authorized production audit requires the bound Fold 2 artifact SHA256")
+    expected_artifact_sha256 = None if synthetic_fixture else authorization["fold2_artifact_sha256"]
     if expected_artifact_sha256 is not None and preflight_identity["artifact_file_sha256"] != expected_artifact_sha256:
         raise Phase6SourceAdapterError("Fold 2 artifact changed or differs from the run authorization")
     medians, identity = load_verified_phase5_medians(
@@ -307,6 +363,12 @@ def run_protocol_a_fold12_source_audit(*, dataset_root: str | Path, output_dir: 
         config=config, expected_schema_fingerprint_sha256=preflight_identity["schema_fingerprint_sha256"])
     if expected_artifact_sha256 is not None and identity["artifact_file_sha256"] != expected_artifact_sha256:
         raise Phase6SourceAdapterError("Fold 2 artifact changed during read-only identity verification")
+    if not synthetic_fixture:
+        authorization, release_identity = authorize_real_audit_from_file(
+            authorization_file=authorization_file, dataset_root=source,
+            artifact_path=fold2_artifact_path, output_dir=output,
+            release_archive_path=release_archive_path, code_root=project,
+            expected_release_id=release_id, expected_commit_sha=reviewed_commit_sha)
     paths = _approved_source_paths(source, config, references)
     initial_snapshot = _snapshot(paths, source)
     schema_sha = schema_fingerprint(paths)
@@ -314,18 +376,20 @@ def run_protocol_a_fold12_source_audit(*, dataset_root: str | Path, output_dir: 
         raise Phase6SourceAdapterError("Fold 2 Phase 5 artifact schema fingerprint differs from current source headers")
     reports, _ = _collect_fold_pair(source, config, plans, references, chunk_size=chunk_size,
         medians=medians, artifact_identity=identity, initial_snapshot=initial_snapshot,
-        source_schema_sha256=schema_sha, progress_callback=progress_callback)
-    if execution_release_identity is not None:
-        if expected_source_rows != EXPECTED_NOVEMBER_SOURCE_ROWS:
-            raise Phase6SourceAdapterError("authorized production audit lacks the accepted seven-file source row count")
-        if expected_fit_rows != EXPECTED_INNER_FIT_ROWS:
-            raise Phase6SourceAdapterError("authorized production audit lacks the accepted Fold 1/Fold 2 fit supports")
+        fold2_artifact_path=fold2_artifact_path,
+        source_schema_sha256=schema_sha, progress_callback=progress_callback,
+        synthetic_fixture=synthetic_fixture, authorization_file=authorization_file,
+        release_archive_path=release_archive_path, release_id=release_id,
+        reviewed_commit_sha=reviewed_commit_sha, project_root=project, output_dir=output)
+    if not synthetic_fixture:
+        expected_support = authorization["expected_support"]
+        expected_source_rows = expected_support["november_source_rows"]
+        expected_fit_rows = {FOLD_IDS[0]: expected_support["fold1_fit_eligible_rows"],
+                             FOLD_IDS[1]: expected_support["fold2_fit_eligible_rows"]}
         traversed = reports[FOLD_IDS[0]]["source_traversal"]["unique_source_records_traversed_once"]
         if traversed != expected_source_rows:
             raise Phase6SourceAdapterError(f"November source row count differs from the accepted support: {traversed}")
         for fold_id, expected_fit in expected_fit_rows.items():
             if reports[fold_id].get("fit_rows") != expected_fit:
                 raise Phase6SourceAdapterError(f"eligible fit support differs from the accepted count for {fold_id}")
-        for report in reports.values():
-            report["execution_release_identity"] = dict(execution_release_identity)
-    return write_fold12_aggregate_reports(reports, output)
+    return write_fold12_aggregate_reports(reports, output, release_identity=release_identity)

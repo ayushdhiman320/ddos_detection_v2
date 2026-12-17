@@ -1,5 +1,5 @@
 #!/bin/bash
-# Phase 6.3 v7 Protocol A Fold 1/Fold 2 audit; authorization is mandatory.
+# Phase 6.3 v8 Protocol A Fold 1/Fold 2 audit; authorization is mandatory.
 # This wrapper is preparation only until the owner separately approves a run.
 #PBS -N ddos_p6real_f12
 #PBS -q workq
@@ -9,7 +9,7 @@
 set -Eeuo pipefail
 
 PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
-CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_real_audit_activation_v7_20261217/phase6_3_real_audit_activation_v7_20261217"
+CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_real_audit_activation_v8_20261217/phase6_3_real_audit_activation_v8_20261217"
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
 START_EPOCH=$(date +%s)
 START_ISO=$(date -Is)
@@ -31,7 +31,7 @@ trap finish EXIT
 : "${TRANSFER_ARCHIVE:?Set TRANSFER_ARCHIVE to the checksum-verified reviewed archive bound by the owner authorization}"
 : "${RELEASE_ID:?Set RELEASE_ID to the reviewed activation release ID}"
 : "${REVIEWED_COMMIT_SHA:?Set REVIEWED_COMMIT_SHA to the reviewed activation source commit}"
-: "${RELEASE_ARCHIVE_SHA256:?Set RELEASE_ARCHIVE_SHA256 to the owner-approved v7 ZIP SHA256}"
+: "${RELEASE_ARCHIVE_SHA256:?Set RELEASE_ARCHIVE_SHA256 to the owner-approved v8 ZIP SHA256}"
 : "${RELEASE_MANIFEST_SHA256:?Set RELEASE_MANIFEST_SHA256 to the owner-approved manifest SHA256}"
 : "${RELEASE_FILE_INDEX_SHA256:?Set RELEASE_FILE_INDEX_SHA256 to the owner-approved file-index SHA256}"
 cd "$PROJECT"

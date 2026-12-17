@@ -120,6 +120,9 @@ def generate_fixture(dataset_root: Path, config: dict, plans: dict, rows: int) -
     started = time.perf_counter()
     source_dir = dataset_root / "CSV-03-11" / "03-11"
     source_dir.mkdir(parents=True)
+    (dataset_root / ".phase6_synthetic_fixture.json").write_text(json.dumps({
+        "schema": "phase6-synthetic-fixture-v1", "source_files": sorted(SOURCE_FILES)},
+        sort_keys=True), encoding="utf-8")
     headers = list(dict.fromkeys(config["metadata_columns"] + config["feature_allowlist"] + config["excluded_features"]))
     pool = timestamp_pool(plans)
     # Weight the fixture toward useful fit and validation observations, with explicit

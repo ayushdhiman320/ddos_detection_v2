@@ -48,7 +48,7 @@ class Phase6ExecutionWiringTests(unittest.TestCase):
                 "--real-data", "--dataset-root", str(missing_dataset),
                 "--fold2-artifact", str(missing_artifact), "--output-dir", str(output),
                 "--authorization-file", str(auth_path), "--release-archive", str(root / "missing_release.zip"),
-                "--release-id", "phase6_3_real_audit_activation_v7_20261217",
+                "--release-id", "phase6_3_real_audit_activation_v8_20261217",
                 "--reviewed-commit-sha", "a" * 40], cwd=ROOT, capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 1)
             self.assertIn("does not explicitly approve", result.stderr)
@@ -76,14 +76,14 @@ class Phase6ExecutionWiringTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "does not explicitly approve"):
                 validate_owner_authorization(base, dataset_root=dataset, artifact_path=artifact, output_dir=output,
                     release_archive_path=root / "no_archive", code_root=ROOT,
-                    expected_release_id="phase6_3_real_audit_activation_v7_20261217", expected_commit_sha="a"*40)
+                    expected_release_id="phase6_3_real_audit_activation_v8_20261217", expected_commit_sha="a"*40)
             base["owner_approved"] = True
-            base["release_id"] = "phase6_3_real_audit_activation_v7_20261217"
+            base["release_id"] = "phase6_3_real_audit_activation_v8_20261217"
             base["protocol_id"] = "protocol_b"
             with self.assertRaisesRegex(ValueError, "Protocol A binary"):
                 validate_owner_authorization(base, dataset_root=dataset, artifact_path=artifact, output_dir=output,
                     release_archive_path=root / "no_archive", code_root=ROOT,
-                    expected_release_id="phase6_3_real_audit_activation_v7_20261217", expected_commit_sha="a"*40)
+                    expected_release_id="phase6_3_real_audit_activation_v8_20261217", expected_commit_sha="a"*40)
 
     def test_expired_authorization_fails_before_archive_or_source_paths(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -91,7 +91,7 @@ class Phase6ExecutionWiringTests(unittest.TestCase):
             record = {"owner_approved": True, "authorization_id": "expired", "decision_reference": "review",
                 "reviewed_by": "owner", "reviewed_at_utc": "2026-01-01T00:00:00Z",
                 "expires_at_utc": "2026-01-02T00:00:00Z",
-                "release_id": "phase6_3_real_audit_activation_v7_20261217", "reviewed_commit_sha": "a"*40,
+                "release_id": "phase6_3_real_audit_activation_v8_20261217", "reviewed_commit_sha": "a"*40,
                 "release_archive_sha256": "b"*64, "fold2_artifact_sha256": "ed919521df1f13314a225bbfa2a728f05aaa192795a7c9756c00a42d2b16f4e1",
                 "release_manifest_sha256": "4"*64,
                 "release_file_index_sha256": "5"*64,
@@ -104,7 +104,7 @@ class Phase6ExecutionWiringTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "expired"):
                 validate_owner_authorization(record, dataset_root=root / "no_dataset", artifact_path=root / "no_artifact",
                     output_dir=root / "no_output", release_archive_path=root / "not-read.zip", code_root=ROOT,
-                    expected_release_id="phase6_3_real_audit_activation_v7_20261217", expected_commit_sha="a"*40)
+                    expected_release_id="phase6_3_real_audit_activation_v8_20261217", expected_commit_sha="a"*40)
 
     def test_authorization_release_mismatch_fails_before_archive_path_access(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -125,7 +125,7 @@ class Phase6ExecutionWiringTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "release ID"):
                 validate_owner_authorization(record, dataset_root=root / "no_dataset", artifact_path=root / "no_artifact",
                     output_dir=root / "no_output", release_archive_path=root / "not-read.zip", code_root=ROOT,
-                    expected_release_id="phase6_3_real_audit_activation_v7_20261217", expected_commit_sha="a"*40)
+                    expected_release_id="phase6_3_real_audit_activation_v8_20261217", expected_commit_sha="a"*40)
     def test_synthetic_benchmark_smoke_creates_aggregate_only_measurement_products(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "smoke"
@@ -161,9 +161,9 @@ class Phase6ExecutionWiringTests(unittest.TestCase):
         self.assertIn("--release-archive", real)
         self.assertIn('--release-id "$RELEASE_ID"', real)
         self.assertIn('--reviewed-commit-sha "$REVIEWED_COMMIT_SHA"', real)
-        runbook = (ROOT / "runbooks/phase6_3_activation_v7_runbook_20261217.md").read_text(encoding="utf-8")
+        runbook = (ROOT / "runbooks/phase6_3_activation_v8_runbook_20261217.md").read_text(encoding="utf-8")
         self.assertIn('qsub -v "DATASET_ROOT=', runbook)
-        self.assertIn("RELEASE_ID=phase6_3_real_audit_activation_v7_20261217", runbook)
+        self.assertIn("RELEASE_ID=phase6_3_real_audit_activation_v8_20261217", runbook)
         self.assertIn("RELEASE_FILE_INDEX_SHA256=$RELEASE_FILE_INDEX_SHA256", runbook)
 
 

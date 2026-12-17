@@ -19,7 +19,7 @@ from typing import Any, Iterable
 MANIFEST_NAME = "phase6_release_manifest.json"
 CHECKSUM_INDEX_NAME = "phase6_release.sha256"
 MANIFEST_SCHEMA_VERSION = 1
-EXPECTED_RELEASE_ID = "phase6_3_real_audit_activation_v7_20261217"
+EXPECTED_RELEASE_ID = "phase6_3_real_audit_activation_v8_20261217"
 
 REQUIRED_RELEASE_PATHS = {
     "scripts/run_phase6_real_audit.py",
@@ -52,7 +52,7 @@ def create_release_manifest(root: Path, relative_paths: Iterable[str], *,
     if not re.fullmatch(r"[0-9a-f]{40}", source_commit_sha):
         raise ValueError("source commit SHA must be a lowercase 40-character Git SHA")
     if release_id != EXPECTED_RELEASE_ID:
-        raise ValueError("release ID differs from the reviewed v7 release name")
+        raise ValueError("release ID differs from the reviewed v8 release name")
     entries = []
     for relative in sorted(set(relative_paths)):
         path = _safe_relative_path(relative)
@@ -129,7 +129,7 @@ def verify_release_archive(*, code_root: Path, archive_path: Path, authorization
     root = code_root.resolve(strict=True)
     archive = archive_path.resolve(strict=True)
     if expected_release_id != EXPECTED_RELEASE_ID:
-        raise ValueError("requested release ID differs from the reviewed v7 release name")
+        raise ValueError("requested release ID differs from the reviewed v8 release name")
     if not root.is_dir() or not archive.is_file():
         raise ValueError("release root or archive is missing")
     archive_bytes = archive.read_bytes()

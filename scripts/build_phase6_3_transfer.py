@@ -16,8 +16,8 @@ from ddos_detection_v2.data.release_identity import (  # noqa: E402
     CHECKSUM_INDEX_NAME, MANIFEST_NAME, create_release_checksum_file, create_release_manifest,
 )
 
-ARCHIVE_NAME = "phase6_3_real_audit_activation_v7_20261217.zip"
-STAGING_ROOT = "phase6_3_real_audit_activation_v7_20261217"
+ARCHIVE_NAME = "phase6_3_real_audit_activation_v8_20261217.zip"
+STAGING_ROOT = "phase6_3_real_audit_activation_v8_20261217"
 
 
 def selected_files() -> list[Path]:
@@ -48,7 +48,7 @@ def selected_files() -> list[Path]:
     for name in ("PHASE6_SYNTHETIC_BENCHMARK_RESULTS_20261209.md",):
         path = ROOT / "reports/dataset/phase6" / name
         if path.is_file(): result.add(path)
-    runbook = ROOT / "runbooks/phase6_3_activation_v7_runbook_20261217.md"
+    runbook = ROOT / "runbooks/phase6_3_activation_v8_runbook_20261217.md"
     if runbook.is_file(): result.add(runbook)
     run_id = "20261209_phase6_3_synthetic_benchmark_51193_001"
     for folder in (ROOT / "reports/figures/data" / run_id,
@@ -136,7 +136,7 @@ def main() -> int:
             f"{STAGING_ROOT}/tests/phase6/test_phase6_execution_wiring.py",
             f"{STAGING_ROOT}/hpc/jobs/phase6_3_synthetic_benchmark.pbs",
             f"{STAGING_ROOT}/reports/dataset/phase6/PHASE6_SYNTHETIC_BENCHMARK_RESULTS_20261209.md",
-            f"{STAGING_ROOT}/runbooks/phase6_3_activation_v7_runbook_20261217.md")
+            f"{STAGING_ROOT}/runbooks/phase6_3_activation_v8_runbook_20261217.md")
         missing = [name for name in required if name not in names]
         if missing:
             raise SystemExit(f"archive missing required release files: {missing}")

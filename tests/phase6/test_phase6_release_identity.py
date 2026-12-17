@@ -17,7 +17,7 @@ from ddos_detection_v2.data.release_identity import (  # noqa: E402
     verify_project_import_origins, verify_release_archive,
 )
 
-RELEASE_ID = "phase6_3_real_audit_activation_v7_20261217"
+RELEASE_ID = "phase6_3_real_audit_activation_v8_20261217"
 COMMIT = "a" * 40
 
 

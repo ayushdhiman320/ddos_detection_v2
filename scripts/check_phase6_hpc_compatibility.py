@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 EXPECTED_PHASE5_TESTS = 84
-EXPECTED_PHASE6_TESTS = 59
+EXPECTED_PHASE6_TESTS = 77
 
 
 def discover_project_suites(root: Path = ROOT) -> tuple[unittest.TestSuite, unittest.TestSuite]:

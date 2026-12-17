@@ -1138,3 +1138,17 @@ D055 authorizes only a targeted transfer-closure repair. The v5 builder includes
 **Other reviewed safeguards:** The CLI checks timezone-aware review and expiry timestamps, rejects future review times and expired/non-increasing expiry, binds release ID/commit/archive/manifest/index/extraction and critical files, enforces the exact seven-file allowlist and Fold 1/Fold 2 pair, binds the known Fold 2 artifact path/SHA/identity, expected support/resource values, and rejects an existing output directory. The PBS wrapper explicitly forwards all ten run variables with `qsub -v`. On an isolated local copy, compilation generated 70 `.pyc` files and a subsequent archive/extraction verification still passed; the verified ZIP was not changed. The working-tree runbook's extraction root paths were corrected without modifying its packaged copy in the verified archive.
 
 **Execution state:** Owner approval remains pending and the private record remains `owner_approved: false`. No CSV content, December data, Fold 3 statistics, feature selection, or model training was accessed or performed. No HPC job was submitted by Codex. The real audit is blocked pending correction of the direct adapter-call bypass and a separately reviewed release.
+
+## Decision ID: D059 — V8 authorization-boundary correction
+
+**Date:** 2026-12-17
+**Phase:** 6.3 real-audit execution preparation
+**Disposition:** V7's owner-reported HPC compatibility and read-only preflight remain accepted; V7 real execution is blocked and superseded after finding that direct adapter calls did not independently enforce run-specific authorization. Implement V8 so the CLI, public source adapter and lower-level real collector reload the private owner record and validate the exact release/run context before source headers or rows are accessed. Synthetic fixture execution remains a separate temporary-root-marked path.
+
+**Verification:** Local source changes add a shared file-backed validator; rejection tests instrument header inspection, row iteration and aggregate publication; valid synthetic authorized routing is exercised with temporary fixtures and mocked release/artifact verification. The complete regression suite is 161 tests (Phase 5=84, Phase 6=77). V8 release packaging and local isolated verification are documented in `reports/dataset/phase6/PHASE6_3_V8_AUTHORIZATION_CORRECTION_CHECKPOINT_20261217.md`. V8 target-HPC compatibility verification remains pending.
+
+**Scope:** No approved authorization record was created, no real/December CSV was opened, no Fold 3 statistic was released, no preprocessing was fitted, no feature selection or model training occurred, and no HPC job was submitted. Frozen manifests, feature order, preprocessing artifacts, sampling, MI, support references and containment methodology remain unchanged. Requested PBS resources remain one CPU, 8 GiB, eight hours, no GPU.
+
+**Security limitation:** File-backed authorization is an application-level workflow guardrail. It does not protect against arbitrary Python modification or independent filesystem access by an authorized HPC operating-system user; `owner_approved` is not a cryptographic signature.
+
+**Status:** V8 source correction and synthetic verification complete; V8 archive verification/package handoff pending finalization; real execution unauthorized.

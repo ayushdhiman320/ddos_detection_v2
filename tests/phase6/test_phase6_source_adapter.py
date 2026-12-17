@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 from dataclasses import replace
+from datetime import datetime, timedelta, timezone
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 from contextlib import redirect_stderr
@@ -27,6 +29,7 @@ from ddos_detection_v2.data.preprocessing import FittedState
 from ddos_detection_v2.data.pipeline import iter_prepared_rows, iter_prepared_rows_multi_fold
 from ddos_detection_v2.data.phase6_source_adapter import run_protocol_a_fold12_source_audit
 from ddos_detection_v2.data.phase6_statistics import write_aggregate_reports
+from ddos_detection_v2.data import phase6_authorization as authorization_module
 
 
 def load_plans():
@@ -40,6 +43,10 @@ def load_plans():
 def build_fixture(root: Path, config: dict, *, mutate_fold1_validation: bool = False):
     source = root / "CSV-03-11" / "03-11"
     source.mkdir(parents=True)
+    (root / ".phase6_synthetic_fixture.json").write_text(json.dumps({
+        "schema": "phase6-synthetic-fixture-v1",
+        "source_files": sorted(["LDAP.csv", "MSSQL.csv", "NetBIOS.csv", "Portmap.csv", "Syn.csv", "UDP.csv", "UDPLag.csv"]),
+    }), encoding="utf-8")
     headers = list(dict.fromkeys(config["metadata_columns"] + config["feature_allowlist"] + config["excluded_features"]))
     rows = [
         ("2018-11-03T15:00:00+05:30", "BENIGN", "1000", "Infinity"),
@@ -281,7 +288,8 @@ class Phase6ProductionAdapterSyntheticTests(unittest.TestCase):
                     artifact_identity=fixture_identity(self.plans[FOLD_IDS[1]], self.config), synthetic_fixture=True)
             fold3 = PartitionPlan.from_dict(json.loads((ROOT / "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_3_v1_20261204.approved_frozen.json").read_text()))
             with self.assertRaisesRegex(Phase6SourceAdapterError, "exactly frozen Fold 1 and Fold 2"):
-                _collect_fold_pair(root, self.config, {**self.plans, fold3.fold_id: fold3}, fixture_references(), chunk_size=10)
+                _collect_fold_pair(root, self.config, {**self.plans, fold3.fold_id: fold3}, fixture_references(),
+                    chunk_size=10, synthetic_fixture=True)
 
     def test_extra_source_file_and_stale_snapshot_fail_before_acceptance(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -302,7 +310,7 @@ class Phase6ProductionAdapterSyntheticTests(unittest.TestCase):
                 _collect_fold_pair(root, self.config, self.plans, fixture_references(), chunk_size=1,
                     initial_snapshot=snapshot, synthetic_fixture=True)
 
-    def test_wrong_fold_artifact_fails_before_source_header_open(self):
+    def test_direct_production_adapter_fails_without_authorization_before_source_access(self):
         with tempfile.TemporaryDirectory() as temp:
             temp_root = Path(temp)
             dataset = build_fixture(temp_root / "dataset", self.config)
@@ -325,12 +333,200 @@ class Phase6ProductionAdapterSyntheticTests(unittest.TestCase):
             artifact = save_new_artifact(temp_root / "fold1_artifact", state, config=self.config,
                 split_manifest=split_doc, schema_fingerprint="b" * 64)
             with patch("ddos_detection_v2.data.phase6_source_adapter.schema_fingerprint",
-                       side_effect=AssertionError("CSV header must not be opened before artifact fold validation")):
-                with self.assertRaisesRegex(Phase6AuditError, "fold/config/feature/interval/containment identity"):
+                       side_effect=AssertionError("source headers must not be opened without authorization")) as headers, \
+                 patch("ddos_detection_v2.data.phase6_source_adapter._collect_fold_pair",
+                       side_effect=AssertionError("source rows must not be traversed without authorization")) as rows, \
+                 patch("ddos_detection_v2.data.phase6_source_adapter.write_fold12_aggregate_reports",
+                       side_effect=AssertionError("aggregate publication must not be reached without authorization")) as publish:
+                with self.assertRaisesRegex(Phase6SourceAdapterError, "requires a private authorization file"):
                     run_protocol_a_fold12_source_audit(dataset_root=dataset,
                         output_dir=temp_root / "phase6_audit_fold12_test_001",
                         fold2_artifact_path=artifact, project_root=ROOT)
+                headers.assert_not_called()
+                rows.assert_not_called()
+                publish.assert_not_called()
             self.assertFalse((temp_root / "phase6_audit_fold12_test_001").exists())
+
+    def test_fabricated_release_identity_and_invalid_record_do_not_authorize_adapter(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp_root = Path(temp)
+            dataset = build_fixture(temp_root / "dataset", self.config)
+            bad_auth = temp_root / "invalid-auth.json"
+            bad_auth.write_text(json.dumps({"owner_approved": False}), encoding="utf-8")
+            with patch("ddos_detection_v2.data.phase6_source_adapter.schema_fingerprint",
+                       side_effect=AssertionError("headers must not open")) as headers, \
+                 patch("ddos_detection_v2.data.phase6_source_adapter._collect_fold_pair",
+                       side_effect=AssertionError("rows must not iterate")) as rows, \
+                 patch("ddos_detection_v2.data.phase6_source_adapter.write_fold12_aggregate_reports",
+                       side_effect=AssertionError("aggregate output must not publish")) as publish:
+                with self.assertRaises(TypeError):
+                    run_protocol_a_fold12_source_audit(dataset_root=dataset,
+                        output_dir=temp_root / "out", fold2_artifact_path=temp_root / "artifact",
+                        authorization_file=bad_auth, execution_release_identity={"release_id": "fabricated"})
+                headers.assert_not_called()
+                rows.assert_not_called()
+                publish.assert_not_called()
+            # With the unsupported caller-supplied identity removed, the real
+            # file-backed validator still rejects an invalid private record.
+            with patch("ddos_detection_v2.data.phase6_source_adapter.schema_fingerprint",
+                       side_effect=AssertionError("headers must not open")) as headers, \
+                 patch("ddos_detection_v2.data.phase6_source_adapter._collect_fold_pair",
+                       side_effect=AssertionError("rows must not iterate")) as rows, \
+                 patch("ddos_detection_v2.data.phase6_source_adapter.write_fold12_aggregate_reports",
+                       side_effect=AssertionError("aggregate output must not publish")) as publish:
+                with self.assertRaisesRegex(ValueError, "does not explicitly approve"):
+                    run_protocol_a_fold12_source_audit(dataset_root=dataset, output_dir=temp_root / "out",
+                        fold2_artifact_path=temp_root / "artifact", project_root=ROOT,
+                        authorization_file=bad_auth, release_archive_path=temp_root / "release.zip",
+                        release_id=authorization_module.EXPECTED_RELEASE_ID, reviewed_commit_sha="a" * 40)
+                headers.assert_not_called()
+                rows.assert_not_called()
+                publish.assert_not_called()
+
+    def test_synthetic_mode_cannot_route_to_a_non_temporary_dataset(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with patch("ddos_detection_v2.data.phase6_source_adapter.schema_fingerprint",
+                       side_effect=AssertionError("source headers must not open")) as headers:
+                with self.assertRaisesRegex(Phase6SourceAdapterError, "temporary directory"):
+                    run_protocol_a_fold12_source_audit(dataset_root=ROOT, output_dir=root / "out",
+                        fold2_artifact_path=root / "artifact", project_root=ROOT, synthetic_fixture=True)
+                headers.assert_not_called()
+
+    def test_synthetic_mode_requires_generated_fixture_marker(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "unmarked"
+            root.mkdir()
+            with patch("ddos_detection_v2.data.phase6_source_adapter.schema_fingerprint",
+                       side_effect=AssertionError("source headers must not open")) as headers:
+                with self.assertRaisesRegex(Phase6SourceAdapterError, "fixture marker"):
+                    run_protocol_a_fold12_source_audit(dataset_root=root, output_dir=Path(temp) / "out",
+                        fold2_artifact_path=Path(temp) / "artifact", project_root=ROOT, synthetic_fixture=True)
+                headers.assert_not_called()
+
+    def test_valid_synthetic_authorization_runs_through_production_adapter_boundary(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp_root = Path(temp)
+            dataset = build_fixture(temp_root / "dataset", self.config)
+            artifact = temp_root / "artifact.json"
+            artifact.write_bytes(b"synthetic artifact")
+            archive = temp_root / "release.zip"
+            archive.write_bytes(b"synthetic archive")
+            output = temp_root / "phase6_audit_fold12_synthetic_v8_001"
+            auth_path = temp_root / "authorization.json"
+            artifact_sha = hashlib.sha256(artifact.read_bytes()).hexdigest()
+            archive_sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+            schema_sha = __import__("ddos_detection_v2.data.pipeline", fromlist=["schema_fingerprint"]).schema_fingerprint(
+                sorted((dataset / "CSV-03-11" / "03-11").glob("*.csv")))
+            support = {"fold1_fit_eligible_rows": 14, "fold2_fit_eligible_rows": 42,
+                       "november_source_rows": 63}
+            commit = "a" * 40
+            hashes = {"release_archive_sha256": archive_sha, "fold2_artifact_sha256": artifact_sha,
+                "release_manifest_sha256": "1" * 64, "release_file_index_sha256": "2" * 64,
+                "feature_config_sha256": "3" * 64, "fold1_manifest_sha256": "4" * 64,
+                "fold2_manifest_sha256": "5" * 64, "fold1_support_reference_sha256": "6" * 64,
+                "fold2_support_reference_sha256": "7" * 64, "support_report_sha256": "8" * 64}
+            now = datetime.now(timezone.utc)
+            auth_record = {"authorization_id": "synthetic-only-test", "decision_reference": "synthetic test",
+                "reviewed_by": "synthetic test", "reviewed_at_utc": (now-timedelta(minutes=1)).isoformat(),
+                "expires_at_utc": (now+timedelta(hours=1)).isoformat(), "owner_approved": True,
+                "release_id": authorization_module.EXPECTED_RELEASE_ID, "reviewed_commit_sha": commit,
+                "release_archive_path": str(archive.resolve()), **hashes, "protocol_id": "protocol_a_binary",
+                "fold_ids": list(FOLD_IDS),
+                "source_files": ["LDAP.csv", "MSSQL.csv", "NetBIOS.csv", "Portmap.csv", "Syn.csv", "UDP.csv", "UDPLag.csv"],
+                "dataset_root": str(dataset.resolve()), "fold2_artifact_path": str(artifact.resolve()), "chunk_size": 20_000,
+                "expected_support": support,
+                "resource_request": {"queue": "workq", "cpus": 1, "memory": "8gb", "walltime": "08:00:00", "gpu": False},
+                "output_dir": str(output.resolve())}
+            auth_path.write_text(json.dumps(auth_record), encoding="utf-8")
+            release_identity = {"release_id": authorization_module.EXPECTED_RELEASE_ID,
+                "source_commit_sha": commit, "archive_sha256": archive_sha,
+                "manifest_sha256": hashes["release_manifest_sha256"],
+                "checksum_file_sha256": hashes["release_file_index_sha256"],
+                **{key: value for key, value in hashes.items() if key not in {
+                    "release_archive_sha256", "fold2_artifact_sha256", "release_manifest_sha256",
+                    "release_file_index_sha256"}}}
+            artifact_identity = fixture_identity(self.plans[FOLD_IDS[1]], self.config)
+            artifact_identity["artifact_file_sha256"] = artifact_sha
+            # The production-equivalent path invokes a mocked successful
+            # Phase 5 artifact verifier; this label lets the real-audit guard
+            # exercise the authorized path without fitting or loading data.
+            artifact_identity["artifact_verification_mode"] = "verified_phase5_artifact"
+            preflight = {"artifact_file_sha256": artifact_sha, "schema_fingerprint_sha256": schema_sha}
+            with ExitStack() as stack:
+                for name, value in (("EXPECTED_DATASET_ROOT", str(dataset.resolve())),
+                    ("EXPECTED_FOLD2_ARTIFACT_PATH", str(artifact.resolve())),
+                    ("EXPECTED_FOLD2_ARTIFACT_SHA256", artifact_sha), ("EXPECTED_OUTPUT_DIR", str(output.resolve())),
+                    ("EXPECTED_SUPPORT", support)):
+                    stack.enter_context(patch.object(authorization_module, name, value))
+                stack.enter_context(patch("ddos_detection_v2.data.release_identity.verify_release_archive",
+                                          return_value=release_identity))
+                stack.enter_context(patch("ddos_detection_v2.data.phase6_source_adapter._load_references",
+                                          return_value=fixture_references()))
+                stack.enter_context(patch("ddos_detection_v2.data.phase6_source_adapter.preflight_phase5_artifact_identity",
+                                          return_value=preflight))
+                stack.enter_context(patch("ddos_detection_v2.data.phase6_source_adapter.load_verified_phase5_medians",
+                    return_value=({name: 1.0 for name in self.config["feature_allowlist"]}, artifact_identity)))
+                from ddos_detection_v2.data.phase6_statistics import Phase6AuditCollector
+                original_finalize = Phase6AuditCollector.finalize
+                def finalize_fixture(collector, **kwargs):
+                    # Synthetic support is intentionally smaller than the
+                    # frozen real-data census; keep production authorization,
+                    # routing and publication intact while relaxing only that
+                    # real-population assertion in this generated-fixture test.
+                    kwargs["require_complete_primary_audit"] = False
+                    return original_finalize(collector, **kwargs)
+                stack.enter_context(patch.object(Phase6AuditCollector, "finalize", finalize_fixture))
+                result = run_protocol_a_fold12_source_audit(dataset_root=dataset, output_dir=output,
+                    fold2_artifact_path=artifact, project_root=ROOT, authorization_file=auth_path,
+                    release_archive_path=archive, release_id=authorization_module.EXPECTED_RELEASE_ID,
+                    reviewed_commit_sha=commit, chunk_size=2)
+            self.assertTrue((result / "run_provenance.json").is_file())
+            self.assertTrue(output.is_dir())
+            summary = json.loads((result / "run_provenance.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["execution_release_identity"]["release_id"], authorization_module.EXPECTED_RELEASE_ID)
+
+            # Re-run after a successful earlier authorization, then expire the
+            # record before the adapter's header boundary. The file is re-read.
+            import shutil
+            shutil.rmtree(output)
+            auth_record["expires_at_utc"] = (datetime.now(timezone.utc)+timedelta(hours=1)).isoformat()
+            auth_path.write_text(json.dumps(auth_record), encoding="utf-8")
+            import ddos_detection_v2.data.phase6_source_adapter as adapter_module
+            original_authorize = adapter_module.authorize_real_audit_from_file
+            calls = {"count": 0}
+            def expire_after_initial_check(**kwargs):
+                record_value = original_authorize(**kwargs)
+                calls["count"] += 1
+                if calls["count"] == 1:
+                    auth_record["expires_at_utc"] = (datetime.now(timezone.utc)-timedelta(seconds=1)).isoformat()
+                    auth_path.write_text(json.dumps(auth_record), encoding="utf-8")
+                return record_value
+            with ExitStack() as stack:
+                for name, value in (("EXPECTED_DATASET_ROOT", str(dataset.resolve())),
+                    ("EXPECTED_FOLD2_ARTIFACT_PATH", str(artifact.resolve())),
+                    ("EXPECTED_FOLD2_ARTIFACT_SHA256", artifact_sha), ("EXPECTED_OUTPUT_DIR", str(output.resolve())),
+                    ("EXPECTED_SUPPORT", support)):
+                    stack.enter_context(patch.object(authorization_module, name, value))
+                stack.enter_context(patch("ddos_detection_v2.data.release_identity.verify_release_archive",
+                                          return_value=release_identity))
+                stack.enter_context(patch("ddos_detection_v2.data.phase6_source_adapter.preflight_phase5_artifact_identity",
+                                          return_value=preflight))
+                stack.enter_context(patch("ddos_detection_v2.data.phase6_source_adapter.load_verified_phase5_medians",
+                    return_value=({name: 1.0 for name in self.config["feature_allowlist"]}, artifact_identity)))
+                with patch.object(adapter_module, "authorize_real_audit_from_file", side_effect=expire_after_initial_check), \
+                     patch.object(adapter_module, "schema_fingerprint", side_effect=AssertionError("headers must not open")) as headers, \
+                     patch.object(adapter_module, "_collect_fold_pair", side_effect=AssertionError("rows must not iterate")) as rows, \
+                     patch.object(adapter_module, "write_fold12_aggregate_reports", side_effect=AssertionError("must not publish")) as publish:
+                    with self.assertRaisesRegex(ValueError, "expired"):
+                        run_protocol_a_fold12_source_audit(dataset_root=dataset, output_dir=output,
+                            fold2_artifact_path=artifact, project_root=ROOT, authorization_file=auth_path,
+                            release_archive_path=archive, release_id=authorization_module.EXPECTED_RELEASE_ID,
+                            reviewed_commit_sha=commit, chunk_size=2)
+                    self.assertEqual(calls["count"], 1)
+                    headers.assert_not_called()
+                    rows.assert_not_called()
+                    publish.assert_not_called()
 
 
 if __name__ == "__main__":
