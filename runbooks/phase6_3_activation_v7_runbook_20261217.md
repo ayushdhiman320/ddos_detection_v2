@@ -5,8 +5,9 @@ Updated 2026-12-17. This runbook prepares one Protocol A binary Fold 1/Fold 2 ag
 ## Status and scope
 
 - V6 target-HPC verification is accepted from the owner-provided terminal transcript. V6 remains unchanged: archive SHA256 `f66f80c8f1b1bcee68c4266b17d9dac4273673202dae894485205fa3dfcfe352`; Python 3.11.11, pandas 1.5.3, NumPy 1.26.4; Phase 5=84, Phase 6=48, total 132; compile, three PBS syntax checks, and closed-gate path-free assertion passed. This is owner-reported, not a Codex HPC run.
-- V7 turns on the implementation gate, but every real-data run still requires a separate, approved, unexpired run record bound to the exact v7 archive, source commit, paths and artifact. V7 must pass target-HPC verification before any approval or job review.
-- V7 target-HPC verification, remote artifact verification, current quota/filesystem headroom, and owner approval are pending. No source CSV was read and no HPC job was submitted in this preparation.
+- V7 turns on the implementation gate, but every real-data run requires a separate, approved, unexpired run record bound to the exact v7 archive, source commit, paths and artifact. The owner-reported v7 target-HPC verification and read-only preflight are accepted and recorded below.
+- Owner approval and real audit execution remain pending. No source CSV was read and no HPC job was submitted by Codex.
+- The owner has now supplied successful v7 target-HPC verification and read-only preflight results (recorded in `reports/dataset/phase6/PHASE6_3_V7_HPC_VERIFICATION_CHECKPOINT_20261217.md`). Static review then found a direct adapter-call authorization bypass. Do not create an approved authorization record or submit v7 until that blocker is corrected in a separately reviewed release.
 - Scope is fixed: seven November CSVs under `CSV-03-11/03-11`, frozen Protocol A binary Fold 1 and Fold 2 only, 66 ordered features, approved containment and existing Fold 2 fitted medians. Fold 1 is descriptive without MI; Fold 2 is primary and uses both accepted seeds. Validation/outer observations are routing/support only. Fold 3, December, Protocol B, feature selection, and model training remain blocked.
 - Accepted engineering resources: workq, one CPU, 8 GiB, eight hours, no GPU, 20,000-row chunks, Python 3.11.11/pandas 1.5.3/NumPy 1.26.4.
 
@@ -89,7 +90,7 @@ Run after the v7 verification above. The commands only check the dataset directo
 
 ```bash
 PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
-CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_real_audit_activation_v7/phase6_3_real_audit_activation_v7"
+CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_real_audit_activation_v7_20261217/phase6_3_real_audit_activation_v7_20261217"
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
 export PYTHONPATH="$CODE_ROOT/src"
 DATASET_ROOT=/home/richa.kumari/ayushminor/dataset
@@ -114,7 +115,7 @@ Capture the artifact tool's full identity report and the read-only filesystem/qu
 
 ## Owner approval procedure — later, after v7 review and HPC verification
 
-The owner must explicitly review the exact v7 source commit and archive digest, verified v7 HPC transcript, remote Fold 2 artifact identity, current storage check, exact seven-file scope, expected support, output path and resources. The owner then creates a run-specific private JSON file at `$PROJECT/hpc/authorization/phase6_3_real_audit_fold12_v7_owner_approved.json` and sets mode `600`. The file is ignored by Git and excluded from every archive.
+The owner must explicitly review the exact v7 source commit and archive digest, verified v7 HPC transcript, remote Fold 2 artifact identity, current storage check, exact seven-file scope, expected support, output path and resources. The owner then creates a run-specific private JSON file at `$PROJECT/hpc/authorization/phase6_3_real_audit_fold12_v7_owner_approved.json` and sets mode `600`. The file is ignored by Git and excluded from every archive. **Current blocker:** static review found that `run_protocol_a_fold12_source_audit()` only checks whether `execution_release_identity` is non-`None`; a direct caller can supply a fabricated value and bypass the CLI's authorization validation. Do not create an approved record or submit the verified v7 package. The final submission template below is preserved for reference only and cannot be used until a corrected release is separately reviewed and verified.
 
 After the owner has actually approved, create the record on HPC with a restrictive umask, edit it with the real approval details, and lock permissions:
 
@@ -175,7 +176,7 @@ Only after a separate explicit owner approval, successful v7 target-HPC checks, 
 
 ```bash
 PROJECT=/home/richa.kumari/ayushminor/ddos_detection_v2
-CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_real_audit_activation_v7/phase6_3_real_audit_activation_v7"
+CODE_ROOT="$PROJECT/hpc/transfers/phase6_3_real_audit_activation_v7_20261217/phase6_3_real_audit_activation_v7_20261217"
 PYTHON=/home/soft/anaconda3/envs/pandas1.5.3/bin/python
 SOURCE_COMMIT_SHA=$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8"))["source_commit_sha"])' "$CODE_ROOT/phase6_release_manifest.json")
 RELEASE_ARCHIVE_SHA256='<owner-approved v7 ZIP SHA256>'
