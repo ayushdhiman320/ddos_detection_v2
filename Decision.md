@@ -1152,3 +1152,13 @@ D055 authorizes only a targeted transfer-closure repair. The v5 builder includes
 **Security limitation:** File-backed authorization is an application-level workflow guardrail. It does not protect against arbitrary Python modification or independent filesystem access by an authorized HPC operating-system user; `owner_approved` is not a cryptographic signature.
 
 **Status:** V8 source correction and synthetic verification complete; V8 archive verification/package handoff pending finalization; real execution unauthorized.
+## Decision ID: D060 — record Phase 6.3 real audit analysis pending owner review
+
+**Date:** 2026-12-18
+**Status:** Analysis package prepared; no feature-selection or feature-engineering decision is made by this entry.
+
+The V8 Fold 1/Fold 2 aggregate audit completed on HPC under the run-specific approved authorization, as represented by the supplied execution evidence and release provenance. Local review verified the result archive SHA256 and all 23 archive-to-extracted file hashes; support reference checks; Phase 5 Fold 2 artifact SHA256; and aggregate support, feature-quality, sample and MI consistency. The scientific interpretation and independent verification are recorded in `reports/dataset/phase6/PHASE6_3_REAL_STATISTICAL_AUDIT_RESULTS_20261218.md` and `reports/dataset/phase6/independent_verification_20261218.md`.
+
+The preserved scope is Protocol A binary, Fold 1 descriptive stress evidence and Fold 2 primary fit-only evidence. Existing 66 features, their order, and the 16 approved exclusions remain unchanged. No low-MI or high-correlation feature is removed; no engineered feature is approved; validation is support-only; no Fold 3 statistical output or December data informs this analysis. This decision does not close Phase 6 and does not authorize Phase 6.4 work, Fold 3 audit, or model training. Await owner review of the result report before any next-phase activity.
+
+**Recorded unresolved items:** HPC scheduler `Stageout_status=1` despite successful job/application exits and a verified complete download; approximately 11-minute node clock discrepancy; original timestamp timezone/semantics; recurring Flow ID interpretation; exact historical exporter feature semantics/availability; historical Phase 5 validation preview and Fold 3 preprocessing aggregate exposure. No complete historical-blindness claim is made.

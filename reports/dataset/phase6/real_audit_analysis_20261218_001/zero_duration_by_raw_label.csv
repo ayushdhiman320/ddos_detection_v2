@@ -1,0 +1,8 @@
+fold_id,binary_class,raw_label,eligible_fit_rows,feature,zero_duration_rows,cleaned_missing_at_zero_duration,missing_token_at_zero_duration,nonnumeric_at_zero_duration,nonfinite_at_zero_duration,positive_infinity_at_zero_duration,negative_infinity_at_zero_duration,finite_rate_made_undefined_by_zero_duration,fold
+coverage_priority_3fold-fold-1,BENIGN,BENIGN,3846,Flow Bytes/s,32,32,1,0,31,31,0,0,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,Portmap,1298,Flow Bytes/s,1,1,0,0,1,1,0,0,Fold 1
+coverage_priority_3fold-fold-2,BENIGN,BENIGN,12047,Flow Bytes/s,138,138,15,0,123,123,0,0,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,LDAP,1915122,Flow Bytes/s,42983,42983,0,0,42983,42983,0,0,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,MSSQL,702184,Flow Bytes/s,32730,32730,1,0,32729,32729,0,0,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,NetBIOS,3657497,Flow Bytes/s,141603,141603,5,0,141598,141598,0,0,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,Portmap,186960,Flow Bytes/s,9763,9763,0,0,9763,9763,0,0,Fold 2

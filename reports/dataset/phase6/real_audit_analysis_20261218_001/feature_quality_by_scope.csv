@@ -1,0 +1,859 @@
+fold_id,scope,feature_index,feature,total_cells_n,finite_n,missing_n,missing_token_n,nonnumeric_to_missing_n,nonfinite_n,positive_infinity_n,negative_infinity_n,negative_masked_n,zero_n,negative_n,initial_window_minus_one_n,minimum,maximum,mean,population_variance,near_constant_sd_flag,fold
+coverage_priority_3fold-fold-1,all_fit,1,Source Port,5144,5144,0,0,0,0,0,0,0,67,0,,0.0,65528.0,42796.87091757387,550591949.8779827,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,2,Destination Port,5144,5144,0,0,0,0,0,0,0,67,0,,0.0,65519.0,13180.54101866252,462505538.9053968,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,3,Protocol,5144,5144,0,0,0,0,0,0,0,67,0,,0.0,17.0,10.769634525660964,31.04510437653749,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,4,Flow Duration,5144,5144,0,0,0,0,0,0,0,33,0,,0.0,119947408.0,10458272.380054433,973993206993223.6,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,5,Total Fwd Packets,5144,5144,0,0,0,0,0,0,0,0,0,,1.0,20444.0,10.786741835147744,81502.51575734705,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,6,Total Backward Packets,5144,5144,0,0,0,0,0,0,0,1671,0,,0.0,31700.0,12.635886469673405,195800.03518961248,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,7,Total Length of Fwd Packets,5144,5144,0,0,0,0,0,0,0,481,0,,0.0,116300.0,780.7704121306376,10004765.872055987,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,8,Total Length of Bwd Packets,5144,5144,0,0,0,0,0,0,0,2091,0,,0.0,58429504.0,14411.068818040436,664194099799.6946,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,9,Fwd Packet Length Max,5144,5144,0,0,0,0,0,0,0,481,0,,0.0,3583.0,210.76263608087092,157282.11998029752,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,10,Fwd Packet Length Min,5144,5144,0,0,0,0,0,0,0,1253,0,,0.0,988.0,103.02080093312597,47268.1521722979,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,11,Fwd Packet Length Mean,5144,5144,0,0,0,0,0,0,0,481,0,,0.0,988.0,121.64677631997083,47351.81620169802,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,12,Fwd Packet Length Std,5144,5144,0,0,0,0,0,0,0,3904,0,,0.0,1178.5420897770082,33.14799669305111,11562.808060136469,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,13,Bwd Packet Length Max,5144,5144,0,0,0,0,0,0,0,2091,0,,0.0,3543.0,226.98017107309488,393715.60186186776,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,14,Bwd Packet Length Min,5144,5144,0,0,0,0,0,0,0,2632,0,,0.0,1019.0,26.014580093312595,2149.703714326015,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,15,Bwd Packet Length Mean,5144,5144,0,0,0,0,0,0,0,2091,0,,0.0,1843.2020189274454,77.51182799210896,37092.02229047401,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,16,Bwd Packet Length Std,5144,5144,0,0,0,0,0,0,0,4461,0,,0.0,1135.7993180615538,61.241179506972124,36325.533380178276,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,17,Flow Bytes/s,5144,5111,33,1,0,32,32,0,0,436,0,,0.0,1256000000.0,74504726.72085273,3.618085262084887e+16,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,18,Flow Packets/s,5144,5111,33,0,0,33,33,0,0,0,0,,0.04245927698899528,3000000.0,287871.95592584903,305371855098.7935,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,19,Flow IAT Mean,5144,5144,0,0,0,0,0,0,0,33,0,,0.0,47103958.0,327599.77550551214,2567336702875.659,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,20,Flow IAT Std,5144,5144,0,0,0,0,0,0,0,1509,0,,0.0,46408704.14928836,872475.7760964015,8750679939467.549,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,21,Flow IAT Max,5144,5144,0,0,0,0,0,0,0,33,0,,0.0,82791800.0,4049673.6786547434,175715778198409.97,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,22,Flow IAT Min,5144,5144,0,0,0,0,0,0,0,222,0,,0.0,47103958.0,41117.36061430793,1090557536171.2769,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,23,Fwd IAT Total,5144,5144,0,0,0,0,0,0,0,737,0,,0.0,119947247.0,10200266.968118196,975030007742904.5,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,24,Fwd IAT Mean,5144,5144,0,0,0,0,0,0,0,737,0,,0.0,47103958.0,459726.3474276687,3577053840602.9736,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,25,Fwd IAT Std,5144,5144,0,0,0,0,0,0,0,3822,0,,0.0,46408704.14928836,1083446.2361775646,13984333692253.865,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,26,Fwd IAT Max,5144,5144,0,0,0,0,0,0,0,737,0,,0.0,82791800.0,3914790.131415241,176258465227305.28,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,27,Fwd IAT Min,5144,5144,0,0,0,0,0,0,0,829,0,,0.0,47103958.0,39341.24144634526,1090229900861.0427,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,28,Bwd IAT Total,5144,5144,0,0,0,0,0,0,0,1868,0,,0.0,119947264.0,8623385.859059097,840287080664363.8,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,29,Bwd IAT Mean,5144,5144,0,0,0,0,0,0,0,1868,0,,0.0,25975060.666666664,308912.3889994534,1332845746514.6367,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,30,Bwd IAT Std,5144,5144,0,0,0,0,0,0,0,4225,0,,0.0,44990119.60819816,844856.5698509066,10010838220582.037,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,31,Bwd IAT Max,5144,5144,0,0,0,0,0,0,0,1868,0,,0.0,77925176.0,3309524.3543934682,155679749087925.47,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,32,Bwd IAT Min,5144,5144,0,0,0,0,0,0,0,1957,0,,0.0,108.0,1.5559875583203733,17.214594786781454,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,33,Fwd PSH Flags,5144,5144,0,0,0,0,0,0,0,4577,0,,0.0,1.0,0.11022550544323484,0.0980758433930184,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,34,Bwd Header Length,5144,5144,0,0,0,0,0,0,0,1688,0,,0.0,634024.0,274.93779160186625,78443201.96347009,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,35,Fwd Packets/s,5144,5144,0,0,0,0,0,0,0,33,0,,0.0,3000000.0,281830.4313282731,302580843524.30756,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,36,Bwd Packets/s,5144,5144,0,0,0,0,0,0,0,1671,0,,0.0,1000000.0,4194.756606605466,1579283507.5521371,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,37,Min Packet Length,5144,5144,0,0,0,0,0,0,0,1267,0,,0.0,988.0,102.84583981337481,47297.32518487021,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,38,Max Packet Length,5144,5144,0,0,0,0,0,0,0,437,0,,0.0,3583.0,341.6275272161742,431960.6248721124,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,39,Packet Length Mean,5144,5144,0,0,0,0,0,0,0,437,0,,0.0,1392.1904761904764,146.65807165965276,54679.075878716474,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,40,Packet Length Std,5144,5144,0,0,0,0,0,0,0,2362,0,,0.0,1078.103316897208,66.84804333324153,29048.939264394157,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,41,Packet Length Variance,5144,5144,0,0,0,0,0,0,0,2362,0,,0.0,1162306.7619047621,33517.60016187712,15376341816.965937,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,42,SYN Flag Count,5144,5144,0,0,0,0,0,0,0,5127,0,,0.0,1.0,0.0033048211508553654,0.0032938993080162213,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,43,RST Flag Count,5144,5144,0,0,0,0,0,0,0,4577,0,,0.0,1.0,0.11022550544323484,0.0980758433930184,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,44,ACK Flag Count,5144,5144,0,0,0,0,0,0,0,4003,0,,0.0,1.0,0.22181181959564542,0.17261133628331382,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,45,URG Flag Count,5144,5144,0,0,0,0,0,0,0,3479,0,,0.0,1.0,0.3236780715396579,0.21891057754402607,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,46,CWE Flag Count,5144,5144,0,0,0,0,0,0,0,4276,0,,0.0,1.0,0.1687402799377916,0.14026699786430774,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,47,Down/Up Ratio,5144,5144,0,0,0,0,0,0,0,2283,0,,0.0,11.0,0.760303265940902,0.8696450091184184,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,48,Average Packet Size,5144,5144,0,0,0,0,0,0,0,437,0,,0.0,1482.0,198.35645118918836,110879.02511542561,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,49,Avg Fwd Segment Size,5144,5144,0,0,0,0,0,0,0,481,0,,0.0,988.0,121.64677631997083,47351.81620169802,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,50,Avg Bwd Segment Size,5144,5144,0,0,0,0,0,0,0,2091,0,,0.0,1843.2020189274447,77.51182799210896,37092.02229047402,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,51,Subflow Fwd Packets,5144,5144,0,0,0,0,0,0,0,0,0,,1.0,20444.0,10.786741835147744,81502.51575734705,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,52,Subflow Fwd Bytes,5144,5144,0,0,0,0,0,0,0,481,0,,0.0,116300.0,780.7704121306376,10004765.872055987,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,53,Subflow Bwd Packets,5144,5144,0,0,0,0,0,0,0,1671,0,,0.0,31700.0,12.635886469673405,195800.03518961248,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,54,Subflow Bwd Bytes,5144,5144,0,0,0,0,0,0,0,2091,0,,0.0,58429504.0,14411.068818040436,664194099799.6946,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,55,Init_Win_bytes_forward,5144,5144,0,0,0,0,0,0,0,17,2334,2334.0,-1.0,65535.0,5145.875972006221,107059971.26455656,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,56,Init_Win_bytes_backward,5144,5144,0,0,0,0,0,0,0,470,3132,3132.0,-1.0,65535.0,2331.7107309486782,80164187.69315054,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,57,act_data_pkt_fwd,5144,5144,0,0,0,0,0,0,0,1035,0,,0.0,18766.0,7.833786936236391,68595.0472176969,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,58,Active Mean,5144,5144,0,0,0,0,0,0,0,4535,0,,0.0,14006532.5,97714.29338354805,396967575088.21436,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,59,Active Std,5144,5144,0,0,0,0,0,0,0,4686,0,,0.0,21352441.64894186,50430.69991375143,213941736462.80087,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,60,Active Max,5144,5144,0,0,0,0,0,0,0,4535,0,,0.0,45536681.0,167491.2503888025,1347732817658.182,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,61,Active Min,5144,5144,0,0,0,0,0,0,0,4535,0,,0.0,11133960.0,65817.54335147745,294825431096.21155,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,62,Idle Mean,5144,5144,0,0,0,0,0,0,0,4535,0,,0.0,82791800.0,3594691.120470059,160276445228299.1,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,63,Idle Std,5144,5144,0,0,0,0,0,0,0,4679,0,,0.0,34755612.806825034,226847.44324589692,4272346678772.1167,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,64,Idle Max,5144,5144,0,0,0,0,0,0,0,4535,0,,0.0,82791800.0,3824157.8365085535,175636050773530.7,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,65,Idle Min,5144,5144,0,0,0,0,0,0,0,4535,0,,0.0,82791800.0,3396969.597783826,153698294538406.22,False,Fold 1
+coverage_priority_3fold-fold-1,all_fit,66,Inbound,5144,5144,0,0,0,0,0,0,0,3589,0,,0.0,1.0,0.302293934681182,0.21091231173615219,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,1,Source Port,3846,3846,0,0,0,0,0,0,0,50,0,,0.0,65528.0,45857.72282891316,497241826.6460062,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,2,Destination Port,3846,3846,0,0,0,0,0,0,0,50,0,,0.0,60880.0,9350.696307852315,421666618.5936774,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,3,Protocol,3846,3846,0,0,0,0,0,0,0,50,0,,0.0,17.0,10.137805512220488,29.720479219585417,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,4,Flow Duration,3846,3846,0,0,0,0,0,0,0,32,0,,0.0,119909914.0,13231794.126625065,1203136761173916.8,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,5,Total Fwd Packets,3846,3846,0,0,0,0,0,0,0,0,0,,1.0,20444.0,13.168226729069163,108925.10664516583,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,6,Total Backward Packets,3846,3846,0,0,0,0,0,0,0,857,0,,0.0,31700.0,16.070982839313572,261768.77369258547,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,7,Total Length of Fwd Packets,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,116300.0,782.5239209568383,13217813.175064828,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,8,Total Length of Bwd Packets,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,58429504.0,19231.9370774831,888262956926.7003,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,9,Fwd Packet Length Max,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,3583.0,156.62870514820594,165043.8288588022,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,10,Fwd Packet Length Min,3846,3846,0,0,0,0,0,0,0,1121,0,,0.0,300.0,17.9399375975039,557.0730955759288,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,11,Fwd Packet Length Mean,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,949.7627118644067,41.903019001447134,4683.471146387359,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,12,Fwd Packet Length Std,3846,3846,0,0,0,0,0,0,0,2644,0,,0.0,1178.5420897770082,42.72595155865294,14727.00340052021,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,13,Bwd Packet Length Max,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,3543.0,294.99453978159124,500725.095914025,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,14,Bwd Packet Length Min,3846,3846,0,0,0,0,0,0,0,1709,0,,0.0,1019.0,34.18642745709828,2606.77361713812,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,15,Bwd Packet Length Mean,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,1843.2020189274454,101.65244581253044,47029.016294065455,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,16,Bwd Packet Length Std,3846,3846,0,0,0,0,0,0,0,3196,0,,0.0,1135.7993180615538,79.23034676999195,46430.7111596173,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,17,Flow Bytes/s,3846,3814,32,1,0,31,31,0,0,354,0,,0.0,818000000.0,4761744.006822187,1222706521447395.8,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,18,Flow Packets/s,3846,3814,32,0,0,32,32,0,0,0,0,,0.06485908714726385,3000000.0,212037.42562236614,302654527428.89856,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,19,Flow IAT Mean,3846,3846,0,0,0,0,0,0,0,32,0,,0.0,18501648.0,345188.00985898304,1134730715347.0493,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,20,Flow IAT Std,3846,3846,0,0,0,0,0,0,0,691,0,,0.0,31235807.112284485,1081588.4518650202,8892117518466.342,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,21,Flow IAT Max,3846,3846,0,0,0,0,0,0,0,32,0,,0.0,82791800.0,5152424.6417056685,219548260727504.78,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,22,Flow IAT Min,3846,3846,0,0,0,0,0,0,0,201,0,,0.0,3098382.0,7436.059802392096,13530752728.588406,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,23,Fwd IAT Total,3846,3846,0,0,0,0,0,0,0,668,0,,0.0,119909914.0,12889631.880655225,1206333992356245.0,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,24,Fwd IAT Mean,3846,3846,0,0,0,0,0,0,0,668,0,,0.0,25979960.666666664,515801.43436027877,2455136665990.366,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,25,Fwd IAT Std,3846,3846,0,0,0,0,0,0,0,2698,0,,0.0,44998607.523180656,1357603.046817682,15728102200491.895,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,26,Fwd IAT Max,3846,3846,0,0,0,0,0,0,0,668,0,,0.0,82791800.0,4970432.793811752,220657671460507.12,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,27,Fwd IAT Min,3846,3846,0,0,0,0,0,0,0,754,0,,0.0,3098382.0,5431.104784191368,13449222386.905596,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,28,Bwd IAT Total,3846,3846,0,0,0,0,0,0,0,1040,0,,0.0,119888620.0,10945624.267290693,1042082094383786.9,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,29,Bwd IAT Mean,3846,3846,0,0,0,0,0,0,0,1040,0,,0.0,25975060.666666664,400029.2663166262,1720547188740.9065,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,30,Bwd IAT Std,3846,3846,0,0,0,0,0,0,0,2999,0,,0.0,44990119.60819816,1105912.5443998883,13026629007532.303,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,31,Bwd IAT Max,3846,3846,0,0,0,0,0,0,0,1040,0,,0.0,77925176.0,4326952.10374415,202557478954635.8,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,32,Bwd IAT Min,3846,3846,0,0,0,0,0,0,0,1124,0,,0.0,108.0,1.7587103484139364,19.04578346420351,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,33,Fwd PSH Flags,3846,3846,0,0,0,0,0,0,0,3286,0,,0.0,1.0,0.1456058242329693,0.12440476818240889,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,34,Bwd Header Length,3846,3846,0,0,0,0,0,0,0,857,0,,0.0,634024.0,353.99375975039004,104882924.96928117,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,35,Fwd Packets/s,3846,3846,0,0,0,0,0,0,0,32,0,,0.0,3000000.0,206144.09734535072,297412686178.64935,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,36,Bwd Packets/s,3846,3846,0,0,0,0,0,0,0,857,0,,0.0,1000000.0,4129.106326959048,2055024519.6957452,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,37,Min Packet Length,3846,3846,0,0,0,0,0,0,0,1133,0,,0.0,300.0,17.808892355694226,556.7120478110935,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,38,Max Packet Length,3846,3846,0,0,0,0,0,0,0,355,0,,0.0,3583.0,328.7152886115445,541249.3133752038,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,39,Packet Length Mean,3846,3846,0,0,0,0,0,0,0,355,0,,0.0,1392.1904761904764,75.13234333145364,19532.454291836686,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,40,Packet Length Std,3846,3846,0,0,0,0,0,0,0,1132,0,,0.0,1078.103316897208,86.95494064350513,36585.83149683977,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,41,Packet Length Variance,3846,3846,0,0,0,0,0,0,0,1132,0,,0.0,1162306.7619047621,44146.99319915516,20042623457.521206,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,42,SYN Flag Count,3846,3846,0,0,0,0,0,0,0,3830,0,,0.0,1.0,0.004160166406656267,0.004142859422125289,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,43,RST Flag Count,3846,3846,0,0,0,0,0,0,0,3286,0,,0.0,1.0,0.1456058242329693,0.12440476818240889,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,44,ACK Flag Count,3846,3846,0,0,0,0,0,0,0,3107,0,,0.0,1.0,0.1921476859074363,0.1552269527078512,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,45,URG Flag Count,3846,3846,0,0,0,0,0,0,0,2267,0,,0.0,1.0,0.41055642225689026,0.2419998464005115,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,46,CWE Flag Count,3846,3846,0,0,0,0,0,0,0,3060,0,,0.0,1.0,0.2043681747269891,0.1626018238857455,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,47,Down/Up Ratio,3846,3846,0,0,0,0,0,0,0,1347,0,,0.0,11.0,0.905616224648986,0.9611905069026618,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,48,Average Packet Size,3846,3846,0,0,0,0,0,0,0,355,0,,0.0,1461.8,84.48319543127059,21358.22864525758,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,49,Avg Fwd Segment Size,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,949.7627118644067,41.903019001447134,4683.471146387359,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,50,Avg Bwd Segment Size,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,1843.2020189274447,101.65244581253044,47029.016294065455,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,51,Subflow Fwd Packets,3846,3846,0,0,0,0,0,0,0,0,0,,1.0,20444.0,13.168226729069163,108925.10664516583,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,52,Subflow Fwd Bytes,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,116300.0,782.5239209568383,13217813.175064828,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,53,Subflow Bwd Packets,3846,3846,0,0,0,0,0,0,0,857,0,,0.0,31700.0,16.070982839313572,261768.77369258547,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,54,Subflow Bwd Bytes,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,58429504.0,19231.9370774831,888262956926.7003,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,55,Init_Win_bytes_forward,3846,3846,0,0,0,0,0,0,0,16,1524,1524.0,-1.0,65535.0,4566.663286531461,79735517.44954678,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,56,Init_Win_bytes_backward,3846,3846,0,0,0,0,0,0,0,99,2301,2301.0,-1.0,65535.0,3090.2654706188246,104278216.1819959,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,57,act_data_pkt_fwd,3846,3846,0,0,0,0,0,0,0,937,0,,0.0,18766.0,9.971138845553822,91724.9567853382,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,58,Active Mean,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,11133960.0,115515.99590779087,440525541950.0756,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,59,Active Std,3846,3846,0,0,0,0,0,0,0,3405,0,,0.0,4211838.341070084,44611.72077087832,78986634890.27473,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,60,Active Max,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,11133960.0,170510.6690067603,687484199319.7991,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,61,Active Min,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,11133960.0,88029.98725949039,392371772569.00854,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,62,Idle Mean,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,82791800.0,4651222.480725482,201698138209734.62,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,63,Idle Std,3846,3846,0,0,0,0,0,0,0,3398,0,,0.0,34755612.806825034,278746.0669003799,5565972633705.769,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,64,Idle Max,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,82791800.0,4922061.047061882,220872236807515.47,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,65,Idle Min,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,82791800.0,4406357.98699948,193598950096168.6,False,Fold 1
+coverage_priority_3fold-fold-1,BENIGN,66,Inbound,3846,3846,0,0,0,0,0,0,0,3177,0,,0.0,1.0,0.17394695787831513,0.1436894137231926,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,1,Source Port,1298,1298,0,0,0,0,0,0,0,17,0,,0.0,65526.0,33727.50539291217,598656057.8401083,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,2,Destination Port,1298,1298,0,0,0,0,0,0,0,17,0,,0.0,65519.0,24528.447611710322,411276373.73724014,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,3,Protocol,1298,1298,0,0,0,0,0,0,0,17,0,,0.0,17.0,12.64175654853621,30.282293370623453,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,4,Flow Duration,1298,1298,0,0,0,0,0,0,0,1,0,,0.0,119947408.0,2240271.889060092,204707930878214.3,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,5,Total Fwd Packets,1298,1298,0,0,0,0,0,0,0,0,0,,1.0,312.0,3.730354391371341,182.2323759915114,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,6,Total Backward Packets,1298,1298,0,0,0,0,0,0,0,814,0,,0.0,312.0,2.4576271186440675,194.78133242798634,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,7,Total Length of Fwd Packets,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,4306.0,775.5747303543914,484406.24749703915,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,8,Total Length of Bwd Packets,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,11642.0,126.73959938366725,682919.6194026121,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,9,Fwd Packet Length Max,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,988.0,371.1625577812018,99872.80793552227,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,10,Fwd Packet Length Min,1298,1298,0,0,0,0,0,0,0,132,0,,0.0,988.0,355.11710323574727,100672.89845940494,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,11,Fwd Packet Length Mean,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,988.0,357.92912658733763,99107.58583614085,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,12,Fwd Packet Length Std,1298,1298,0,0,0,0,0,0,0,1260,0,,0.0,690.1362184380704,4.768324572015219,1110.0088767903524,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,13,Bwd Packet Length Max,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,1017.0,25.452234206471495,22324.02275694976,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,14,Bwd Packet Length Min,1298,1298,0,0,0,0,0,0,0,923,0,,0.0,52.0,1.8012326656394453,11.242463811814334,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,15,Bwd Packet Length Mean,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,424.1428571428572,5.982693833910996,805.3354875688636,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,16,Bwd Packet Length Std,1298,1298,0,0,0,0,0,0,0,1265,0,,0.0,496.158916406498,7.938916568933388,2583.6946469280447,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,17,Flow Bytes/s,1298,1297,1,0,0,1,1,0,0,82,0,,0.0,1256000000.0,279593189.3818492,8.261514505667211e+16,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,18,Flow Packets/s,1298,1297,1,0,0,1,1,0,0,0,0,,0.04245927698899528,2000000.0,510873.4197481216,246721652286.69214,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,19,Flow IAT Mean,1298,1298,0,0,0,0,0,0,0,1,0,,0.0,47103958.0,275485.48480948113,6808544442538.125,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,20,Flow IAT Std,1298,1298,0,0,0,0,0,0,0,818,0,,0.0,46408704.14928836,252870.72909631912,7818119876217.864,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,21,Flow IAT Max,1298,1298,0,0,0,0,0,0,0,1,0,,0.0,80382237.0,782200.4861325115,31559664190631.34,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,22,Flow IAT Min,1298,1298,0,0,0,0,0,0,0,21,0,,0.0,47103958.0,140915.72958397528,4268488415903.165,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,23,Fwd IAT Total,1298,1298,0,0,0,0,0,0,0,69,0,,0.0,119947247.0,2231624.862095531,204741824631499.06,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,24,Fwd IAT Mean,1298,1298,0,0,0,0,0,0,0,69,0,,0.0,47103958.0,293574.7416165608,6864393580043.772,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,25,Fwd IAT Std,1298,1298,0,0,0,0,0,0,0,1124,0,,0.0,46408704.14928836,271114.1146660908,7934922813984.005,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,26,Fwd IAT Max,1298,1298,0,0,0,0,0,0,0,69,0,,0.0,80382237.0,786899.7773497689,31617095237866.473,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,27,Fwd IAT Min,1298,1298,0,0,0,0,0,0,0,75,0,,0.0,47103958.0,139817.65562403697,4267249941234.204,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,28,Bwd IAT Total,1298,1298,0,0,0,0,0,0,0,828,0,,0.0,119947264.0,1742546.939137134,179039520232191.06,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,29,Bwd IAT Mean,1298,1298,0,0,0,0,0,0,0,828,0,,0.0,3035014.076923078,38931.256363207816,86588957501.80916,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,30,Bwd IAT Std,1298,1298,0,0,0,0,0,0,0,1226,0,,0.0,5063546.389981156,71342.48809791367,274735202986.80643,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,31,Bwd IAT Max,1298,1298,0,0,0,0,0,0,0,828,0,,0.0,20568878.0,294865.5531587057,4624731286597.138,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,32,Bwd IAT Min,1298,1298,0,0,0,0,0,0,0,833,0,,0.0,49.0,0.9553158705701079,11.306169738438417,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,33,Fwd PSH Flags,1298,1298,0,0,0,0,0,0,0,1291,0,,0.0,1.0,0.005392912172573192,0.0053638286708720916,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,34,Bwd Header Length,1298,1298,0,0,0,0,0,0,0,831,0,,0.0,1728.0,40.69337442218798,28384.221851325026,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,35,Fwd Packets/s,1298,1298,0,0,0,0,0,0,0,1,0,,0.0,2000000.0,506090.55497875216,250628167584.52243,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,36,Bwd Packets/s,1298,1298,0,0,0,0,0,0,0,814,0,,0.0,333333.33333333326,4389.279700226513,169602749.3601805,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,37,Min Packet Length,1298,1298,0,0,0,0,0,0,0,134,0,,0.0,988.0,354.8120184899846,100877.30826849859,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,38,Max Packet Length,1298,1298,0,0,0,0,0,0,0,82,0,,0.0,1017.0,379.886748844376,106178.27145768878,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,39,Packet Length Mean,1298,1298,0,0,0,0,0,0,0,82,0,,0.0,988.0,358.59023741485544,98745.37426267017,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,40,Packet Length Std,1298,1298,0,0,0,0,0,0,0,1230,0,,0.0,563.4938627290747,7.27090384535713,1969.6296342709607,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,41,Packet Length Variance,1298,1298,0,0,0,0,0,0,0,1230,0,,0.0,317525.33333333326,2022.4956769993914,223340395.7345134,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,42,SYN Flag Count,1298,1298,0,0,0,0,0,0,0,1297,0,,0.0,1.0,0.0007704160246533127,0.0007698224838022688,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,43,RST Flag Count,1298,1298,0,0,0,0,0,0,0,1291,0,,0.0,1.0,0.005392912172573192,0.0053638286708720916,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,44,ACK Flag Count,1298,1298,0,0,0,0,0,0,0,896,0,,0.0,1.0,0.30970724191063176,0.21378866621874082,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,45,URG Flag Count,1298,1298,0,0,0,0,0,0,0,1212,0,,0.0,1.0,0.06625577812018486,0.061865949985873844,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,46,CWE Flag Count,1298,1298,0,0,0,0,0,0,0,1216,0,,0.0,1.0,0.06317411402157165,0.05918314533916129,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,47,Down/Up Ratio,1298,1298,0,0,0,0,0,0,0,936,0,,0.0,3.0,0.3297380585516179,0.350440763435985,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,48,Average Packet Size,1298,1298,0,0,0,0,0,0,0,82,0,,0.0,1482.0,535.7651889742052,223864.45040476965,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,49,Avg Fwd Segment Size,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,988.0,357.92912658733763,99107.58583614085,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,50,Avg Bwd Segment Size,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,424.1428571428572,5.982693833911002,805.3354875688638,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,51,Subflow Fwd Packets,1298,1298,0,0,0,0,0,0,0,0,0,,1.0,312.0,3.730354391371341,182.2323759915114,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,52,Subflow Fwd Bytes,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,4306.0,775.5747303543914,484406.24749703915,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,53,Subflow Bwd Packets,1298,1298,0,0,0,0,0,0,0,814,0,,0.0,312.0,2.4576271186440675,194.78133242798634,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,54,Subflow Bwd Bytes,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,11642.0,126.73959938366725,682919.6194026121,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,55,Init_Win_bytes_forward,1298,1298,0,0,0,0,0,0,0,1,810,810.0,-1.0,65535.0,6862.094761171033,184083412.6235326,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,56,Init_Win_bytes_backward,1298,1298,0,0,0,0,0,0,0,371,831,831.0,-1.0,29200.0,84.09784283513098,1957137.152984553,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,57,act_data_pkt_fwd,1298,1298,0,0,0,0,0,0,0,98,0,,0.0,22.0,1.5007704160246533,7.0188745990631185,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,58,Active Mean,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,14006532.5,44967.49222157743,264183238878.6406,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,59,Active Std,1298,1298,0,0,0,0,0,0,0,1281,0,,0.0,21352441.64894186,67672.45167298868,613418798285.5029,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,60,Active Max,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,45536681.0,158544.65254237287,3303955643976.745,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,61,Active Min,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,157.0,1.6271186440677972,202.3047191245975,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,62,Idle Mean,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,80382237.0,464167.5368472864,24435464966227.527,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,63,Idle Std,1298,1298,0,0,0,0,0,0,0,1281,0,,0.0,6737224.540154866,73070.78178584942,407679003229.50696,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,64,Idle Max,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,80382237.0,571048.6317411402,27446006898738.027,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,65,Idle Min,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,80382237.0,406131.5816640986,23507823671883.758,False,Fold 1
+coverage_priority_3fold-fold-1,ATTACK,66,Inbound,1298,1298,0,0,0,0,0,0,0,412,0,,0.0,1.0,0.6825885978428351,0.21666140393778882,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,1,Source Port,3846,3846,0,0,0,0,0,0,0,50,0,,0.0,65528.0,45857.72282891316,497241826.6460062,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,2,Destination Port,3846,3846,0,0,0,0,0,0,0,50,0,,0.0,60880.0,9350.696307852315,421666618.5936774,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,3,Protocol,3846,3846,0,0,0,0,0,0,0,50,0,,0.0,17.0,10.137805512220488,29.720479219585417,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,4,Flow Duration,3846,3846,0,0,0,0,0,0,0,32,0,,0.0,119909914.0,13231794.126625065,1203136761173916.8,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,5,Total Fwd Packets,3846,3846,0,0,0,0,0,0,0,0,0,,1.0,20444.0,13.168226729069163,108925.10664516583,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,6,Total Backward Packets,3846,3846,0,0,0,0,0,0,0,857,0,,0.0,31700.0,16.070982839313572,261768.77369258547,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,7,Total Length of Fwd Packets,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,116300.0,782.5239209568383,13217813.175064828,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,8,Total Length of Bwd Packets,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,58429504.0,19231.9370774831,888262956926.7003,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,9,Fwd Packet Length Max,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,3583.0,156.62870514820594,165043.8288588022,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,10,Fwd Packet Length Min,3846,3846,0,0,0,0,0,0,0,1121,0,,0.0,300.0,17.9399375975039,557.0730955759288,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,11,Fwd Packet Length Mean,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,949.7627118644067,41.903019001447134,4683.471146387359,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,12,Fwd Packet Length Std,3846,3846,0,0,0,0,0,0,0,2644,0,,0.0,1178.5420897770082,42.72595155865294,14727.00340052021,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,13,Bwd Packet Length Max,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,3543.0,294.99453978159124,500725.095914025,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,14,Bwd Packet Length Min,3846,3846,0,0,0,0,0,0,0,1709,0,,0.0,1019.0,34.18642745709828,2606.77361713812,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,15,Bwd Packet Length Mean,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,1843.2020189274454,101.65244581253044,47029.016294065455,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,16,Bwd Packet Length Std,3846,3846,0,0,0,0,0,0,0,3196,0,,0.0,1135.7993180615538,79.23034676999195,46430.7111596173,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,17,Flow Bytes/s,3846,3814,32,1,0,31,31,0,0,354,0,,0.0,818000000.0,4761744.006822187,1222706521447395.8,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,18,Flow Packets/s,3846,3814,32,0,0,32,32,0,0,0,0,,0.06485908714726385,3000000.0,212037.42562236614,302654527428.89856,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,19,Flow IAT Mean,3846,3846,0,0,0,0,0,0,0,32,0,,0.0,18501648.0,345188.00985898304,1134730715347.0493,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,20,Flow IAT Std,3846,3846,0,0,0,0,0,0,0,691,0,,0.0,31235807.112284485,1081588.4518650202,8892117518466.342,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,21,Flow IAT Max,3846,3846,0,0,0,0,0,0,0,32,0,,0.0,82791800.0,5152424.6417056685,219548260727504.78,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,22,Flow IAT Min,3846,3846,0,0,0,0,0,0,0,201,0,,0.0,3098382.0,7436.059802392096,13530752728.588406,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,23,Fwd IAT Total,3846,3846,0,0,0,0,0,0,0,668,0,,0.0,119909914.0,12889631.880655225,1206333992356245.0,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,24,Fwd IAT Mean,3846,3846,0,0,0,0,0,0,0,668,0,,0.0,25979960.666666664,515801.43436027877,2455136665990.366,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,25,Fwd IAT Std,3846,3846,0,0,0,0,0,0,0,2698,0,,0.0,44998607.523180656,1357603.046817682,15728102200491.895,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,26,Fwd IAT Max,3846,3846,0,0,0,0,0,0,0,668,0,,0.0,82791800.0,4970432.793811752,220657671460507.12,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,27,Fwd IAT Min,3846,3846,0,0,0,0,0,0,0,754,0,,0.0,3098382.0,5431.104784191368,13449222386.905596,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,28,Bwd IAT Total,3846,3846,0,0,0,0,0,0,0,1040,0,,0.0,119888620.0,10945624.267290693,1042082094383786.9,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,29,Bwd IAT Mean,3846,3846,0,0,0,0,0,0,0,1040,0,,0.0,25975060.666666664,400029.2663166262,1720547188740.9065,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,30,Bwd IAT Std,3846,3846,0,0,0,0,0,0,0,2999,0,,0.0,44990119.60819816,1105912.5443998883,13026629007532.303,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,31,Bwd IAT Max,3846,3846,0,0,0,0,0,0,0,1040,0,,0.0,77925176.0,4326952.10374415,202557478954635.8,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,32,Bwd IAT Min,3846,3846,0,0,0,0,0,0,0,1124,0,,0.0,108.0,1.7587103484139364,19.04578346420351,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,33,Fwd PSH Flags,3846,3846,0,0,0,0,0,0,0,3286,0,,0.0,1.0,0.1456058242329693,0.12440476818240889,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,34,Bwd Header Length,3846,3846,0,0,0,0,0,0,0,857,0,,0.0,634024.0,353.99375975039004,104882924.96928117,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,35,Fwd Packets/s,3846,3846,0,0,0,0,0,0,0,32,0,,0.0,3000000.0,206144.09734535072,297412686178.64935,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,36,Bwd Packets/s,3846,3846,0,0,0,0,0,0,0,857,0,,0.0,1000000.0,4129.106326959048,2055024519.6957452,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,37,Min Packet Length,3846,3846,0,0,0,0,0,0,0,1133,0,,0.0,300.0,17.808892355694226,556.7120478110935,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,38,Max Packet Length,3846,3846,0,0,0,0,0,0,0,355,0,,0.0,3583.0,328.7152886115445,541249.3133752038,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,39,Packet Length Mean,3846,3846,0,0,0,0,0,0,0,355,0,,0.0,1392.1904761904764,75.13234333145364,19532.454291836686,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,40,Packet Length Std,3846,3846,0,0,0,0,0,0,0,1132,0,,0.0,1078.103316897208,86.95494064350513,36585.83149683977,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,41,Packet Length Variance,3846,3846,0,0,0,0,0,0,0,1132,0,,0.0,1162306.7619047621,44146.99319915516,20042623457.521206,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,42,SYN Flag Count,3846,3846,0,0,0,0,0,0,0,3830,0,,0.0,1.0,0.004160166406656267,0.004142859422125289,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,43,RST Flag Count,3846,3846,0,0,0,0,0,0,0,3286,0,,0.0,1.0,0.1456058242329693,0.12440476818240889,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,44,ACK Flag Count,3846,3846,0,0,0,0,0,0,0,3107,0,,0.0,1.0,0.1921476859074363,0.1552269527078512,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,45,URG Flag Count,3846,3846,0,0,0,0,0,0,0,2267,0,,0.0,1.0,0.41055642225689026,0.2419998464005115,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,46,CWE Flag Count,3846,3846,0,0,0,0,0,0,0,3060,0,,0.0,1.0,0.2043681747269891,0.1626018238857455,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,47,Down/Up Ratio,3846,3846,0,0,0,0,0,0,0,1347,0,,0.0,11.0,0.905616224648986,0.9611905069026618,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,48,Average Packet Size,3846,3846,0,0,0,0,0,0,0,355,0,,0.0,1461.8,84.48319543127059,21358.22864525758,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,49,Avg Fwd Segment Size,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,949.7627118644067,41.903019001447134,4683.471146387359,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,50,Avg Bwd Segment Size,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,1843.2020189274447,101.65244581253044,47029.016294065455,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,51,Subflow Fwd Packets,3846,3846,0,0,0,0,0,0,0,0,0,,1.0,20444.0,13.168226729069163,108925.10664516583,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,52,Subflow Fwd Bytes,3846,3846,0,0,0,0,0,0,0,387,0,,0.0,116300.0,782.5239209568383,13217813.175064828,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,53,Subflow Bwd Packets,3846,3846,0,0,0,0,0,0,0,857,0,,0.0,31700.0,16.070982839313572,261768.77369258547,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,54,Subflow Bwd Bytes,3846,3846,0,0,0,0,0,0,0,1200,0,,0.0,58429504.0,19231.9370774831,888262956926.7003,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,55,Init_Win_bytes_forward,3846,3846,0,0,0,0,0,0,0,16,1524,1524.0,-1.0,65535.0,4566.663286531461,79735517.44954678,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,56,Init_Win_bytes_backward,3846,3846,0,0,0,0,0,0,0,99,2301,2301.0,-1.0,65535.0,3090.2654706188246,104278216.1819959,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,57,act_data_pkt_fwd,3846,3846,0,0,0,0,0,0,0,937,0,,0.0,18766.0,9.971138845553822,91724.9567853382,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,58,Active Mean,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,11133960.0,115515.99590779087,440525541950.0756,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,59,Active Std,3846,3846,0,0,0,0,0,0,0,3405,0,,0.0,4211838.341070084,44611.72077087832,78986634890.27473,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,60,Active Max,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,11133960.0,170510.6690067603,687484199319.7991,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,61,Active Min,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,11133960.0,88029.98725949039,392371772569.00854,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,62,Idle Mean,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,82791800.0,4651222.480725482,201698138209734.62,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,63,Idle Std,3846,3846,0,0,0,0,0,0,0,3398,0,,0.0,34755612.806825034,278746.0669003799,5565972633705.769,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,64,Idle Max,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,82791800.0,4922061.047061882,220872236807515.47,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,65,Idle Min,3846,3846,0,0,0,0,0,0,0,3260,0,,0.0,82791800.0,4406357.98699948,193598950096168.6,False,Fold 1
+coverage_priority_3fold-fold-1,raw::BENIGN,66,Inbound,3846,3846,0,0,0,0,0,0,0,3177,0,,0.0,1.0,0.17394695787831513,0.1436894137231926,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,1,Source Port,1298,1298,0,0,0,0,0,0,0,17,0,,0.0,65526.0,33727.50539291217,598656057.8401083,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,2,Destination Port,1298,1298,0,0,0,0,0,0,0,17,0,,0.0,65519.0,24528.447611710322,411276373.73724014,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,3,Protocol,1298,1298,0,0,0,0,0,0,0,17,0,,0.0,17.0,12.64175654853621,30.282293370623453,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,4,Flow Duration,1298,1298,0,0,0,0,0,0,0,1,0,,0.0,119947408.0,2240271.889060092,204707930878214.3,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,5,Total Fwd Packets,1298,1298,0,0,0,0,0,0,0,0,0,,1.0,312.0,3.730354391371341,182.2323759915114,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,6,Total Backward Packets,1298,1298,0,0,0,0,0,0,0,814,0,,0.0,312.0,2.4576271186440675,194.78133242798634,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,7,Total Length of Fwd Packets,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,4306.0,775.5747303543914,484406.24749703915,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,8,Total Length of Bwd Packets,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,11642.0,126.73959938366725,682919.6194026121,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,9,Fwd Packet Length Max,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,988.0,371.1625577812018,99872.80793552227,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,10,Fwd Packet Length Min,1298,1298,0,0,0,0,0,0,0,132,0,,0.0,988.0,355.11710323574727,100672.89845940494,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,11,Fwd Packet Length Mean,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,988.0,357.92912658733763,99107.58583614085,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,12,Fwd Packet Length Std,1298,1298,0,0,0,0,0,0,0,1260,0,,0.0,690.1362184380704,4.768324572015219,1110.0088767903524,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,13,Bwd Packet Length Max,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,1017.0,25.452234206471495,22324.02275694976,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,14,Bwd Packet Length Min,1298,1298,0,0,0,0,0,0,0,923,0,,0.0,52.0,1.8012326656394453,11.242463811814334,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,15,Bwd Packet Length Mean,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,424.1428571428572,5.982693833910996,805.3354875688636,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,16,Bwd Packet Length Std,1298,1298,0,0,0,0,0,0,0,1265,0,,0.0,496.158916406498,7.938916568933388,2583.6946469280447,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,17,Flow Bytes/s,1298,1297,1,0,0,1,1,0,0,82,0,,0.0,1256000000.0,279593189.3818492,8.261514505667211e+16,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,18,Flow Packets/s,1298,1297,1,0,0,1,1,0,0,0,0,,0.04245927698899528,2000000.0,510873.4197481216,246721652286.69214,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,19,Flow IAT Mean,1298,1298,0,0,0,0,0,0,0,1,0,,0.0,47103958.0,275485.48480948113,6808544442538.125,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,20,Flow IAT Std,1298,1298,0,0,0,0,0,0,0,818,0,,0.0,46408704.14928836,252870.72909631912,7818119876217.864,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,21,Flow IAT Max,1298,1298,0,0,0,0,0,0,0,1,0,,0.0,80382237.0,782200.4861325115,31559664190631.34,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,22,Flow IAT Min,1298,1298,0,0,0,0,0,0,0,21,0,,0.0,47103958.0,140915.72958397528,4268488415903.165,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,23,Fwd IAT Total,1298,1298,0,0,0,0,0,0,0,69,0,,0.0,119947247.0,2231624.862095531,204741824631499.06,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,24,Fwd IAT Mean,1298,1298,0,0,0,0,0,0,0,69,0,,0.0,47103958.0,293574.7416165608,6864393580043.772,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,25,Fwd IAT Std,1298,1298,0,0,0,0,0,0,0,1124,0,,0.0,46408704.14928836,271114.1146660908,7934922813984.005,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,26,Fwd IAT Max,1298,1298,0,0,0,0,0,0,0,69,0,,0.0,80382237.0,786899.7773497689,31617095237866.473,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,27,Fwd IAT Min,1298,1298,0,0,0,0,0,0,0,75,0,,0.0,47103958.0,139817.65562403697,4267249941234.204,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,28,Bwd IAT Total,1298,1298,0,0,0,0,0,0,0,828,0,,0.0,119947264.0,1742546.939137134,179039520232191.06,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,29,Bwd IAT Mean,1298,1298,0,0,0,0,0,0,0,828,0,,0.0,3035014.076923078,38931.256363207816,86588957501.80916,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,30,Bwd IAT Std,1298,1298,0,0,0,0,0,0,0,1226,0,,0.0,5063546.389981156,71342.48809791367,274735202986.80643,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,31,Bwd IAT Max,1298,1298,0,0,0,0,0,0,0,828,0,,0.0,20568878.0,294865.5531587057,4624731286597.138,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,32,Bwd IAT Min,1298,1298,0,0,0,0,0,0,0,833,0,,0.0,49.0,0.9553158705701079,11.306169738438417,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,33,Fwd PSH Flags,1298,1298,0,0,0,0,0,0,0,1291,0,,0.0,1.0,0.005392912172573192,0.0053638286708720916,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,34,Bwd Header Length,1298,1298,0,0,0,0,0,0,0,831,0,,0.0,1728.0,40.69337442218798,28384.221851325026,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,35,Fwd Packets/s,1298,1298,0,0,0,0,0,0,0,1,0,,0.0,2000000.0,506090.55497875216,250628167584.52243,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,36,Bwd Packets/s,1298,1298,0,0,0,0,0,0,0,814,0,,0.0,333333.33333333326,4389.279700226513,169602749.3601805,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,37,Min Packet Length,1298,1298,0,0,0,0,0,0,0,134,0,,0.0,988.0,354.8120184899846,100877.30826849859,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,38,Max Packet Length,1298,1298,0,0,0,0,0,0,0,82,0,,0.0,1017.0,379.886748844376,106178.27145768878,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,39,Packet Length Mean,1298,1298,0,0,0,0,0,0,0,82,0,,0.0,988.0,358.59023741485544,98745.37426267017,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,40,Packet Length Std,1298,1298,0,0,0,0,0,0,0,1230,0,,0.0,563.4938627290747,7.27090384535713,1969.6296342709607,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,41,Packet Length Variance,1298,1298,0,0,0,0,0,0,0,1230,0,,0.0,317525.33333333326,2022.4956769993914,223340395.7345134,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,42,SYN Flag Count,1298,1298,0,0,0,0,0,0,0,1297,0,,0.0,1.0,0.0007704160246533127,0.0007698224838022688,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,43,RST Flag Count,1298,1298,0,0,0,0,0,0,0,1291,0,,0.0,1.0,0.005392912172573192,0.0053638286708720916,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,44,ACK Flag Count,1298,1298,0,0,0,0,0,0,0,896,0,,0.0,1.0,0.30970724191063176,0.21378866621874082,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,45,URG Flag Count,1298,1298,0,0,0,0,0,0,0,1212,0,,0.0,1.0,0.06625577812018486,0.061865949985873844,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,46,CWE Flag Count,1298,1298,0,0,0,0,0,0,0,1216,0,,0.0,1.0,0.06317411402157165,0.05918314533916129,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,47,Down/Up Ratio,1298,1298,0,0,0,0,0,0,0,936,0,,0.0,3.0,0.3297380585516179,0.350440763435985,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,48,Average Packet Size,1298,1298,0,0,0,0,0,0,0,82,0,,0.0,1482.0,535.7651889742052,223864.45040476965,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,49,Avg Fwd Segment Size,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,988.0,357.92912658733763,99107.58583614085,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,50,Avg Bwd Segment Size,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,424.1428571428572,5.982693833911002,805.3354875688638,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,51,Subflow Fwd Packets,1298,1298,0,0,0,0,0,0,0,0,0,,1.0,312.0,3.730354391371341,182.2323759915114,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,52,Subflow Fwd Bytes,1298,1298,0,0,0,0,0,0,0,94,0,,0.0,4306.0,775.5747303543914,484406.24749703915,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,53,Subflow Bwd Packets,1298,1298,0,0,0,0,0,0,0,814,0,,0.0,312.0,2.4576271186440675,194.78133242798634,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,54,Subflow Bwd Bytes,1298,1298,0,0,0,0,0,0,0,891,0,,0.0,11642.0,126.73959938366725,682919.6194026121,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,55,Init_Win_bytes_forward,1298,1298,0,0,0,0,0,0,0,1,810,810.0,-1.0,65535.0,6862.094761171033,184083412.6235326,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,56,Init_Win_bytes_backward,1298,1298,0,0,0,0,0,0,0,371,831,831.0,-1.0,29200.0,84.09784283513098,1957137.152984553,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,57,act_data_pkt_fwd,1298,1298,0,0,0,0,0,0,0,98,0,,0.0,22.0,1.5007704160246533,7.0188745990631185,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,58,Active Mean,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,14006532.5,44967.49222157743,264183238878.6406,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,59,Active Std,1298,1298,0,0,0,0,0,0,0,1281,0,,0.0,21352441.64894186,67672.45167298868,613418798285.5029,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,60,Active Max,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,45536681.0,158544.65254237287,3303955643976.745,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,61,Active Min,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,157.0,1.6271186440677972,202.3047191245975,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,62,Idle Mean,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,80382237.0,464167.5368472864,24435464966227.527,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,63,Idle Std,1298,1298,0,0,0,0,0,0,0,1281,0,,0.0,6737224.540154866,73070.78178584942,407679003229.50696,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,64,Idle Max,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,80382237.0,571048.6317411402,27446006898738.027,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,65,Idle Min,1298,1298,0,0,0,0,0,0,0,1275,0,,0.0,80382237.0,406131.5816640986,23507823671883.758,False,Fold 1
+coverage_priority_3fold-fold-1,raw::Portmap,66,Inbound,1298,1298,0,0,0,0,0,0,0,412,0,,0.0,1.0,0.6825885978428351,0.21666140393778882,False,Fold 1
+coverage_priority_3fold-fold-2,all_fit,1,Source Port,6473810,6473810,0,0,0,0,0,0,0,342,0,,0.0,65533.0,5098.234230074707,189667920.10698378,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,2,Destination Port,6473810,6473810,0,0,0,0,0,0,0,342,0,,0.0,65535.0,32771.14898475558,358902164.61970896,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,3,Protocol,6473810,6473810,0,0,0,0,0,0,0,342,0,,0.0,17.0,16.982936168963825,0.19279944773064114,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,4,Flow Duration,6473810,6473810,0,0,0,0,0,0,0,227217,0,,0.0,119947408.0,43534.04923082385,2738001714641.38,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,5,Total Fwd Packets,6473810,6473810,0,0,0,0,0,0,0,0,0,,1.0,87193.0,2.7822561984364675,65222.524418134955,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,6,Total Backward Packets,6473810,6473810,0,0,0,0,0,0,0,6463792,0,,0.0,31700.0,0.022177975566165815,161.17611140502723,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,7,Total Length of Fwd Packets,6473810,6473810,0,0,0,0,0,0,0,2581,0,,0.0,188320.0,1263.3084142104906,1291139.0489264526,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,8,Total Length of Bwd Packets,6473810,6473810,0,0,0,0,0,0,0,6465766,0,,0.0,58429504.0,19.96703903883497,542879975.7201557,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,9,Fwd Packet Length Max,6473810,6473810,0,0,0,0,0,0,0,2581,0,,0.0,3583.0,629.8399386142,308153.79012795596,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,10,Fwd Packet Length Min,6473810,6473810,0,0,0,0,0,0,0,5358,0,,0.0,2033.0,629.5287666768077,308095.93703449314,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,11,Fwd Packet Length Mean,6473810,6473810,0,0,0,0,0,0,0,2581,0,,0.0,2033.0,629.5955231781348,308037.0138123742,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,12,Fwd Packet Length Std,6473810,6473810,0,0,0,0,0,0,0,6468220,0,,0.0,1448.5830317934833,0.10528354086099229,47.69488103666449,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,13,Bwd Packet Length Max,6473810,6473810,0,0,0,0,0,0,0,6465766,0,,0.0,3564.0,0.5702824148376306,1211.5958238429419,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,14,Bwd Packet Length Min,6473810,6473810,0,0,0,0,0,0,0,6467655,0,,0.0,1460.0,0.04927021336739877,6.271346313395515,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,15,Bwd Packet Length Mean,6473810,6473810,0,0,0,0,0,0,0,6465766,0,,0.0,1850.7692307692307,0.19226103668316802,122.0740976431091,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,16,Bwd Packet Length Std,6473810,6473810,0,0,0,0,0,0,0,6471440,0,,0.0,1374.4294667149563,0.16097994912751257,110.04819817620172,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,17,Flow Bytes/s,6473810,6246593,227217,21,0,227196,227196,0,0,2298,0,,0.0,2944000000.0,1099218555.558812,1.2355583507258066e+18,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,18,Flow Packets/s,6473810,6246593,227217,0,0,227217,227217,0,0,0,0,,0.04245927698899528,4000000.0,1621339.9403734168,505436213255.3688,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,19,Flow IAT Mean,6473810,6473810,0,0,0,0,0,0,0,227217,0,,0.0,47103958.0,9008.871464378348,118369606901.19707,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,20,Flow IAT Std,6473810,6473810,0,0,0,0,0,0,0,6452621,0,,0.0,46408704.14928836,16228.133382450402,361358652557.9552,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,21,Flow IAT Max,6473810,6473810,0,0,0,0,0,0,0,227217,0,,0.0,109710507.0,32795.13227712895,1369615507391.9722,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,22,Flow IAT Min,6473810,6473810,0,0,0,0,0,0,0,229814,0,,0.0,47103958.0,63.43833291369368,1190287492.393287,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,23,Fwd IAT Total,6473810,6473810,0,0,0,0,0,0,0,229227,0,,0.0,119947247.0,43029.133254760374,2727571613719.359,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,24,Fwd IAT Mean,6473810,6473810,0,0,0,0,0,0,0,229227,0,,0.0,47103958.0,9287.879624741858,120665833600.23143,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,25,Fwd IAT Std,6473810,6473810,0,0,0,0,0,0,0,6458647,0,,0.0,46408704.14928836,16617.84697547385,371170835529.387,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,26,Fwd IAT Max,6473810,6473810,0,0,0,0,0,0,0,229227,0,,0.0,109710507.0,32521.912417262833,1366825360970.1643,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,27,Fwd IAT Min,6473810,6473810,0,0,0,0,0,0,0,231236,0,,0.0,47103958.0,61.27035146227648,1190668051.817521,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,28,Bwd IAT Total,6473810,6473810,0,0,0,0,0,0,0,6464342,0,,0.0,119947264.0,14595.005765074942,1386027708993.3403,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,29,Bwd IAT Mean,6473810,6473810,0,0,0,0,0,0,0,6464342,0,,0.0,34401004.0,642.7985117780689,3367167137.632503,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,30,Bwd IAT Std,6473810,6473810,0,0,0,0,0,0,0,6470611,0,,0.0,59584281.56322776,1610.757085609295,20018737582.30835,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,31,Bwd IAT Max,6473810,6473810,0,0,0,0,0,0,0,6464342,0,,0.0,103203006.0,5971.679780994498,277081737255.33527,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,32,Bwd IAT Min,6473810,6473810,0,0,0,0,0,0,0,6464966,0,,0.0,157.0,0.008030047221033659,0.28771798338153487,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,33,Fwd PSH Flags,6473810,6473810,0,0,0,0,0,0,0,6471690,0,,0.0,1.0,0.0003274733116974395,0.00032736607292756573,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,34,Bwd Header Length,6473810,6473793,17,0,0,0,0,0,17,6463959,0,,0.0,634024.0,0.5484427753559625,65644.84739258466,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,35,Fwd Packets/s,6473810,6473810,0,0,0,0,0,0,0,227217,0,,0.0,4000000.0,1564422.6682843661,576743476878.15,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,36,Bwd Packets/s,6473810,6473810,0,0,0,0,0,0,0,6463792,0,,0.0,2000000.0,11.6790562275274,6785230.20224092,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,37,Min Packet Length,6473810,6473810,0,0,0,0,0,0,0,5626,0,,0.0,1472.0,629.5252060224193,308096.6348684015,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,38,Max Packet Length,6473810,6473810,0,0,0,0,0,0,0,2319,0,,0.0,3583.0,630.169270028003,308684.2234573103,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,39,Packet Length Mean,6473810,6473810,0,0,0,0,0,0,0,2319,0,,0.0,1472.0,629.6532524461395,307993.4921984464,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,40,Packet Length Std,6473810,6473810,0,0,0,0,0,0,0,6464476,0,,0.0,1293.9065486715635,0.18602963011936344,102.33912170401231,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,41,Packet Length Variance,6473810,6473810,0,0,0,0,0,0,0,6464476,0,,0.0,1674194.1566951573,102.3737287272943,55877992.65737065,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,42,SYN Flag Count,6473810,6473810,0,0,0,0,0,0,0,6473706,0,,0.0,1.0,1.6064728498364945e-05,1.6064470422863184e-05,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,43,RST Flag Count,6473810,6473810,0,0,0,0,0,0,0,6471690,0,,0.0,1.0,0.0003274733116974395,0.00032736607292756573,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,44,ACK Flag Count,6473810,6473810,0,0,0,0,0,0,0,6470744,0,,0.0,1.0,0.0004736005536152593,0.00047337625613087564,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,45,URG Flag Count,6473810,6473810,0,0,0,0,0,0,0,6467346,0,,0.0,1.0,0.0009984846635906807,0.0009974876919672604,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,46,CWE Flag Count,6473810,6473810,0,0,0,0,0,0,0,6471241,0,,0.0,1.0,0.00039682968761826454,0.00039667221381728976,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,47,Down/Up Ratio,6473810,6473810,0,0,0,0,0,0,0,6466064,0,,0.0,12.0,0.0016384478382899697,0.003043898567270162,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,48,Average Packet Size,6473810,6473810,0,0,0,0,0,0,0,2319,0,,0.0,2208.0,944.1780536244993,692849.9292072653,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,49,Avg Fwd Segment Size,6473810,6473810,0,0,0,0,0,0,0,2581,0,,0.0,2033.0,629.5955231781348,308037.0138123742,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,50,Avg Bwd Segment Size,6473810,6473810,0,0,0,0,0,0,0,6465766,0,,0.0,1850.7692307692307,0.19226103668316802,122.07409764310911,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,51,Subflow Fwd Packets,6473810,6473810,0,0,0,0,0,0,0,0,0,,1.0,87193.0,2.7822561984364675,65222.524418134955,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,52,Subflow Fwd Bytes,6473810,6473810,0,0,0,0,0,0,0,2581,0,,0.0,188320.0,1263.3084142104906,1291139.0489264526,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,53,Subflow Bwd Packets,6473810,6473810,0,0,0,0,0,0,0,6463792,0,,0.0,31700.0,0.022177975566165815,161.17611140502723,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,54,Subflow Bwd Bytes,6473810,6473810,0,0,0,0,0,0,0,6465766,0,,0.0,58429504.0,19.96703903883497,542879975.7201557,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,55,Init_Win_bytes_forward,6473810,6473810,0,0,0,0,0,0,0,107,6464296,6464296.0,-1.0,65535.0,12.314659219223316,369721.12146469095,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,56,Init_Win_bytes_backward,6473810,6473810,0,0,0,0,0,0,0,1143,6467045,6467045.0,-1.0,65535.0,4.218326920314305,196154.53713535058,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,57,act_data_pkt_fwd,6473810,6473810,0,0,0,0,0,0,0,4087,0,,0.0,18766.0,1.0155727461880988,56.1007683317232,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,58,Active Mean,6473810,6473810,0,0,0,0,0,0,0,6468142,0,,0.0,81408014.0,203.34774788300442,1816181509.0162053,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,59,Active Std,6473810,6473810,0,0,0,0,0,0,0,6472730,0,,0.0,36105975.66782814,95.32810522974751,527783670.7375749,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,60,Active Max,6473810,6473810,0,0,0,0,0,0,0,6468142,0,,0.0,81408014.0,332.25151525917494,3917486262.809746,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,61,Active Min,6473810,6473810,0,0,0,0,0,0,0,6468142,0,,0.0,81408014.0,143.19875714610095,1588413109.115859,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,62,Idle Mean,6473810,6473810,0,0,0,0,0,0,0,6468023,0,,0.0,103111636.0,31725.10355606205,1333732561623.2043,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,63,Idle Std,6473810,6473810,0,0,0,0,0,0,0,6472704,0,,0.0,34755612.806825034,444.5477638769874,7992326421.515828,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,64,Idle Max,6473810,6473810,0,0,0,0,0,0,0,6468023,0,,0.0,103111636.0,32145.902569893147,1364716798310.3489,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,65,Idle Min,6473810,6473810,0,0,0,0,0,0,0,6468023,0,,0.0,103111636.0,31348.11578174217,1317689384537.1196,False,Fold 2
+coverage_priority_3fold-fold-2,all_fit,66,Inbound,6473810,6473810,0,0,0,0,0,0,0,11650,0,,0.0,1.0,0.9982004414710958,0.0017963201180044334,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,1,Source Port,12047,12047,0,0,0,0,0,0,0,242,0,,0.0,65533.0,43678.63700506353,520302449.6866945,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,2,Destination Port,12047,12047,0,0,0,0,0,0,0,242,0,,0.0,63381.0,9858.889931103186,427818740.6891372,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,3,Protocol,12047,12047,0,0,0,0,0,0,0,242,0,,0.0,17.0,8.942890346144269,25.760165066667692,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,4,Flow Duration,12047,12047,0,0,0,0,0,0,0,138,0,,0.0,119909914.0,9380348.254088152,790825658128422.9,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,5,Total Fwd Packets,12047,12047,0,0,0,0,0,0,0,0,0,,1.0,20444.0,10.24080683987714,35860.84074204015,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,6,Total Backward Packets,12047,12047,0,0,0,0,0,0,0,3115,0,,0.0,31700.0,11.413961982236245,86455.93231274084,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,7,Total Length of Fwd Packets,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,188320.0,974.9508591350557,24748024.777198315,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,8,Total Length of Bwd Packets,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,58429504.0,10704.301983896405,291618037164.72485,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,9,Fwd Packet Length Max,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,3583.0,175.28255997343732,208746.93966679223,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,10,Fwd Packet Length Min,12047,12047,0,0,0,0,0,0,0,4882,0,,0.0,2033.0,15.154893334440112,2269.177468999586,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,11,Fwd Packet Length Mean,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,2033.0,48.51117810233241,12463.399088699196,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,12,Fwd Packet Length Std,12047,12047,0,0,0,0,0,0,0,7911,0,,0.0,1448.5830317934833,53.530968768727014,22271.281453148924,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,13,Bwd Packet Length Max,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,3564.0,300.8158877728895,555759.6475171454,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,14,Bwd Packet Length Min,12047,12047,0,0,0,0,0,0,0,6686,0,,0.0,1460.0,26.06557649207273,2688.6873241945186,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,15,Bwd Packet Length Mean,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,1850.7692307692307,101.95215152318082,55034.073857259245,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,16,Bwd Packet Length Std,12047,12047,0,0,0,0,0,0,0,9754,0,,0.0,1374.4294667149563,84.69623261510056,51360.13279682748,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,17,Flow Bytes/s,12047,11909,138,15,0,123,123,0,0,1992,0,,0.0,1298000000.0,7332430.077130182,3231303726045533.0,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,18,Flow Packets/s,12047,11909,138,0,0,138,138,0,0,0,0,,0.054343995425974595,3000000.0,275828.3059514701,404133965114.0449,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,19,Flow IAT Mean,12047,12047,0,0,0,0,0,0,0,138,0,,0.0,23001621.25,299460.46899688966,1040878180797.1154,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,20,Flow IAT Std,12047,12047,0,0,0,0,0,0,0,2451,0,,0.0,38966764.44367115,888055.6076848105,7735356104191.204,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,21,Flow IAT Max,12047,12047,0,0,0,0,0,0,0,138,0,,0.0,109710507.0,3956739.432887856,161146860491105.34,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,22,Flow IAT Min,12047,12047,0,0,0,0,0,0,0,1247,0,,0.0,6870651.0,8384.520959574991,21721700481.953537,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,23,Fwd IAT Total,12047,12047,0,0,0,0,0,0,0,1991,0,,0.0,119909914.0,9112367.642566625,790162782594620.2,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,24,Fwd IAT Mean,12047,12047,0,0,0,0,0,0,0,1991,0,,0.0,25979960.666666664,445018.26958542934,2154547567652.4316,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,25,Fwd IAT Std,12047,12047,0,0,0,0,0,0,0,7810,0,,0.0,44998607.523180656,1093204.252934824,12577078840580.06,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,26,Fwd IAT Max,12047,12047,0,0,0,0,0,0,0,1991,0,,0.0,109710507.0,3810359.5093384227,160767669585733.78,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,27,Fwd IAT Min,12047,12047,0,0,0,0,0,0,0,2602,0,,0.0,6870651.0,7394.76765999834,22280908302.310234,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,28,Bwd IAT Total,12047,12047,0,0,0,0,0,0,0,3611,0,,0.0,119888620.0,7491085.41288288,655449719738102.6,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,29,Bwd IAT Mean,12047,12047,0,0,0,0,0,0,0,3611,0,,0.0,34401004.0,334584.0737465639,1675381133937.8833,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,30,Bwd IAT Std,12047,12047,0,0,0,0,0,0,0,9034,0,,0.0,59584281.56322776,845302.0130945462,9966661753878.604,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,31,Bwd IAT Max,12047,12047,0,0,0,0,0,0,0,3611,0,,0.0,103203006.0,3135220.8914252506,137972513280144.84,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,32,Bwd IAT Min,12047,12047,0,0,0,0,0,0,0,4212,0,,0.0,157.0,4.025400514650949,131.33030857827848,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,33,Fwd PSH Flags,12047,12047,0,0,0,0,0,0,0,9956,0,,0.0,1.0,0.17357018344816127,0.1434435748659321,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,34,Bwd Header Length,12047,12030,17,0,0,0,0,0,17,3196,0,,0.0,634024.0,286.0845386533665,35238015.137408234,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,35,Fwd Packets/s,12047,12047,0,0,0,0,0,0,0,138,0,,0.0,3000000.0,267410.7796112807,395458703227.0191,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,36,Bwd Packets/s,12047,12047,0,0,0,0,0,0,0,3115,0,,0.0,2000000.0,5257.876118449235,3585058861.854997,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,37,Min Packet Length,12047,12047,0,0,0,0,0,0,0,5117,0,,0.0,459.0,13.554660911430219,519.2080813306065,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,38,Max Packet Length,12047,12047,0,0,0,0,0,0,0,2007,0,,0.0,3583.0,350.196895492654,621958.3138510722,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,39,Packet Length Mean,12047,12047,0,0,0,0,0,0,0,2007,0,,0.0,1392.1904761904764,79.43989161276671,24306.123086908636,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,40,Packet Length Std,12047,12047,0,0,0,0,0,0,0,4306,0,,0.0,1293.9065486715635,96.28218828704772,44980.27259891193,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,41,Packet Length Variance,12047,12047,0,0,0,0,0,0,0,4306,0,,0.0,1674194.1566951573,54250.532380254204,26936477499.014828,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,42,SYN Flag Count,12047,12047,0,0,0,0,0,0,0,11990,0,,0.0,1.0,0.00473146841537312,0.004709081622007471,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,43,RST Flag Count,12047,12047,0,0,0,0,0,0,0,9956,0,,0.0,1.0,0.17357018344816127,0.1434435748659321,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,44,ACK Flag Count,12047,12047,0,0,0,0,0,0,0,9824,0,,0.0,1.0,0.1845272681995516,0.15047695549036175,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,45,URG Flag Count,12047,12047,0,0,0,0,0,0,0,5804,0,,0.0,1.0,0.5182203038100783,0.24966802052906928,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,46,CWE Flag Count,12047,12047,0,0,0,0,0,0,0,9634,0,,0.0,1.0,0.20029882958412867,0.16017920845135697,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,47,Down/Up Ratio,12047,12047,0,0,0,0,0,0,0,5087,0,,0.0,12.0,0.803768573088736,0.885042658486076,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,48,Average Packet Size,12047,12047,0,0,0,0,0,0,0,2007,0,,0.0,1461.8,88.51892473422873,27415.82234053821,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,49,Avg Fwd Segment Size,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,2033.0,48.511178102332416,12463.399088699192,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,50,Avg Bwd Segment Size,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,1850.7692307692307,101.95215152318082,55034.07385725925,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,51,Subflow Fwd Packets,12047,12047,0,0,0,0,0,0,0,0,0,,1.0,20444.0,10.24080683987714,35860.84074204015,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,52,Subflow Fwd Bytes,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,188320.0,974.9508591350557,24748024.777198315,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,53,Subflow Bwd Packets,12047,12047,0,0,0,0,0,0,0,3115,0,,0.0,31700.0,11.413961982236245,86455.93231274084,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,54,Subflow Bwd Bytes,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,58429504.0,10704.301983896405,291618037164.72485,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,55,Init_Win_bytes_forward,12047,12047,0,0,0,0,0,0,0,60,3597,3597.0,-1.0,65535.0,5688.058188760684,118595694.99794208,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,56,Init_Win_bytes_backward,12047,12047,0,0,0,0,0,0,0,358,6282,6282.0,-1.0,65535.0,2772.2731800448246,97256725.30571677,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,57,act_data_pkt_fwd,12047,12047,0,0,0,0,0,0,0,3684,0,,0.0,18766.0,6.585456960239063,30068.636654110032,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,58,Active Mean,12047,12047,0,0,0,0,0,0,0,10424,0,,0.0,12271715.0,90707.05140094634,336111471750.1504,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,59,Active Std,12047,12047,0,0,0,0,0,0,0,11015,0,,0.0,9090875.021102495,36386.23485825304,93220650069.62433,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,60,Active Max,12047,12047,0,0,0,0,0,0,0,10424,0,,0.0,25119537.0,137645.9952685316,669155919858.8422,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,61,Active Min,12047,12047,0,0,0,0,0,0,0,10424,0,,0.0,12271715.0,67964.39686228934,281270585648.053,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,62,Idle Mean,12047,12047,0,0,0,0,0,0,0,10421,0,,0.0,103111636.0,3536234.330194284,146733585887710.75,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,63,Idle Std,12047,12047,0,0,0,0,0,0,0,10994,0,,0.0,34755612.806825034,215189.07105208337,4094869420858.913,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,64,Idle Max,12047,12047,0,0,0,0,0,0,0,10421,0,,0.0,103111636.0,3733888.2852162356,161105379980397.9,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,65,Idle Min,12047,12047,0,0,0,0,0,0,0,10421,0,,0.0,103111636.0,3351849.483937909,139693717840325.33,False,Fold 2
+coverage_priority_3fold-fold-2,BENIGN,66,Inbound,12047,12047,0,0,0,0,0,0,0,9794,0,,0.0,1.0,0.1870175147339586,0.15204196391669256,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,1,Source Port,6461763,6461763,0,0,0,0,0,0,0,100,0,,0.0,65532.0,5026.306783613079,186271337.5874027,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,2,Destination Port,6461763,6461763,0,0,0,0,0,0,0,100,0,,0.0,65535.0,32813.86549800723,357793123.3535214,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,3,Protocol,6461763,6461763,0,0,0,0,0,0,0,100,0,,0.0,17.0,16.997925643512467,0.024392134983230084,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,4,Flow Duration,6461763,6461763,0,0,0,0,0,0,0,227079,0,,0.0,119947408.0,26126.942110690186,1105899078052.6855,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,5,Total Fwd Packets,6461763,6461763,0,0,0,0,0,0,0,0,0,,1.0,87193.0,2.7683508355227526,65277.16102109739,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,6,Total Backward Packets,6461763,6461763,0,0,0,0,0,0,0,6460677,0,,0.0,312.0,0.0009396816317775803,0.04992728675643644,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,7,Total Length of Fwd Packets,6461763,6461763,0,0,0,0,0,0,0,395,0,,0.0,71840.0,1263.8460141605358,1247251.849888808,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,8,Total Length of Bwd Packets,6461763,6461763,0,0,0,0,0,0,0,6460895,0,,0.0,11642.0,0.047679093151512954,237.17136693198262,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,9,Fwd Packet Length Max,6461763,6461763,0,0,0,0,0,0,0,395,0,,0.0,1472.0,630.6873935178365,307953.1844172161,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,10,Fwd Packet Length Min,6461763,6461763,0,0,0,0,0,0,0,476,0,,0.0,1472.0,630.6741757628688,307961.08435004106,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,11,Fwd Packet Length Mean,6461763,6461763,0,0,0,0,0,0,0,395,0,,0.0,1472.0,630.6788688695708,307957.378177308,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,12,Fwd Packet Length Std,6461763,6461763,0,0,0,0,0,0,0,6460309,0,,0.0,766.7211574838229,0.0056792641426877555,0.9309478736101058,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,13,Bwd Packet Length Max,6461763,6461763,0,0,0,0,0,0,0,6460895,0,,0.0,1017.0,0.010518955894854066,9.34326715728338,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,14,Bwd Packet Length Min,6461763,6461763,0,0,0,0,0,0,0,6460969,0,,0.0,52.0,0.0007666638346222234,0.006143246347376636,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,15,Bwd Packet Length Mean,6461763,6461763,0,0,0,0,0,0,0,6460895,0,,0.0,424.1428571428572,0.0025447935014177724,0.35731125000049085,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,16,Bwd Packet Length Std,6461763,6461763,0,0,0,0,0,0,0,6461686,0,,0.0,587.1652237658494,0.003376491856334805,1.152119650865634,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,17,Flow Bytes/s,6461763,6234684,227079,6,0,227073,227073,0,0,306,0,,0.0,2944000000.0,1101304190.0301611,1.235630619118516e+18,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,18,Flow Packets/s,6461763,6234684,227079,0,0,227079,227079,0,0,0,0,,0.04245927698899528,4000000.0,1623910.0302214874,502165021639.3761,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,19,Flow IAT Mean,6461763,6461763,0,0,0,0,0,0,0,227079,0,,0.0,47103958.0,8467.36748234217,116492152383.518,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,20,Flow IAT Std,6461763,6461763,0,0,0,0,0,0,0,6450170,0,,0.0,46408704.14928836,14602.740191316587,346191222199.0524,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,21,Flow IAT Max,6461763,6461763,0,0,0,0,0,0,0,227079,0,,0.0,80382237.0,25479.519341548108,1042974924378.5791,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,22,Flow IAT Min,6461763,6461763,0,0,0,0,0,0,0,228567,0,,0.0,47103958.0,47.924906871390974,1151880384.8118207,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,23,Fwd IAT Total,6461763,6461763,0,0,0,0,0,0,0,227236,0,,0.0,119947247.0,26120.694950588495,1105881051473.1482,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,24,Fwd IAT Mean,6461763,6461763,0,0,0,0,0,0,0,227236,0,,0.0,47103958.0,8475.524852854323,116519334782.94447,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,25,Fwd IAT Std,6461763,6461763,0,0,0,0,0,0,0,6450837,0,,0.0,46408704.14928836,14610.71108506865,346249844178.7025,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,26,Fwd IAT Max,6461763,6461763,0,0,0,0,0,0,0,227236,0,,0.0,80382237.0,25478.693789450335,1042988354232.066,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,27,Fwd IAT Min,6461763,6461763,0,0,0,0,0,0,0,228634,0,,0.0,47103958.0,47.598131964914195,1151247970.6331253,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,28,Bwd IAT Total,6461763,6461763,0,0,0,0,0,0,0,6460731,0,,0.0,119947264.0,656.1968154820905,62215173038.87427,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,29,Bwd IAT Mean,6461763,6461763,0,0,0,0,0,0,0,6460731,0,,0.0,3035014.076923078,20.214467337958347,41650633.87491541,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,30,Bwd IAT Std,6461763,6461763,0,0,0,0,0,0,0,6461577,0,,0.0,5968024.781731555,37.819705959242846,145147325.3621538,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,31,Bwd IAT Max,6461763,6461763,0,0,0,0,0,0,0,6460731,0,,0.0,21561549.0,137.6581289038301,2078857066.359125,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,32,Bwd IAT Min,6461763,6461763,0,0,0,0,0,0,0,6460754,0,,0.0,52.0,0.0005402550356613198,0.013263116268682531,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,33,Fwd PSH Flags,6461763,6461763,0,0,0,0,0,0,0,6461734,0,,0.0,1.0,4.487939282205179e-06,4.487919140606227e-06,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,34,Bwd Header Length,6461763,6461763,0,0,0,0,0,0,0,6460763,0,,0.0,1728.0,0.016854223839531113,11.636012716682671,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,35,Fwd Packets/s,6461763,6461763,0,0,0,0,0,0,0,227079,0,,0.0,4000000.0,1566840.754837965,573939321336.3612,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,36,Bwd Packets/s,6461763,6461763,0,0,0,0,0,0,0,6460677,0,,0.0,333333.33333333326,1.8982988694217544,62661.584611527345,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,37,Min Packet Length,6461763,6461763,0,0,0,0,0,0,0,509,0,,0.0,1472.0,630.6735918664908,307961.37677799386,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,38,Max Packet Length,6461763,6461763,0,0,0,0,0,0,0,312,0,,0.0,1472.0,630.691237050941,307953.7615213806,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,39,Packet Length Mean,6461763,6461763,0,0,0,0,0,0,0,312,0,,0.0,1472.0,630.6790437600515,307956.92894434556,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,40,Packet Length Std,6461763,6461763,0,0,0,0,0,0,0,6460170,0,,0.0,727.3755563668608,0.006872576024371805,1.4224600907192477,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,41,Packet Length Variance,6461763,6461763,0,0,0,0,0,0,0,6460170,0,,0.0,529075.2,1.422507323020455,286582.5186039848,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,42,SYN Flag Count,6461763,6461763,0,0,0,0,0,0,0,6461716,0,,0.0,1.0,7.273556767711851e-06,7.273503863083764e-06,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,43,RST Flag Count,6461763,6461763,0,0,0,0,0,0,0,6461734,0,,0.0,1.0,4.487939282205179e-06,4.487919140606227e-06,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,44,ACK Flag Count,6461763,6461763,0,0,0,0,0,0,0,6460920,0,,0.0,1.0,0.0001304597522378955,0.0001304427324909417,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,45,URG Flag Count,6461763,6461763,0,0,0,0,0,0,0,6461542,0,,0.0,1.0,3.4201192460942935e-05,3.420002273937716e-05,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,46,CWE Flag Count,6461763,6461763,0,0,0,0,0,0,0,6461607,0,,0.0,1.0,2.414201820772445e-05,2.4141435370681125e-05,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,47,Down/Up Ratio,6461763,6461763,0,0,0,0,0,0,0,6460977,0,,0.0,3.0,0.00014299503092267505,0.00019775839389210565,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,48,Average Packet Size,6461763,6461763,0,0,0,0,0,0,0,312,0,,0.0,2208.0,945.7733033304622,692722.9977403185,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,49,Avg Fwd Segment Size,6461763,6461763,0,0,0,0,0,0,0,395,0,,0.0,1472.0,630.6788688695708,307957.378177308,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,50,Avg Bwd Segment Size,6461763,6461763,0,0,0,0,0,0,0,6460895,0,,0.0,424.1428571428572,0.0025447935014177724,0.35731125000049085,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,51,Subflow Fwd Packets,6461763,6461763,0,0,0,0,0,0,0,0,0,,1.0,87193.0,2.7683508355227526,65277.16102109739,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,52,Subflow Fwd Bytes,6461763,6461763,0,0,0,0,0,0,0,395,0,,0.0,71840.0,1263.8460141605358,1247251.849888808,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,53,Subflow Bwd Packets,6461763,6461763,0,0,0,0,0,0,0,6460677,0,,0.0,312.0,0.0009396816317775803,0.04992728675643644,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,54,Subflow Bwd Bytes,6461763,6461763,0,0,0,0,0,0,0,6460895,0,,0.0,11642.0,0.047679093151512954,237.17136693198262,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,55,Init_Win_bytes_forward,6461763,6461763,0,0,0,0,0,0,0,47,6460699,6460699.0,-1.0,65535.0,1.7330760970341985,89135.98291192659,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,56,Init_Win_bytes_backward,6461763,6461763,0,0,0,0,0,0,0,785,6460763,6460763.0,-1.0,29200.0,-0.942301350266172,887.9452927821594,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,57,act_data_pkt_fwd,6461763,6461763,0,0,0,0,0,0,0,403,0,,0.0,231.0,1.0051885220798142,0.08889385828917393,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,58,Active Mean,6461763,6461763,0,0,0,0,0,0,0,6457718,0,,0.0,81408014.0,34.61699779073829,1177638228.1638012,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,59,Active Std,6461763,6461763,0,0,0,0,0,0,0,6461715,0,,0.0,36105975.66782814,27.669084981918648,352511566.02570593,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,60,Active Max,6461763,6461763,0,0,0,0,0,0,0,6457718,0,,0.0,81408014.0,76.2503788826671,2642029727.1720166,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,61,Active Min,6461763,6461763,0,0,0,0,0,0,0,6457718,0,,0.0,81408014.0,16.756178925163287,1058395649.9456724,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,62,Idle Mean,6461763,6461763,0,0,0,0,0,0,0,6457602,0,,0.0,80382237.0,25191.46518936391,1039716187289.2563,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,63,Idle Std,6461763,6461763,0,0,0,0,0,0,0,6461710,0,,0.0,13189204.584278462,44.18840807068243,286814158.7586484,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,64,Idle Max,6461763,6461763,0,0,0,0,0,0,0,6457602,0,,0.0,80382237.0,25244.552197906363,1041309342717.8425,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,65,Idle Min,6461763,6461763,0,0,0,0,0,0,0,6457602,0,,0.0,80382237.0,25157.532812020483,1039113613139.7655,False,Fold 2
+coverage_priority_3fold-fold-2,ATTACK,66,Inbound,6461763,6461763,0,0,0,0,0,0,0,1856,0,,0.0,1.0,0.999712771885938,0.00028714561407162416,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,1,Source Port,12047,12047,0,0,0,0,0,0,0,242,0,,0.0,65533.0,43678.63700506353,520302449.6866945,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,2,Destination Port,12047,12047,0,0,0,0,0,0,0,242,0,,0.0,63381.0,9858.889931103186,427818740.6891372,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,3,Protocol,12047,12047,0,0,0,0,0,0,0,242,0,,0.0,17.0,8.942890346144269,25.760165066667692,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,4,Flow Duration,12047,12047,0,0,0,0,0,0,0,138,0,,0.0,119909914.0,9380348.254088152,790825658128422.9,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,5,Total Fwd Packets,12047,12047,0,0,0,0,0,0,0,0,0,,1.0,20444.0,10.24080683987714,35860.84074204015,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,6,Total Backward Packets,12047,12047,0,0,0,0,0,0,0,3115,0,,0.0,31700.0,11.413961982236245,86455.93231274084,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,7,Total Length of Fwd Packets,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,188320.0,974.9508591350557,24748024.777198315,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,8,Total Length of Bwd Packets,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,58429504.0,10704.301983896405,291618037164.72485,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,9,Fwd Packet Length Max,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,3583.0,175.28255997343732,208746.93966679223,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,10,Fwd Packet Length Min,12047,12047,0,0,0,0,0,0,0,4882,0,,0.0,2033.0,15.154893334440112,2269.177468999586,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,11,Fwd Packet Length Mean,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,2033.0,48.51117810233241,12463.399088699196,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,12,Fwd Packet Length Std,12047,12047,0,0,0,0,0,0,0,7911,0,,0.0,1448.5830317934833,53.530968768727014,22271.281453148924,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,13,Bwd Packet Length Max,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,3564.0,300.8158877728895,555759.6475171454,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,14,Bwd Packet Length Min,12047,12047,0,0,0,0,0,0,0,6686,0,,0.0,1460.0,26.06557649207273,2688.6873241945186,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,15,Bwd Packet Length Mean,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,1850.7692307692307,101.95215152318082,55034.073857259245,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,16,Bwd Packet Length Std,12047,12047,0,0,0,0,0,0,0,9754,0,,0.0,1374.4294667149563,84.69623261510056,51360.13279682748,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,17,Flow Bytes/s,12047,11909,138,15,0,123,123,0,0,1992,0,,0.0,1298000000.0,7332430.077130182,3231303726045533.0,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,18,Flow Packets/s,12047,11909,138,0,0,138,138,0,0,0,0,,0.054343995425974595,3000000.0,275828.3059514701,404133965114.0449,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,19,Flow IAT Mean,12047,12047,0,0,0,0,0,0,0,138,0,,0.0,23001621.25,299460.46899688966,1040878180797.1154,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,20,Flow IAT Std,12047,12047,0,0,0,0,0,0,0,2451,0,,0.0,38966764.44367115,888055.6076848105,7735356104191.204,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,21,Flow IAT Max,12047,12047,0,0,0,0,0,0,0,138,0,,0.0,109710507.0,3956739.432887856,161146860491105.34,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,22,Flow IAT Min,12047,12047,0,0,0,0,0,0,0,1247,0,,0.0,6870651.0,8384.520959574991,21721700481.953537,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,23,Fwd IAT Total,12047,12047,0,0,0,0,0,0,0,1991,0,,0.0,119909914.0,9112367.642566625,790162782594620.2,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,24,Fwd IAT Mean,12047,12047,0,0,0,0,0,0,0,1991,0,,0.0,25979960.666666664,445018.26958542934,2154547567652.4316,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,25,Fwd IAT Std,12047,12047,0,0,0,0,0,0,0,7810,0,,0.0,44998607.523180656,1093204.252934824,12577078840580.06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,26,Fwd IAT Max,12047,12047,0,0,0,0,0,0,0,1991,0,,0.0,109710507.0,3810359.5093384227,160767669585733.78,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,27,Fwd IAT Min,12047,12047,0,0,0,0,0,0,0,2602,0,,0.0,6870651.0,7394.76765999834,22280908302.310234,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,28,Bwd IAT Total,12047,12047,0,0,0,0,0,0,0,3611,0,,0.0,119888620.0,7491085.41288288,655449719738102.6,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,29,Bwd IAT Mean,12047,12047,0,0,0,0,0,0,0,3611,0,,0.0,34401004.0,334584.0737465639,1675381133937.8833,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,30,Bwd IAT Std,12047,12047,0,0,0,0,0,0,0,9034,0,,0.0,59584281.56322776,845302.0130945462,9966661753878.604,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,31,Bwd IAT Max,12047,12047,0,0,0,0,0,0,0,3611,0,,0.0,103203006.0,3135220.8914252506,137972513280144.84,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,32,Bwd IAT Min,12047,12047,0,0,0,0,0,0,0,4212,0,,0.0,157.0,4.025400514650949,131.33030857827848,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,33,Fwd PSH Flags,12047,12047,0,0,0,0,0,0,0,9956,0,,0.0,1.0,0.17357018344816127,0.1434435748659321,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,34,Bwd Header Length,12047,12030,17,0,0,0,0,0,17,3196,0,,0.0,634024.0,286.0845386533665,35238015.137408234,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,35,Fwd Packets/s,12047,12047,0,0,0,0,0,0,0,138,0,,0.0,3000000.0,267410.7796112807,395458703227.0191,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,36,Bwd Packets/s,12047,12047,0,0,0,0,0,0,0,3115,0,,0.0,2000000.0,5257.876118449235,3585058861.854997,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,37,Min Packet Length,12047,12047,0,0,0,0,0,0,0,5117,0,,0.0,459.0,13.554660911430219,519.2080813306065,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,38,Max Packet Length,12047,12047,0,0,0,0,0,0,0,2007,0,,0.0,3583.0,350.196895492654,621958.3138510722,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,39,Packet Length Mean,12047,12047,0,0,0,0,0,0,0,2007,0,,0.0,1392.1904761904764,79.43989161276671,24306.123086908636,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,40,Packet Length Std,12047,12047,0,0,0,0,0,0,0,4306,0,,0.0,1293.9065486715635,96.28218828704772,44980.27259891193,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,41,Packet Length Variance,12047,12047,0,0,0,0,0,0,0,4306,0,,0.0,1674194.1566951573,54250.532380254204,26936477499.014828,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,42,SYN Flag Count,12047,12047,0,0,0,0,0,0,0,11990,0,,0.0,1.0,0.00473146841537312,0.004709081622007471,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,43,RST Flag Count,12047,12047,0,0,0,0,0,0,0,9956,0,,0.0,1.0,0.17357018344816127,0.1434435748659321,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,44,ACK Flag Count,12047,12047,0,0,0,0,0,0,0,9824,0,,0.0,1.0,0.1845272681995516,0.15047695549036175,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,45,URG Flag Count,12047,12047,0,0,0,0,0,0,0,5804,0,,0.0,1.0,0.5182203038100783,0.24966802052906928,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,46,CWE Flag Count,12047,12047,0,0,0,0,0,0,0,9634,0,,0.0,1.0,0.20029882958412867,0.16017920845135697,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,47,Down/Up Ratio,12047,12047,0,0,0,0,0,0,0,5087,0,,0.0,12.0,0.803768573088736,0.885042658486076,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,48,Average Packet Size,12047,12047,0,0,0,0,0,0,0,2007,0,,0.0,1461.8,88.51892473422873,27415.82234053821,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,49,Avg Fwd Segment Size,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,2033.0,48.511178102332416,12463.399088699192,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,50,Avg Bwd Segment Size,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,1850.7692307692307,101.95215152318082,55034.07385725925,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,51,Subflow Fwd Packets,12047,12047,0,0,0,0,0,0,0,0,0,,1.0,20444.0,10.24080683987714,35860.84074204015,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,52,Subflow Fwd Bytes,12047,12047,0,0,0,0,0,0,0,2186,0,,0.0,188320.0,974.9508591350557,24748024.777198315,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,53,Subflow Bwd Packets,12047,12047,0,0,0,0,0,0,0,3115,0,,0.0,31700.0,11.413961982236245,86455.93231274084,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,54,Subflow Bwd Bytes,12047,12047,0,0,0,0,0,0,0,4871,0,,0.0,58429504.0,10704.301983896405,291618037164.72485,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,55,Init_Win_bytes_forward,12047,12047,0,0,0,0,0,0,0,60,3597,3597.0,-1.0,65535.0,5688.058188760684,118595694.99794208,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,56,Init_Win_bytes_backward,12047,12047,0,0,0,0,0,0,0,358,6282,6282.0,-1.0,65535.0,2772.2731800448246,97256725.30571677,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,57,act_data_pkt_fwd,12047,12047,0,0,0,0,0,0,0,3684,0,,0.0,18766.0,6.585456960239063,30068.636654110032,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,58,Active Mean,12047,12047,0,0,0,0,0,0,0,10424,0,,0.0,12271715.0,90707.05140094634,336111471750.1504,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,59,Active Std,12047,12047,0,0,0,0,0,0,0,11015,0,,0.0,9090875.021102495,36386.23485825304,93220650069.62433,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,60,Active Max,12047,12047,0,0,0,0,0,0,0,10424,0,,0.0,25119537.0,137645.9952685316,669155919858.8422,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,61,Active Min,12047,12047,0,0,0,0,0,0,0,10424,0,,0.0,12271715.0,67964.39686228934,281270585648.053,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,62,Idle Mean,12047,12047,0,0,0,0,0,0,0,10421,0,,0.0,103111636.0,3536234.330194284,146733585887710.75,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,63,Idle Std,12047,12047,0,0,0,0,0,0,0,10994,0,,0.0,34755612.806825034,215189.07105208337,4094869420858.913,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,64,Idle Max,12047,12047,0,0,0,0,0,0,0,10421,0,,0.0,103111636.0,3733888.2852162356,161105379980397.9,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,65,Idle Min,12047,12047,0,0,0,0,0,0,0,10421,0,,0.0,103111636.0,3351849.483937909,139693717840325.33,False,Fold 2
+coverage_priority_3fold-fold-2,raw::BENIGN,66,Inbound,12047,12047,0,0,0,0,0,0,0,9794,0,,0.0,1.0,0.1870175147339586,0.15204196391669256,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,1,Source Port,3657497,3657497,0,0,0,0,0,0,0,15,0,,0.0,65440.0,760.1701324703745,411710.19681397814,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,2,Destination Port,3657497,3657497,0,0,0,0,0,0,0,15,0,,0.0,65535.0,32818.709197847566,357720890.67692816,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,3,Protocol,3657497,3657497,0,0,0,0,0,0,0,15,0,,0.0,17.0,16.998955843299434,0.011902952310161946,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,4,Flow Duration,3657497,3657497,0,0,0,0,0,0,0,141603,0,,0.0,119670279.0,44217.88717037906,1841839215828.4697,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,5,Total Fwd Packets,3657497,3657497,0,0,0,0,0,0,0,0,0,,1.0,232.0,2.0060103945403105,0.1474054178299573,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,6,Total Backward Packets,3657497,3657497,0,0,0,0,0,0,0,3657165,0,,0.0,54.0,0.00038769683201380674,0.007615987175353066,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,7,Total Length of Fwd Packets,3657497,3657497,0,0,0,0,0,0,0,125,0,,0.0,53128.0,459.07537367768145,7877.164819016947,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,8,Total Length of Bwd Packets,3657497,3657497,0,0,0,0,0,0,0,3657202,0,,0.0,6412.0,0.014589485650979329,60.16533123347876,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,9,Fwd Packet Length Max,3657497,3657497,0,0,0,0,0,0,0,125,0,,0.0,1424.0,228.88947933518463,131.0822847816916,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,10,Fwd Packet Length Min,3657497,3657497,0,0,0,0,0,0,0,141,0,,0.0,1424.0,228.87818445237244,130.88534544277428,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,11,Fwd Packet Length Mean,3657497,3657497,0,0,0,0,0,0,0,125,0,,0.0,1424.0,228.88320094389508,130.6187052300532,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,12,Fwd Packet Length Std,3657497,3657497,0,0,0,0,0,0,0,3656138,0,,0.0,169.48507207176806,0.005743838156897072,0.18769779507839934,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,13,Bwd Packet Length Max,3657497,3657497,0,0,0,0,0,0,0,3657202,0,,0.0,1017.0,0.003899661435128993,3.24020535878196,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,14,Bwd Packet Length Min,3657497,3657497,0,0,0,0,0,0,0,3657217,0,,0.0,24.0,0.00046315827463426425,0.002894661406388782,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,15,Bwd Packet Length Mean,3657497,3657497,0,0,0,0,0,0,0,3657202,0,,0.0,339.0,0.0010671185982535417,0.11626927458451634,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,16,Bwd Packet Length Std,3657497,3657497,0,0,0,0,0,0,0,3657481,0,,0.0,587.1652237658494,0.0012232894523455638,0.43413184106669395,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,17,Flow Bytes/s,3657497,3515894,141603,5,0,141598,141598,0,0,111,0,,0.0,2240000000.0,346763384.19342214,3.394139723086808e+16,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,18,Flow Packets/s,3657497,3515894,141603,0,0,141603,141603,0,0,0,0,,0.052723141701364974,2000000.0,1514847.4391520026,639514056350.8073,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,19,Flow IAT Mean,3657497,3657497,0,0,0,0,0,0,0,141603,0,,0.0,36863982.0,14612.741025527701,202077418123.8629,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,20,Flow IAT Std,3657497,3657497,0,0,0,0,0,0,0,3650909,0,,0.0,43802372.69511707,25283.28851927832,604966234322.7106,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,21,Flow IAT Max,3657497,3657497,0,0,0,0,0,0,0,141603,0,,0.0,75867961.0,43955.01979796564,1819037127131.3271,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,22,Flow IAT Min,3657497,3657497,0,0,0,0,0,0,0,142456,0,,0.0,36863982.0,29.001715380764495,504806631.6750952,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,23,Fwd IAT Total,3657497,3657497,0,0,0,0,0,0,0,141662,0,,0.0,119670053.0,44216.30252273612,1841837697707.2078,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,24,Fwd IAT Mean,3657497,3657497,0,0,0,0,0,0,0,141662,0,,0.0,36863982.0,14617.228354024823,202092789199.9838,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,25,Fwd IAT Std,3657497,3657497,0,0,0,0,0,0,0,3651162,0,,0.0,43802372.69511707,25288.484485418867,605006697116.7258,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,26,Fwd IAT Max,3657497,3657497,0,0,0,0,0,0,0,141662,0,,0.0,75867961.0,43954.54870120191,1819040868444.0693,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,27,Fwd IAT Min,3657497,3657497,0,0,0,0,0,0,0,142455,0,,0.0,36863982.0,28.49338413674703,503860583.0147505,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,28,Bwd IAT Total,3657497,3657497,0,0,0,0,0,0,0,3657188,0,,0.0,119670226.0,267.3138643722742,21108614635.940224,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,29,Bwd IAT Mean,3657497,3657497,0,0,0,0,0,0,0,3657188,0,,0.0,2979518.8108108104,10.375872447803818,22110280.631694134,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,30,Bwd IAT Std,3657497,3657497,0,0,0,0,0,0,0,3657451,0,,0.0,5968024.781731555,20.57485345271475,89291458.50201367,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,31,Bwd IAT Max,3657497,3657497,0,0,0,0,0,0,0,3657188,0,,0.0,21002456.0,74.17294122182474,1198475937.6726308,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,32,Bwd IAT Min,3657497,3657497,0,0,0,0,0,0,0,3657200,0,,0.0,52.0,0.00026493528224356706,0.00716138476059214,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,33,Fwd PSH Flags,3657497,3657497,0,0,0,0,0,0,0,3657492,0,,0.0,1.0,1.3670551199358502e-06,1.3670532510961416e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,34,Bwd Header Length,3657497,3657497,0,0,0,0,0,0,0,3657180,0,,0.0,1584.0,0.007259609508907299,4.152802652428223,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,35,Fwd Packets/s,3657497,3657497,0,0,0,0,0,0,0,141603,0,,0.0,2000000.0,1456197.3985318122,700162903932.498,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,36,Bwd Packets/s,3657497,3657497,0,0,0,0,0,0,0,3657165,0,,0.0,40816.32653061225,1.4779757846580832,38751.80465815664,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,37,Min Packet Length,3657497,3657497,0,0,0,0,0,0,0,142,0,,0.0,1424.0,228.87791650956916,130.7475443670503,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,38,Max Packet Length,3657497,3657497,0,0,0,0,0,0,0,116,0,,0.0,1424.0,228.89110394348916,132.42347625065466,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,39,Packet Length Mean,3657497,3657497,0,0,0,0,0,0,0,116,0,,0.0,1424.0,228.88336514603552,130.4699305391418,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,40,Packet Length Std,3657497,3657497,0,0,0,0,0,0,0,3656123,0,,0.0,549.6374562685237,0.006135531615860135,0.4580529189957355,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,41,Packet Length Variance,3657497,3657497,0,0,0,0,0,0,0,3656123,0,,0.0,302101.33333333326,0.4580905637439393,55625.47476528849,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,42,SYN Flag Count,3657497,3657497,0,0,0,0,0,0,0,3657496,0,,0.0,1.0,2.7341102398717006e-07,2.7341094923358195e-07,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,43,RST Flag Count,3657497,3657497,0,0,0,0,0,0,0,3657492,0,,0.0,1.0,1.3670551199358502e-06,1.3670532510961416e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,44,ACK Flag Count,3657497,3657497,0,0,0,0,0,0,0,3657207,0,,0.0,1.0,7.928919695627887e-05,7.928291017952492e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,45,URG Flag Count,3657497,3657497,0,0,0,0,0,0,0,3657463,0,,0.0,1.0,9.295974815563762e-06,9.295888400416002e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,46,CWE Flag Count,3657497,3657497,0,0,0,0,0,0,0,3657465,0,,0.0,1.0,8.749152767589423e-06,8.749076219915273e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,47,Down/Up Ratio,3657497,3657497,0,0,0,0,0,0,0,3657212,0,,0.0,3.0,8.667129460393258e-05,0.00010963030870554686,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,48,Average Packet Size,3657497,3657497,0,0,0,0,0,0,0,116,0,,0.0,2136.0,343.212695884908,301.61013550746725,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,49,Avg Fwd Segment Size,3657497,3657497,0,0,0,0,0,0,0,125,0,,0.0,1424.0,228.88320094389508,130.6187052300532,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,50,Avg Bwd Segment Size,3657497,3657497,0,0,0,0,0,0,0,3657202,0,,0.0,339.0,0.0010671185982535417,0.11626927458451634,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,51,Subflow Fwd Packets,3657497,3657497,0,0,0,0,0,0,0,0,0,,1.0,232.0,2.0060103945403105,0.1474054178299573,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,52,Subflow Fwd Bytes,3657497,3657497,0,0,0,0,0,0,0,125,0,,0.0,53128.0,459.07537367768145,7877.164819016947,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,53,Subflow Bwd Packets,3657497,3657497,0,0,0,0,0,0,0,3657165,0,,0.0,54.0,0.00038769683201380674,0.007615987175353066,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,54,Subflow Bwd Bytes,3657497,3657497,0,0,0,0,0,0,0,3657202,0,,0.0,6412.0,0.014589485650979329,60.16533123347876,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,55,Init_Win_bytes_forward,3657497,3657497,0,0,0,0,0,0,0,1,3657173,3657173.0,-1.0,65535.0,0.9607947730374087,61757.99180894591,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,56,Init_Win_bytes_backward,3657497,3657497,0,0,0,0,0,0,0,278,3657180,3657180.0,-1.0,29200.0,-0.9894802374410696,233.73769363081246,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,57,act_data_pkt_fwd,3657497,3657497,0,0,0,0,0,0,0,127,0,,0.0,231.0,1.0058485352141127,0.14286871431015002,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,58,Active Mean,3657497,3657497,0,0,0,0,0,0,0,3653661,0,,0.0,12544004.0,13.988184460575075,71498234.5386026,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,59,Active Std,3657497,3657497,0,0,0,0,0,0,0,3657472,0,,0.0,6672342.318769663,10.699663249220494,32113043.417532995,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,60,Active Max,3657497,3657497,0,0,0,0,0,0,0,3653661,0,,0.0,12544004.0,24.88785937486762,144808245.86107197,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,61,Active Min,3657497,3657497,0,0,0,0,0,0,0,3653661,0,,0.0,12544004.0,6.509720445430305,55370074.25807337,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,62,Idle Mean,3657497,3657497,0,0,0,0,0,0,0,3653553,0,,0.0,75867961.0,43857.46044387883,1817183601927.7773,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,63,Idle Std,3657497,3657497,0,0,0,0,0,0,0,3657467,0,,0.0,13189204.584278462,43.17342666278972,302044564.65071976,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,64,Idle Max,3657497,3657497,0,0,0,0,0,0,0,3653553,0,,0.0,75867961.0,43900.43179748339,1818486254439.069,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,65,Idle Min,3657497,3657497,0,0,0,0,0,0,0,3653553,0,,0.0,75867961.0,43826.219143857,1816599046309.4753,False,Fold 2
+coverage_priority_3fold-fold-2,raw::NetBIOS,66,Inbound,3657497,3657497,0,0,0,0,0,0,0,590,0,,0.0,1.0,0.9998386874958468,0.0001612864824284336,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,1,Source Port,1915122,1915122,0,0,0,0,0,0,0,60,0,,0.0,65413.0,814.6627650875519,1662326.0340950282,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,2,Destination Port,1915122,1915122,0,0,0,0,0,0,0,60,0,,0.0,65535.0,32806.728636086955,357837925.5032242,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,3,Protocol,1915122,1915122,0,0,0,0,0,0,0,60,0,,0.0,17.0,16.998399057605752,0.020803422189614982,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,4,Flow Duration,1915122,1915122,0,0,0,0,0,0,0,42983,0,,0.0,119114825.0,763.7272085015994,36317204567.96745,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,5,Total Fwd Packets,1915122,1915122,0,0,0,0,0,0,0,0,0,,1.0,87193.0,4.560312606716434,220112.6009789634,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,6,Total Backward Packets,1915122,1915122,0,0,0,0,0,0,0,1914922,0,,0.0,50.0,0.00044174731427031814,0.007959611075311158,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,7,Total Length of Fwd Packets,1915122,1915122,0,0,0,0,0,0,0,134,0,,0.0,23552.0,2931.044752240329,34442.07319975667,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,8,Total Length of Bwd Packets,1915122,1915122,0,0,0,0,0,0,0,1915004,0,,0.0,6418.0,0.022892536350164635,91.40761598761112,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,9,Fwd Packet Length Max,1915122,1915122,0,0,0,0,0,0,0,134,0,,0.0,1472.0,1463.282955341748,2834.9237929479377,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,10,Fwd Packet Length Min,1915122,1915122,0,0,0,0,0,0,0,149,0,,0.0,1472.0,1463.278766052501,2843.808112427711,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,11,Fwd Packet Length Mean,1915122,1915122,0,0,0,0,0,0,0,134,0,,0.0,1472.0,1463.2799277791462,2841.0331736559115,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,12,Fwd Packet Length Std,1915122,1915122,0,0,0,0,0,0,0,1915100,0,,0.0,599.6265504461923,0.0017057119852601442,0.5324936227065119,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,13,Bwd Packet Length Max,1915122,1915122,0,0,0,0,0,0,0,1915004,0,,0.0,1017.0,0.005979253541027662,5.281535344258841,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,14,Bwd Packet Length Min,1915122,1915122,0,0,0,0,0,0,0,1915020,0,,0.0,52.0,0.00034149260464868587,0.003293668321828448,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,15,Bwd Packet Length Mean,1915122,1915122,0,0,0,0,0,0,0,1915004,0,,0.0,406.8,0.0015652637863919137,0.2853984596306153,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,16,Bwd Packet Length Std,1915122,1915122,0,0,0,0,0,0,0,1915106,0,,0.0,507.9621158227365,0.0021307742829725983,0.7714320006537057,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,17,Flow Bytes/s,1915122,1872139,42983,0,0,42983,42983,0,0,74,0,,0.0,2944000000.0,2639951788.13461,4.53503100281376e+17,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,18,Flow Packets/s,1915122,1872139,42983,0,0,42983,42983,0,0,0,0,,0.05565876778306328,2000000.0,1803457.8294960884,208146339340.60995,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,19,Flow IAT Mean,1915122,1915122,0,0,0,0,0,0,0,42983,0,,0.0,23955495.0,97.56441638229333,1332597519.252886,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,20,Flow IAT Std,1915122,1915122,0,0,0,0,0,0,0,1912731,0,,0.0,41492130.13033519,164.71209641777455,3995661926.875575,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,21,Flow IAT Max,1915122,1915122,0,0,0,0,0,0,0,42983,0,,0.0,71866480.0,317.99001682399364,12234283545.855646,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,22,Flow IAT Min,1915122,1915122,0,0,0,0,0,0,0,43192,0,,0.0,2016066.0,4.484385328976434,3563810.7007581964,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,23,Fwd IAT Total,1915122,1915122,0,0,0,0,0,0,0,42998,0,,0.0,119114628.0,754.3987343887229,36266956689.70428,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,24,Fwd IAT Mean,1915122,1915122,0,0,0,0,0,0,0,42998,0,,0.0,23955495.0,101.17591129967592,1339674370.7093422,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,25,Fwd IAT Std,1915122,1915122,0,0,0,0,0,0,0,1912818,0,,0.0,41492130.13033519,166.40750497135556,4005762797.3196063,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,26,Fwd IAT Max,1915122,1915122,0,0,0,0,0,0,0,42998,0,,0.0,71866480.0,313.3259802769745,12221530006.06141,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,27,Fwd IAT Min,1915122,1915122,0,0,0,0,0,0,0,43193,0,,0.0,2016066.0,5.097485173268333,4285030.819144514,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,28,Bwd IAT Total,1915122,1915122,0,0,0,0,0,0,0,1914937,0,,0.0,119114706.0,242.65767977183674,21220644970.003307,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,29,Bwd IAT Mean,1915122,1915122,0,0,0,0,0,0,0,1914937,0,,0.0,2905236.731707318,12.655188171175851,19141482.32189644,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,30,Bwd IAT Std,1915122,1915122,0,0,0,0,0,0,0,1915078,0,,0.0,5146836.221835664,22.006660193617492,57297270.827782094,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,31,Bwd IAT Max,1915122,1915122,0,0,0,0,0,0,0,1914937,0,,0.0,17991812.0,58.266998655960215,519263434.3772556,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,32,Bwd IAT Min,1915122,1915122,0,0,0,0,0,0,0,1914941,0,,0.0,51.0,0.0005963066582703356,0.022618568956858386,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,33,Fwd PSH Flags,1915122,1915122,0,0,0,0,0,0,0,1915107,0,,0.0,1.0,7.832399189190039e-06,7.832337842712928e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,34,Bwd Header Length,1915122,1915122,0,0,0,0,0,0,0,1914969,0,,0.0,1560.0,0.008513295758703618,4.768843551077201,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,35,Fwd Packets/s,1915122,1915122,0,0,0,0,0,0,0,42983,0,,0.0,2000000.0,1762980.4644867512,274836482778.82806,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,36,Bwd Packets/s,1915122,1915122,0,0,0,0,0,0,0,1914922,0,,0.0,26666.66666666667,0.555758944395386,8771.780025788668,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,37,Min Packet Length,1915122,1915122,0,0,0,0,0,0,0,178,0,,0.0,1472.0,1463.277549941988,2846.3768911582333,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,38,Max Packet Length,1915122,1915122,0,0,0,0,0,0,0,74,0,,0.0,1472.0,1463.285339524062,2831.0493876440623,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,39,Packet Length Mean,1915122,1915122,0,0,0,0,0,0,0,74,0,,0.0,1472.0,1463.2796093497127,2841.2104559824547,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,40,Packet Length Std,1915122,1915122,0,0,0,0,0,0,0,1915011,0,,0.0,557.033840982754,0.0029301197654432475,0.979648672768173,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,41,Packet Length Variance,1915122,1915122,0,0,0,0,0,0,0,1915011,0,,0.0,310286.7,0.9796572583700268,170872.7009628868,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,42,SYN Flag Count,1915122,1915122,0,0,0,0,0,0,0,1915077,0,,0.0,1.0,2.3497197567570104e-05,2.3496645449276468e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,43,RST Flag Count,1915122,1915122,0,0,0,0,0,0,0,1915107,0,,0.0,1.0,7.832399189190039e-06,7.832337842712928e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,44,ACK Flag Count,1915122,1915122,0,0,0,0,0,0,0,1915016,0,,0.0,1.0,5.534895427027626e-05,5.534589076353734e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,45,URG Flag Count,1915122,1915122,0,0,0,0,0,0,0,1915042,0,,0.0,1.0,4.1772795675680215e-05,4.1771050709221406e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,46,CWE Flag Count,1915122,1915122,0,0,0,0,0,0,0,1915098,0,,0.0,1.0,1.2531838702704062e-05,1.2531681655722643e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,47,Down/Up Ratio,1915122,1915122,0,0,0,0,0,0,0,1915018,0,,0.0,3.0,6.422567335135834e-05,8.824090592775665e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,48,Average Packet Size,1915122,1915122,0,0,0,0,0,0,0,74,0,,0.0,2208.0,2194.4670721258417,6576.164299896499,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,49,Avg Fwd Segment Size,1915122,1915122,0,0,0,0,0,0,0,134,0,,0.0,1472.0,1463.2799277791462,2841.0331736559115,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,50,Avg Bwd Segment Size,1915122,1915122,0,0,0,0,0,0,0,1915004,0,,0.0,406.8,0.0015652637863919137,0.2853984596306153,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,51,Subflow Fwd Packets,1915122,1915122,0,0,0,0,0,0,0,0,0,,1.0,87193.0,4.560312606716434,220112.6009789634,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,52,Subflow Fwd Bytes,1915122,1915122,0,0,0,0,0,0,0,134,0,,0.0,23552.0,2931.044752240329,34442.07319975667,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,53,Subflow Bwd Packets,1915122,1915122,0,0,0,0,0,0,0,1914922,0,,0.0,50.0,0.00044174731427031814,0.007959611075311158,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,54,Subflow Bwd Bytes,1915122,1915122,0,0,0,0,0,0,0,1915004,0,,0.0,6418.0,0.022892536350164635,91.40761598761112,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,55,Init_Win_bytes_forward,1915122,1915122,0,0,0,0,0,0,0,45,1914936,1914936.0,-1.0,65535.0,-0.4519226451369679,15613.684214282624,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,56,Init_Win_bytes_backward,1915122,1915122,0,0,0,0,0,0,0,100,1914969,1914969.0,-1.0,29200.0,-0.8866630950926357,1217.316874732491,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,57,act_data_pkt_fwd,1915122,1915122,0,0,0,0,0,0,0,136,0,,0.0,21.0,1.0031172948772977,0.011904928119243836,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,58,Active Mean,1915122,1915122,0,0,0,0,0,0,0,1915105,0,,0.0,81408014.0,52.65259529157934,3636865199.402242,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,59,Active Std,1915122,1915122,0,0,0,0,0,0,0,1915120,0,,0.0,36105975.66782814,19.649773327227127,681924501.1387724,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,60,Active Max,1915122,1915122,0,0,0,0,0,0,0,1915105,0,,0.0,81408014.0,82.20223620218451,6211824928.093691,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,61,Active Min,1915122,1915122,0,0,0,0,0,0,0,1915105,0,,0.0,81408014.0,42.50811854283957,3460490393.2637,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,62,Idle Mean,1915122,1915122,0,0,0,0,0,0,0,1915105,0,,0.0,71866480.0,214.78754747739302,11878656630.468977,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,63,Idle Std,1915122,1915122,0,0,0,0,0,0,0,1915120,0,,0.0,4836178.290414291,2.823184064012846,12382578.257483678,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,64,Idle Max,1915122,1915122,0,0,0,0,0,0,0,1915105,0,,0.0,71866480.0,218.93905766838876,11992314495.892572,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,65,Idle Min,1915122,1915122,0,0,0,0,0,0,0,1915105,0,,0.0,71866480.0,212.1097888280747,11834105848.698662,False,Fold 2
+coverage_priority_3fold-fold-2,raw::LDAP,66,Inbound,1915122,1915122,0,0,0,0,0,0,0,666,0,,0.0,1.0,0.9996522414759994,0.0003476375880090231,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,1,Source Port,702184,702184,0,0,0,0,0,0,0,4,0,,0.0,65532.0,39813.79136237796,346434085.54999864,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,2,Destination Port,702184,702184,0,0,0,0,0,0,0,4,0,,0.0,65535.0,32828.99824262586,357881014.65694994,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,3,Protocol,702184,702184,0,0,0,0,0,0,0,4,0,,0.0,17.0,16.999589851093155,0.005092514037794726,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,4,Flow Duration,702184,702184,0,0,0,0,0,0,0,32730,0,,0.0,65467052.0,3157.100486482175,24880824359.446594,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,5,Total Fwd Packets,702184,702184,0,0,0,0,0,0,0,0,0,,1.0,8724.0,2.0517699064632606,361.04899579079154,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,6,Total Backward Packets,702184,702184,0,0,0,0,0,0,0,702162,0,,0.0,34.0,0.00024352591343579434,0.004991509856488928,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,7,Total Length of Fwd Packets,702184,702184,0,0,0,0,0,0,0,24,0,,0.0,71840.0,1122.3935805999565,195182.51129576282,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,8,Total Length of Bwd Packets,702184,702184,0,0,0,0,0,0,0,702170,0,,0.0,6194.0,0.031065931436774448,156.19852108246877,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,9,Fwd Packet Length Max,702184,702184,0,0,0,0,0,0,0,24,0,,0.0,1472.0,559.447351406469,45820.74944691731,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,10,Fwd Packet Length Min,702184,702184,0,0,0,0,0,0,0,31,0,,0.0,1472.0,559.4306592004377,45819.074333503035,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,11,Fwd Packet Length Mean,702184,702184,0,0,0,0,0,0,0,24,0,,0.0,1472.0,559.4385204991625,45817.43160856379,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,12,Fwd Packet Length Std,702184,702184,0,0,0,0,0,0,0,702158,0,,0.0,766.7211574838229,0.007514942915140456,3.8550876482572356,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,13,Bwd Packet Length Max,702184,702184,0,0,0,0,0,0,0,702170,0,,0.0,976.0,0.005932917867681408,5.45063300141297,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,14,Bwd Packet Length Min,702184,702184,0,0,0,0,0,0,0,702176,0,,0.0,52.0,0.00013386804598224973,0.004209704887043393,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,15,Bwd Packet Length Mean,702184,702184,0,0,0,0,0,0,0,702170,0,,0.0,233.00000000000003,0.00138734526894204,0.23266466383890963,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,16,Bwd Packet Length Std,702184,702184,0,0,0,0,0,0,0,702177,0,,0.0,393.1546260696928,0.002154299648112497,0.7459805574347383,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,17,Flow Bytes/s,702184,669454,32730,1,0,32729,32729,0,0,22,0,,0.0,2944000000.0,951411286.6671876,2.8460525512855664e+17,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,18,Flow Packets/s,702184,669454,32730,0,0,32730,32730,0,0,0,0,,0.061099436705963184,4000000.0,1683250.6759013326,454930102426.67566,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,19,Flow IAT Mean,702184,702184,0,0,0,0,0,0,0,32730,0,,0.0,21822350.666666664,1005.5116178415208,2591423389.8677373,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,20,Flow IAT Std,702184,702184,0,0,0,0,0,0,0,700225,0,,0.0,37797414.89909881,1722.2659388001377,7689961926.077527,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,21,Flow IAT Max,702184,702184,0,0,0,0,0,0,0,32730,0,,0.0,65467046.0,3030.026736581864,23289076815.64392,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,22,Flow IAT Min,702184,702184,0,0,0,0,0,0,0,33090,0,,0.0,4755860.0,13.30893754343591,32211318.392659023,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,23,Fwd IAT Total,702184,702184,0,0,0,0,0,0,0,32735,0,,0.0,65467052.0,3151.896151151266,24867662029.453484,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,24,Fwd IAT Mean,702184,702184,0,0,0,0,0,0,0,32735,0,,0.0,21822350.666666664,1005.9018306719614,2591726742.519578,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,25,Fwd IAT Std,702184,702184,0,0,0,0,0,0,0,700233,0,,0.0,37797414.89909881,1721.9494700533169,7689579732.632777,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,26,Fwd IAT Max,702184,702184,0,0,0,0,0,0,0,32735,0,,0.0,65467046.0,3028.2173162589875,23293405022.003258,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,27,Fwd IAT Min,702184,702184,0,0,0,0,0,0,0,33093,0,,0.0,4755860.0,13.309060018456702,32211318.396059312,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,28,Bwd IAT Total,702184,702184,0,0,0,0,0,0,0,702163,0,,0.0,11580923.0,79.7495385824799,645069710.362374,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,29,Bwd IAT Mean,702184,702184,0,0,0,0,0,0,0,702163,0,,0.0,2859773.666666667,9.02309327037682,14991152.631583277,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,30,Bwd IAT Std,702184,702184,0,0,0,0,0,0,0,702173,0,,0.0,4953272.422788831,16.218851541498495,45742247.85921334,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,31,Bwd IAT Max,702184,702184,0,0,0,0,0,0,0,702163,0,,0.0,8579320.0,41.37249780684269,207548368.22882447,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,32,Bwd IAT Min,702184,702184,0,0,0,0,0,0,0,702165,0,,0.0,3.0,4.842035705740946e-05,0.00010253488217883076,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,33,Fwd PSH Flags,702184,702184,0,0,0,0,0,0,0,702182,0,,0.0,1.0,2.848256297494672e-06,2.8482481849307376e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,34,Bwd Header Length,702184,702184,0,0,0,0,0,0,0,702165,0,,0.0,1104.0,0.00708646166816675,5.224699989983603,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,35,Fwd Packets/s,702184,702184,0,0,0,0,0,0,0,32730,0,,0.0,4000000.0,1604791.416406728,559635874716.7836,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,36,Bwd Packets/s,702184,702184,0,0,0,0,0,0,0,702162,0,,0.0,20000.0,0.059879901008276025,914.2584952108242,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,37,Min Packet Length,702184,702184,0,0,0,0,0,0,0,32,0,,0.0,1472.0,559.4305623597235,45819.17609965417,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,38,Max Packet Length,702184,702184,0,0,0,0,0,0,0,23,0,,0.0,1472.0,559.4492796759818,45821.63330921193,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,39,Packet Length Mean,702184,702184,0,0,0,0,0,0,0,23,0,,0.0,1472.0,559.4387390612332,45817.27537443991,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,40,Packet Length Std,702184,702184,0,0,0,0,0,0,0,702155,0,,0.0,727.3755563668608,0.00794377991627476,3.8880041116772133,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,41,Packet Length Variance,702184,702184,0,0,0,0,0,0,0,702155,0,,0.0,529075.2,3.888067215316532,1438496.1352470256,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,42,SYN Flag Count,702184,702184,0,0,0,0,0,0,0,702184,0,,0.0,0.0,0.0,0.0,True,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,43,RST Flag Count,702184,702184,0,0,0,0,0,0,0,702182,0,,0.0,1.0,2.848256297494672e-06,2.8482481849307376e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,44,ACK Flag Count,702184,702184,0,0,0,0,0,0,0,702173,0,,0.0,1.0,1.5665409636220713e-05,1.566516423116157e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,45,URG Flag Count,702184,702184,0,0,0,0,0,0,0,702175,0,,0.0,1.0,1.281715333872603e-05,1.2816989059306302e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,46,CWE Flag Count,702184,702184,0,0,0,0,0,0,0,702178,0,,0.0,1.0,8.544768892484016e-06,8.544695879408574e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,47,Down/Up Ratio,702184,702184,0,0,0,0,0,0,0,702172,0,,0.0,3.0,2.8482562974946767e-05,5.981257099099444e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,48,Average Packet Size,702184,702184,0,0,0,0,0,0,0,23,0,,0.0,2208.0,838.7391246530948,103149.38568251365,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,49,Avg Fwd Segment Size,702184,702184,0,0,0,0,0,0,0,24,0,,0.0,1472.0,559.4385204991625,45817.43160856379,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,50,Avg Bwd Segment Size,702184,702184,0,0,0,0,0,0,0,702170,0,,0.0,233.0,0.0013873452689420395,0.23266466383890955,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,51,Subflow Fwd Packets,702184,702184,0,0,0,0,0,0,0,0,0,,1.0,8724.0,2.0517699064632606,361.04899579079154,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,52,Subflow Fwd Bytes,702184,702184,0,0,0,0,0,0,0,24,0,,0.0,71840.0,1122.3935805999565,195182.51129576282,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,53,Subflow Bwd Packets,702184,702184,0,0,0,0,0,0,0,702162,0,,0.0,34.0,0.00024352591343579434,0.004991509856488928,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,54,Subflow Bwd Bytes,702184,702184,0,0,0,0,0,0,0,702170,0,,0.0,6194.0,0.031065931436774448,156.19852108246877,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,55,Init_Win_bytes_forward,702184,702184,0,0,0,0,0,0,0,0,702164,702164.0,-1.0,65535.0,-0.7196988253791031,11053.91312146378,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,56,Init_Win_bytes_backward,702184,702184,0,0,0,0,0,0,0,7,702165,702165.0,-1.0,259.0,-0.9956720745559569,1.0916595186369717,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,57,act_data_pkt_fwd,702184,702184,0,0,0,0,0,0,0,24,0,,0.0,55.0,1.0067403985280214,0.019757068936015188,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,58,Active Mean,702184,702184,0,0,0,0,0,0,0,702022,0,,0.0,3053340.0,4.349690394540461,13276964.313491218,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,59,Active Std,702184,702184,0,0,0,0,0,0,0,702184,0,,0.0,0.0,0.0,0.0,True,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,60,Active Max,702184,702184,0,0,0,0,0,0,0,702022,0,,0.0,3053340.0,4.349690394540461,13276964.313491218,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,61,Active Min,702184,702184,0,0,0,0,0,0,0,702022,0,,0.0,3053340.0,4.349690394540461,13276964.313491218,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,62,Idle Mean,702184,702184,0,0,0,0,0,0,0,702014,0,,0.0,65467046.0,1844.9432812482196,19586679085.36495,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,63,Idle Std,702184,702184,0,0,0,0,0,0,0,702184,0,,0.0,0.0,0.0,0.0,True,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,64,Idle Max,702184,702184,0,0,0,0,0,0,0,702014,0,,0.0,65467046.0,1844.9432812482196,19586679085.36495,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,65,Idle Min,702184,702184,0,0,0,0,0,0,0,702014,0,,0.0,65467046.0,1844.9432812482196,19586679085.36495,False,Fold 2
+coverage_priority_3fold-fold-2,raw::MSSQL,66,Inbound,702184,702184,0,0,0,0,0,0,0,151,0,,0.0,1.0,0.9997849566495388,0.00021499710681827035,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,1,Source Port,186960,186960,0,0,0,0,0,0,0,21,0,,0.0,65526.0,971.8515404364575,12409929.733105283,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,2,Destination Port,186960,186960,0,0,0,0,0,0,0,21,0,,0.0,65535.0,32735.3790436457,358409177.56366235,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,3,Protocol,186960,186960,0,0,0,0,0,0,0,21,0,,0.0,17.0,16.966672015404363,0.3769540721436929,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,4,Flow Duration,186960,186960,0,0,0,0,0,0,0,9763,0,,0.0,119947408.0,18291.730503851097,1710005168647.0034,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,5,Total Fwd Packets,186960,186960,0,0,0,0,0,0,0,0,0,,1.0,312.0,2.0174101412066743,1.3690753636626638,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,6,Total Backward Packets,186960,186960,0,0,0,0,0,0,0,186428,0,,0.0,312.0,0.019453359007274275,1.4759747974609025,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,7,Total Length of Fwd Packets,186960,186960,0,0,0,0,0,0,0,112,0,,0.0,4306.0,460.90879332477544,5649.755951774575,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,8,Total Length of Bwd Packets,186960,186960,0,0,0,0,0,0,0,186519,0,,0.0,11642.0,1.0113072314933684,5496.22819906133,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,9,Fwd Packet Length Max,186960,186960,0,0,0,0,0,0,0,112,0,,0.0,1000.0,229.93967158750525,984.0223713940709,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,10,Fwd Packet Length Min,186960,186960,0,0,0,0,0,0,0,155,0,,0.0,1000.0,229.80940308087287,956.7373463274689,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,11,Fwd Packet Length Mean,186960,186960,0,0,0,0,0,0,0,112,0,,0.0,1000.0,229.8320443629791,949.8597109401053,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,12,Fwd Packet Length Std,186960,186960,0,0,0,0,0,0,0,186913,0,,0.0,690.1362184380704,0.03822458735852326,8.568991432076288,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,13,Bwd Packet Length Max,186960,186960,0,0,0,0,0,0,0,186519,0,,0.0,1017.0,0.2037387676508342,184.92517322743652,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,14,Bwd Packet Length Min,186960,186960,0,0,0,0,0,0,0,186556,0,,0.0,52.0,0.013436029097133073,0.10598121895008562,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,15,Bwd Packet Length Mean,186960,186960,0,0,0,0,0,0,0,186519,0,,0.0,424.1428571428572,0.045833475903380466,6.275667030178024,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,16,Bwd Packet Length Std,186960,186960,0,0,0,0,0,0,0,186922,0,,0.0,496.158916406498,0.06285037010330938,20.619404875086225,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,17,Flow Bytes/s,186960,177197,9763,0,0,9763,9763,0,0,99,0,,0.0,2000000000.0,382723853.21206117,2.51835526414569e+16,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,18,Flow Packets/s,186960,177197,9763,0,0,9763,9763,0,0,0,0,,0.04245927698899528,2000000.0,1666733.7776130496,470027040057.65704,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,19,Flow IAT Mean,186960,186960,0,0,0,0,0,0,0,9763,0,,0.0,47103958.0,2006.651219855145,47904347644.31812,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,20,Flow IAT Std,186960,186960,0,0,0,0,0,0,0,186305,0,,0.0,46408704.14928836,1931.4452930102643,55244618458.58449,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,21,Flow IAT Max,186960,186960,0,0,0,0,0,0,0,9763,0,,0.0,80382237.0,6100.9644950791535,233555569186.1708,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,22,Flow IAT Min,186960,186960,0,0,0,0,0,0,0,9829,0,,0.0,47103958.0,993.1120827984591,29777669630.98022,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,23,Fwd IAT Total,186960,186960,0,0,0,0,0,0,0,9841,0,,0.0,119947247.0,18221.917404792464,1709970254398.7263,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,24,Fwd IAT Mean,186960,186960,0,0,0,0,0,0,0,9841,0,,0.0,47103958.0,2162.3430783325184,48471049507.77639,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,25,Fwd IAT Std,186960,186960,0,0,0,0,0,0,0,186624,0,,0.0,46408704.14928836,2089.1105734104713,56379393433.77176,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,26,Fwd IAT Max,186960,186960,0,0,0,0,0,0,0,9841,0,,0.0,80382237.0,6136.219405220369,234059925139.49997,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,27,Fwd IAT Min,186960,186960,0,0,0,0,0,0,0,9893,0,,0.0,47103958.0,985.4817394094988,29766946222.87902,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,28,Bwd IAT Total,186960,186960,0,0,0,0,0,0,0,186443,0,,0.0,119947264.0,14665.01248930252,1517351960420.045,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,29,Bwd IAT Mean,186960,186960,0,0,0,0,0,0,0,186443,0,,0.0,3035014.076923078,332.15272653603853,754517943.6312126,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,30,Bwd IAT Std,186960,186960,0,0,0,0,0,0,0,186875,0,,0.0,5601897.12051197,618.2897663962043,2510744260.6604524,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,31,Bwd IAT Max,186960,186960,0,0,0,0,0,0,0,186443,0,,0.0,21561549.0,2554.489607402653,42299658684.01683,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,32,Bwd IAT Min,186960,186960,0,0,0,0,0,0,0,186448,0,,0.0,49.0,0.007199400941377833,0.08618051779168262,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,33,Fwd PSH Flags,186960,186960,0,0,0,0,0,0,0,186953,0,,0.0,1.0,3.7441163885323047e-05,3.7439762044569284e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,34,Bwd Header Length,186960,186960,0,0,0,0,0,0,0,186449,0,,0.0,1728.0,0.32667950363714177,252.35447006116672,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,35,Fwd Packets/s,186960,186960,0,0,0,0,0,0,0,9763,0,,0.0,2000000.0,1579666.6180957973,583066799813.4469,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,36,Bwd Packets/s,186960,186960,0,0,0,0,0,0,0,186428,0,,0.0,333333.33333333326,30.77809429500302,1313469.6685897661,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,37,Min Packet Length,186960,186960,0,0,0,0,0,0,0,157,0,,0.0,1000.0,229.80728498074458,957.6263076479282,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,38,Max Packet Length,186960,186960,0,0,0,0,0,0,0,99,0,,0.0,1017.0,230.00906611039792,1055.617509803932,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,39,Packet Length Mean,186960,186960,0,0,0,0,0,0,0,99,0,,0.0,1000.0,229.8373176430405,948.3719222331139,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,40,Packet Length Std,186960,186960,0,0,0,0,0,0,0,186881,0,,0.0,563.4938627290747,0.057652636972585124,15.562244032976059,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,41,Packet Length Variance,186960,186960,0,0,0,0,0,0,0,186881,0,,0.0,317525.33333333326,15.565567859525645,1663467.1916876035,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,42,SYN Flag Count,186960,186960,0,0,0,0,0,0,0,186959,0,,0.0,1.0,5.34873769790329e-06,5.348709088908332e-06,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,43,RST Flag Count,186960,186960,0,0,0,0,0,0,0,186953,0,,0.0,1.0,3.7441163885323047e-05,3.7439762044569284e-05,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,44,ACK Flag Count,186960,186960,0,0,0,0,0,0,0,186524,0,,0.0,1.0,0.0023320496362858353,0.002326611180779749,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,45,URG Flag Count,186960,186960,0,0,0,0,0,0,0,186862,0,,0.0,1.0,0.0005241762943945231,0.000523901533606921,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,46,CWE Flag Count,186960,186960,0,0,0,0,0,0,0,186866,0,,0.0,1.0,0.0005027813436029099,0.0005025285545234332,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,47,Down/Up Ratio,186960,186960,0,0,0,0,0,0,0,186575,0,,0.0,3.0,0.002481814291827128,0.0035560999046244917,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,48,Average Packet Size,186960,186960,0,0,0,0,0,0,0,99,0,,0.0,1500.0,344.68426764220936,2146.4051100059446,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,49,Avg Fwd Segment Size,186960,186960,0,0,0,0,0,0,0,112,0,,0.0,1000.0,229.8320443629791,949.8597109401054,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,50,Avg Bwd Segment Size,186960,186960,0,0,0,0,0,0,0,186519,0,,0.0,424.1428571428572,0.045833475903380466,6.275667030178024,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,51,Subflow Fwd Packets,186960,186960,0,0,0,0,0,0,0,0,0,,1.0,312.0,2.0174101412066743,1.3690753636626638,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,52,Subflow Fwd Bytes,186960,186960,0,0,0,0,0,0,0,112,0,,0.0,4306.0,460.90879332477544,5649.755951774575,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,53,Subflow Bwd Packets,186960,186960,0,0,0,0,0,0,0,186428,0,,0.0,312.0,0.019453359007274275,1.4759747974609025,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,54,Subflow Bwd Bytes,186960,186960,0,0,0,0,0,0,0,186519,0,,0.0,11642.0,1.0113072314933684,5496.22819906133,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,55,Init_Win_bytes_forward,186960,186960,0,0,0,0,0,0,0,1,186426,186426.0,-1.0,65535.0,48.435339109970016,1668852.202472803,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,56,Init_Win_bytes_backward,186960,186960,0,0,0,0,0,0,0,400,186449,186449.0,-1.0,29200.0,-0.388821138211382,13642.741276402292,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,57,act_data_pkt_fwd,186960,186960,0,0,0,0,0,0,0,116,0,,0.0,22.0,1.0076647411210955,0.08121532106318788,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,58,Active Mean,186960,186960,0,0,0,0,0,0,0,186930,0,,0.0,14006532.5,367.10882646167175,1998971085.9554992,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,59,Active Std,186960,186960,0,0,0,0,0,0,0,186939,0,,0.0,21352441.64894186,545.7069434691756,4569813504.727725,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,60,Active Max,186960,186960,0,0,0,0,0,0,0,186930,0,,0.0,45536681.0,1290.1316431322196,24799528912.44685,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,61,Active Min,186960,186960,0,0,0,0,0,0,0,186930,0,,0.0,159.0,0.014216944801026957,1.776445289691479,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,62,Idle Mean,186960,186960,0,0,0,0,0,0,0,186930,0,,0.0,80382237.0,3561.7975225389882,174444937638.4063,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,63,Idle Std,186960,186960,0,0,0,0,0,0,0,186939,0,,0.0,7584329.732065696,653.7312788303543,3876817321.605633,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,64,Idle Max,186960,186960,0,0,0,0,0,0,0,186930,0,,0.0,80382237.0,4513.431145699612,202871044584.4548,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,65,Idle Min,186960,186960,0,0,0,0,0,0,0,186930,0,,0.0,80382237.0,3027.620239623448,165508689416.71524,False,Fold 2
+coverage_priority_3fold-fold-2,raw::Portmap,66,Inbound,186960,186960,0,0,0,0,0,0,0,449,0,,0.0,1.0,0.9975984167736414,0.0023958156243654447,False,Fold 2
