@@ -1168,3 +1168,9 @@ The preserved scope is Protocol A binary, Fold 1 descriptive stress evidence and
 The owner provisionally accepted V8 real-audit results reviewed at 64acd81f87e28c14590b84979b677b15f8984bb5 and authorized aggregate-only report corrections and feature-engineering design. The corrected run and verification are linked in reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md. The design is reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md. No engineered candidate, final schema, implementation or real-data execution is approved.
 
 D049 and the frozen binary preprocessing remain in force. Retain the 66 features, 16 exclusions, Fold 1 descriptive scope, Fold 2 fit-only decisions, sequential Fold 3 lock, December lock, inactive Protocol B and 14 core plus two optional experiments. No model training, feature selection, preprocessing refit, source scan or HPC submission occurred.
+
+## Decision ID: D062 — Phase 6.3 closure and Phase 6.4 synthetic implementation
+
+The owner accepted the Phase 6.3 correction checkpoint at 16fb23782ad209719e293727ecfa133f8dbe6a1e. Phase 6.3 is closed without another source-data audit. The owner approved Phase 6.4 implementation and synthetic verification of six candidates. The two directional IAT variants remain support screens only. See reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md.
+
+The 66 ordered baseline features, 16 exclusions, binary experiment methodology and 14 core plus two optional configurations remain in force. The six active formulas are provisional. No final candidate or schema is approved. Fold 2 remains the only primary feature-decision scope. Fold 1 remains descriptive, and Fold 3 statistical and December locks are active. Real execution, target HPC submission, production preprocessing fit, Protocol B, sequence/deployment activation and model training remain unauthorized. No V2.0 model has been trained.

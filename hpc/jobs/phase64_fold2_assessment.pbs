@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N ddos_p64_fold2
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+# Preparation only. Do not submit this wrapper for real execution.
+set -Eeuo pipefail
+
+: "${PBS_O_WORKDIR:?Start from the verified project checkout}"
+: "${PHASE64_PYTHON:?Set the verified Python executable}"
+cd "$PBS_O_WORKDIR"
+export PYTHONPATH="$PWD/src"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+"$PHASE64_PYTHON" -B scripts/run_phase64_assessment.py --assert-real-disabled
+printf '%s\n' 'Phase 6.4 real assessment is disabled. Owner review and a separately authorized activation are required.'
+exit 3

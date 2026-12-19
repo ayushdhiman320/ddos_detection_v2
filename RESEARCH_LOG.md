@@ -345,3 +345,7 @@ Findings include exact missing-rate/Bwd Header Length counts; the approved zero-
 ## Phase 6.3 corrections and Phase 6.4 design — D061
 
 Reprocessed saved aggregates into version 002, preserved all 62 heatmap axes and explicit NaN rendering, separated unique pairs and replicated seed observations, and verified MI ranking independently. Fold 2 missing-row union is bounded by 227,217–227,234. Phase 5 standard scaling emitted no IQR diagnostic; Phase 6 coincident quartiles are pre-imputation natural-sample observations. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md. Registered five corrected pilot plots and retained the original run. Prepared reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md, the candidate registry and the proposed one-traversal fit-only assessment. No candidate is approved.
+
+## Phase 6.3 acceptance and Phase 6.4 synthetic implementation — D062
+
+Owner acceptance closes Phase 6.3 without rerunning the real audit. Added six Float64 candidate formulas and two directional IAT support screens, a fixture-only adapter over the existing Fold 2 routing pipeline, bounded fit-only evidence, matched complete-case V8 MI, and immutable aggregate publication. Tested formula, fail-closed source and output behavior, and deterministic sampling. Local synthetic benchmarks and target preparation are documented in reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md. No traffic results or candidate approvals were produced.

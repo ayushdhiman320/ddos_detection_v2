@@ -83,7 +83,7 @@ Exact definitions and comparators must be reconciled with the complete blueprint
 
 ## Portfolio reconciliation pending
 
-The handoff describes E04 as binary, while the table permits binary/attack classification. Its exact scope remains pending. E09–E14 also mix candidate group counts and evaluation views, whose definitions and accounting remain to be reconciled with the blueprint. The 14 core and two optional entries, architecture and execution gates are preserved. D049 closes binary preprocessing readiness. D060 and the latest decision record the aggregate audit and design-only checkpoint.
+The handoff describes E04 as binary, while the table permits binary/attack classification. Its exact scope remains pending. E09–E14 also mix candidate group counts and evaluation views, whose definitions and accounting remain to be reconciled with the blueprint. The 14 core and two optional entries, architecture and execution gates are preserved. D049 closes binary preprocessing readiness. D062 closes the aggregate audit and records the Phase 6.4 synthetic implementation checkpoint. The portfolio discrepancies above remain unresolved and the budget is unchanged.
 
 ## Budgets and pilot strategy
 

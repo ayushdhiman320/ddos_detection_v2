@@ -115,3 +115,7 @@ The results report is `reports/dataset/phase6/PHASE6_SYNTHETIC_BENCHMARK_RESULTS
 ## Phase 6.3 corrected aggregate figures
 
 Version 002 replaces the five Phase 6.3 display entries with corrected pilot figures, keeps version 001 marked superseded, and retains numerical sources and lineage. Both Spearman heatmaps show 62 features with distinct NaN shading. The global index uses repository-relative figure paths and its documented status vocabulary. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md. Phase 6.4 remains design only and has no measured figures.
+
+## Phase 6.4 synthetic rendering preparation
+
+The optional aggregate-only renderer writes 300-DPI PNG, PDF and SVG with numerical backing and provenance. It requires a completed synthetic assessment and labels the fixture explicitly. Synthetic figures in the local tests are temporary. No measured Phase 6.4 network-traffic figure is indexed. Matplotlib is optional for the assessment and HPC compatibility checks.

@@ -7,6 +7,8 @@ Project version: DDoS Detection V2.0
 
 D049 closed Phase 5 for Protocol A binary split, completed-flow eligibility, and independent fold preprocessing artifacts and previews. D060 recorded the executed V8 Fold 1/Fold 2 audit and its initial analysis. The owner provisionally accepted that audit and authorized analysis corrections and Phase 6.4 design only. The corrected aggregate analysis is under reports/dataset/phase6/real_audit_analysis_20261218_002/. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md and reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md.
 
+D062 formally closes Phase 6.3 following owner acceptance. Phase 6.4 candidate implementation and local synthetic verification are complete. Real execution remains disabled at both entry points, and no candidate or final schema is approved. Details and verification: reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md.
+
 The approved ordered baseline retains 66 features and 16 exclusions. Fold 1 is descriptive stress evidence. Fold 2 fit is primary for feature decisions. Fold 3 statistical release, December source access, Protocol B, sequence construction and deployment remain gated. Earlier validation preview and Fold 3 preprocessing aggregate exposure remain disclosed. HPC stageout and node-clock observations remain unresolved. No V2.0 model has been trained or scored.
 
 ## Completed
@@ -66,7 +68,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Owner review of the Phase 6.4 design and proposed bounded Fold 2 assessment. Implementation and source execution require separate scope approval. The v4 upload and benchmark steps below the earlier dated checkpoints are historical.
+Owner review of the Phase 6.4 synthetic implementation checkpoint and proposed bounded Fold 2 assessment. Target verification, real activation and source execution remain subject to separate scope approval. The v4 upload and benchmark steps below the earlier dated checkpoints are historical.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

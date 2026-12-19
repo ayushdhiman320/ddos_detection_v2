@@ -1,6 +1,6 @@
 # Phase 6.3 aggregate analysis closure corrections
 
-The owner provisionally accepted the real V8 results reviewed at `64acd81f87e28c14590b84979b677b15f8984bb5`. The corrections use the same 23 downloaded report members and the same fit scope. The original download and analysis `001` are immutable. The corrected [run 002](real_audit_analysis_20261218_002/analysis_provenance.json) records the parent digest, input report digests, config and inventory digests, renderer digest, dependency versions, and hashes of all derived files. The underlying audit was not rerun.
+D062 records final owner acceptance and closure of Phase 6.3 at the subsequent correction checkpoint. The owner had provisionally accepted the real V8 results reviewed at `64acd81f87e28c14590b84979b677b15f8984bb5`. The corrections use the same 23 downloaded report members and the same fit scope. The original download and analysis `001` are immutable. The corrected [run 002](real_audit_analysis_20261218_002/analysis_provenance.json) records the parent digest, input report digests, config and inventory digests, renderer digest, dependency versions, and hashes of all derived files. The underlying audit was not rerun.
 
 ## Corrections and measured results
 

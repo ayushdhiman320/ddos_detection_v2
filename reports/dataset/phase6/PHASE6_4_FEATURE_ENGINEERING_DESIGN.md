@@ -1,6 +1,6 @@
 # Phase 6.4 feature engineering design
 
-**Status** | Owner review pending. Every candidate is unapproved. This checkpoint contains design and planning only.
+**Status** | D062 approves implementation and synthetic verification of the six active candidates. See [implementation checkpoint](PHASE6_4_IMPLEMENTATION_CHECKPOINT.md). Every candidate remains unapproved for model use. Directional IAT remains support-screen only. Real execution remains disabled.
 
 The unchanged ordered 66-feature configuration and its 16 exclusions remain the control. Use Fold 2 eligible inner-fit evidence for decisions. Fold 1 remains descriptive stress evidence. Keep Fold 3 statistics locked until the Fold 2 decision and evidence are frozen and separately authorized for release. December source data remains locked. Protocol B remains inactive. The 14 core configurations and two optional enhancements are preserved. No V2.0 ML or DL models have been trained.
 

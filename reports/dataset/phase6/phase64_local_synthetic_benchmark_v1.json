@@ -1,0 +1,167 @@
+{
+  "scope": "generated synthetic fixtures only",
+  "runs": [
+    {
+      "cli_summary": "Synthetic rows=20000 fixture_seconds=1.273 elapsed_seconds=5.521 collector_seconds=4.163 peak_rss_bytes=147750912",
+      "performance": {
+        "scope": "synthetic_only",
+        "source_rows": 20000,
+        "stream_and_setup_seconds": 3.282198300003074,
+        "sample_finalization_seconds": 0.8618339000095148,
+        "candidate_screen_seconds": {
+          "LOG-DURATION": 0.0020160000130999833,
+          "LOG-BWD-BYTES": 0.0014608999917982146,
+          "SHARE-PACKETS": 0.002079999991110526,
+          "SHARE-BYTES": 0.001815399999031797,
+          "ASYM-PACKET-SIZE": 0.0021634000004269183,
+          "CV-IAT-FLOW": 0.0023347999958787113,
+          "CV-IAT-FWD": 0.0016979999927571043,
+          "CV-IAT-BWD": 0.0021375999931478873
+        },
+        "candidate_sample_seconds": {
+          "LOG-DURATION": 0.06187540000246372,
+          "LOG-BWD-BYTES": 0.0896717000141507,
+          "SHARE-PACKETS": 0.12374109998927452,
+          "SHARE-BYTES": 0.1401282999868272,
+          "ASYM-PACKET-SIZE": 0.1510469000058947,
+          "CV-IAT-FLOW": 0.14369349999469705
+        },
+        "elapsed_before_provenance_seconds": 4.162831199995708,
+        "peak_rss_bytes": 147750912,
+        "peak_rss_method": "Windows PeakWorkingSetSize"
+      },
+      "versions": {
+        "python": "3.14.6",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2"
+      },
+      "implementation_sha256": {
+        "phase64_assessment.py": "0f3490a4fe4b7818a38bb48ce70271060f5a4f5777cf89906f14137a26cbb159",
+        "phase64_features.py": "808aa50b0920c06c421e5edf0683ef30e6066d44a3414a3c2549a00cd760e5dc"
+      },
+      "samples": [
+        {
+          "seed": 20261205,
+          "natural": 10000,
+          "benign": 500,
+          "attack_selected": 9500,
+          "retained_vectors": 29500,
+          "raw_label_descriptive_cap": 5000,
+          "balanced_mi_attack_quotas": {
+            "LDAP": 128,
+            "MSSQL": 121,
+            "NetBIOS": 129,
+            "Portmap": 122
+          }
+        },
+        {
+          "seed": 20261206,
+          "natural": 10000,
+          "benign": 500,
+          "attack_selected": 9500,
+          "retained_vectors": 29500,
+          "raw_label_descriptive_cap": 5000,
+          "balanced_mi_attack_quotas": {
+            "LDAP": 128,
+            "MSSQL": 121,
+            "NetBIOS": 129,
+            "Portmap": 122
+          }
+        }
+      ],
+      "chunk_size": 20000,
+      "sample_capacities": {
+        "natural": 100000,
+        "benign": 12047,
+        "attack": 25000,
+        "raw_label_descriptive": 5000,
+        "per_attack_label_heap": 12047
+      },
+      "implementation_lf_single_terminal_newline_sha256": {
+        "phase64_assessment.py": "0bfa00e2d716a7e5c9ecf47c60807f7d57579bf6fccad9d76c6235fa2dbf6aa1",
+        "phase64_features.py": "9a17201e5caf95495f40e9d4c324573c4da7b87f057b72e3d7937d88980a3a06"
+      }
+    },
+    {
+      "cli_summary": "Synthetic rows=170000 fixture_seconds=10.808 elapsed_seconds=41.046 collector_seconds=29.935 peak_rss_bytes=434257920",
+      "performance": {
+        "scope": "synthetic_only",
+        "source_rows": 170000,
+        "stream_and_setup_seconds": 25.445175200002268,
+        "sample_finalization_seconds": 4.469403199997032,
+        "candidate_screen_seconds": {
+          "LOG-DURATION": 0.013164599979063496,
+          "LOG-BWD-BYTES": 0.012075099992216565,
+          "SHARE-PACKETS": 0.0164160999993328,
+          "SHARE-BYTES": 0.014987999995355494,
+          "ASYM-PACKET-SIZE": 0.01732790000096429,
+          "CV-IAT-FLOW": 0.016672199999447912,
+          "CV-IAT-FWD": 0.014639199987868778,
+          "CV-IAT-BWD": 0.014916400003130548
+        },
+        "candidate_sample_seconds": {
+          "LOG-DURATION": 0.247747800021898,
+          "LOG-BWD-BYTES": 0.4058294999995269,
+          "SHARE-PACKETS": 0.5529213000118034,
+          "SHARE-BYTES": 0.639410300005693,
+          "ASYM-PACKET-SIZE": 0.6508244999859016,
+          "CV-IAT-FLOW": 0.6752369000023464
+        },
+        "elapsed_before_provenance_seconds": 29.93540899999789,
+        "peak_rss_bytes": 434257920,
+        "peak_rss_method": "Windows PeakWorkingSetSize"
+      },
+      "versions": {
+        "python": "3.14.6",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2"
+      },
+      "implementation_sha256": {
+        "phase64_assessment.py": "0f3490a4fe4b7818a38bb48ce70271060f5a4f5777cf89906f14137a26cbb159",
+        "phase64_features.py": "808aa50b0920c06c421e5edf0683ef30e6066d44a3414a3c2549a00cd760e5dc"
+      },
+      "samples": [
+        {
+          "seed": 20261205,
+          "natural": 85000,
+          "benign": 4250,
+          "attack_selected": 25000,
+          "retained_vectors": 162438,
+          "raw_label_descriptive_cap": 5000,
+          "balanced_mi_attack_quotas": {
+            "LDAP": 1093,
+            "MSSQL": 1029,
+            "NetBIOS": 1093,
+            "Portmap": 1035
+          }
+        },
+        {
+          "seed": 20261206,
+          "natural": 85000,
+          "benign": 4250,
+          "attack_selected": 25000,
+          "retained_vectors": 162438,
+          "raw_label_descriptive_cap": 5000,
+          "balanced_mi_attack_quotas": {
+            "LDAP": 1093,
+            "MSSQL": 1029,
+            "NetBIOS": 1093,
+            "Portmap": 1035
+          }
+        }
+      ],
+      "chunk_size": 20000,
+      "sample_capacities": {
+        "natural": 100000,
+        "benign": 12047,
+        "attack": 25000,
+        "raw_label_descriptive": 5000,
+        "per_attack_label_heap": 12047
+      },
+      "implementation_lf_single_terminal_newline_sha256": {
+        "phase64_assessment.py": "0bfa00e2d716a7e5c9ecf47c60807f7d57579bf6fccad9d76c6235fa2dbf6aa1",
+        "phase64_features.py": "9a17201e5caf95495f40e9d4c324573c4da7b87f057b72e3d7937d88980a3a06"
+      }
+    }
+  ]
+}
