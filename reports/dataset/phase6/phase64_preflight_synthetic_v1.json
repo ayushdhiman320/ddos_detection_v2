@@ -1,0 +1,127 @@
+{
+  "scope": "local synthetic preflight only",
+  "cli_summary": "Synthetic rows=260000 fixture_seconds=13.991 elapsed_seconds=62.860 collector_seconds=48.511 peak_rss_bytes=None peak_working_set_bytes=606498816",
+  "performance": {
+    "scope": "synthetic_only",
+    "source_rows": 260000,
+    "stream_and_setup_seconds": 38.8410714000056,
+    "sample_finalization_seconds": 9.644068599998718,
+    "candidate_screen_seconds": {
+      "LOG-DURATION": 0.023400000005494803,
+      "LOG-BWD-BYTES": 0.02126270000007935,
+      "SHARE-PACKETS": 0.024826900000334717,
+      "SHARE-BYTES": 0.02165640000021085,
+      "ASYM-PACKET-SIZE": 0.025874699975247495,
+      "CV-IAT-FLOW": 0.024968300014734268,
+      "CV-IAT-FWD": 0.021122999998624437,
+      "CV-IAT-BWD": 0.02111369998601731
+    },
+    "candidate_sample_seconds": {
+      "LOG-DURATION": 0.28146190001280047,
+      "LOG-BWD-BYTES": 0.4784273000113899,
+      "SHARE-PACKETS": 1.0247588000056567,
+      "SHARE-BYTES": 1.4531272000022,
+      "ASYM-PACKET-SIZE": 1.4232820000033826,
+      "CV-IAT-FLOW": 1.710494099985226
+    },
+    "elapsed_before_provenance_seconds": 48.51102140000148,
+    "peak_rss_bytes": null,
+    "peak_working_set_bytes": 606498816,
+    "peak_memory_method": "Windows peak working set",
+    "current_linux_rss_after_finalization_bytes": null,
+    "current_linux_rss_guard_bytes": 7516192768
+  },
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "samples": [
+    {
+      "seed": 20261205,
+      "natural": 100000,
+      "benign": 6500,
+      "attack_selected": 25000,
+      "per_attack_label_retained": {
+        "MSSQL": 12047,
+        "NetBIOS": 12047,
+        "Portmap": 12047,
+        "LDAP": 12047
+      },
+      "retained_vectors": 179688,
+      "raw_label_descriptive_cap": 5000,
+      "balanced_mi_attack_quotas": {
+        "LDAP": 1671,
+        "MSSQL": 1574,
+        "NetBIOS": 1671,
+        "Portmap": 1584
+      },
+      "membership_sha256": {
+        "natural": "9be380ddcb688732648ddbacec3825a7daa8af20bf4e735329cc0c2a94a381bb",
+        "BENIGN": "dd10bc79d64ef3f478face9dfdb087845ad9f9e25d2d68340770b813de11060d",
+        "ATTACK": "c08d2b462926061b69bc85eadd682a54ddefc0da864225797ee639843e643979",
+        "raw:MSSQL": "6f3a8209be9fd3b4821ea83fdb0f7a277c06d8f4986e0251ecd143b460ff239e",
+        "raw:NetBIOS": "187038fac403147ecc43f8439dc044f6ac390f954685d67e8b6416f57eeeab21",
+        "raw:Portmap": "f102126a3272122d7380c6329e258347077080835558550909e656c79e2fe979",
+        "raw:LDAP": "925b3fcf559222da5bbf0472d116a4631d1383618fb69767958c05fecbd39cd7",
+        "mi:LDAP": "dd0e430458f70577c9ce5c8ed7f514738b2476be17bfd7612aeb72c11a51413b",
+        "mi:MSSQL": "800992bdb32b55c4e1fec7717f8e179005994bc32d7391f9afed1e704f68ac2e",
+        "mi:NetBIOS": "bd835b372d50c159314b6e30cf8cb1ff000074615f0568355a6393ef91e24372",
+        "mi:Portmap": "5e162e30ae7475a332d4da88d85a45f4fa5683f1d75582a246cb72a62f1730ec",
+        "mi:BENIGN": "dd10bc79d64ef3f478face9dfdb087845ad9f9e25d2d68340770b813de11060d"
+      }
+    },
+    {
+      "seed": 20261206,
+      "natural": 100000,
+      "benign": 6500,
+      "attack_selected": 25000,
+      "per_attack_label_retained": {
+        "MSSQL": 12047,
+        "NetBIOS": 12047,
+        "Portmap": 12047,
+        "LDAP": 12047
+      },
+      "retained_vectors": 179688,
+      "raw_label_descriptive_cap": 5000,
+      "balanced_mi_attack_quotas": {
+        "LDAP": 1671,
+        "MSSQL": 1574,
+        "NetBIOS": 1671,
+        "Portmap": 1584
+      },
+      "membership_sha256": {
+        "natural": "4c3970516c4fb9db23b984dca8a37b5f3021f57f73079011ca5cd30b4a7ded1b",
+        "BENIGN": "0a9398d24aab68c8366224c7e6cc5442183d475e209114c4f3891c83b5762293",
+        "ATTACK": "0ae24301df1dc8ac2246f56f8d453beb3f14fc09fc28d2f45b1a1c9d7fc83175",
+        "raw:MSSQL": "e8ed79b0dee42aaf9bb0283a53db6087ab92bcf9d66fb0443428731d478aa020",
+        "raw:NetBIOS": "a589c9336827ea539945d9bf3ed05d1a900173cab687f6763a54e79945b09cc7",
+        "raw:Portmap": "4b978a08d51e9e2d175885d6d6f5dd420010f6c8c6e7b78d6ef23c703022fecc",
+        "raw:LDAP": "1ccc297b47abd5cec9e0d011b7e3ba1f5e1c297d6257158ae318025e2ff816f6",
+        "mi:LDAP": "e6866fa6a1c8a79037cf13d20afe02a7c22834cc7fd24aa75d2d42bd62111bf5",
+        "mi:MSSQL": "23ddab8b18dd9354848c3031e9d5a62a57c317df71ffbae1f166138a29f270b6",
+        "mi:NetBIOS": "b7040ba90786b7e30ef32b8b39439d9363b17240926e600a91eeabc07863aa18",
+        "mi:Portmap": "9aa328955444393a3208b7e4fc2482d53599b8632167b46dcc693554b99276f1",
+        "mi:BENIGN": "0a9398d24aab68c8366224c7e6cc5442183d475e209114c4f3891c83b5762293"
+      }
+    }
+  ],
+  "chunk_size": 20000,
+  "output_sha256": {
+    "ASSESSMENT_INTERPRETATION.md": "ccf74152bb8b2c0dd82e0a3adb11df80878ce04f0950d44921eee72a3a4d8fab",
+    "candidate_distribution_sampled.csv": "4d4fbca7cb71384238b747919ccdf3a829c3d8fbd6113bcfe61ed9c4be0ca47d",
+    "candidate_mi.csv": "0515e212278db4929980aa5b6ccfc6af49c6cb43c970b62a3de6d027dbc374fc",
+    "candidate_quality_exact.csv": "5d6e3806d10e8f62bf9d7d5a46e1bcdccb3093c7e4bada8263edc5141a2cd639",
+    "candidate_scale_diagnostics.json": "d7ec77eabaaffaf68ac98647a5fe9c4abff946e0829bad49d20a902e297131c4",
+    "candidate_seed_sensitivity.csv": "476d69f2fee40f630cc5864e8b14491e36868088358914eec78d6798431157b1",
+    "candidate_spearman.csv": "ef8bd10d5e068c73acd8217fa512c2a11f830d77d8099b4fab08073057221cc1",
+    "performance.json": "fb79c58243bd84094e6dcd97034046ff2c9805c3b4ea7ec84396d3c2b3eaacae",
+    "support.csv": "e35ad1ff035e13fcf7d45897e13a50a8406c57670f3162e7adacdba0099acd6a"
+  },
+  "assessment_implementation_sha256": {
+    "phase64_assessment.py": "2f40d010825d04d75269271adf070df1f5fac3f86975d640a5d9497bc1fe0e52",
+    "phase64_features.py": "1171a769a5ff31586fea56080dd2bb5d59e8ff810adb75bf26dbd44371c265de",
+    "phase64_release.py": "cbb7fe33e9e30dab823ab5d9ffaa9fb00a84a1ca5814d0ebbaa4789cb00a29c8",
+    "phase64_runtime.py": "46ecfd3db2cfcfa4d67285f1618d8d70702e6c93f91a338b0f9ece22cdca6f2a"
+  }
+}

@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 import numpy as np
 
@@ -20,7 +21,11 @@ from ddos_detection_v2.data.phase64_features import (
     BWD_BYTES, BWD_PACKETS, FWD_BYTES, FWD_PACKETS, INPUTS, REASONS,
     LogScale, candidate_representation, estimate_scale, evaluate,
 )
-from ddos_detection_v2.data.phase6_source_adapter import Phase6SourceAdapterError
+from ddos_detection_v2.data.phase64_release import RELEASE_ID, REQUIRED_PATHS, authorization_window, check_release
+from ddos_detection_v2.data.phase64_runtime import RSS_LIMIT_BYTES, enforce_memory_limit
+from ddos_detection_v2.data.release_identity import (
+    CHECKSUM_INDEX_NAME, MANIFEST_NAME, create_release_checksum_file, create_release_manifest,
+)
 from run_phase64_assessment import generate_fixture, main
 
 
@@ -113,7 +118,11 @@ class NumericalTests(unittest.TestCase):
         cfg, *_ = load_contract()
         names = cfg["feature_allowlist"]
         baseline = {name: np.array([4.0]) for name in names}
-        p = candidate_representation(baseline, names, fold_id=FOLD_ID, scales={})
+        with self.assertRaisesRegex(ValueError, "requires a valid fold-specific scale"):
+            candidate_representation(baseline, names, fold_id=FOLD_ID, scales={})
+        scales = {name: estimate_scale(name, np.ones(100), FOLD_ID, 20261205)
+                  for name in ("LOG-DURATION", "LOG-BWD-BYTES")}
+        p = candidate_representation(baseline, names, fold_id=FOLD_ID, scales=scales)
         self.assertEqual((len(p), len(baseline)), (70, 66))
         self.assertEqual(p[list(p)[names.index(BWD_BYTES)]].shape, (1,))
         self.assertNotIn(BWD_BYTES, p)
@@ -124,11 +133,17 @@ class NumericalTests(unittest.TestCase):
                           {FWD_PACKETS: np.array([1, 2, 3, 4]), BWD_PACKETS: np.array([1, 2, np.nan, 4])},
                           np.array([0, 0, 1, 1]), 20261205)
         for row in rows:
-            self.assertEqual((row["original_support"], row["retained_support"]), (4, 2))
-            self.assertEqual((row["retained_benign"], row["retained_attack"]), (1, 1))
-            self.assertAlmostEqual(row["target_entropy_nats"], np.log(2))
-            self.assertEqual(row["sample_n"], 2)
-        short = matched_mi("candidate", np.array([2, np.nan]), {}, np.array([0, 1]), 20261205)
+            retained = 3 if row["comparator"] == FWD_PACKETS else 2
+            self.assertEqual((row["original_support"], row["retained_support"]), (4, retained))
+            self.assertEqual((row["retained_benign"], row["retained_attack"]), (1, retained - 1))
+            self.assertEqual(row["sample_n"], retained)
+        mixed = matched_mi("candidate", np.array([1, 2, 3, 4]),
+                           {"a": np.array([1, np.nan, 3, 4]), "b": np.array([1, 2, 3, 4])},
+                           np.array([0, 0, 1, 1]), 20261205)
+        self.assertEqual([(r["comparator"], r["retained_support"]) for r in mixed],
+                         [("a", 3), ("a", 3), ("b", 4), ("b", 4)])
+        short = matched_mi("candidate", np.array([2, np.nan]), {"original": np.array([1, 2])},
+                           np.array([0, 1]), 20261205)
         self.assertEqual(short[0]["status"], "insufficient_class_support")
 
 
@@ -168,6 +183,10 @@ class IntegrationTests(unittest.TestCase):
                          "candidate_spearman.csv", "candidate_mi.csv", "candidate_seed_sensitivity.csv",
                          "candidate_scale_diagnostics.json"):
             self.assertEqual((a / filename).read_bytes(), (b / filename).read_bytes(), filename)
+        pa, pb = (json.loads((p / "assessment_provenance.json").read_bytes()) for p in (a, b))
+        self.assertEqual([s["membership_sha256"] for s in pa["samples"]],
+                         [s["membership_sha256"] for s in pb["samples"]])
+        self.assertNotEqual(pa["samples"][0]["membership_sha256"]["natural"], "")
 
     def test_containment_and_reason_conservation(self):
         out = self.collect("test-002")
@@ -181,6 +200,11 @@ class IntegrationTests(unittest.TestCase):
                 self.assertEqual(int(row["rows"]), fit)
         self.assertTrue(any(int(row.get("flag_nonfinite_removed_by_cleaning") or 0) for row in exact))
         self.assertTrue(any(int(row.get("flag_fractional_packet_count") or 0) for row in exact))
+        for row in exact:
+            if row["candidate"] in ("LOG-DURATION", "LOG-BWD-BYTES"):
+                self.assertEqual(sum(int(row[f"flag_log_{part}"]) for part in
+                                     ("finite_positive", "zero", "cleaned_missing", "invalid_negative")),
+                                 int(row["rows"]))
 
     def test_fixture_allowlist_and_december_rejection(self):
         november = self.fixture / "CSV-03-11" / "03-11"
@@ -197,7 +221,7 @@ class IntegrationTests(unittest.TestCase):
                 collect_source(self.fixture, self.temp / "reject")
             self.assertEqual(main(["--real-data"]), 3)
             self.assertEqual(main(["--assert-real-disabled"]), 0)
-        with self.assertRaisesRegex(Phase6SourceAdapterError, "fixture marker"):
+        with self.assertRaisesRegex(ValueError, "fixture marker"):
             collect_source(self.temp, self.temp / "reject", synthetic_fixture=True,
                            synthetic_reference=self.expected)
 
@@ -215,6 +239,60 @@ class IntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside source trees"):
             collect_source(self.fixture, target, synthetic_fixture=True, synthetic_reference=self.expected)
         self.assertFalse(target.exists())
+
+    def test_memory_safeguard(self):
+        with patch("ddos_detection_v2.data.phase64_runtime.current_rss_bytes", return_value=RSS_LIMIT_BYTES):
+            with self.assertRaisesRegex(MemoryError, "7 GiB"):
+                enforce_memory_limit()
+
+    def test_time_gate_and_real_fixture_separation(self):
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
+        self.assertEqual(authorization_window("2026-12-18T11:59:00Z", "2026-12-18T12:10:00Z", now=now).minute, 10)
+        for start, end in [("2026-12-18T12:11:00Z", "2026-12-18T12:30:00Z"),
+                           ("2026-12-18T11:00:00Z", "2026-12-18T12:00:00Z"),
+                           ("2026-12-18T11:00:00Z", "2026-12-20T11:00:00Z")]:
+            with self.assertRaises(PermissionError):
+                authorization_window(start, end, now=now)
+        with self.assertRaisesRegex(PermissionError, "refuses synthetic"):
+            collect_source(self.fixture, self.temp / "closed", synthetic_reference=self.expected)
+        copy = self.temp / "copied-marker"
+        shutil.copytree(self.fixture, copy)
+        with self.assertRaisesRegex(ValueError, "in-process"):
+            collect_source(copy, self.temp / "closed", synthetic_fixture=True, synthetic_reference=self.expected)
+        with (patch("ddos_detection_v2.data.phase64_release.REAL_DATA_EXECUTION_ENABLED", True),
+              patch("ddos_detection_v2.data.phase64_assessment.source_files", side_effect=AssertionError("source access"))):
+            with self.assertRaisesRegex(PermissionError, "incomplete"):
+                collect_source(self.fixture, self.temp / "closed")
+
+    def test_phase64_release_inventory_and_tamper(self):
+        root = self.temp / RELEASE_ID
+        archive = self.temp / "release.zip"
+        for name in REQUIRED_PATHS:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"synthetic package identity fixture\n")
+        commit = "a" * 40
+        manifest = create_release_manifest(root, REQUIRED_PATHS, source_commit_sha=commit,
+                                           release_id=RELEASE_ID, approved_release_id=RELEASE_ID)
+        (root / MANIFEST_NAME).write_bytes(json.dumps(manifest).encode())
+        (root / CHECKSUM_INDEX_NAME).write_bytes(create_release_checksum_file(manifest))
+        with zipfile.ZipFile(archive, "x") as zf:
+            for name in REQUIRED_PATHS | {MANIFEST_NAME, CHECKSUM_INDEX_NAME}:
+                zf.write(root / name, arcname=f"{RELEASE_ID}/{name}")
+        binding = {"release_id": RELEASE_ID, "reviewed_commit_sha": commit,
+                   "release_archive_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+                   "release_manifest_sha256": hashlib.sha256((root / MANIFEST_NAME).read_bytes()).hexdigest(),
+                   "release_file_index_sha256": manifest["checksum_file_sha256"]}
+        self.assertEqual(check_release(root, archive, commit, binding)["release_id"], RELEASE_ID)
+        extra = root / "tests/extra.py"
+        extra.write_bytes(b"unexpected")
+        with self.assertRaisesRegex(ValueError, "exact inventory"):
+            check_release(root, archive, commit, binding)
+        extra.unlink()
+        (root / "scripts/run_phase64_assessment.py").write_bytes(b"modified")
+        with self.assertRaisesRegex(ValueError, "differs"):
+            check_release(root, archive, commit, binding)
 
     def test_pinned_approval_and_quotas(self):
         config, plan, _, ids, quotas = load_contract()

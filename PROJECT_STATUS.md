@@ -9,6 +9,8 @@ D049 closed Phase 5 for Protocol A binary split, completed-flow eligibility, and
 
 D062 formally closes Phase 6.3 following owner acceptance. Phase 6.4 candidate implementation and local synthetic verification are complete. Real execution remains disabled at both entry points, and no candidate or final schema is approved. Details and verification: reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md.
 
+D063 records final Phase 6.4 hardening and the prepared Phase 6.4 Fold 2 synthetic release. The real CLI and source adapter remain disabled. Release details and local evidence are in reports/dataset/phase6/PHASE6_4_PREFLIGHT_CHECKPOINT.md. Target compatibility and HPC execution are pending owner review.
+
 The approved ordered baseline retains 66 features and 16 exclusions. Fold 1 is descriptive stress evidence. Fold 2 fit is primary for feature decisions. Fold 3 statistical release, December source access, Protocol B, sequence construction and deployment remain gated. Earlier validation preview and Fold 3 preprocessing aggregate exposure remain disclosed. HPC stageout and node-clock observations remain unresolved. No V2.0 model has been trained or scored.
 
 ## Completed

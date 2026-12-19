@@ -349,3 +349,7 @@ Reprocessed saved aggregates into version 002, preserved all 62 heatmap axes and
 ## Phase 6.3 acceptance and Phase 6.4 synthetic implementation — D062
 
 Owner acceptance closes Phase 6.3 without rerunning the real audit. Added six Float64 candidate formulas and two directional IAT support screens, a fixture-only adapter over the existing Fold 2 routing pipeline, bounded fit-only evidence, matched complete-case V8 MI, and immutable aggregate publication. Tested formula, fail-closed source and output behavior, and deterministic sampling. Local synthetic benchmarks and target preparation are documented in reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md. No traffic results or candidate approvals were produced.
+
+## Phase 6.4 hardening and target preflight — D063
+
+The strengthened assessment records pair-specific MI populations, exact log diagnostics and membership fingerprints. It defers incomplete candidate representations and monitors Linux current RSS. The release binds the accepted Fold 2 inputs and separates exact bytes from normalized-text identities. The synthetic workload saturated the bounded sampling states locally. The target run, source access and candidate selection remain pending. See reports/dataset/phase6/PHASE6_4_PREFLIGHT_CHECKPOINT.md.

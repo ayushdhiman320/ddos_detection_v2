@@ -19,7 +19,7 @@ def main() -> int:
         parser.error("output must be outside the immutable evidence directory")
     provenance_file = source / "assessment_provenance.json"
     provenance = json.loads(provenance_file.read_bytes())
-    if (provenance.get("schema") != "phase64-assessment-v1"
+    if (provenance.get("schema") not in {"phase64-assessment-v1", "phase64-assessment-v2"}
             or provenance.get("status") != "complete"
             or provenance.get("scope") != "synthetic_only"):
         parser.error("this renderer revision accepts completed synthetic assessments only")

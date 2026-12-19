@@ -229,6 +229,14 @@ class BottomKSampler:
         rows = self.ordered()
         return np.vstack(rows) if rows else np.empty((0, self.width), dtype=np.float64)
 
+    def membership_sha256(self, limit: int | None = None) -> str:
+        """Hash selected priorities and tie-breaks in sorted order, without exporting keys."""
+        keys = sorted(entry[0].key for entry in self._heap)
+        digest = hashlib.sha256(b"bottom-k-membership-v1\n")
+        for priority, path, ordinal in keys[:limit]:
+            digest.update(f"{priority}|".encode("ascii") + path + f"|{ordinal}\n".encode("ascii"))
+        return digest.hexdigest()
+
 
 def largest_remainder_attack_quotas(support: dict[str, int], quota: int) -> dict[str, int]:
     """Allocate an exact capped total proportional to raw-label support.

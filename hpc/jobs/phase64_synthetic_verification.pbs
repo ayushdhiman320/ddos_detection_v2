@@ -1,0 +1,9 @@
+#!/bin/bash
+#PBS -N ddos_p64_synth
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+set -Eeuo pipefail
+cd "$PBS_O_WORKDIR"
+exec bash hpc/launch_phase64_synthetic.sh

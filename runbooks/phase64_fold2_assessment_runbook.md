@@ -1,51 +1,72 @@
-# Phase 6.4 Fold 2 assessment preparation
+# Phase 6.4 Fold 2 preflight release
 
-`hpc/jobs/phase64_fold2_assessment.pbs` is a preparation-only wrapper. It verifies the closed gate and exits 3. Do not submit it for source assessment. The proposed PBS ceiling is workq, one CPU, 8 GiB RAM, eight hours, zero GPUs, and 20,000 rows per chunk.
+Release `phase6_4_fold2_preflight_v1` packages the generated-fixture verification path. The package excludes the older private/site-bound authorization module, downloaded reports, source datasets, private logs, and the local handoff. Python 3.11.11, pandas 1.5.3 and NumPy 1.26.4 are required on target. Matplotlib is optional. Release preparation grants no HPC execution approval.
 
-## Target verification when separately authorized
+## Windows PowerShell transfer after owner review
 
-Use a reviewed checkout and privately configure the existing Python interpreter. Run from the project root. None of the commands below requires access to source CSVs. Keep generated results under a fresh project-owned path.
+Run from the local checkout. Supply the SSH endpoint from your existing HPC access and the already prepared project-owned inbox. Use the current public release receipt as the checksum reference. The archive does not contain the receipt.
 
-```bash
-export PYTHONPATH="$PWD/src"
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-: "${PHASE64_PYTHON:?set the approved Python executable}"
-"$PHASE64_PYTHON" -B scripts/check_phase6_hpc_compatibility.py
-"$PHASE64_PYTHON" -B -m unittest discover -s tests/phase64 -v
-bash -n hpc/jobs/phase64_fold2_assessment.pbs
-"$PHASE64_PYTHON" -B scripts/run_phase64_assessment.py --assert-real-disabled
-"$PHASE64_PYTHON" -B scripts/run_phase64_assessment.py --synthetic --rows 20000 --chunk-size 20000 \
-  --output-dir reports/dataset/phase6/phase64_target_synthetic_001
+```powershell
+Set-Location (git rev-parse --show-toplevel)
+$release = 'phase6_4_fold2_preflight_v1'
+$folder = "hpc/transfers/$release"
+$receiptPath = 'reports/dataset/phase6/PHASE6_4_RELEASE_RECEIPT_v1.json'
+$receipt = Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json
+$zip = "$folder/$release.zip"
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne $receipt.archive_sha256) {
+    throw 'Archive checksum mismatch'
+}
+$endpoint = Read-Host 'Approved HPC SSH endpoint (user@host)'
+$inbox = Read-Host 'Existing project-owned HPC inbox path'
+scp $zip "$zip.sha256" $receiptPath "${endpoint}:${inbox}/"
+if ($LASTEXITCODE -ne 0) { throw 'Transfer failed' }
 ```
 
-Expected environment is Python 3.11.11, pandas 1.5.3 and NumPy 1.26.4. The existing Phase 5/6 release discovery stays at 84/77. The Phase 6.4 suite is separate. Its optional renderer test skips when Matplotlib is absent. The analysis, collector, and PBS gate need no scikit-learn, XGBoost, PyTorch, or Matplotlib. A direct `--real-data` request should exit 3 before path access. Use an allocated compute session for a substantial synthetic workload. Target compatibility and resource measurements remain unverified.
+## HPC extraction and exact integrity verification after owner review
 
-## Read-only storage preflight for a future approved run
-
-Apply the accepted storage parsers to filesystem availability and Lustre user quota. Use the actual mount and project path supplied privately by the operator.
+Configure the project directory and target Python path privately in your HPC shell. Set the inbox to the same directory chosen during upload. Obtain the expected digest from the public receipt or the owner through a trusted channel, not from an unchecked copy of the archive. Use a fresh extraction directory.
 
 ```bash
-: "${PHASE64_PROJECT_ROOT:?set the project path}"
-: "${PHASE64_LUSTRE_MOUNT:?set the Lustre mount}"
-PHASE64_DF="$(df -k --output=avail "$PHASE64_PROJECT_ROOT")" || exit 1
-PHASE64_QUOTA="$(lfs quota -u "$(id -un)" "$PHASE64_LUSTRE_MOUNT")" || exit 1
-export PHASE64_DF PHASE64_QUOTA PHASE64_LUSTRE_MOUNT
-"$PHASE64_PYTHON" -B - <<'PY'
-import os
-from ddos_detection_v2.data.storage import (
-    enforce_minimum_headroom, parse_df_available_kib, parse_lustre_quota,
+export PHASE64_PYTHON=/path/to/approved/python
+export PHASE64_PROJECT_ROOT=/path/to/project
+export PHASE64_INBOX=/path/to/project-owned/inbox
+export PHASE64_LUSTRE_MOUNT=/path/to/lustre/mount
+
+release=phase6_4_fold2_preflight_v1
+export PHASE64_ARCHIVE="$PHASE64_INBOX/$release.zip"
+receipt="$PHASE64_INBOX/PHASE6_4_RELEASE_RECEIPT_v1.json"
+read -r PHASE64_COMMIT PHASE64_ARCHIVE_SHA PHASE64_MANIFEST_SHA PHASE64_INDEX_SHA < <(
+  "$PHASE64_PYTHON" -B -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["source_commit_sha"],r["archive_sha256"],r["manifest_sha256"],r["checksum_file_sha256"])' "$receipt"
 )
-available = parse_df_available_kib(os.environ["PHASE64_DF"])
-quota = parse_lustre_quota(os.environ["PHASE64_QUOTA"], os.environ["PHASE64_LUSTRE_MOUNT"])
-enforce_minimum_headroom(available, quota)
-print("Storage preflight passed")
-PY
+export PHASE64_COMMIT PHASE64_ARCHIVE_SHA PHASE64_MANIFEST_SHA PHASE64_INDEX_SHA
+printf '%s  %s\n' "$PHASE64_ARCHIVE_SHA" "$PHASE64_ARCHIVE" | sha256sum -c - || exit 1
+extract_parent="$PHASE64_PROJECT_ROOT/hpc/verified_$release"
+mkdir -- "$extract_parent" || exit 1
+"$PHASE64_PYTHON" -B -m zipfile -e "$PHASE64_ARCHIVE" "$extract_parent" || exit 1
+cd "$extract_parent/$release" || exit 1
+printf '%s  %s\n' "$PHASE64_MANIFEST_SHA" phase6_release_manifest.json "$PHASE64_INDEX_SHA" phase6_release.sha256 | sha256sum -c - || exit 1
+sha256sum -c phase6_release.sha256 || exit 1
+"$PHASE64_PYTHON" -B scripts/verify_phase64_release.py --archive "$PHASE64_ARCHIVE" \
+  --source-commit "$PHASE64_COMMIT" --archive-sha "$PHASE64_ARCHIVE_SHA" \
+  --manifest-sha "$PHASE64_MANIFEST_SHA" --index-sha "$PHASE64_INDEX_SHA" || exit 1
 ```
 
-If either probe fails or the format cannot be interpreted, stop. This checks at least 1 GiB of filesystem and applicable quota headroom, including the soft limit. Do not use unsupported PBS working-directory directives.
+The manifest, file index and ZIP digests bind exact bytes. Separately, the assessment checks LF-normalized text digests of its approved config, manifest, support reference and candidate registry. That permits Git line-ending differences in a development checkout. Normalization is never used to excuse a changed release member. Keep logs, outputs and Python caches outside the extracted release.
 
-## Future authorization design
+## Synthetic PBS verification after explicit owner approval
 
-Require explicit owner approval for a single named Fold 2 run and a reviewed activation change. Reuse the V8 authorization and release-identity approach at the CLI and source-open boundary. Bind the record to Phase 6.4, a specific release and source commit, exact Fold 2 manifest, support reference, registry/config and containment fingerprints, seven-file inventory, output version, resource ceiling and UTC expiry. If a future candidate MI sensitivity uses an existing artifact, also bind its verified fold and digest. Keep the authorization private. Review the target probe and read-only storage evidence before any future submission. Do not repurpose a Phase 6.3 authorization.
+From the verified extracted directory, use a new project-owned log/run path with an existing parent. The wrapper launches Bash explicitly. It verifies the three digests, target versions, existing storage headroom parsers with the Lustre user quota and filesystem free space, Phase 6.4 tests, and the real gate. One 260,000-row generated fixture traverses multiple chunks and exercises both natural sample caps, both ATTACK sample caps, four saturated raw-label heaps per seed, candidate finalization, matched MI and memory/timing collection. There is no dataset argument in this launcher. The optional figure test skips if Matplotlib is unavailable.
 
-The available lower-level adapter accepts generated marked fixtures only. Adding a real implementation requires a review of actual frozen support reconciliation, pre-source enforcement, source stability, resource use and fail-closed output behavior. Validate on target before authorizing an actual PBS submission. December and Fold 3 remain locked, and only Fold 2 eligible fit rows may contribute candidate statistics.
+```bash
+export PHASE64_RUN_DIR="$PHASE64_PROJECT_ROOT/reports/dataset/phase6/phase64_target_preflight_001"
+qsub -v PHASE64_PYTHON,PHASE64_ARCHIVE,PHASE64_COMMIT,PHASE64_ARCHIVE_SHA,PHASE64_MANIFEST_SHA,PHASE64_INDEX_SHA,PHASE64_RUN_DIR,PHASE64_LUSTRE_MOUNT \
+  hpc/jobs/phase64_synthetic_verification.pbs
+```
+
+Read `$PHASE64_RUN_DIR/application.log`, `exit_status` and `assessment/assessment_provenance.json`. A successful run reports exit 0 and `PHASE64_SYNTHETIC_VERIFICATION_COMPLETE` in the direct application log. Compare scheduler accounting with those files, including if stdout stageout is incomplete. A failed or partial run gets a new output ID before retry. Do not infer HPC success from local verification.
+
+## Closed real pathway
+
+The future resource ceiling is workq, one CPU, 8 GiB RAM, eight hours, no GPU and 20,000-row chunks. The real PBS wrapper stays inert in this release. The real CLI and actual source adapter independently require Phase 6.4 authorization bound to the reviewed release, exact file identities, Fold 2 manifest and containment, support and allowlist, output, resources and UTC window. The source adapter reads the pinned accepted reference and rejects synthetic input modes. There is no owner record in the release. Documented support does not establish actual current HPC source stability or runtime.
+
+The Phase 6.3 node and scheduler clocks differed by approximately 11 minutes. Use the actual compute-node UTC clock and a reliable trusted time source to investigate discrepancies before any future authorization. Preserve the fail-closed checks for future-dated reviews and expired authorizations. Do not offset the clock or add a tolerance to make a record pass. The application also checks expiry during the run and publishes failed status if execution cannot complete. Wait for separate approval and a reviewed real activation release.

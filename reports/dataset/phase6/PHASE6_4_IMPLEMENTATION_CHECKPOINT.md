@@ -34,3 +34,7 @@ The local verification ran 84 Phase 5, 77 Phase 6 release, 8 prior aggregate ana
 Exporter direction, byte accounting, IAT gap counting and zero conventions remain unresolved. Fitted scales are fold-specific. A monotonic log can improve conditioning while preserving Spearman and approximately preserving equal-frequency MI. These statistics do not establish prediction gains or justify automatic selection. The real entry and lower-level source adapter remain closed to real data. No source CSV, December data, or Fold 3 statistical output was opened. No production preprocessing artifact was fitted and no model has been trained.
 
 See the [HPC preparation runbook](../../../runbooks/phase64_fold2_assessment_runbook.md). Wait for owner review before any real-data activation or execution.
+
+## Subsequent checkpoint
+
+[D063 preflight checkpoint](PHASE6_4_PREFLIGHT_CHECKPOINT.md) documents the expanded targeted comparisons, revised pairwise MI populations, exact log diagnostics, membership hashes, and the prepared disabled real pathway. This document records the preceding implementation checkpoint.

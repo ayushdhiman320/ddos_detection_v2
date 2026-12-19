@@ -149,6 +149,12 @@ def candidate_representation(baseline: dict[str, np.ndarray], feature_order: lis
     """Build a separate provisional 70-column representation in baseline order."""
     if len(feature_order) != 66 or len(set(feature_order)) != 66:
         raise ValueError("expected the ordered 66-feature baseline")
+    for name in LOG_UNITS:
+        scale = scales.get(name)
+        if (scale is None or scale.candidate != name or scale.fold_id != fold_id
+                or scale.value is None or not np.isfinite(scale.value) or scale.value <= 0
+                or scale.positive_n < MIN_POSITIVE):
+            raise ValueError(f"complete candidate representation requires a valid fold-specific scale for {name}")
     result = {name: np.asarray(baseline[name], dtype=np.float64) for name in feature_order}
     for candidate in ACTIVE:
         values = evaluate(candidate, baseline, fold_id=fold_id, scale=scales.get(candidate)).values

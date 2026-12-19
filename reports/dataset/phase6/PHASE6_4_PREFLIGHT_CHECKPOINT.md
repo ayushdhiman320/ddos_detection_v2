@@ -1,0 +1,24 @@
+# Phase 6.4 final hardening and synthetic verification release
+
+The owner provisionally accepted the implementation at `12b24411c5409d24509ee1779b4bf65e176e1c2a`, including the six active formulas and matched-population MI policy. The preflight release is for synthetic verification. Real execution stays disabled. The definitive archive, manifest, index and source-commit identities are recorded in the separate release receipt.
+
+## Targeted assessment changes
+
+- Added a narrow comparator registry from the ordered baseline. Packet share compares with directional counts and Down/Up Ratio. Byte share compares with directional and subflow bytes. Packet-size asymmetry compares with directional packet means and average segment sizes. Flow IAT variability compares with the four flow IAT statistics and duration. Both log replacements compare with their original inputs. Spearman keeps signed rho, finite pair support, and undefined status.
+- MI emits a separate candidate/baseline pair comparison on its shared finite mask inside the original balanced sample, with support and prevalence recorded for that pair. Comparators with different masks must not be ranked directly against each other. No imputation sensitivity was introduced.
+- Log diagnostics distinguish exact positive, zero, cleaned-missing, negative and cleaned-out nonfinite input counts from the sampled positive support used for scale estimation. Nonfinite values removed by cleaning are a diagnostic subset of cleaned missingness. Exact valid extrema and the fixed reference scale yield finite endpoint checks by monotonicity. The numerical distribution remains sampled.
+- Complete candidate representation now refuses missing, deferred or wrong-fold log scales. Assessment-only output may still contain missing values for a deferred candidate.
+- Bottom-k membership digests cover ordered priorities and canonical tie-break fields for natural, class, raw-attack and balanced-MI samples. Only the digest is emitted. Chunk-size regression matches membership and saved numerical outputs. Existing scale diagnostics retain the deterministic natural-sample value digest.
+- Periodic Linux current RSS checks abort at 7 GiB under the proposed 8 GiB job allocation. The check runs at intervals during traversal and around finalization, so PBS remains the external enforcement boundary. Linux peak RSS and Windows peak working set are separate measurements.
+
+## Real pathway remains closed
+
+The application checks a distinct Phase 6.4 record at the future CLI entry and reloads it at the source adapter before any real inventory, header or row access. Release validation checks the reviewed source commit, archive and extracted bytes, file index, and critical inputs. Authorization binds the exact Fold 2 intervals and containment, support, the seven-file November inventory, resources, path context and time window. The real route uses the pinned support reference, not synthetic support or synthetic fixture flags. It reconciles all required fit and validation rows by disposition, binary class and raw label. Source-wide row conservation and stability are separate checks. Non-fit rows contribute support only.
+
+Local gate tests verify refusal before source access, including a simulated enabled flag with incomplete authorization. No owner authorization record was created. Source claims, run eligibility and production resource use remain unverified on HPC. Fold 1 remains descriptive, Fold 3 and December remain locked, Protocol B is inactive, and the 66/16 baseline and 14 plus two experiment budget are preserved.
+
+## Verification
+
+Local suites passed 84 Phase 5, 77 Phase 6 release, 8 aggregate-analysis and 22 Phase 6.4 tests. Python compilation and Bash syntax checks passed. The Phase 6.4 suite covers corrupt or extra extracted members, exact counter conservation, comparator-specific populations, immutable output refusal and both real authorization boundaries. The final [local synthetic preflight metrics](phase64_preflight_synthetic_v1.json) were measured on Windows with 260,000 generated rows and 20,000-row chunks. Both natural samples, both ATTACK samples and all four per-label heaps per seed saturated. The process took about 63 seconds total and used about 578 MiB peak Windows working set. This does not measure Linux current or peak RSS, HPC filesystem speed, or actual source-data cost.
+
+The [operator runbook](../../../runbooks/phase64_fold2_assessment_runbook.md) contains transfer, extraction, independent file verification and the prepared synthetic PBS workflow. Application logs and exit markers are written directly to a project-owned run directory. The approximately 11-minute scheduler/node clock discrepancy remains unresolved. Authorization timestamps are not relaxed. Target compatibility, any real activation, candidate approval and schema freeze remain pending. No V2.0 model was trained.

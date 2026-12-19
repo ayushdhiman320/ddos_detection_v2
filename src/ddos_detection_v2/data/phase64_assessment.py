@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 from collections import Counter
 from dataclasses import asdict
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -16,7 +17,8 @@ import pandas as pd
 from .containment import CONTAINMENT_POLICY_SHA256, fingerprint_intervals
 from .eligibility import EligibilityAccumulator
 from .partitions import PartitionPlan
-from .phase6_source_adapter import _require_synthetic_fixture_root, _snapshot
+from .phase64_release import EXPECTED_SUPPORT, FOLD_ID, NOVEMBER_RELATIVE, SOURCE_FILES, authorize
+from .phase64_runtime import RSS_LIMIT_BYTES, enforce_memory_limit, peak_memory, require_fixture_root, snapshot
 from .phase6_statistics import (
     ATTACK_CAP, NATURAL_CAP, RAW_LABEL_CAP, SEEDS, BottomKSampler, _source_key,
     adjusted_fisher_pearson, encode_mi_feature, largest_remainder_attack_quotas,
@@ -27,13 +29,17 @@ from .pipeline import iter_prepared_rows, schema_fingerprint, source_files
 from .support_reference import verify_support_reference
 
 ROOT = Path(__file__).resolve().parents[3]
-FOLD_ID = "coverage_priority_3fold-fold-2"
 BENIGN_LIMIT = 12_047
-SOURCE_COLUMNS = tuple(dict.fromkeys(name for columns in INPUTS.values() for name in columns))
 COMPARATORS = {
-    candidate: columns[:2] if candidate.startswith(("CV-", "ASYM-")) else columns
-    for candidate, columns in INPUTS.items() if candidate in ACTIVE
+    "LOG-DURATION": INPUTS["LOG-DURATION"],
+    "LOG-BWD-BYTES": INPUTS["LOG-BWD-BYTES"],
+    "SHARE-PACKETS": (*INPUTS["SHARE-PACKETS"], "Down/Up Ratio"),
+    "SHARE-BYTES": (*INPUTS["SHARE-BYTES"], "Subflow Fwd Bytes", "Subflow Bwd Bytes"),
+    "ASYM-PACKET-SIZE": (*INPUTS["ASYM-PACKET-SIZE"][:2], "Avg Fwd Segment Size", "Avg Bwd Segment Size"),
+    "CV-IAT-FLOW": (*INPUTS["CV-IAT-FLOW"][:2], "Flow IAT Min", "Flow IAT Max", "Flow Duration"),
 }
+SOURCE_COLUMNS = tuple(dict.fromkeys(
+    name for columns in (*INPUTS.values(), *COMPARATORS.values()) for name in columns))
 PINNED = {
     "config": ("configs/data/protocol_a_binary.json", "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39"),
     "manifest": ("configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json",
@@ -60,6 +66,8 @@ def load_contract(root: Path = ROOT):
         if key != "candidate_registry":
             documents[key] = json.loads(data)
     config, reference = documents["config"], documents["support_reference"]
+    if not set(SOURCE_COLUMNS) <= set(config["feature_allowlist"]):
+        raise ValueError("candidate comparator is outside the approved baseline")
     plan = PartitionPlan.from_dict(documents["manifest"])
     support = reference["partitions"]["inner_fit"]
     attack = support["eligible_raw_attack_label_rows"]
@@ -102,10 +110,13 @@ def summarize(values: np.ndarray) -> dict:
 
 def matched_mi(candidate: str, output: np.ndarray, originals: dict[str, np.ndarray],
                targets: np.ndarray, seed: int) -> list[dict]:
-    """Compare on one complete-case mask shared by candidate and all comparators."""
-    mask = np.isfinite(output)
-    for x in originals.values():
-        mask &= np.isfinite(x)
+    """Use one complete-case population per candidate/comparator pair."""
+    return [row for name, values in originals.items()
+            for row in _pair_mi(candidate, output, name, values, targets, seed)]
+
+
+def _pair_mi(candidate, output, comparator, original, targets, seed):
+    mask = np.isfinite(output) & np.isfinite(original)
     retained = targets[mask]
     n = len(retained)
     attack = int(np.count_nonzero(retained))
@@ -114,14 +125,14 @@ def matched_mi(candidate: str, output: np.ndarray, originals: dict[str, np.ndarr
     entropy = None if not n else (0.0 if not attack or not benign else
                                    float(-prevalence * np.log(prevalence) - (1 - prevalence) * np.log1p(-prevalence)))
     shared = {
-        "candidate": candidate, "seed": seed, "population": "matched_complete_case",
+        "candidate": candidate, "comparator": comparator, "seed": seed, "population": "matched_pair_complete_case",
         "original_benign": int(np.count_nonzero(targets == 0)), "original_attack": int(np.count_nonzero(targets == 1)),
         "original_support": len(targets), "retained_support": n,
         "retained_benign": benign, "retained_attack": attack, "attack_prevalence": prevalence,
         "target_entropy_nats": entropy,
     }
     comparisons = []
-    for name, values in {candidate: output, **originals}.items():
+    for name, values in ((candidate, output), (comparator, original)):
         if not benign or not attack:
             comparisons.append({**shared, "feature": name, "status": "insufficient_class_support",
                                 "encoding": None, "raw_mi_nats": None, "first_order_adjustment_nats": None,
@@ -146,6 +157,7 @@ class FitAssessment:
         self.width = len(SOURCE_COLUMNS)
         self.fit_rows = Counter()
         self.quality = {}
+        self.log_extrema = {}
         self.samples = {
             seed: {"natural": BottomKSampler(NATURAL_CAP, seed, FOLD_ID, self.width),
                    "BENIGN": BottomKSampler(BENIGN_LIMIT, seed, FOLD_ID, self.width),
@@ -203,6 +215,15 @@ class FitAssessment:
             flags["nonfinite_removed_by_cleaning"] = np.logical_or.reduce([
                 provenance_nonfinite[name] for name in INPUTS[candidate]
             ])
+            if candidate in LOG_UNITS:
+                x = columns[INPUTS[candidate][0]]
+                finite = np.isfinite(x)
+                flags.update({"log_finite_positive": finite & (x > 0), "log_zero": finite & (x == 0),
+                              "log_cleaned_missing": np.isnan(x), "log_invalid_negative": finite & (x < 0)})
+                good = x[finite & (x >= 0)]
+                if len(good):
+                    lo, hi = self.log_extrema.get(candidate, (np.inf, -np.inf))
+                    self.log_extrema[candidate] = (min(lo, float(good.min())), max(hi, float(good.max())))
             for raw_label in np.unique(labels):
                 selected = labels == raw_label
                 counter = self.quality.setdefault((candidate, str(raw_label)), Counter())
@@ -225,6 +246,7 @@ class FitAssessment:
         scale_report = []
         sample_report = []
         for seed, states in self.samples.items():
+            enforce_memory_limit()
             sample = states["natural"].matrix()
             cols = feature_columns(sample)
             for candidate, units in LOG_UNITS.items():
@@ -235,15 +257,35 @@ class FitAssessment:
                                      "status": "ready" if scale.value is not None else "deferred",
                                      "role": "reference" if seed == SEEDS[0] else "sensitivity_only",
                                      "sample_sha256": digest(sample.astype("<f8", copy=False).tobytes()),
+                                     "sample_membership_sha256": states["natural"].membership_sha256(),
                                      "sample_scope": "natural", "source_columns": SOURCE_COLUMNS,
                                      "fingerprints": identities})
             sample_report.append({
                 "seed": seed, "natural": len(sample), "benign": states["BENIGN"].seen,
                 "attack_selected": min(ATTACK_CAP, states["ATTACK"].seen),
+                "per_attack_label_retained": {name: len(sampler._heap) for name, sampler in states["labels"].items()},
                 "retained_vectors": sum(len(s._heap) for s in (states["natural"], states["BENIGN"],
                                                               states["ATTACK"], *states["labels"].values())),
                 "raw_label_descriptive_cap": RAW_LABEL_CAP, "balanced_mi_attack_quotas": quotas,
+                "membership_sha256": {
+                    scope: states[scope].membership_sha256() for scope in ("natural", "BENIGN", "ATTACK")
+                } | {
+                    f"raw:{name}": sampler.membership_sha256(RAW_LABEL_CAP)
+                    for name, sampler in states["labels"].items()
+                } | {
+                    f"mi:{name}": states["labels"][name].membership_sha256(count)
+                    for name, count in quotas.items()
+                } | {"mi:BENIGN": states["BENIGN"].membership_sha256(sum(quotas.values()))},
             })
+        extrema = {}
+        for candidate, endpoints in self.log_extrema.items():
+            scale = scales[SEEDS[0], candidate]
+            checked = evaluate(candidate, {INPUTS[candidate][0]: endpoints}, fold_id=FOLD_ID, scale=scale)
+            extrema[candidate] = {
+                "exact_eligible_fit_valid_input_extrema": endpoints,
+                "monotonic_output_endpoints": checked.values.tolist() if np.isfinite(checked.values).all() else None,
+                "status": "finite_endpoint_check" if np.isfinite(checked.values).all() else "scale_deferred",
+            }
         grouped_quality = {}
         for (candidate, raw), counter in sorted(self.quality.items()):
             binary = "BENIGN" if raw == "BENIGN" else "ATTACK"
@@ -267,6 +309,7 @@ class FitAssessment:
         distributions, correlations, mi = [], [], []
         compute_sample = Counter()
         for seed, states in self.samples.items():
+            enforce_memory_limit()
             benign = states["BENIGN"].matrix()
             label_matrices = {key: sampler.matrix() for key, sampler in states["labels"].items()}
             attack = np.concatenate([label_matrices[key][:count] for key, count in quotas.items() if count]
@@ -280,6 +323,7 @@ class FitAssessment:
             balanced = feature_columns(np.concatenate((benign[:balanced_n], attack)))
             targets = np.repeat([0, 1], balanced_n)
             for candidate in ACTIVE:
+                enforce_memory_limit()
                 started = time.perf_counter()
                 scale = scales.get((SEEDS[0], candidate))
                 for scope, matrix in scopes.items():
@@ -307,7 +351,7 @@ class FitAssessment:
         return {"candidate_quality_exact.csv": exact, "candidate_distribution_sampled.csv": distributions,
                 "candidate_spearman.csv": correlations, "candidate_mi.csv": mi,
                 "candidate_seed_sensitivity.csv": sensitivity}, {
-                    "samples": sample_report, "scales": scale_report,
+                    "samples": sample_report, "scales": scale_report, "log_extrema": extrema,
                     "exact_candidate_compute_seconds": dict(self.compute_wall),
                     "sample_candidate_compute_seconds": dict(compute_sample),
                 }
@@ -319,7 +363,7 @@ def compare_seeds(distributions: list[dict], correlations: list[dict], mi: list[
          ("finite_n", "median", "adjusted_skewness", "zero_fraction", "largest_point_mass_fraction")),
         ("spearman", correlations, ("candidate", "scope", "feature_left", "feature_right"),
          ("spearman_rho", "pairwise_valid_n")),
-        ("mi", mi, ("candidate", "population", "feature"), ("adjusted_mi_nats", "retained_support", "attack_prevalence")),
+        ("mi", mi, ("candidate", "comparator", "population", "feature"), ("adjusted_mi_nats", "retained_support", "attack_prevalence")),
     ]
     records = []
     for kind, rows, keys, metrics in specs:
@@ -353,76 +397,119 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 
 def collect_source(dataset_root, output_dir, *, synthetic_fixture: bool = False, chunk_size: int = 20_000,
-                   synthetic_reference: dict | None = None, peak_memory=None) -> dict:
-    """Synthetic-only entry point. The real branch rejects before even resolving paths."""
-    if synthetic_fixture is not True:
-        raise PermissionError("Phase 6.4 real-data execution is disabled")
+                   synthetic_reference: dict | None = None, authorization_file=None,
+                   archive_path=None, commit=None) -> dict:
+    """Authorize the actual source adapter before inventory, headers or chunks are accessed."""
+    real = synthetic_fixture is not True
+    if real and synthetic_reference is not None:
+        raise PermissionError("real assessment refuses synthetic support references")
+    release = deadline = None
+    if real:
+        # Only non-source, pinned contract files may be inspected before authorization.
+        from .phase64_release import REAL_DATA_EXECUTION_ENABLED
+        if not REAL_DATA_EXECUTION_ENABLED:
+            raise PermissionError("Phase 6.4 real-data execution is disabled")
     start = time.perf_counter()
     config, plan, frozen_reference, identities, approved_quotas = load_contract()
-    root = _require_synthetic_fixture_root(dataset_root)
+    if real:
+        release, deadline = authorize(
+            authorization_file=authorization_file, code_root=ROOT, archive_path=archive_path, commit=commit,
+            dataset_root=dataset_root, output_dir=output_dir, chunk_size=chunk_size,
+            interval_sha=fingerprint_intervals(plan), containment_sha=CONTAINMENT_POLICY_SHA256)
+        root = Path(dataset_root).resolve(strict=True)
+        if (root / ".phase64_synthetic_fixture.json").exists() or (root / ".phase6_synthetic_fixture.json").exists():
+            raise PermissionError("real assessment refuses synthetic fixture roots")
+        reference = frozen_reference
+    else:
+        if any(value is not None for value in (authorization_file, archive_path, commit)):
+            raise PermissionError("synthetic mode does not accept real authorization context")
+        root = require_fixture_root(dataset_root)
+        if synthetic_reference is None or synthetic_reference.get("reference_id") != "phase64_generated_fixture":
+            raise ValueError("independent constructed synthetic support is required")
+        reference = synthetic_reference
     paths = source_files(root, config)
-    expected = {f"CSV-03-11/03-11/{name}" for name in frozen_reference["source_files"]}
+    expected = {f"{NOVEMBER_RELATIVE}/{name}" for name in SOURCE_FILES}
     if ({path.relative_to(root).as_posix() for path in paths} != expected
             or any(path != path.resolve() for path in paths)):
-        raise ValueError("fixture inventory differs from the exact November allowlist")
-    before = _snapshot(paths, root)
+        raise ValueError("source inventory differs from the exact November allowlist")
+    before = snapshot(paths, root)
     out = Path(output_dir).resolve()
     source_groups = {"csv-01-12", "csv-03-11"}
     if out == root or root in out.parents or source_groups.intersection(part.casefold() for part in out.parts):
         raise ValueError("output directory must be outside source trees")
-    if synthetic_reference is None or synthetic_reference.get("reference_id") != "phase64_generated_fixture":
-        raise ValueError("independent constructed synthetic support is required")
     assessment = FitAssessment(chunk_size)
     out.mkdir(parents=True, exist_ok=False)
     eligibility = EligibilityAccumulator()
     stage = "source_schema"
+    scope = "real_fold2_fit_only" if real else "synthetic_only"
+
+    def checkpoint():
+        if deadline is not None and datetime.now(timezone.utc) >= deadline:
+            raise PermissionError("run-specific authorization expired")
+        return enforce_memory_limit()
+
     try:
+        checkpoint()
         source_schema = schema_fingerprint(paths)
         stage = "source_traversal"
-        for row in iter_prepared_rows(root, config, plan, chunk_size=chunk_size, only_paths=paths,
-                                      feature_partitions={"inner_fit"}, eligibility_report=eligibility):
+        for index, row in enumerate(iter_prepared_rows(
+                root, config, plan, chunk_size=chunk_size, only_paths=paths,
+                feature_partitions={"inner_fit"}, eligibility_report=eligibility)):
+            if index % 1024 == 0:
+                checkpoint()
             assessment.observe(row)
-        if _snapshot(paths, root) != before:
-            raise ValueError("fixture changed during traversal")
+        if snapshot(paths, root) != before:
+            raise ValueError("source metadata changed during traversal")
         observed = eligibility.provenance()
-        if {row["partition"] for row in observed["aggregate_rows"]} != set(synthetic_reference["partitions"]):
+        if real and (observed["total_rows"] != EXPECTED_SUPPORT["source_rows"]
+                     or any(r["binary_class"] == "UNKNOWN" or r["exclusion_reason"] in {
+                         "unexpected_timestamp_date", "invalid_timestamp", "invalid_duration"}
+                            for r in observed["aggregate_rows"])):
+            raise ValueError("real source support or source-wide quality differs from frozen expectations")
+        if not real and {row["partition"] for row in observed["aggregate_rows"]} != set(reference["partitions"]):
             raise ValueError("synthetic partition inventory did not reconcile")
-        reconciled = verify_support_reference(observed, synthetic_reference, fold_id=FOLD_ID)
+        reconciled = verify_support_reference(observed, reference, fold_id=FOLD_ID)
         elapsed_stream = time.perf_counter() - start
         stage = "sample_finalization"
+        checkpoint()
         finalize_start = time.perf_counter()
         tables, final = assessment.finalize(identities)
         finalization_elapsed = time.perf_counter() - finalize_start
         tables["support.csv"] = observed["aggregate_rows"]
+        current_rss = checkpoint()
         stage = "aggregate_publication"
         for name, content in tables.items():
             write_csv(out / name, content)
-        write_json(out / "candidate_scale_diagnostics.json", {"scales": final["scales"]})
-        peak, peak_method = peak_memory() if peak_memory else (None, "unavailable")
+        write_json(out / "candidate_scale_diagnostics.json", {"scales": final["scales"],
+                                                               "exact_log_range_checks": final["log_extrema"]})
+        peak, peak_method = peak_memory()
         performance = {
-            "scope": "synthetic_only", "source_rows": observed["total_rows"],
+            "scope": scope, "source_rows": observed["total_rows"],
             "stream_and_setup_seconds": elapsed_stream,
             "sample_finalization_seconds": finalization_elapsed,
             "candidate_screen_seconds": final["exact_candidate_compute_seconds"],
             "candidate_sample_seconds": final["sample_candidate_compute_seconds"],
             "elapsed_before_provenance_seconds": time.perf_counter() - start,
-            "peak_rss_bytes": peak, "peak_rss_method": peak_method,
+            "peak_rss_bytes": peak if peak_method != "Windows peak working set" else None,
+            "peak_working_set_bytes": peak if peak_method == "Windows peak working set" else None,
+            "peak_memory_method": peak_method, "current_linux_rss_after_finalization_bytes": current_rss,
+            "current_linux_rss_guard_bytes": RSS_LIMIT_BYTES,
         }
         write_json(out / "performance.json", performance)
         (out / "ASSESSMENT_INTERPRETATION.md").write_text(
-            "# Phase 6.4 synthetic assessment\n\n"
-            "Generated fixture only. Counts and statistics verify implementation behavior. "
-            "They are not measured traffic evidence. Log exact rows describe input eligibility only. "
+            f"# Phase 6.4 assessment — {scope}\n\n"
+            "This is a candidate assessment with no feature approval. Log exact counters describe input eligibility. "
             "Directional IAT rows describe support only. MI uses matched complete-case rows. "
             "No candidate has been approved for model use.\n", encoding="utf-8")
         provenance = {
-            "schema": "phase64-assessment-v1", "status": "complete", "scope": "synthetic_only",
-            "run_id": out.name, "real_execution_enabled": False, "fold_id": FOLD_ID,
+            "schema": "phase64-assessment-v2", "status": "complete", "scope": scope,
+            "run_id": out.name, "real_execution_enabled": real, "fold_id": FOLD_ID,
             "split_intervals_sha256": fingerprint_intervals(plan),
             "containment_policy_sha256": CONTAINMENT_POLICY_SHA256, "identities": identities,
             "implementation_sha256": {name: digest(Path(__file__).with_name(name).read_bytes())
                                        for name in ("phase64_assessment.py", "phase64_features.py")},
-            "synthetic_support": reconciled, "frozen_real_attack_quotas_verified": approved_quotas,
+            "support_reconciliation": reconciled, "release_identity": release,
+            "frozen_real_attack_quotas_verified": approved_quotas,
             "source_allowlist": sorted(before), "source_stable": True, "seeds": SEEDS,
             "source_schema_sha256": source_schema,
             "sample_capacities": {"natural": NATURAL_CAP, "benign": BENIGN_LIMIT, "attack": ATTACK_CAP,
@@ -436,7 +523,7 @@ def collect_source(dataset_root, output_dir, *, synthetic_fixture: bool = False,
         return performance
     except (Exception, KeyboardInterrupt) as exc:
         write_json(out / "assessment_provenance.json", {
-            "schema": "phase64-assessment-v1", "status": "failed", "scope": "synthetic_only",
+            "schema": "phase64-assessment-v2", "status": "failed", "scope": scope,
             "stage": stage, "error_type": type(exc).__name__,
             "routed_rows": eligibility.provenance()["total_rows"],
             "partial_files": sorted(path.name for path in out.iterdir()),

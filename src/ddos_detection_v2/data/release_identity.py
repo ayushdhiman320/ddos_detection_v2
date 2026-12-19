@@ -47,12 +47,13 @@ def create_release_checksum_file(manifest: dict[str, Any]) -> bytes:
 
 
 def create_release_manifest(root: Path, relative_paths: Iterable[str], *,
-                            source_commit_sha: str, release_id: str) -> dict[str, Any]:
+                            source_commit_sha: str, release_id: str,
+                            approved_release_id: str = EXPECTED_RELEASE_ID) -> dict[str, Any]:
     """Build deterministic manifest content; the manifest never hashes itself."""
     if not re.fullmatch(r"[0-9a-f]{40}", source_commit_sha):
         raise ValueError("source commit SHA must be a lowercase 40-character Git SHA")
-    if release_id != EXPECTED_RELEASE_ID:
-        raise ValueError("release ID differs from the reviewed v8 release name")
+    if release_id != approved_release_id or not re.fullmatch(r"[a-zA-Z0-9_-]+", release_id):
+        raise ValueError("release ID differs from the reviewed release name")
     entries = []
     for relative in sorted(set(relative_paths)):
         path = _safe_relative_path(relative)
@@ -79,8 +80,8 @@ def _safe_relative_path(value: Any) -> PurePosixPath:
     return path
 
 
-def _required_inventory(paths: set[str]) -> None:
-    missing = REQUIRED_RELEASE_PATHS - paths
+def _required_inventory(paths: set[str], required: set[str]) -> None:
+    missing = required - paths
     if missing:
         raise ValueError(f"release manifest is missing required execution files: {sorted(missing)}")
     for prefix, suffix in (("src/ddos_detection_v2/", ".py"), ("scripts/", ".py"), ("hpc/jobs/", ".pbs")):
@@ -124,12 +125,16 @@ def verify_project_import_origins(source_root: Path) -> None:
 
 
 def verify_release_archive(*, code_root: Path, archive_path: Path, authorization: dict[str, Any],
-                           expected_release_id: str, expected_commit_sha: str) -> dict[str, str]:
+                           expected_release_id: str, expected_commit_sha: str,
+                           approved_release_id: str = EXPECTED_RELEASE_ID,
+                           required_paths: set[str] | None = None,
+                           approved_input_paths: dict[str, str] | None = None,
+                           strict_inventory: bool = False) -> dict[str, str]:
     """Verify authorization, ZIP, manifest, critical inventory and extraction parity."""
     root = code_root.resolve(strict=True)
     archive = archive_path.resolve(strict=True)
-    if expected_release_id != EXPECTED_RELEASE_ID:
-        raise ValueError("requested release ID differs from the reviewed v8 release name")
+    if expected_release_id != approved_release_id or not re.fullmatch(r"[a-zA-Z0-9_-]+", expected_release_id):
+        raise ValueError("requested release ID differs from the reviewed release name")
     if not root.is_dir() or not archive.is_file():
         raise ValueError("release root or archive is missing")
     archive_bytes = archive.read_bytes()
@@ -201,7 +206,7 @@ def verify_release_archive(*, code_root: Path, archive_path: Path, authorization
                 raise ValueError("authorization release manifest checksum does not match")
             if authorization.get("release_file_index_sha256") != checksum_sha:
                 raise ValueError("authorization release file-index checksum does not match")
-            _required_inventory(set(declared))
+            _required_inventory(set(declared), REQUIRED_RELEASE_PATHS if required_paths is None else required_paths)
             if set(relative_by_member.values()) != set(declared) | {MANIFEST_NAME, CHECKSUM_INDEX_NAME}:
                 raise ValueError("archive members do not exactly match the declared release inventory")
             for relative, expected_digest in declared.items():
@@ -248,7 +253,17 @@ def verify_release_archive(*, code_root: Path, archive_path: Path, authorization
         if actual != declared_paths:
             raise ValueError(f"extracted {prefix} execution inventory has missing or substituted files")
 
-    critical_hashes = {
+    if strict_inventory:
+        actual = set()
+        for path in root.rglob("*"):
+            if path.is_symlink():
+                raise ValueError("extracted release contains a symbolic link")
+            if path.is_file():
+                actual.add(path.relative_to(root).as_posix())
+        if actual != set(declared) | {MANIFEST_NAME, CHECKSUM_INDEX_NAME}:
+            raise ValueError("extracted release tree differs from the exact inventory")
+
+    critical_hashes = approved_input_paths if approved_input_paths is not None else {
         "feature_config_sha256": "configs/data/protocol_a_binary.json",
         "fold1_manifest_sha256": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_1_v1_20261204.approved_frozen.json",
         "fold2_manifest_sha256": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json",
