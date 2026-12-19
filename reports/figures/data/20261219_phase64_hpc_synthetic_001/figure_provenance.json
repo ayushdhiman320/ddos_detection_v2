@@ -1,0 +1,27 @@
+{
+  "scope": "synthetic_verification_only",
+  "run_id": "20261219_phase64_hpc_synthetic_001",
+  "evidence_sha256": "f587a480fb0682583efab26f772d6ec7e33b9857f021dc5fc80f1a3ac4f454fa",
+  "matplotlib": "3.11.2",
+  "renderer_sha256": "72381d0273428a7144fcc4759e669eca622704f798c9fefed0aa130411fcc180",
+  "captions": [
+    {
+      "figure_id": "20261219_phase64_hpc_synthetic_001_runtime",
+      "suggested_research_paper_caption": "Synthetic verification runtime components and environment comparison",
+      "relevant_findings": "HPC Python driver 31.636 s, including fixture generation and collector work.",
+      "limitations": "Nested timings are separated into nonoverlapping components. Two single observations in different environments do not estimate speedup."
+    },
+    {
+      "figure_id": "20261219_phase64_hpc_synthetic_001_memory",
+      "suggested_research_paper_caption": "Synthetic verification memory measurements relative to requested allocation",
+      "relevant_findings": "HPC process peak RSS about 709 MiB; scheduler physical and virtual accounting are shown separately.",
+      "limitations": "Virtual allocation, scheduler mem and process resident measurements are different quantities."
+    },
+    {
+      "figure_id": "20261219_phase64_hpc_synthetic_001_saturation",
+      "suggested_research_paper_caption": "Synthetic verification sample-capacity saturation",
+      "relevant_findings": "Both seeds saturated the natural and ATTACK samples and all four per-attack-label heaps.",
+      "limitations": "Heap capacities are separate from 6,500 BENIGN census rows and paired MI support."
+    }
+  ]
+}

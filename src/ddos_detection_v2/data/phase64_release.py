@@ -7,8 +7,10 @@ from pathlib import Path
 
 from .release_identity import verify_project_import_origins, verify_release_archive
 
-RELEASE_ID = "phase6_4_fold2_preflight_v1"
-REAL_DATA_EXECUTION_ENABLED = False
+RELEASE_ID = "phase6_4_fold2_activation_v1"
+# The checkout remains closed. The extracted tree name is only a prerequisite;
+# real access additionally requires full byte verification and owner approval.
+REAL_DATA_EXECUTION_ENABLED = Path(__file__).resolve().parents[3].name == RELEASE_ID
 FOLD_ID = "coverage_priority_3fold-fold-2"
 SOURCE_FILES = ("LDAP.csv", "MSSQL.csv", "NetBIOS.csv", "Portmap.csv", "Syn.csv", "UDP.csv", "UDPLag.csv")
 NOVEMBER_RELATIVE = "CSV-03-11/03-11"
@@ -27,8 +29,9 @@ REQUIRED_PATHS = set(CRITICAL_PATHS.values()) | {
     "src/ddos_detection_v2/data/phase64_features.py",
     "src/ddos_detection_v2/data/phase64_runtime.py",
     "scripts/run_phase64_assessment.py", "scripts/verify_phase64_release.py",
-    "hpc/jobs/phase64_fold2_assessment.pbs", "hpc/jobs/phase64_synthetic_verification.pbs",
-    "hpc/launch_phase64_synthetic.sh", "tests/phase64/test_phase64.py",
+    "hpc/jobs/phase64_fold2_assessment.pbs",
+    "hpc/launch_phase64_real.sh", "tests/phase64/test_phase64.py",
+    "tests/phase64/test_phase64_activation.py",
 }
 
 
@@ -47,7 +50,7 @@ def authorization_window(reviewed: str, expires: str, *, now: datetime | None = 
     except ValueError as exc:
         raise PermissionError("invalid authorization timestamps") from exc
     current = now if now is not None else datetime.now(timezone.utc)
-    if start.tzinfo is None or end.tzinfo is None or not start <= current < end:
+    if start.utcoffset() != timedelta(0) or end.utcoffset() != timedelta(0) or not start <= current < end:
         raise PermissionError("authorization is not currently valid; verify UTC clocks")
     if end - start > timedelta(hours=24):
         raise PermissionError("authorization window exceeds 24 hours")
@@ -71,6 +74,9 @@ def authorize(*, authorization_file, code_root, archive_path, commit, dataset_ro
     root, out = Path(dataset_root).resolve(), Path(output_dir).resolve()
     if out.exists() or root == out or root in out.parents or out in root.parents:
         raise PermissionError("output must be a new directory outside the dataset tree")
+    release_root = Path(code_root).resolve()
+    if out == release_root or release_root in out.parents or out in release_root.parents:
+        raise PermissionError("output must be outside the exact extracted release tree")
     if any(part.casefold() in {"csv-01-12", "csv-03-11"} for path in (root, out) for part in path.parts):
         raise PermissionError("dataset and output contexts must not resolve inside a capture group")
     expected = {
@@ -88,4 +94,6 @@ def authorize(*, authorization_file, code_root, archive_path, commit, dataset_ro
     if any(record.get(key) != identity[key] for key in CRITICAL_PATHS):
         raise PermissionError("authorized input checksums differ from exact release bytes")
     verify_project_import_origins(Path(code_root) / "src")
+    if datetime.now(timezone.utc) >= deadline:
+        raise PermissionError("authorization expired during release verification")
     return identity, deadline

@@ -1178,3 +1178,9 @@ The 66 ordered baseline features, 16 exclusions, binary experiment methodology a
 ## Decision ID: D063 — Phase 6.4 final hardening and preflight release
 
 The owner provisionally accepted 12b24411c5409d24509ee1779b4bf65e176e1c2a and authorized targeted corrections, preparation of a disabled real path, and one immutable target synthetic verification package. See reports/dataset/phase6/PHASE6_4_PREFLIGHT_CHECKPOINT.md. No real execution, owner authorization record, HPC submission, candidate approval or feature freeze is authorized. Fold 2 alone informs feature decisions. The original baseline, Fold 1 descriptive scope, Fold 3 and December locks, inactive Protocol B, and experiment portfolio are retained.
+
+## Decision ID: D064 — Phase 6.4 target synthetic acceptance and activation preparation
+
+The owner accepted target-HPC synthetic verification of phase6_4_fold2_preflight_v1 at b260ada332c4e61a6b6193584c751afe4da296e4. Independent verification of the downloaded evidence confirms 22 target tests discovered, 21 passed, one optional plotting skip and zero failures under Python 3.11.11, pandas 1.5.3 and NumPy 1.26.4. The real gate was closed in the measured job. See reports/dataset/phase6/PHASE6_4_HPC_SYNTHETIC_VERIFICATION_RESULTS_20261219.md.
+
+The owner authorized separate activation release preparation. The activation root accepts the real pathway only under an explicit time-bounded Phase 6.4-specific authorization that binds the exact archive and extracted bytes and authorized Fold 2 scope. The accepted preflight release is unchanged. Clock discrepancy and scheduler stageout remain unresolved. No operational record, data access, job submission or target activation execution is authorized. The 66-feature baseline, 16 exclusions, Fold 3 and December locks, inactive Protocol B, six full assessments plus directional IAT support-only screens, and experiment budget are unchanged. No candidate or model training is approved.

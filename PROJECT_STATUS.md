@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
@@ -10,6 +10,8 @@ D049 closed Phase 5 for Protocol A binary split, completed-flow eligibility, and
 D062 formally closes Phase 6.3 following owner acceptance. Phase 6.4 candidate implementation and local synthetic verification are complete. Real execution remains disabled at both entry points, and no candidate or final schema is approved. Details and verification: reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md.
 
 D063 records final Phase 6.4 hardening and the prepared Phase 6.4 Fold 2 synthetic release. The real CLI and source adapter remain disabled. Release details and local evidence are in reports/dataset/phase6/PHASE6_4_PREFLIGHT_CHECKPOINT.md. Target compatibility and HPC execution are pending owner review.
+
+D064 accepts the target-HPC synthetic verification of phase6_4_fold2_preflight_v1. The guarded real Fold 2 activation package is a separate release under preparation approval only. The local checkout remains closed, and the verified activation extraction requires distinct owner approval before either CLI or adapter can access source files. See reports/dataset/phase6/PHASE6_4_HPC_SYNTHETIC_VERIFICATION_RESULTS_20261219.md and runbooks/phase64_fold2_activation_runbook.md.
 
 The approved ordered baseline retains 66 features and 16 exclusions. Fold 1 is descriptive stress evidence. Fold 2 fit is primary for feature decisions. Fold 3 statistical release, December source access, Protocol B, sequence construction and deployment remain gated. Earlier validation preview and Fold 3 preprocessing aggregate exposure remain disclosed. HPC stageout and node-clock observations remain unresolved. No V2.0 model has been trained or scored.
 

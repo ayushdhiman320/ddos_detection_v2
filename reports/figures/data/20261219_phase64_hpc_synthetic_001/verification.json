@@ -1,0 +1,158 @@
+{
+  "scope": "synthetic_verification_only",
+  "source_release": {
+    "release_id": "phase6_4_fold2_preflight_v1",
+    "source_commit_sha": "b260ada332c4e61a6b6193584c751afe4da296e4",
+    "archive_sha256": "a05a69f96879a5ad63738297364e8680a6120aa4a7dea5fd7c46103e79eaee4e",
+    "manifest_sha256": "2a3b41249102511a7cf46aba2a6a18612a933647b4af61b3825c1ab3dd59e844",
+    "checksum_file_sha256": "2cff08a866f8a0f5943bd2f38c0005b64caf2e221ae879905b764cd847c08aaf",
+    "feature_config_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+    "fold2_manifest_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+    "fold2_support_reference_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+    "candidate_registry_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa"
+  },
+  "downloaded_evidence_sha256": "d6e9ccd3897eab463d1a7502a760376257998ff7063b652be0002acb21eed257",
+  "archive_regular_files": 13,
+  "assessment_files": 10,
+  "verified_output_sha256": {
+    "ASSESSMENT_INTERPRETATION.md": "1d137c56999a714c510d880fe578515cd791c5bf942443a4d1554e2a5829d23d",
+    "candidate_distribution_sampled.csv": "bd5a08b6fbbd7f6c06cb3fe9ed056145d725b491eae03a94cc8f5fadc1fc5870",
+    "candidate_mi.csv": "e1c2df84edef350c2810d189ce02908f80a45ca5466a1a1082a3357bb3a1a2f8",
+    "candidate_quality_exact.csv": "5d6e3806d10e8f62bf9d7d5a46e1bcdccb3093c7e4bada8263edc5141a2cd639",
+    "candidate_scale_diagnostics.json": "3c5e3e846f0a94df9793bb001bf1f9fa372a2b70fe5e79ad63e0ece99e5f8c5b",
+    "candidate_seed_sensitivity.csv": "835ba4ad7e157b7f6576e206b917e7264b7e64ce9f87948276c692746b9bd11f",
+    "candidate_spearman.csv": "ef8bd10d5e068c73acd8217fa512c2a11f830d77d8099b4fab08073057221cc1",
+    "performance.json": "f1314d17c31f6649aba108b87780f04933162c4917fd6999b7737f9cc4631243",
+    "support.csv": "e35ad1ff035e13fcf7d45897e13a50a8406c57670f3162e7adacdba0099acd6a"
+  },
+  "versions": {
+    "python": "3.11.11",
+    "numpy": "1.26.4",
+    "pandas": "1.5.3"
+  },
+  "tests": {
+    "discovered": 22,
+    "passed": 21,
+    "skipped": 1,
+    "failed": 0
+  },
+  "verification_counts": {
+    "support_rows": 30,
+    "quality_rows": 64,
+    "distribution_rows": 384,
+    "correlation_rows": 108,
+    "mi_rows": 72,
+    "sensitivity_rows": 1176
+  },
+  "support": {
+    "inner_fit": [
+      156000,
+      130000
+    ],
+    "inner_validation": [
+      26000,
+      26000
+    ],
+    "outer_validation": [
+      26000,
+      0
+    ],
+    "embargo": [
+      26000,
+      0
+    ],
+    "excluded": [
+      26000,
+      0
+    ]
+  },
+  "eligible_fit_binary": {
+    "BENIGN": 6500,
+    "ATTACK": 123500
+  },
+  "runtime_seconds": {
+    "scheduler": 37,
+    "wrapper": 37,
+    "fixture": 8.984,
+    "synthetic_total": 31.636,
+    "collector": 22.344690814614296,
+    "stream_and_setup": 14.476271506398916,
+    "finalization": 7.84116280451417,
+    "local_synthetic_total": 62.86,
+    "scheduler_cpu": 34,
+    "scheduler_cpu_percent": 72
+  },
+  "memory_bytes": {
+    "allocation": 8589934592,
+    "scheduler_mem": 660373504,
+    "scheduler_vmem": 943751168,
+    "application_peak_rss": 743153664,
+    "current_rss_after_finalization": 740577280,
+    "local_peak_windows_working_set": 606498816
+  },
+  "seeds": [
+    {
+      "seed": 20261205,
+      "natural": 100000,
+      "benign": 6500,
+      "attack_selected": 25000,
+      "per_attack_label_retained": {
+        "MSSQL": 12047,
+        "NetBIOS": 12047,
+        "Portmap": 12047,
+        "LDAP": 12047
+      },
+      "retained_vectors": 179688,
+      "raw_label_descriptive_cap": 5000,
+      "balanced_mi_attack_quotas": {
+        "LDAP": 1671,
+        "MSSQL": 1574,
+        "NetBIOS": 1671,
+        "Portmap": 1584
+      }
+    },
+    {
+      "seed": 20261206,
+      "natural": 100000,
+      "benign": 6500,
+      "attack_selected": 25000,
+      "per_attack_label_retained": {
+        "MSSQL": 12047,
+        "NetBIOS": 12047,
+        "Portmap": 12047,
+        "LDAP": 12047
+      },
+      "retained_vectors": 179688,
+      "raw_label_descriptive_cap": 5000,
+      "balanced_mi_attack_quotas": {
+        "LDAP": 1671,
+        "MSSQL": 1574,
+        "NetBIOS": 1671,
+        "Portmap": 1584
+      }
+    }
+  ],
+  "scheduler": {
+    "queue": "workq",
+    "ncpus": 1,
+    "gpus": 0,
+    "requested_walltime": "08:00:00",
+    "state": "F",
+    "exit_status": 0,
+    "stageout_status": 1,
+    "cpu_percent": 72
+  },
+  "application": {
+    "start_utc": "2026-12-19T07:45:38Z",
+    "finish_utc": "2026-12-19T07:46:15Z",
+    "exit_status": 0,
+    "real_gate": "closed"
+  },
+  "clock": {
+    "scheduler_start": "2026-12-19T13:27:09",
+    "scheduler_finish": "2026-12-19T13:27:47",
+    "scheduler_timezone_confirmed": false,
+    "application_minus_scheduler_start_seconds_if_ist": -691.0
+  },
+  "verifier_sha256": "87483af33f1e263d284640edaaf70c217cf7928aefc967697ac01561870eafce"
+}

@@ -353,3 +353,9 @@ Owner acceptance closes Phase 6.3 without rerunning the real audit. Added six Fl
 ## Phase 6.4 hardening and target preflight — D063
 
 The strengthened assessment records pair-specific MI populations, exact log diagnostics and membership fingerprints. It defers incomplete candidate representations and monitors Linux current RSS. The release binds the accepted Fold 2 inputs and separates exact bytes from normalized-text identities. The synthetic workload saturated the bounded sampling states locally. The target run, source access and candidate selection remain pending. See reports/dataset/phase6/PHASE6_4_PREFLIGHT_CHECKPOINT.md.
+
+## 2026-12-19 Phase 6.4 HPC verification and guarded release preparation — D064
+
+The private synthetic evidence archive and extracted members matched. All ten assessment files were verified and numerical support, dispositions, MI and sensitivity reconciled. HPC recorded 21 passes and one optional plot skip, 31.636 s Python workload elapsed and 743,153,664 bytes application peak RSS for 260,000 generated rows. The local Windows counter is a peak working set. These observations neither establish hardware speedup nor predict real-data runtime. Application/scheduler exit 0 coexists with Stageout_status=1. If scheduler timestamps are IST, the start log offset is 691 seconds. No clock correction was asserted.
+
+Published three verification-only figures and a sanitized numerical summary. Prepared phase6_4_fold2_activation_v1 with a distinct identity, guarded CLI and source boundary, resource and UTC checks, and explicit Bash/direct logs. No owner record was created or job submitted. Real source access requires a separate owner decision and targeted activation-package verification. See reports/dataset/phase6/PHASE6_4_HPC_SYNTHETIC_VERIFICATION_RESULTS_20261219.md and runbooks/phase64_fold2_activation_runbook.md.

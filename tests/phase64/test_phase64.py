@@ -216,7 +216,8 @@ class IntegrationTests(unittest.TestCase):
             collect_source(self.temp / "CSV-01-12", None)
 
     def test_real_gate_is_before_paths_and_no_lower_level_bypass(self):
-        with patch("ddos_detection_v2.data.phase64_assessment.load_contract", side_effect=AssertionError("path access")):
+        with (patch("ddos_detection_v2.data.phase64_release.REAL_DATA_EXECUTION_ENABLED", False),
+              patch("ddos_detection_v2.data.phase64_assessment.load_contract", side_effect=AssertionError("path access"))):
             with self.assertRaises(PermissionError):
                 collect_source(self.fixture, self.temp / "reject")
             self.assertEqual(main(["--real-data"]), 3)

@@ -78,6 +78,7 @@ def load_contract(root: Path = ROOT):
             or documents["manifest"]["containment_policy"]["sha256"] != CONTAINMENT_POLICY_SHA256
             or support["eligible_rows"] != 6_473_810
             or support["eligible_binary_class_rows"] != {"BENIGN": BENIGN_LIMIT, "ATTACK": 6_461_763}
+            or attack != {"LDAP": 1_915_122, "MSSQL": 702_184, "NetBIOS": 3_657_497, "Portmap": 186_960}
             or quotas != {"LDAP": 3570, "MSSQL": 1309, "NetBIOS": 6819, "Portmap": 349}):
         raise ValueError("frozen support, policy or allocation mismatch")
     return config, plan, reference, actual, quotas

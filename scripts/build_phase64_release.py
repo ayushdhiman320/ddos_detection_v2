@@ -22,7 +22,8 @@ from ddos_detection_v2.data.release_identity import (
 
 PRIVATE_MODULES = {"phase6_authorization.py", "phase6_source_adapter.py"}
 EXTRAS = {
-    "scripts/plot_phase64_assessment.py", "runbooks/phase64_fold2_assessment_runbook.md",
+    "scripts/plot_phase64_assessment.py",
+    "runbooks/phase64_fold2_activation_runbook.md",
     "reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md",
     "reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md",
     "reports/dataset/phase6/PHASE6_4_FIT_ONLY_ASSESSMENT_SPEC.md",
@@ -81,7 +82,7 @@ def build(commit: str, destination: Path) -> dict:
     (destination / MANIFEST_NAME).write_bytes(manifest_bytes)
     (destination / CHECKSUM_INDEX_NAME).write_bytes(checksums)
     return {**identity, "source_file_count": len(selected), "archive_bytes": output.stat().st_size,
-            "scope": "synthetic verification only", "target_hpc_verified": False}
+            "scope": "guarded Fold 2 activation preparation only", "target_hpc_verified": False}
 
 
 def main() -> int:
