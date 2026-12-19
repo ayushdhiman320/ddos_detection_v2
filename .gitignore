@@ -32,3 +32,4 @@ phase5_upload.tar.gz
 
 # Local Phase 6.4 transfer package. Only the sanitized release receipt is tracked.
 /hpc/transfers/phase6_4_fold2_preflight_v1/
+/hpc/transfers/phase6_4_fold2_activation_v1/
