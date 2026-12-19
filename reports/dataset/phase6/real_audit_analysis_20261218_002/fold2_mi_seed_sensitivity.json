@@ -1,0 +1,24 @@
+{
+  "recomputed": {
+    "seed_a": 20261205,
+    "seed_b": 20261206,
+    "common_feature_n": 65,
+    "rank_spearman": 0.9994755244755245,
+    "top10_intersection_n": 10,
+    "top10_union_n": 10,
+    "top10_jaccard": 1.0
+  },
+  "original": {
+    "common_feature_n": 65,
+    "rank_spearman": 0.9994755244755245,
+    "rank_spearman_status": "measured",
+    "seed_a": 20261205,
+    "seed_b": 20261206,
+    "status": "measured",
+    "top10_intersection_n": 10,
+    "top10_jaccard": 1.0,
+    "top10_union_n": 10
+  },
+  "matches_original": true,
+  "method": "Descending adjusted MI with config order for exact ties; distinct ordinal positions; Spearman via squared rank differences; top-10 set overlap."
+}

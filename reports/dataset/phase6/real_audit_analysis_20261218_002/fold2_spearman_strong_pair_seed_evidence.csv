@@ -1,0 +1,453 @@
+fold_id,seed,binary_class,feature_left,feature_right,pairwise_valid_n,spearman_rho,status,investigation_cue,pair,seeds_with_abs_rho_ge_095
+coverage_priority_3fold-fold-2,20261205,BENIGN,Flow Duration,Flow Packets/s,11909,-0.9626070555962521,measured,True,Flow Duration|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Flow Duration,Flow IAT Mean,12047,0.9526824601464527,measured,True,Flow Duration|Flow IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Flow Duration,Flow IAT Max,12047,0.9934643492147701,measured,True,Flow Duration|Flow IAT Max,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Total Fwd Packets,Subflow Fwd Packets,12047,1.0,measured,True,Subflow Fwd Packets|Total Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Total Backward Packets,Subflow Bwd Packets,12047,1.0,measured,True,Subflow Bwd Packets|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Total Length of Fwd Packets,Fwd Packet Length Max,12047,0.9829317048607674,measured,True,Fwd Packet Length Max|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Total Length of Fwd Packets,Subflow Fwd Bytes,12047,1.0,measured,True,Subflow Fwd Bytes|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Total Length of Bwd Packets,Bwd Packet Length Max,12047,0.9958433807781945,measured,True,Bwd Packet Length Max|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Total Length of Bwd Packets,Bwd Packet Length Mean,12047,0.9821795934505998,measured,True,Bwd Packet Length Mean|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Total Length of Bwd Packets,Avg Bwd Segment Size,12047,0.9821810677099451,measured,True,Avg Bwd Segment Size|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Total Length of Bwd Packets,Subflow Bwd Bytes,12047,1.0,measured,True,Subflow Bwd Bytes|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd Packet Length Max,Fwd Packet Length Mean,12047,0.9600010409494159,measured,True,Fwd Packet Length Max|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd Packet Length Max,Avg Fwd Segment Size,12047,0.9600080551980787,measured,True,Avg Fwd Segment Size|Fwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd Packet Length Max,Subflow Fwd Bytes,12047,0.9829317048607674,measured,True,Fwd Packet Length Max|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd Packet Length Min,Min Packet Length,12047,0.9774771814884975,measured,True,Fwd Packet Length Min|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd Packet Length Mean,Packet Length Mean,12047,0.9530858323163258,measured,True,Fwd Packet Length Mean|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd Packet Length Mean,Avg Fwd Segment Size,12047,0.9999980616133967,measured,True,Avg Fwd Segment Size|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Bwd Packet Length Max,Bwd Packet Length Mean,12047,0.9881362000576129,measured,True,Bwd Packet Length Max|Bwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Bwd Packet Length Max,Avg Bwd Segment Size,12047,0.988141578515432,measured,True,Avg Bwd Segment Size|Bwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Bwd Packet Length Max,Subflow Bwd Bytes,12047,0.9958433807781943,measured,True,Bwd Packet Length Max|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Bwd Packet Length Mean,Avg Bwd Segment Size,12047,0.9999999410343667,measured,True,Avg Bwd Segment Size|Bwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Bwd Packet Length Mean,Subflow Bwd Bytes,12047,0.9821795934505998,measured,True,Bwd Packet Length Mean|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Flow Packets/s,Flow IAT Mean,11909,-0.9972917613980017,measured,True,Flow IAT Mean|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Flow Packets/s,Flow IAT Max,11909,-0.9779453837937037,measured,True,Flow IAT Max|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Flow Packets/s,Fwd Packets/s,11909,0.9936252623297089,measured,True,Flow Packets/s|Fwd Packets/s,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Flow IAT Mean,Flow IAT Max,12047,0.9700358096137692,measured,True,Flow IAT Max|Flow IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd IAT Total,Fwd IAT Mean,12047,0.9895018350458549,measured,True,Fwd IAT Mean|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd IAT Total,Fwd IAT Max,12047,0.995760068906892,measured,True,Fwd IAT Max|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd IAT Mean,Fwd IAT Max,12047,0.9960737740785124,measured,True,Fwd IAT Max|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Bwd IAT Total,Bwd IAT Mean,12047,0.9941278745976627,measured,True,Bwd IAT Mean|Bwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Bwd IAT Total,Bwd IAT Max,12047,0.9971846094996565,measured,True,Bwd IAT Max|Bwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Bwd IAT Mean,Bwd IAT Max,12047,0.998020149351039,measured,True,Bwd IAT Max|Bwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Fwd PSH Flags,RST Flag Count,12047,1.0,measured,True,Fwd PSH Flags|RST Flag Count,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Max Packet Length,Packet Length Mean,12047,0.9887377070936431,measured,True,Max Packet Length|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Max Packet Length,Average Packet Size,12047,0.9805347441130843,measured,True,Average Packet Size|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Packet Length Mean,Average Packet Size,12047,0.9959284193003455,measured,True,Average Packet Size|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Packet Length Mean,Avg Fwd Segment Size,12047,0.9530744703335678,measured,True,Avg Fwd Segment Size|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Packet Length Std,Packet Length Variance,12047,0.9999998997536905,measured,True,Packet Length Std|Packet Length Variance,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Avg Bwd Segment Size,Subflow Bwd Bytes,12047,0.982181067709945,measured,True,Avg Bwd Segment Size|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Mean,Active Max,12047,0.999470267926436,measured,True,Active Max|Active Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Mean,Active Min,12047,0.9983494214479478,measured,True,Active Mean|Active Min,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Mean,Idle Mean,12047,0.9930094673012863,measured,True,Active Mean|Idle Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Mean,Idle Max,12047,0.9930825814435573,measured,True,Active Mean|Idle Max,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Mean,Idle Min,12047,0.9926607929388087,measured,True,Active Mean|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Std,Idle Std,12047,0.985966456442301,measured,True,Active Std|Idle Std,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Max,Active Min,12047,0.9970094899628159,measured,True,Active Max|Active Min,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Max,Idle Mean,12047,0.9926079196540291,measured,True,Active Max|Idle Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Max,Idle Max,12047,0.9928913475911711,measured,True,Active Max|Idle Max,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Max,Idle Min,12047,0.9920895362791944,measured,True,Active Max|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Min,Idle Mean,12047,0.9927893233567022,measured,True,Active Min|Idle Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Min,Idle Max,12047,0.9925218772473856,measured,True,Active Min|Idle Max,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Active Min,Idle Min,12047,0.9929767753619437,measured,True,Active Min|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Idle Mean,Idle Max,12047,0.9997359448173285,measured,True,Idle Max|Idle Mean,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Idle Mean,Idle Min,12047,0.9995815398269495,measured,True,Idle Mean|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,BENIGN,Idle Max,Idle Min,12047,0.9990221158447845,measured,True,Idle Max|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Duration,Flow Packets/s,24129,-0.9999495453395184,measured,True,Flow Duration|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Duration,Flow IAT Mean,25000,0.9996197235404436,measured,True,Flow Duration|Flow IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Duration,Flow IAT Max,25000,0.9997503820102372,measured,True,Flow Duration|Flow IAT Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Duration,Flow IAT Min,25000,0.9906198273818965,measured,True,Flow Duration|Flow IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Duration,Fwd IAT Total,25000,0.9998401013877646,measured,True,Flow Duration|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Duration,Fwd IAT Mean,25000,0.9994815198666581,measured,True,Flow Duration|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Duration,Fwd IAT Max,25000,0.9995908090729042,measured,True,Flow Duration|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Duration,Fwd IAT Min,25000,0.9911172239029081,measured,True,Flow Duration|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Fwd Packets,Fwd IAT Std,25000,0.9674794452574975,measured,True,Fwd IAT Std|Total Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Fwd Packets,Subflow Fwd Packets,25000,1.0,measured,True,Subflow Fwd Packets|Total Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Fwd Packets,act_data_pkt_fwd,25000,1.0,measured,True,Total Fwd Packets|act_data_pkt_fwd,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Backward Packets,Bwd IAT Total,25000,0.8944271912504056,measured,False,Bwd IAT Total|Total Backward Packets,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Backward Packets,Bwd IAT Mean,25000,0.8944271912504056,measured,False,Bwd IAT Mean|Total Backward Packets,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Backward Packets,Bwd IAT Max,25000,0.8944271912504056,measured,False,Bwd IAT Max|Total Backward Packets,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Backward Packets,Bwd Header Length,25000,1.0,measured,True,Bwd Header Length|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Backward Packets,Bwd Packets/s,25000,0.9999999795159034,measured,True,Bwd Packets/s|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Backward Packets,Subflow Bwd Packets,25000,1.0,measured,True,Subflow Bwd Packets|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Backward Packets,Init_Win_bytes_forward,25000,0.9999999807961594,measured,True,Init_Win_bytes_forward|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Backward Packets,Init_Win_bytes_backward,25000,0.999999998719744,measured,True,Init_Win_bytes_backward|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Fwd Packet Length Max,25000,0.9988607107099959,measured,True,Fwd Packet Length Max|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Fwd Packet Length Min,25000,0.9980343696737382,measured,True,Fwd Packet Length Min|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Fwd Packet Length Mean,25000,0.9982549651600577,measured,True,Fwd Packet Length Mean|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Min Packet Length,25000,0.9980343772808711,measured,True,Min Packet Length|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Max Packet Length,25000,0.9988632961121633,measured,True,Max Packet Length|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Packet Length Mean,25000,0.9982546678987746,measured,True,Packet Length Mean|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Average Packet Size,25000,0.9966314554197933,measured,True,Average Packet Size|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Avg Fwd Segment Size,25000,0.9982549651600577,measured,True,Avg Fwd Segment Size|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Fwd Packets,Subflow Fwd Bytes,25000,1.0,measured,True,Subflow Fwd Bytes|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Bwd Packets,Bwd Packet Length Max,25000,1.0,measured,True,Bwd Packet Length Max|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Bwd Packets,Bwd Packet Length Mean,25000,1.0,measured,True,Bwd Packet Length Mean|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Bwd Packets,ACK Flag Count,25000,0.865973433079154,measured,False,ACK Flag Count|Total Length of Bwd Packets,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Bwd Packets,Down/Up Ratio,25000,0.9999999975996161,measured,True,Down/Up Ratio|Total Length of Bwd Packets,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Bwd Packets,Avg Bwd Segment Size,25000,1.0,measured,True,Avg Bwd Segment Size|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Total Length of Bwd Packets,Subflow Bwd Bytes,25000,1.0,measured,True,Subflow Bwd Bytes|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Max,Fwd Packet Length Min,25000,0.9995987234641397,measured,True,Fwd Packet Length Max|Fwd Packet Length Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Max,Fwd Packet Length Mean,25000,0.9997721843103293,measured,True,Fwd Packet Length Max|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Max,Min Packet Length,25000,0.999598730009951,measured,True,Fwd Packet Length Max|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Max,Max Packet Length,25000,0.9999969843455859,measured,True,Fwd Packet Length Max|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Max,Packet Length Mean,25000,0.9997719982413783,measured,True,Fwd Packet Length Max|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Max,Average Packet Size,25000,0.9992019014126688,measured,True,Average Packet Size|Fwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Max,Avg Fwd Segment Size,25000,0.9997721843103293,measured,True,Avg Fwd Segment Size|Fwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Max,Subflow Fwd Bytes,25000,0.998860710709996,measured,True,Fwd Packet Length Max|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Min,Fwd Packet Length Mean,25000,0.9998651955643693,measured,True,Fwd Packet Length Mean|Fwd Packet Length Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Min,Min Packet Length,25000,0.9999999999977853,measured,True,Fwd Packet Length Min|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Min,Max Packet Length,25000,0.9995615471519111,measured,True,Fwd Packet Length Min|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Min,Packet Length Mean,25000,0.9998703397294277,measured,True,Fwd Packet Length Min|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Min,Average Packet Size,25000,0.9993834595414747,measured,True,Average Packet Size|Fwd Packet Length Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Min,Avg Fwd Segment Size,25000,0.9998651955643693,measured,True,Avg Fwd Segment Size|Fwd Packet Length Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Min,Subflow Fwd Bytes,25000,0.998034369673738,measured,True,Fwd Packet Length Min|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Mean,Min Packet Length,25000,0.9998651955643694,measured,True,Fwd Packet Length Mean|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Mean,Max Packet Length,25000,0.9997350195345622,measured,True,Fwd Packet Length Mean|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Mean,Packet Length Mean,25000,0.9999999489291075,measured,True,Fwd Packet Length Mean|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Mean,Average Packet Size,25000,0.9994957950450588,measured,True,Average Packet Size|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Mean,Avg Fwd Segment Size,25000,1.0,measured,True,Avg Fwd Segment Size|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Mean,Subflow Fwd Bytes,25000,0.9982549651600577,measured,True,Fwd Packet Length Mean|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Std,Packet Length Std,25000,0.9534816605811754,measured,True,Fwd Packet Length Std|Packet Length Std,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd Packet Length Std,Packet Length Variance,25000,0.9534816605811754,measured,True,Fwd Packet Length Std|Packet Length Variance,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Max,Bwd Packet Length Mean,25000,1.0,measured,True,Bwd Packet Length Max|Bwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Max,ACK Flag Count,25000,0.865973433079154,measured,False,ACK Flag Count|Bwd Packet Length Max,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Max,Down/Up Ratio,25000,0.9999999975996161,measured,True,Bwd Packet Length Max|Down/Up Ratio,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Max,Avg Bwd Segment Size,25000,1.0,measured,True,Avg Bwd Segment Size|Bwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Max,Subflow Bwd Bytes,25000,1.0,measured,True,Bwd Packet Length Max|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Min,ACK Flag Count,25000,1.0,measured,True,ACK Flag Count|Bwd Packet Length Min,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Mean,ACK Flag Count,25000,0.865973433079154,measured,False,ACK Flag Count|Bwd Packet Length Mean,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Mean,Down/Up Ratio,25000,0.9999999975996161,measured,True,Bwd Packet Length Mean|Down/Up Ratio,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Mean,Avg Bwd Segment Size,25000,1.0,measured,True,Avg Bwd Segment Size|Bwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packet Length Mean,Subflow Bwd Bytes,25000,1.0,measured,True,Bwd Packet Length Mean|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Packets/s,Flow IAT Mean,24129,-0.9997264101813079,measured,True,Flow IAT Mean|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Packets/s,Flow IAT Max,24129,-0.9997873446636178,measured,True,Flow IAT Max|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Packets/s,Flow IAT Min,24129,-0.9895247326140487,measured,True,Flow IAT Min|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Packets/s,Fwd IAT Total,24129,-0.9997877217724657,measured,True,Flow Packets/s|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Packets/s,Fwd IAT Mean,24129,-0.9995678896794158,measured,True,Flow Packets/s|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Packets/s,Fwd IAT Max,24129,-0.9996222172116505,measured,True,Flow Packets/s|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Packets/s,Fwd IAT Min,24129,-0.9899882580301179,measured,True,Flow Packets/s|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow Packets/s,Fwd Packets/s,24129,0.9999908283990137,measured,True,Flow Packets/s|Fwd Packets/s,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Mean,Flow IAT Max,25000,0.9998945601631753,measured,True,Flow IAT Max|Flow IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Mean,Flow IAT Min,25000,0.9916101248772198,measured,True,Flow IAT Mean|Flow IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Mean,Fwd IAT Total,25000,0.999556435722552,measured,True,Flow IAT Mean|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Mean,Fwd IAT Mean,25000,0.9999151596532978,measured,True,Flow IAT Mean|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Mean,Fwd IAT Max,25000,0.9998276986108962,measured,True,Flow IAT Mean|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Mean,Fwd IAT Min,25000,0.9919734939441581,measured,True,Flow IAT Mean|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Std,Fwd IAT Std,25000,0.9675993887755485,measured,True,Flow IAT Std|Fwd IAT Std,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Max,Flow IAT Min,25000,0.9909714183495563,measured,True,Flow IAT Max|Flow IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Max,Fwd IAT Total,25000,0.99959521419758,measured,True,Flow IAT Max|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Max,Fwd IAT Mean,25000,0.9997571962225541,measured,True,Flow IAT Max|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Max,Fwd IAT Max,25000,0.9998446148162339,measured,True,Flow IAT Max|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Max,Fwd IAT Min,25000,0.9914483118479739,measured,True,Flow IAT Max|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Min,Fwd IAT Total,25000,0.9909396897275874,measured,True,Flow IAT Min|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Min,Fwd IAT Mean,25000,0.9917206295000217,measured,True,Flow IAT Min|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Min,Fwd IAT Max,25000,0.991266177243361,measured,True,Flow IAT Min|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Flow IAT Min,Fwd IAT Min,25000,0.9996611102605516,measured,True,Flow IAT Min|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd IAT Total,Fwd IAT Mean,25000,0.9996413033927672,measured,True,Fwd IAT Mean|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd IAT Total,Fwd IAT Max,25000,0.9997506079056556,measured,True,Fwd IAT Max|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd IAT Total,Fwd IAT Min,25000,0.9912767154538963,measured,True,Fwd IAT Min|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd IAT Mean,Fwd IAT Max,25000,0.9999125633370579,measured,True,Fwd IAT Max|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd IAT Mean,Fwd IAT Min,25000,0.9920578576440895,measured,True,Fwd IAT Mean|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd IAT Std,Subflow Fwd Packets,25000,0.9674794452574975,measured,True,Fwd IAT Std|Subflow Fwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd IAT Std,act_data_pkt_fwd,25000,0.9674794452574975,measured,True,Fwd IAT Std|act_data_pkt_fwd,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd IAT Max,Fwd IAT Min,25000,0.9916033373826814,measured,True,Fwd IAT Max|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Total,Bwd IAT Mean,25000,1.0,measured,True,Bwd IAT Mean|Bwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Total,Bwd IAT Max,25000,1.0,measured,True,Bwd IAT Max|Bwd IAT Total,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Total,Bwd IAT Min,25000,0.999999996399424,measured,True,Bwd IAT Min|Bwd IAT Total,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Total,Bwd Header Length,25000,0.8944271912504056,measured,False,Bwd Header Length|Bwd IAT Total,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Total,Bwd Packets/s,25000,0.8943735019307528,measured,False,Bwd IAT Total|Bwd Packets/s,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Total,Subflow Bwd Packets,25000,0.8944271912504056,measured,False,Bwd IAT Total|Subflow Bwd Packets,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Total,Init_Win_bytes_forward,25000,0.894391393408624,measured,False,Bwd IAT Total|Init_Win_bytes_forward,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Total,Init_Win_bytes_backward,25000,0.8944271898190643,measured,False,Bwd IAT Total|Init_Win_bytes_backward,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Mean,Bwd IAT Max,25000,1.0,measured,True,Bwd IAT Max|Bwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Mean,Bwd IAT Min,25000,0.999999996399424,measured,True,Bwd IAT Mean|Bwd IAT Min,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Mean,Bwd Header Length,25000,0.8944271912504056,measured,False,Bwd Header Length|Bwd IAT Mean,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Mean,Bwd Packets/s,25000,0.8943735019307528,measured,False,Bwd IAT Mean|Bwd Packets/s,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Mean,Subflow Bwd Packets,25000,0.8944271912504056,measured,False,Bwd IAT Mean|Subflow Bwd Packets,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Mean,Init_Win_bytes_forward,25000,0.894391393408624,measured,False,Bwd IAT Mean|Init_Win_bytes_forward,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Mean,Init_Win_bytes_backward,25000,0.8944271898190643,measured,False,Bwd IAT Mean|Init_Win_bytes_backward,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Std,URG Flag Count,25000,0.9999999991999359,measured,True,Bwd IAT Std|URG Flag Count,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Max,Bwd IAT Min,25000,0.999999996399424,measured,True,Bwd IAT Max|Bwd IAT Min,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Max,Bwd Header Length,25000,0.8944271912504056,measured,False,Bwd Header Length|Bwd IAT Max,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Max,Bwd Packets/s,25000,0.8943735019307528,measured,False,Bwd IAT Max|Bwd Packets/s,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Max,Subflow Bwd Packets,25000,0.8944271912504056,measured,False,Bwd IAT Max|Subflow Bwd Packets,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Max,Init_Win_bytes_forward,25000,0.894391393408624,measured,False,Bwd IAT Max|Init_Win_bytes_forward,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd IAT Max,Init_Win_bytes_backward,25000,0.8944271898190643,measured,False,Bwd IAT Max|Init_Win_bytes_backward,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd PSH Flags,RST Flag Count,25000,,constant_rank_vector,False,Fwd PSH Flags|RST Flag Count,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Fwd PSH Flags,URG Flag Count,25000,,constant_rank_vector,False,Fwd PSH Flags|URG Flag Count,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Header Length,Bwd Packets/s,25000,0.9999999795159034,measured,True,Bwd Header Length|Bwd Packets/s,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Header Length,Subflow Bwd Packets,25000,1.0,measured,True,Bwd Header Length|Subflow Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Header Length,Init_Win_bytes_forward,25000,0.9999999807961594,measured,True,Bwd Header Length|Init_Win_bytes_forward,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Header Length,Init_Win_bytes_backward,25000,0.999999998719744,measured,True,Bwd Header Length|Init_Win_bytes_backward,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packets/s,Subflow Bwd Packets,25000,0.9999999795159034,measured,True,Bwd Packets/s|Subflow Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packets/s,Init_Win_bytes_forward,25000,0.999999998719744,measured,True,Bwd Packets/s|Init_Win_bytes_forward,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Bwd Packets/s,Init_Win_bytes_backward,25000,0.9999999782356473,measured,True,Bwd Packets/s|Init_Win_bytes_backward,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Min Packet Length,Max Packet Length,25000,0.9995615548532172,measured,True,Max Packet Length|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Min Packet Length,Packet Length Mean,25000,0.9998703397327499,measured,True,Min Packet Length|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Min Packet Length,Average Packet Size,25000,0.9993834595447959,measured,True,Average Packet Size|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Min Packet Length,Avg Fwd Segment Size,25000,0.9998651955643694,measured,True,Avg Fwd Segment Size|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Min Packet Length,Subflow Fwd Bytes,25000,0.9980343772808711,measured,True,Min Packet Length|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Max Packet Length,Packet Length Mean,25000,0.9997348331652766,measured,True,Max Packet Length|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Max Packet Length,Average Packet Size,25000,0.9991647453852582,measured,True,Average Packet Size|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Max Packet Length,Avg Fwd Segment Size,25000,0.9997350195345621,measured,True,Avg Fwd Segment Size|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Max Packet Length,Subflow Fwd Bytes,25000,0.9988632961121632,measured,True,Max Packet Length|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Packet Length Mean,Average Packet Size,25000,0.9994960254164672,measured,True,Average Packet Size|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Packet Length Mean,Avg Fwd Segment Size,25000,0.9999999489291075,measured,True,Avg Fwd Segment Size|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Packet Length Mean,Subflow Fwd Bytes,25000,0.9982546678987746,measured,True,Packet Length Mean|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Packet Length Std,Packet Length Variance,25000,1.0,measured,True,Packet Length Std|Packet Length Variance,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,RST Flag Count,URG Flag Count,25000,,constant_rank_vector,False,RST Flag Count|URG Flag Count,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,ACK Flag Count,Avg Bwd Segment Size,25000,0.865973433079154,measured,False,ACK Flag Count|Avg Bwd Segment Size,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,ACK Flag Count,Subflow Bwd Bytes,25000,0.865973433079154,measured,False,ACK Flag Count|Subflow Bwd Bytes,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Down/Up Ratio,Avg Bwd Segment Size,25000,0.9999999975996161,measured,True,Avg Bwd Segment Size|Down/Up Ratio,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Down/Up Ratio,Subflow Bwd Bytes,25000,0.9999999975996161,measured,True,Down/Up Ratio|Subflow Bwd Bytes,1
+coverage_priority_3fold-fold-2,20261205,ATTACK,Average Packet Size,Avg Fwd Segment Size,25000,0.9994957950450587,measured,True,Average Packet Size|Avg Fwd Segment Size,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Average Packet Size,Subflow Fwd Bytes,25000,0.9966314554197933,measured,True,Average Packet Size|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Avg Fwd Segment Size,Subflow Fwd Bytes,25000,0.9982549651600577,measured,True,Avg Fwd Segment Size|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Avg Bwd Segment Size,Subflow Bwd Bytes,25000,1.0,measured,True,Avg Bwd Segment Size|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Subflow Fwd Packets,act_data_pkt_fwd,25000,1.0,measured,True,Subflow Fwd Packets|act_data_pkt_fwd,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Subflow Bwd Packets,Init_Win_bytes_forward,25000,0.9999999807961594,measured,True,Init_Win_bytes_forward|Subflow Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Subflow Bwd Packets,Init_Win_bytes_backward,25000,0.999999998719744,measured,True,Init_Win_bytes_backward|Subflow Bwd Packets,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Init_Win_bytes_forward,Init_Win_bytes_backward,25000,0.9999999795159034,measured,True,Init_Win_bytes_backward|Init_Win_bytes_forward,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Mean,Active Max,25000,1.0,measured,True,Active Max|Active Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Mean,Active Min,25000,1.0,measured,True,Active Mean|Active Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Mean,Idle Mean,25000,0.9717759993629604,measured,True,Active Mean|Idle Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Mean,Idle Max,25000,0.9717759993629604,measured,True,Active Mean|Idle Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Mean,Idle Min,25000,0.9717759993629604,measured,True,Active Mean|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Max,Active Min,25000,1.0,measured,True,Active Max|Active Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Max,Idle Mean,25000,0.9717759993629604,measured,True,Active Max|Idle Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Max,Idle Max,25000,0.9717759993629604,measured,True,Active Max|Idle Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Max,Idle Min,25000,0.9717759993629604,measured,True,Active Max|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Min,Idle Mean,25000,0.9717759993629604,measured,True,Active Min|Idle Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Min,Idle Max,25000,0.9717759993629604,measured,True,Active Min|Idle Max,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Active Min,Idle Min,25000,0.9717759993629604,measured,True,Active Min|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Idle Mean,Idle Max,25000,1.0,measured,True,Idle Max|Idle Mean,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Idle Mean,Idle Min,25000,1.0,measured,True,Idle Mean|Idle Min,2
+coverage_priority_3fold-fold-2,20261205,ATTACK,Idle Max,Idle Min,25000,1.0,measured,True,Idle Max|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Flow Duration,Flow Packets/s,11909,-0.9626070555962521,measured,True,Flow Duration|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Flow Duration,Flow IAT Mean,12047,0.9526824601464527,measured,True,Flow Duration|Flow IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Flow Duration,Flow IAT Max,12047,0.9934643492147701,measured,True,Flow Duration|Flow IAT Max,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Total Fwd Packets,Subflow Fwd Packets,12047,1.0,measured,True,Subflow Fwd Packets|Total Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Total Backward Packets,Subflow Bwd Packets,12047,1.0,measured,True,Subflow Bwd Packets|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Total Length of Fwd Packets,Fwd Packet Length Max,12047,0.9829317048607674,measured,True,Fwd Packet Length Max|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Total Length of Fwd Packets,Subflow Fwd Bytes,12047,1.0,measured,True,Subflow Fwd Bytes|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Total Length of Bwd Packets,Bwd Packet Length Max,12047,0.9958433807781945,measured,True,Bwd Packet Length Max|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Total Length of Bwd Packets,Bwd Packet Length Mean,12047,0.9821795934505998,measured,True,Bwd Packet Length Mean|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Total Length of Bwd Packets,Avg Bwd Segment Size,12047,0.9821810677099451,measured,True,Avg Bwd Segment Size|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Total Length of Bwd Packets,Subflow Bwd Bytes,12047,1.0,measured,True,Subflow Bwd Bytes|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd Packet Length Max,Fwd Packet Length Mean,12047,0.9600010409494159,measured,True,Fwd Packet Length Max|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd Packet Length Max,Avg Fwd Segment Size,12047,0.9600080551980787,measured,True,Avg Fwd Segment Size|Fwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd Packet Length Max,Subflow Fwd Bytes,12047,0.9829317048607674,measured,True,Fwd Packet Length Max|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd Packet Length Min,Min Packet Length,12047,0.9774771814884975,measured,True,Fwd Packet Length Min|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd Packet Length Mean,Packet Length Mean,12047,0.9530858323163258,measured,True,Fwd Packet Length Mean|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd Packet Length Mean,Avg Fwd Segment Size,12047,0.9999980616133967,measured,True,Avg Fwd Segment Size|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Bwd Packet Length Max,Bwd Packet Length Mean,12047,0.9881362000576129,measured,True,Bwd Packet Length Max|Bwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Bwd Packet Length Max,Avg Bwd Segment Size,12047,0.988141578515432,measured,True,Avg Bwd Segment Size|Bwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Bwd Packet Length Max,Subflow Bwd Bytes,12047,0.9958433807781943,measured,True,Bwd Packet Length Max|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Bwd Packet Length Mean,Avg Bwd Segment Size,12047,0.9999999410343667,measured,True,Avg Bwd Segment Size|Bwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Bwd Packet Length Mean,Subflow Bwd Bytes,12047,0.9821795934505998,measured,True,Bwd Packet Length Mean|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Flow Packets/s,Flow IAT Mean,11909,-0.9972917613980017,measured,True,Flow IAT Mean|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Flow Packets/s,Flow IAT Max,11909,-0.9779453837937037,measured,True,Flow IAT Max|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Flow Packets/s,Fwd Packets/s,11909,0.9936252623297089,measured,True,Flow Packets/s|Fwd Packets/s,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Flow IAT Mean,Flow IAT Max,12047,0.9700358096137692,measured,True,Flow IAT Max|Flow IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd IAT Total,Fwd IAT Mean,12047,0.9895018350458549,measured,True,Fwd IAT Mean|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd IAT Total,Fwd IAT Max,12047,0.995760068906892,measured,True,Fwd IAT Max|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd IAT Mean,Fwd IAT Max,12047,0.9960737740785124,measured,True,Fwd IAT Max|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Bwd IAT Total,Bwd IAT Mean,12047,0.9941278745976627,measured,True,Bwd IAT Mean|Bwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Bwd IAT Total,Bwd IAT Max,12047,0.9971846094996565,measured,True,Bwd IAT Max|Bwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Bwd IAT Mean,Bwd IAT Max,12047,0.998020149351039,measured,True,Bwd IAT Max|Bwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Fwd PSH Flags,RST Flag Count,12047,1.0,measured,True,Fwd PSH Flags|RST Flag Count,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Max Packet Length,Packet Length Mean,12047,0.9887377070936431,measured,True,Max Packet Length|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Max Packet Length,Average Packet Size,12047,0.9805347441130843,measured,True,Average Packet Size|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Packet Length Mean,Average Packet Size,12047,0.9959284193003455,measured,True,Average Packet Size|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Packet Length Mean,Avg Fwd Segment Size,12047,0.9530744703335678,measured,True,Avg Fwd Segment Size|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Packet Length Std,Packet Length Variance,12047,0.9999998997536905,measured,True,Packet Length Std|Packet Length Variance,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Avg Bwd Segment Size,Subflow Bwd Bytes,12047,0.982181067709945,measured,True,Avg Bwd Segment Size|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Mean,Active Max,12047,0.999470267926436,measured,True,Active Max|Active Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Mean,Active Min,12047,0.9983494214479478,measured,True,Active Mean|Active Min,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Mean,Idle Mean,12047,0.9930094673012863,measured,True,Active Mean|Idle Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Mean,Idle Max,12047,0.9930825814435573,measured,True,Active Mean|Idle Max,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Mean,Idle Min,12047,0.9926607929388087,measured,True,Active Mean|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Std,Idle Std,12047,0.985966456442301,measured,True,Active Std|Idle Std,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Max,Active Min,12047,0.9970094899628159,measured,True,Active Max|Active Min,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Max,Idle Mean,12047,0.9926079196540291,measured,True,Active Max|Idle Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Max,Idle Max,12047,0.9928913475911711,measured,True,Active Max|Idle Max,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Max,Idle Min,12047,0.9920895362791944,measured,True,Active Max|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Min,Idle Mean,12047,0.9927893233567022,measured,True,Active Min|Idle Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Min,Idle Max,12047,0.9925218772473856,measured,True,Active Min|Idle Max,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Active Min,Idle Min,12047,0.9929767753619437,measured,True,Active Min|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Idle Mean,Idle Max,12047,0.9997359448173285,measured,True,Idle Max|Idle Mean,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Idle Mean,Idle Min,12047,0.9995815398269495,measured,True,Idle Mean|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,BENIGN,Idle Max,Idle Min,12047,0.9990221158447845,measured,True,Idle Max|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Duration,Flow Packets/s,24127,-0.999855330617576,measured,True,Flow Duration|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Duration,Flow IAT Mean,25000,0.999596388519248,measured,True,Flow Duration|Flow IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Duration,Flow IAT Max,25000,0.9998472604175103,measured,True,Flow Duration|Flow IAT Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Duration,Flow IAT Min,25000,0.9939730667609833,measured,True,Flow Duration|Flow IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Duration,Fwd IAT Total,25000,0.9998110136612233,measured,True,Flow Duration|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Duration,Fwd IAT Mean,25000,0.9994259297853939,measured,True,Flow Duration|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Duration,Fwd IAT Max,25000,0.9996586051139811,measured,True,Flow Duration|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Duration,Fwd IAT Min,25000,0.9942223371812083,measured,True,Flow Duration|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Fwd Packets,Fwd IAT Std,25000,0.9863438588539573,measured,True,Fwd IAT Std|Total Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Fwd Packets,Subflow Fwd Packets,25000,1.0,measured,True,Subflow Fwd Packets|Total Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Fwd Packets,act_data_pkt_fwd,25000,0.9740605073586269,measured,True,Total Fwd Packets|act_data_pkt_fwd,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Backward Packets,Bwd IAT Total,25000,0.9999999977136456,measured,True,Bwd IAT Total|Total Backward Packets,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Backward Packets,Bwd IAT Mean,25000,0.9999999967991038,measured,True,Bwd IAT Mean|Total Backward Packets,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Backward Packets,Bwd IAT Max,25000,0.9999999967991038,measured,True,Bwd IAT Max|Total Backward Packets,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Backward Packets,Bwd Header Length,25000,1.0,measured,True,Bwd Header Length|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Backward Packets,Bwd Packets/s,25000,0.9999999634183294,measured,True,Bwd Packets/s|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Backward Packets,Subflow Bwd Packets,25000,1.0,measured,True,Subflow Bwd Packets|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Backward Packets,Init_Win_bytes_forward,25000,0.9999999789655394,measured,True,Init_Win_bytes_forward|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Backward Packets,Init_Win_bytes_backward,25000,1.0,measured,True,Init_Win_bytes_backward|Total Backward Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Fwd Packet Length Max,25000,0.9991087359732529,measured,True,Fwd Packet Length Max|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Fwd Packet Length Min,25000,0.9986141737724162,measured,True,Fwd Packet Length Min|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Fwd Packet Length Mean,25000,0.9987093949714126,measured,True,Fwd Packet Length Mean|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Min Packet Length,25000,0.998476799425756,measured,True,Min Packet Length|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Max Packet Length,25000,0.9991088571917527,measured,True,Max Packet Length|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Packet Length Mean,25000,0.9987081887531707,measured,True,Packet Length Mean|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Average Packet Size,25000,0.9975038335360262,measured,True,Average Packet Size|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Avg Fwd Segment Size,25000,0.9987093949714126,measured,True,Avg Fwd Segment Size|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Fwd Packets,Subflow Fwd Bytes,25000,1.0,measured,True,Subflow Fwd Bytes|Total Length of Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Bwd Packets,Bwd Packet Length Max,25000,1.0,measured,True,Bwd Packet Length Max|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Bwd Packets,Bwd Packet Length Mean,25000,1.0,measured,True,Bwd Packet Length Mean|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Bwd Packets,ACK Flag Count,25000,0.9999999959990399,measured,True,ACK Flag Count|Total Length of Bwd Packets,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Bwd Packets,Down/Up Ratio,25000,0.8332999886640795,measured,False,Down/Up Ratio|Total Length of Bwd Packets,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Bwd Packets,Avg Bwd Segment Size,25000,1.0,measured,True,Avg Bwd Segment Size|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Total Length of Bwd Packets,Subflow Bwd Bytes,25000,1.0,measured,True,Subflow Bwd Bytes|Total Length of Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Max,Fwd Packet Length Min,25000,0.9997340556626935,measured,True,Fwd Packet Length Max|Fwd Packet Length Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Max,Fwd Packet Length Mean,25000,0.9997911213891405,measured,True,Fwd Packet Length Max|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Max,Min Packet Length,25000,0.9995965581238188,measured,True,Fwd Packet Length Max|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Max,Max Packet Length,25000,0.9999999596304117,measured,True,Fwd Packet Length Max|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Max,Packet Length Mean,25000,0.9997904346962222,measured,True,Fwd Packet Length Max|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Max,Average Packet Size,25000,0.9992480024887826,measured,True,Average Packet Size|Fwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Max,Avg Fwd Segment Size,25000,0.9997911213891405,measured,True,Avg Fwd Segment Size|Fwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Max,Subflow Fwd Bytes,25000,0.9991087359732529,measured,True,Fwd Packet Length Max|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Min,Fwd Packet Length Mean,25000,0.9999631032069886,measured,True,Fwd Packet Length Mean|Fwd Packet Length Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Min,Min Packet Length,25000,0.9998625146292688,measured,True,Fwd Packet Length Min|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Min,Max Packet Length,25000,0.9997293975248642,measured,True,Fwd Packet Length Min|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Min,Packet Length Mean,25000,0.9999652381752407,measured,True,Fwd Packet Length Min|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Min,Average Packet Size,25000,0.9996209639156088,measured,True,Average Packet Size|Fwd Packet Length Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Min,Avg Fwd Segment Size,25000,0.9999631032069886,measured,True,Avg Fwd Segment Size|Fwd Packet Length Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Min,Subflow Fwd Bytes,25000,0.9986141737724162,measured,True,Fwd Packet Length Min|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Mean,Min Packet Length,25000,0.9998256224827978,measured,True,Fwd Packet Length Mean|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Mean,Max Packet Length,25000,0.9997864650133768,measured,True,Fwd Packet Length Mean|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Mean,Packet Length Mean,25000,0.9999993882433138,measured,True,Fwd Packet Length Mean|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Mean,Average Packet Size,25000,0.9994958298013527,measured,True,Average Packet Size|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Mean,Avg Fwd Segment Size,25000,0.9999999999999999,measured,True,Avg Fwd Segment Size|Fwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Mean,Subflow Fwd Bytes,25000,0.9987093949714126,measured,True,Fwd Packet Length Mean|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Std,Packet Length Std,25000,0.8366050214613395,measured,False,Fwd Packet Length Std|Packet Length Std,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd Packet Length Std,Packet Length Variance,25000,0.8366050214613395,measured,False,Fwd Packet Length Std|Packet Length Variance,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Max,Bwd Packet Length Mean,25000,1.0,measured,True,Bwd Packet Length Max|Bwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Max,ACK Flag Count,25000,0.9999999959990399,measured,True,ACK Flag Count|Bwd Packet Length Max,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Max,Down/Up Ratio,25000,0.8332999886640795,measured,False,Bwd Packet Length Max|Down/Up Ratio,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Max,Avg Bwd Segment Size,25000,1.0,measured,True,Avg Bwd Segment Size|Bwd Packet Length Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Max,Subflow Bwd Bytes,25000,1.0,measured,True,Bwd Packet Length Max|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Min,ACK Flag Count,25000,0.9128526679218282,measured,False,ACK Flag Count|Bwd Packet Length Min,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Mean,ACK Flag Count,25000,0.9999999959990399,measured,True,ACK Flag Count|Bwd Packet Length Mean,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Mean,Down/Up Ratio,25000,0.8332999886640795,measured,False,Bwd Packet Length Mean|Down/Up Ratio,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Mean,Avg Bwd Segment Size,25000,1.0,measured,True,Avg Bwd Segment Size|Bwd Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packet Length Mean,Subflow Bwd Bytes,25000,1.0,measured,True,Bwd Packet Length Mean|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Packets/s,Flow IAT Mean,24127,-0.9998386703808674,measured,True,Flow IAT Mean|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Packets/s,Flow IAT Max,24127,-0.9998860501263893,measured,True,Flow IAT Max|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Packets/s,Flow IAT Min,24127,-0.9936183267630201,measured,True,Flow IAT Min|Flow Packets/s,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Packets/s,Fwd IAT Total,24127,-0.9997038660028595,measured,True,Flow Packets/s|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Packets/s,Fwd IAT Mean,24127,-0.9996922091583345,measured,True,Flow Packets/s|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Packets/s,Fwd IAT Max,24127,-0.9997315062769858,measured,True,Flow Packets/s|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Packets/s,Fwd IAT Min,24127,-0.9939016910556194,measured,True,Flow Packets/s|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow Packets/s,Fwd Packets/s,24127,0.9999916078076646,measured,True,Flow Packets/s|Fwd Packets/s,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Mean,Flow IAT Max,25000,0.9998781240930422,measured,True,Flow IAT Max|Flow IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Mean,Flow IAT Min,25000,0.9949106870647276,measured,True,Flow IAT Mean|Flow IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Mean,Fwd IAT Total,25000,0.9995014825888309,measured,True,Flow IAT Mean|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Mean,Fwd IAT Mean,25000,0.9998867903294008,measured,True,Flow IAT Mean|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Mean,Fwd IAT Max,25000,0.9997807316935101,measured,True,Flow IAT Mean|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Mean,Fwd IAT Min,25000,0.9951562964816447,measured,True,Flow IAT Mean|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Std,Fwd IAT Std,25000,0.9370154657570586,measured,False,Flow IAT Std|Fwd IAT Std,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Max,Flow IAT Min,25000,0.9943037779679307,measured,True,Flow IAT Max|Flow IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Max,Fwd IAT Total,25000,0.9996713477838574,measured,True,Flow IAT Max|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Max,Fwd IAT Mean,25000,0.9997179116277475,measured,True,Flow IAT Max|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Max,Fwd IAT Max,25000,0.999823905689808,measured,True,Flow IAT Max|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Max,Fwd IAT Min,25000,0.9945530269045235,measured,True,Flow IAT Max|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Min,Fwd IAT Total,25000,0.994165907632456,measured,True,Flow IAT Min|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Min,Fwd IAT Mean,25000,0.995024111635207,measured,True,Flow IAT Min|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Min,Fwd IAT Max,25000,0.9944838269390371,measured,True,Flow IAT Min|Fwd IAT Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Flow IAT Min,Fwd IAT Min,25000,0.9999394529728476,measured,True,Flow IAT Min|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd IAT Total,Fwd IAT Mean,25000,0.9996147610448662,measured,True,Fwd IAT Mean|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd IAT Total,Fwd IAT Max,25000,0.999847463149239,measured,True,Fwd IAT Max|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd IAT Total,Fwd IAT Min,25000,0.9944101945527473,measured,True,Fwd IAT Min|Fwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd IAT Mean,Fwd IAT Max,25000,0.9998940060203276,measured,True,Fwd IAT Max|Fwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd IAT Mean,Fwd IAT Min,25000,0.9952684258081936,measured,True,Fwd IAT Mean|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd IAT Std,Subflow Fwd Packets,25000,0.9863438588539573,measured,True,Fwd IAT Std|Subflow Fwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd IAT Std,act_data_pkt_fwd,25000,0.9607585995853516,measured,True,Fwd IAT Std|act_data_pkt_fwd,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd IAT Max,Fwd IAT Min,25000,0.9947281052070162,measured,True,Fwd IAT Max|Fwd IAT Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Total,Bwd IAT Mean,25000,0.9999999990854582,measured,True,Bwd IAT Mean|Bwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Total,Bwd IAT Max,25000,0.9999999990854582,measured,True,Bwd IAT Max|Bwd IAT Total,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Total,Bwd IAT Min,25000,0.9257645327430187,measured,False,Bwd IAT Min|Bwd IAT Total,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Total,Bwd Header Length,25000,0.9999999977136456,measured,True,Bwd Header Length|Bwd IAT Total,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Total,Bwd Packets/s,25000,0.9999999565592661,measured,True,Bwd IAT Total|Bwd Packets/s,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Total,Subflow Bwd Packets,25000,0.9999999977136456,measured,True,Bwd IAT Total|Subflow Bwd Packets,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Total,Init_Win_bytes_forward,25000,0.9999999716492053,measured,True,Bwd IAT Total|Init_Win_bytes_forward,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Total,Init_Win_bytes_backward,25000,0.9999999977136456,measured,True,Bwd IAT Total|Init_Win_bytes_backward,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Mean,Bwd IAT Max,25000,1.0,measured,True,Bwd IAT Max|Bwd IAT Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Mean,Bwd IAT Min,25000,0.9257768826906461,measured,False,Bwd IAT Mean|Bwd IAT Min,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Mean,Bwd Header Length,25000,0.9999999967991039,measured,True,Bwd Header Length|Bwd IAT Mean,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Mean,Bwd Packets/s,25000,0.9999999556447244,measured,True,Bwd IAT Mean|Bwd Packets/s,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Mean,Subflow Bwd Packets,25000,0.9999999967991039,measured,True,Bwd IAT Mean|Subflow Bwd Packets,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Mean,Init_Win_bytes_forward,25000,0.9999999670764964,measured,True,Bwd IAT Mean|Init_Win_bytes_forward,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Mean,Init_Win_bytes_backward,25000,0.9999999967991039,measured,True,Bwd IAT Mean|Init_Win_bytes_backward,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Std,URG Flag Count,25000,0.7071209237464494,measured,False,Bwd IAT Std|URG Flag Count,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Max,Bwd IAT Min,25000,0.9257768826906461,measured,False,Bwd IAT Max|Bwd IAT Min,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Max,Bwd Header Length,25000,0.9999999967991039,measured,True,Bwd Header Length|Bwd IAT Max,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Max,Bwd Packets/s,25000,0.9999999556447244,measured,True,Bwd IAT Max|Bwd Packets/s,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Max,Subflow Bwd Packets,25000,0.9999999967991039,measured,True,Bwd IAT Max|Subflow Bwd Packets,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Max,Init_Win_bytes_forward,25000,0.9999999670764964,measured,True,Bwd IAT Max|Init_Win_bytes_forward,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd IAT Max,Init_Win_bytes_backward,25000,0.9999999967991039,measured,True,Bwd IAT Max|Init_Win_bytes_backward,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd PSH Flags,RST Flag Count,25000,0.9999999999999998,measured,True,Fwd PSH Flags|RST Flag Count,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Fwd PSH Flags,URG Flag Count,25000,0.9999999999999998,measured,True,Fwd PSH Flags|URG Flag Count,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Header Length,Bwd Packets/s,25000,0.9999999634183294,measured,True,Bwd Header Length|Bwd Packets/s,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Header Length,Subflow Bwd Packets,25000,1.0,measured,True,Bwd Header Length|Subflow Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Header Length,Init_Win_bytes_forward,25000,0.9999999789655394,measured,True,Bwd Header Length|Init_Win_bytes_forward,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Header Length,Init_Win_bytes_backward,25000,1.0,measured,True,Bwd Header Length|Init_Win_bytes_backward,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packets/s,Subflow Bwd Packets,25000,0.9999999634183293,measured,True,Bwd Packets/s|Subflow Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packets/s,Init_Win_bytes_forward,25000,0.9999999908545825,measured,True,Bwd Packets/s|Init_Win_bytes_forward,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Bwd Packets/s,Init_Win_bytes_backward,25000,0.9999999634183293,measured,True,Bwd Packets/s|Init_Win_bytes_backward,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Min Packet Length,Max Packet Length,25000,0.999591899850995,measured,True,Max Packet Length|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Min Packet Length,Packet Length Mean,25000,0.9998445562774951,measured,True,Min Packet Length|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Min Packet Length,Average Packet Size,25000,0.9995207052047107,measured,True,Average Packet Size|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Min Packet Length,Avg Fwd Segment Size,25000,0.9998256224827978,measured,True,Avg Fwd Segment Size|Min Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Min Packet Length,Subflow Fwd Bytes,25000,0.998476799425756,measured,True,Min Packet Length|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Max Packet Length,Packet Length Mean,25000,0.9997857783220258,measured,True,Max Packet Length|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Max Packet Length,Average Packet Size,25000,0.9992433465244266,measured,True,Average Packet Size|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Max Packet Length,Avg Fwd Segment Size,25000,0.9997864650133768,measured,True,Avg Fwd Segment Size|Max Packet Length,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Max Packet Length,Subflow Fwd Bytes,25000,0.9991088571917528,measured,True,Max Packet Length|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Packet Length Mean,Average Packet Size,25000,0.9995034275378597,measured,True,Average Packet Size|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Packet Length Mean,Avg Fwd Segment Size,25000,0.9999993882433137,measured,True,Avg Fwd Segment Size|Packet Length Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Packet Length Mean,Subflow Fwd Bytes,25000,0.9987081887531706,measured,True,Packet Length Mean|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Packet Length Std,Packet Length Variance,25000,0.9999999999999999,measured,True,Packet Length Std|Packet Length Variance,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,RST Flag Count,URG Flag Count,25000,0.9999999999999998,measured,True,RST Flag Count|URG Flag Count,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,ACK Flag Count,Avg Bwd Segment Size,25000,0.9999999959990399,measured,True,ACK Flag Count|Avg Bwd Segment Size,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,ACK Flag Count,Subflow Bwd Bytes,25000,0.9999999959990399,measured,True,ACK Flag Count|Subflow Bwd Bytes,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Down/Up Ratio,Avg Bwd Segment Size,25000,0.8332999886640795,measured,False,Avg Bwd Segment Size|Down/Up Ratio,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Down/Up Ratio,Subflow Bwd Bytes,25000,0.8332999886640795,measured,False,Down/Up Ratio|Subflow Bwd Bytes,1
+coverage_priority_3fold-fold-2,20261206,ATTACK,Average Packet Size,Avg Fwd Segment Size,25000,0.9994958298013525,measured,True,Average Packet Size|Avg Fwd Segment Size,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Average Packet Size,Subflow Fwd Bytes,25000,0.9975038335360262,measured,True,Average Packet Size|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Avg Fwd Segment Size,Subflow Fwd Bytes,25000,0.9987093949714126,measured,True,Avg Fwd Segment Size|Subflow Fwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Avg Bwd Segment Size,Subflow Bwd Bytes,25000,1.0,measured,True,Avg Bwd Segment Size|Subflow Bwd Bytes,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Subflow Fwd Packets,act_data_pkt_fwd,25000,0.9740605073586269,measured,True,Subflow Fwd Packets|act_data_pkt_fwd,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Subflow Bwd Packets,Init_Win_bytes_forward,25000,0.9999999789655394,measured,True,Init_Win_bytes_forward|Subflow Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Subflow Bwd Packets,Init_Win_bytes_backward,25000,1.0,measured,True,Init_Win_bytes_backward|Subflow Bwd Packets,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Init_Win_bytes_forward,Init_Win_bytes_backward,25000,0.9999999789655395,measured,True,Init_Win_bytes_backward|Init_Win_bytes_forward,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Mean,Active Max,25000,0.9999999999999999,measured,True,Active Max|Active Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Mean,Active Min,25000,0.9999999999999999,measured,True,Active Mean|Active Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Mean,Idle Mean,25000,0.9999999795481936,measured,True,Active Mean|Idle Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Mean,Idle Max,25000,0.9999999795481936,measured,True,Active Mean|Idle Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Mean,Idle Min,25000,0.9999999795481936,measured,True,Active Mean|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Max,Active Min,25000,0.9999999999999999,measured,True,Active Max|Active Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Max,Idle Mean,25000,0.9999999795481936,measured,True,Active Max|Idle Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Max,Idle Max,25000,0.9999999795481936,measured,True,Active Max|Idle Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Max,Idle Min,25000,0.9999999795481936,measured,True,Active Max|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Min,Idle Mean,25000,0.9999999795481936,measured,True,Active Min|Idle Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Min,Idle Max,25000,0.9999999795481936,measured,True,Active Min|Idle Max,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Active Min,Idle Min,25000,0.9999999795481936,measured,True,Active Min|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Idle Mean,Idle Max,25000,1.0,measured,True,Idle Max|Idle Mean,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Idle Mean,Idle Min,25000,1.0,measured,True,Idle Mean|Idle Min,2
+coverage_priority_3fold-fold-2,20261206,ATTACK,Idle Max,Idle Min,25000,1.0,measured,True,Idle Max|Idle Min,2

@@ -1,0 +1,30 @@
+{
+  "total_source_rows": 20364525,
+  "total_chunks": 1022,
+  "reported_file_seconds_sum": 1119.3,
+  "aggregate_stream_rows_per_second": 18193.98284642187,
+  "application_elapsed_seconds": 1152.9,
+  "end_to_end_rows_per_second": 17663.73926619828,
+  "application_time_not_accounted_by_file_progress_seconds": 33.600000000000136,
+  "scheduler_cpu_seconds": 1142,
+  "scheduler_cpu_percent": 87,
+  "scheduler_wall_seconds": 1154,
+  "requested_wall_seconds": 28800,
+  "walltime_allocation_fraction": 0.04006944444444444,
+  "scheduler_memory_kib": 932944,
+  "scheduler_memory_gib": 0.8897247314453125,
+  "requested_memory_gib": 8,
+  "memory_to_request_fraction": 0.11121559143066406,
+  "scheduler_vmem_kib": 1240488,
+  "scheduler_vmem_gib": 1.1830215454101562,
+  "requested_cpus": 1,
+  "gpu_requested": false,
+  "infrastructure_observations": {
+    "stageout_status": 1,
+    "scheduler_exit_status": 0,
+    "application_exit_status": 0,
+    "completion_marker_present": true,
+    "approximate_node_clock_discrepancy_minutes": 11
+  },
+  "caveat": "The non-file-progress application interval is not isolated finalization time. Stageout status and clock discrepancy remain unresolved."
+}

@@ -1,7 +1,7 @@
 # Phase 6.3 real statistical audit: results and independent review
 
 **Review date:** 2026-12-18
-**Status:** Aggregate analysis completed; awaiting owner review. Phase 6 is not closed.
+**Status:** Original aggregate analysis, provisionally accepted by the owner. See [closure corrections](PHASE6_3_CLOSURE_CORRECTIONS.md) and corrected run 002. Phase 6 remains open.
 **Scope:** Protocol A binary, Fold 1 and Fold 2 outputs only. Fold 1 is descriptive stress evidence; Fold 2 is the primary feature investigation evidence. No Fold 3 statistics were used or accessed for feature decisions.
 
 ## Executive findings
@@ -59,7 +59,7 @@ There were no parsed nonnumeric feature values, no negative infinity, no all-mis
 
 The only negative values in the two initial-window features are the approved `-1` sentinel: Fold 1 forward 2,334/backward 3,132; Fold 2 forward 6,464,296/backward 6,467,045. They remain preserved provisionally and are not treated as generic invalid negatives. All other exact fit-scope feature minima, maxima, means, variances and class/raw-label-scope summaries are available in `feature_quality_by_scope.csv`; the integrated table retains values for every baseline candidate.
 
-**Zero-IQR reconciliation:** Phase 6 reports 17 Fold 1 and 52 Fold 2 features whose *natural-sample* 25th and 75th percentiles coincide, for each seed. This is a 100,000-row bottom-k sample diagnostic before imputation (Fold 1 sample is a census). Phase 5’s “zero-IQR features: none” comes from the fitted robust-scaler diagnostic, which uses an approximate 25,000-row uniform row reservoir after median imputation (`approximate_uniform_row_reservoir_quantiles`; see `src/ddos_detection_v2/data/preprocessing.py`). Both are empirical summaries but use different sample constructions and data treatment, so they are not interchangeable and neither is a full-population quartile result for Fold 2. The Phase 6 flag prompts distribution inspection; it does not establish a changed Phase 5 artifact or an exact population constant. No all-missing or exact constant feature was found, and no feature was removed.
+**Zero-IQR reconciliation:** Phase 6 natural bottom-k samples before imputation flag 17 Fold 1 and 52 Fold 2 features per seed with coincident quartiles. The accepted Phase 5 fits used standard scaling, which does not emit quartile flags. The optional robust implementation calculates quartiles on a distinct median-imputed reservoir, so the Phase 5 empty report field does not establish nonzero IQR. Sample construction, population and imputation differ. No precise cause for a discrepancy between measured quartiles or population-wide quartile claim is established.
 
 ## Zero-duration and rate audit
 
@@ -67,7 +67,7 @@ Fold 1 has 33 zero-duration fit rows (0.642%); Fold 2 has 227,217 (3.510%). Fold
 
 Fold 2 zero-duration counts by raw label are: BENIGN 138, LDAP 42,983, MSSQL 32,730, NetBIOS 141,603 and Portmap 9,763. For each label these equal Flow Bytes/s cleaned-missing-at-zero counts. Fold 1 has BENIGN 32 and Portmap 1. The detailed class/raw-label table is `zero_duration_by_raw_label.csv`.
 
-The export does not provide a deduplicated union count of rows affected by any missing feature. Since the two missing-rate features coincide on the same zero-duration rows and 17 Bwd Header Length negatives may overlap, a unique affected-row total cannot be read from cell counters. No such total is inferred here.
+The export does not provide a deduplicated union count of rows affected by any missing feature. The two rate columns are missing on the same 227,217 zero-duration rows. The 17 masked backward-header negatives may overlap those rows, so the unique affected-row count is bounded by 227,217–227,234.
 
 ## Sampling, distribution and skew
 
@@ -79,7 +79,7 @@ Quantiles and adjusted Fisher–Pearson skewness are sample estimates, not exact
 
 The correlation audit covers 62 numeric inputs; Source Port, Destination Port and Protocol are nominal and excluded, and Inbound is excluded from this numeric-correlation screen. The implementation uses average ranks for ties and pairwise complete finite values. Every measured pair exceeds the 100-observation minimum (BENIGN pairwise N 11,892–12,047; ATTACK N 24,127–25,000). Of the 3,782 pair/seed rows per class, all BENIGN pairs are measured; 3,249 ATTACK pairs are measured and 533 are undefined because at least one rank vector is constant. Undefined entries remain NaN and are not plotted as zero.
 
-Across both seeds, 55 unique BENIGN pairs and 171 unique ATTACK pairs satisfy `|rho| >= .95`; 55/55 and 132/171 respectively meet the cue in both seeds. Examples of strong repeated associations include:
+Across both seeds, 55 unique BENIGN pairs and 171 unique ATTACK pairs (110 and 303 qualifying pair-seed observations, respectively) satisfy `|rho| >= .95`; 55/55 and 132/171 respectively meet the cue in both seeds. Examples of strong repeated associations include:
 
 | Class | Pair | Seed repetitions | Absolute rho range |
 |---|---|---:|---:|
@@ -121,7 +121,7 @@ The output has 65 features per seed; Inbound is intentionally omitted because it
 | 19 | Protocol | 0.356651 | 19 |
 | 20 | Total Backward Packets | 0.345098 | 20 |
 
-The two seeds have 65 common ranked features; independently recomputed average-tie Spearman rank correlation is 0.9994755244755245. Top-10 intersection/union are 10/10 and Jaccard is 1.0. Only 12 features change rank, by at most two positions; Flow Packets/s and Flow Duration swap adjacent ranks. First-order corrections range from zero to 0.000249 nats and are small compared with top scores, though sparse-category and discretization bias remain. Idle Std and Active Std have adjusted MI 0 in both seeds; SYN Flag Count is near zero (0.00144/0.00162). These are sample-, estimator- and label-specific univariate associations, not causal importance, multivariate contribution, model accuracy, unseen-attack performance or temporal stability. High ranks of packet length measures, rates and destination port motivate checking scenario/service shortcuts and semantic redundancy, not dropping them.
+The two seeds have 65 common ranked features; independently recomputed Spearman correlation of V8 ordinal ranks is 0.9994755244755245. Top-10 intersection/union are 10/10 and Jaccard is 1.0. Only 12 features change rank, by at most two positions; Flow Packets/s and Flow Duration swap adjacent ranks. First-order corrections range from zero to 0.000249 nats and are small compared with top scores, though sparse-category and discretization bias remain. Idle Std and Active Std have adjusted MI 0 in both seeds; SYN Flag Count is near zero (0.00144/0.00162). These are sample-, estimator- and label-specific univariate associations, not causal importance, multivariate contribution, model accuracy, unseen-attack performance or temporal stability. High ranks of packet length measures, rates and destination port motivate checking scenario/service shortcuts and semantic redundancy, not dropping them.
 
 ## HPC resource use and runtime
 
@@ -145,7 +145,7 @@ This is a chunked aggregate audit and does not provide raw row records, exact jo
 
 ## Reproducibility and figures
 
-Run `python scripts/analyze_phase6_real_audit_results.py --input hpc/results/phase6/reports/dataset/phase6/phase6_audit_fold12_20261217_v8_001 --output reports/dataset/phase6/real_audit_analysis_20261218_001` in an environment with pandas and Matplotlib. The script reads only the downloaded aggregate JSON/CSV reports and the committed semantic inventory. It will refuse to overwrite an existing output directory. Numerical summaries, pair tables, MI rankings, per-file HPC performance and the 66-feature evidence table are stored alongside `analysis_provenance.json`. Figures use the Matplotlib Agg backend and are saved as 300-DPI PNG plus vector PDF. Captions and source/provenance details are in `FIGURE_CAPTIONS.md` in the output directory and `reports/figures/FIGURE_INDEX.csv`.
+Run `python scripts/analyze_phase6_real_audit_results.py --input hpc/results/phase6/reports/dataset/phase6/phase6_audit_fold12_20261217_v8_001 --output reports/dataset/phase6/real_audit_analysis_reproduction_001` in an environment with pandas and Matplotlib. The script reads only the downloaded aggregate JSON/CSV reports and the committed semantic inventory. It will refuse to overwrite an existing output directory. Numerical summaries, pair tables, MI rankings, per-file HPC performance and the 66-feature evidence table are stored alongside `analysis_provenance.json`. Figures use the Matplotlib Agg backend and are saved as 300-DPI PNG plus vector PDF. Captions and source/provenance details are in `FIGURE_CAPTIONS.md` in the output directory and `reports/figures/FIGURE_INDEX.csv`.
 
 ## Recommendations for later phases (not approvals)
 

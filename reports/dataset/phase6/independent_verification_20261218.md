@@ -4,6 +4,8 @@
 **Input run:** `phase6_audit_fold12_20261217_v8_001`
 **Use:** Local verification of the downloaded V8 aggregate output before scientific interpretation. This report does not replace the HPC-generated provenance or authorize feature selection.
 
+For executable aggregate checks and the limits of reproduction from the public checkout, see [closure corrections](PHASE6_3_CLOSURE_CORRECTIONS.md). This historical record retains the prior private archive, artifact and execution checks.
+
 ## Checks performed
 
 1. Recomputed SHA256 of the downloaded result archive: `15753066a9c79cbcd933489a8d6142b057162b2ba3d07737fca79fee4287d948` (matches supplied expected digest). The archive filename and private execution identifiers are intentionally omitted from the public record.

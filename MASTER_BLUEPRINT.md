@@ -91,7 +91,11 @@ Complete and accepted by the owner on 2026-12-02. The training-only EDA and focu
 
 The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates, leaving 66; flow-rate undefined values to NaN; train-only median imputation; retain valid zero durations; preserve rows; mask invalid negative `Bwd Header Length`; preserve initial-window -1 provisionally; exclude metadata; retain ports/protocol provisionally; no arbitrary clipping. See `EDA_INTERPRETATION.md` and `feature_decision_table.csv`. Reassess these choices independently for Protocol B.
 
-## Work not yet completed
+## Current status authority
+
+D049 closed Phase 5 for the three frozen Protocol A binary folds and their independent fit-only artifacts and previews. D060 records the V8 Fold 1/Fold 2 statistical audit and aggregate analysis. The owner provisionally accepted that audit and requested analysis corrections and a Phase 6.4 design. See PROJECT_STATUS.md and the latest Decision.md entry. Earlier preparation steps and checkpoints below describe their historical states.
+
+## Work pending at the original blueprint checkpoint
 
 - Final attack taxonomy and canonical mappings.
 - Protocol B hierarchical dataset split.

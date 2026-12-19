@@ -1,0 +1,8 @@
+{
+  "lower": 227217,
+  "upper": 227234,
+  "exact": null,
+  "scope": "Fold 2 eligible inner fit",
+  "shared_rate_missing_rows": 227217,
+  "backward_header_missing_rows_unknown_overlap": 17
+}

@@ -4,9 +4,10 @@ Last updated: 2026-12-18
 Project version: DDoS Detection V2.0
 
 ## Current checkpoint
-**Latest Phase 6.3 result update (2026-12-18):** The owner-provided V8 Fold 1/Fold 2 aggregate audit completed on HPC. Its downloaded 23-file archive was locally SHA256-verified and every extracted file matched its archive member. Frozen support-reference checks matched; Fold 2 missing cells matched the accepted Phase 5 total. A sanitized independent analysis package with 66-feature provisional evidence, correlation/MI tables and figures is under `reports/dataset/phase6/real_audit_analysis_20261218_001/`. The scientific interpretation is documented in `reports/dataset/phase6/PHASE6_3_REAL_STATISTICAL_AUDIT_RESULTS_20261218.md` and is awaiting owner review. This records analysis completion only; Phase 6 is not closed, and no feature subset, engineered feature, Fold 3 statistical audit or training is approved. HPC `Stageout_status=1` and an approximately 11-minute node-clock discrepancy remain unresolved despite successful application/PBS exit statuses and verified complete downloaded output. Private execution records and the result archive remain local/uncommitted.
 
-Phase 3 is accepted. Protocol A binary retains 66 features under the 16 approved exclusions. Phase 5 is closed for frozen split, completed-flow row eligibility and independent fit-only artifacts/previews under D049; no model has been trained or scored. Phase 6.1 is approved and Phase 6.2 is complete. V7 is blocked and superseded because its direct adapter API did not independently enforce run-specific authorization. V8 corrected this and passed its local synthetic/regression checks; the owner-provided HPC evidence now reports the V8 aggregate audit completed under the approved release. Phase 6.3 result analysis is awaiting owner review as recorded above. No model has been trained or scored. The historical Phase 5 validation preview exposure and Fold 3 preprocessing aggregate exposure remain disclosed, so complete historical blindness is not claimed. The prior engineering benchmark is in `reports/dataset/phase6/PHASE6_SYNTHETIC_BENCHMARK_RESULTS_20261209.md`. December remains locked; Fold 3 statistics and Protocol B remain inactive; sequence/deployment gates remain false.
+D049 closed Phase 5 for Protocol A binary split, completed-flow eligibility, and independent fold preprocessing artifacts and previews. D060 recorded the executed V8 Fold 1/Fold 2 audit and its initial analysis. The owner provisionally accepted that audit and authorized analysis corrections and Phase 6.4 design only. The corrected aggregate analysis is under reports/dataset/phase6/real_audit_analysis_20261218_002/. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md and reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md.
+
+The approved ordered baseline retains 66 features and 16 exclusions. Fold 1 is descriptive stress evidence. Fold 2 fit is primary for feature decisions. Fold 3 statistical release, December source access, Protocol B, sequence construction and deployment remain gated. Earlier validation preview and Fold 3 preprocessing aggregate exposure remain disclosed. HPC stageout and node-clock observations remain unresolved. No V2.0 model has been trained or scored.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -64,7 +65,8 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 - Timestamp timezone/event semantics, Flow ID recurrence limitations, and operational scheduler observations remain documented.
 
 ## Immediate next action
-Upload v4 and run target-HPC compatibility and synthetic-smoke checks. Review the results before considering the separate synthetic benchmark job. The benchmark output must be interpreted as synthetic engineering evidence only. This does not authorize a source scan. The real runner remains code-disabled and its PBS wrapper must not be submitted. Any later November-only Fold 1/Fold 2 scan requires separate explicit authorization and a reviewed code change. Fold 3 remains behind the sequential evidence-release gate. No December access, feature selection, model training, Protocol B, or sequence/deployment work is authorized.
+
+Owner review of the Phase 6.4 design and proposed bounded Fold 2 assessment. Implementation and source execution require separate scope approval. The v4 upload and benchmark steps below the earlier dated checkpoints are historical.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

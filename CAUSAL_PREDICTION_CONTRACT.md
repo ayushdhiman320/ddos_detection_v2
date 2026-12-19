@@ -1,6 +1,6 @@
 # Causal Prediction Contract — Protocol A binary
 
-Status: completed-flow scope adopted for planning; row-level Phase 5 gate remains blocked pending review of timestamp and boundary containment; production sequence logic is deferred to Phase 9.
+Current status: D045 froze the Protocol A binary completed-flow row boundary and D049 closed Phase 5 preprocessing readiness. Sequence implementation and exporter availability remain separately gated. D060 records the V8 aggregate analysis. Earlier gate recommendations below are historical.
 
 ## Operational unit and time points
 

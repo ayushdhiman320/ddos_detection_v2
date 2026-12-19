@@ -1,0 +1,11 @@
+fold,partition,assigned,eligible,excluded,eligible_benign,eligible_attack,eligible_raw_attack_labels,assignment_conserves,unique_source_population_rows_nonadditive
+Fold 1,embargo,642,0,642,0,0,,True,20364525
+Fold 1,excluded,14586281,0,14586281,0,0,,True,20364525
+Fold 1,inner_fit,5167,5144,23,3846,1298,Portmap=1298,True,20364525
+Fold 1,inner_validation,5764656,5764646,10,6717,5757929,LDAP=1914811; NetBIOS=3657497; Portmap=185621,True,20364525
+Fold 1,outer_validation,7779,0,7779,0,0,,True,20364525
+Fold 2,embargo,2989932,0,2989932,0,0,,True,20364525
+Fold 2,excluded,5800649,0,5800649,0,0,,True,20364525
+Fold 2,inner_fit,6473835,6473810,25,12047,6461763,LDAP=1915122; MSSQL=702184; NetBIOS=3657497; Portmap=186960,True,20364525
+Fold 2,inner_validation,5092330,5091667,663,3275,5088392,MSSQL=2096790; UDP=2991602,True,20364525
+Fold 2,outer_validation,7779,0,7779,0,0,,True,20364525

@@ -81,6 +81,10 @@ Exact definitions and comparators must be reconciled with the complete blueprint
 - O01: stage-specific feature selection.
 - O02: confidence-aware routing.
 
+## Portfolio reconciliation pending
+
+The handoff describes E04 as binary, while the table permits binary/attack classification. Its exact scope remains pending. E09–E14 also mix candidate group counts and evaluation views, whose definitions and accounting remain to be reconciled with the blueprint. The 14 core and two optional entries, architecture and execution gates are preserved. D049 closes binary preprocessing readiness. D060 and the latest decision record the aggregate audit and design-only checkpoint.
+
 ## Budgets and pilot strategy
 
 Follow the blueprint's training sample budget and pilot rules. Start with small pilots after preprocessing and sequence validation. Scale only when runtime, memory, stability and metrics justify it. Never assume all rows or all models should be trained by default. Exact budget values must be copied from the reviewed authoritative specification before implementation.

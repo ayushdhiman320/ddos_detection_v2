@@ -15,8 +15,89 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
+
+PHASE6 = Path("reports/dataset/phase6")
+PARENT = PHASE6 / "real_audit_analysis_20261218_001"
+CONFIG = Path("configs/data/protocol_a_binary.json")
+SEEDS = (20261205, 20261206)
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_json(path: Path, value: dict) -> None:
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+
+def verify_mi(mi: pd.DataFrame, feature_order: list[str], original: dict) -> dict:
+    order = {name: index for index, name in enumerate(feature_order)}
+    if set(mi.seed) != set(SEEDS):
+        raise ValueError("unexpected MI seeds")
+    ranked = {}
+    for seed in SEEDS:
+        sample = mi[mi.seed == seed].copy()
+        if (set(sample.feature) != set(feature_order) or sample.feature.duplicated().any()
+                or not np.isfinite(sample.adjusted_mi_nats).all()):
+            raise ValueError(f"invalid MI feature scores for seed {seed}")
+        sample["feature_order"] = sample.feature.map(order)
+        sample = sample.sort_values(["adjusted_mi_nats", "feature_order"], ascending=[False, True])
+        if sample["rank"].tolist() != list(range(1, len(sample) + 1)):
+            raise ValueError(f"exported MI ranks violate V8 ordering for seed {seed}")
+        ranked[seed] = sample.set_index("feature")["rank"]
+
+    left, right = (ranked[seed] for seed in SEEDS)
+    common = left.index.intersection(right.index)
+    a, b = set(left.index[:10]), set(right.index[:10])
+    # The complete, shared feature set has distinct ordinal rank positions.
+    n = len(common)
+    squared_delta = int(((left.loc[common] - right.loc[common]) ** 2).sum())
+    calculated = {
+        "seed_a": SEEDS[0], "seed_b": SEEDS[1], "common_feature_n": n,
+        "rank_spearman": 1 - 6 * squared_delta / (n * (n**2 - 1)),
+        "top10_intersection_n": len(a & b), "top10_union_n": len(a | b),
+        "top10_jaccard": len(a & b) / len(a | b),
+    }
+    if original.get("status") != "measured" or original.get("rank_spearman_status") != "measured":
+        raise ValueError("original MI sensitivity is not marked measured")
+    if any(not np.isclose(value, original[key], rtol=0, atol=1e-12)
+           for key, value in calculated.items()):
+        raise ValueError("independent MI sensitivity disagrees with the original")
+    return {"recomputed": calculated, "original": original, "matches_original": True,
+            "method": "Descending adjusted MI with config order for exact ties; distinct ordinal "
+                      "positions; Spearman via squared rank differences; top-10 set overlap."}
+
+
+def correlation_matrix(pair_rows: pd.DataFrame, features: list[str]) -> pd.DataFrame:
+    matrix = pd.DataFrame(np.nan, index=features, columns=features)
+    for row in pair_rows.itertuples(index=False):
+        if row.status == "measured":
+            matrix.loc[row.feature_left, row.feature_right] = row.spearman_rho
+            matrix.loc[row.feature_right, row.feature_left] = row.spearman_rho
+    for name in features:
+        if matrix.loc[name].notna().any():
+            matrix.loc[name, name] = 1.0
+    return matrix
+
+
+def verify_support(support: pd.DataFrame, reference: dict) -> None:
+    keys = ["partition", "binary_class", "raw_label", "disposition", "exclusion_reason"]
+    if support.duplicated(keys).any():
+        raise ValueError("duplicate support keys")
+    for part, expected in reference["partitions"].items():
+        rows = support[support.partition == part]
+        kept = rows[rows.disposition == "eligible"]
+        rejected = rows[rows.disposition == "excluded"]
+        if (int(rows.rows.sum()) != expected["assigned_rows"]
+                or int(kept.rows.sum()) != expected["eligible_rows"]
+                or int(rejected.rows.sum()) != expected["excluded_rows"]
+                or kept.groupby("binary_class").rows.sum().to_dict() != expected["eligible_binary_class_rows"]
+                or kept[kept.binary_class == "ATTACK"].groupby("raw_label").rows.sum().to_dict()
+                != expected["eligible_raw_attack_label_rows"]):
+            raise ValueError(f"support disagrees with frozen reference for {part}")
 
 
 def main() -> int:
@@ -24,7 +105,20 @@ def main() -> int:
     ap.add_argument("--input", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
-    src, out = args.input, args.output
+    src, out = args.input.resolve(), args.output.resolve()
+    if out == src or src in out.parents:
+        ap.error("output must be outside the downloaded evidence tree")
+    parent = json.loads((PARENT / "analysis_provenance.json").read_text(encoding="utf-8"))
+    input_hashes = parent["aggregate_input_sha256"]
+    if any(digest(src / path) != value for path, value in input_hashes.items()):
+        raise ValueError("downloaded aggregate evidence differs from the reviewed analysis")
+    inventory_path = PHASE6 / "feature_semantics_availability_inventory_v1.csv"
+    inventory = pd.read_csv(inventory_path)
+    feature_order = json.loads(CONFIG.read_text(encoding="utf-8"))["feature_allowlist"]
+    if inventory.sort_values("feature_index").exact_feature_name.tolist() != feature_order:
+        raise ValueError("semantics inventory differs from the ordered feature config")
+    numeric = [name for name in feature_order
+               if name not in {"Source Port", "Destination Port", "Protocol", "Inbound"}]
     out.mkdir(parents=True, exist_ok=False)
     figs = out / "figures"
     figs.mkdir()
@@ -42,11 +136,17 @@ def main() -> int:
         mi = pd.read_csv(d / "mi_balanced_fit_only.csv")
         rho = pd.read_csv(d / "spearman_pairwise.csv")
         supp = pd.read_csv(d / "support_conservation.csv")
+        reference = json.loads(Path(f"configs/splits/protocol_a_binary_fold{fold}_audit_reference_v1.json")
+                               .read_text(encoding="utf-8"))
+        verify_support(supp, reference)
         natural = dist[(dist.scope == "natural")]
         fitq = quality[quality.scope == "all_fit"]
         missing_cells = int(fitq.missing_n.sum())
         valid_cells = int(fitq.finite_n.sum())
         total_cells = int(fitq.total_cells_n.sum())
+        if (fitq.feature.tolist() != feature_order or missing_cells + valid_cells != total_cells
+                or total_cells != reference["partitions"]["inner_fit"]["eligible_rows"] * len(feature_order)):
+            raise ValueError(f"Fold {fold} fit quality does not reconcile")
         all_fit_rates = rates
         # zero-duration count is repeated for each rate feature; calculate per raw label once.
         zby = all_fit_rates.drop_duplicates(["binary_class", "raw_label"])
@@ -116,29 +216,44 @@ def main() -> int:
     mi = pd.read_csv(f2 / "mi_balanced_fit_only.csv")
     mi = mi[mi.status == "ready"].copy()
     mi.to_csv(out / "fold2_fit_only_mi_all_seeds.csv", index=False)
-    sens = json.loads((f2 / "mi_seed_sensitivity.json").read_text(encoding="utf-8"))
-    (out / "fold2_mi_seed_sensitivity.json").write_text(json.dumps(sens, indent=2) + "\n", encoding="utf-8")
+    original = json.loads((f2 / "mi_seed_sensitivity.json").read_text(encoding="utf-8"))
+    write_json(out / "fold2_mi_seed_sensitivity.json",
+               verify_mi(mi, [name for name in feature_order if name != "Inbound"], original))
 
     # Spearman high-correlation screen, reporting unique feature pairs per class
     # and seed replication, not a feature-selection rule.
     rho = pd.read_csv(f2 / "spearman_pairwise.csv")
+    rho["pair"] = ["|".join(sorted((left, right)))
+                   for left, right in zip(rho.feature_left, rho.feature_right)]
+    expected_pairs = {"|".join(sorted((a, b))) for i, a in enumerate(numeric) for b in numeric[i + 1:]}
+    if (len(numeric) != 62 or set(rho.seed) != set(SEEDS)
+            or set(rho.binary_class) != {"BENIGN", "ATTACK"}
+            or rho.duplicated(["binary_class", "seed", "pair"]).any()
+            or any(set(group.pair) != expected_pairs for _, group in rho.groupby(["binary_class", "seed"]))
+            or rho.groupby(["binary_class", "seed"]).ngroups != 4
+            or not rho.spearman_rho.notna().eq(rho.status.eq("measured")).all()):
+        raise ValueError("unexpected Fold 2 Spearman evidence")
     measured = rho[(rho.status == "measured") & rho.spearman_rho.notna()].copy()
+    if not (measured.pairwise_valid_n.ge(100) & measured.spearman_rho.abs().le(1)).all():
+        raise ValueError("measured Spearman evidence violates support or range")
     high = measured[measured.spearman_rho.abs() >= .95].copy()
-    if len(high):
-        high["pair"] = high.apply(lambda r: "|".join(sorted((r.feature_left, r.feature_right))), axis=1)
-        grouped = high.groupby(["binary_class", "pair"], as_index=False).agg(
-            seeds_with_abs_rho_ge_095=("seed", "nunique"),
-            minimum_abs_rho=("spearman_rho", lambda x: float(x.abs().min())),
-            maximum_abs_rho=("spearman_rho", lambda x: float(x.abs().max())),
-        )
-        grouped.to_csv(out / "fold2_spearman_high_correlation_pairs.csv", index=False)
-        (grouped.groupby("binary_class").agg(unique_pairs=("pair", "size"), replicated_both_seeds=("seeds_with_abs_rho_ge_095", lambda x: int((x == 2).sum()))).reset_index()
-         .to_csv(out / "fold2_spearman_high_correlation_summary.csv", index=False))
-        wide = grouped.pivot(index="pair", columns="binary_class", values="seeds_with_abs_rho_ge_095")
-        both = wide.dropna(subset=[c for c in ("BENIGN", "ATTACK") if c in wide.columns]).reset_index()
-        both.to_csv(out / "fold2_spearman_pairs_both_classes.csv", index=False)
-    else:
-        pd.DataFrame(columns=["binary_class", "pair", "seeds_with_abs_rho_ge_095", "minimum_abs_rho", "maximum_abs_rho"]).to_csv(out / "fold2_spearman_high_correlation_pairs.csv", index=False)
+    grouped = high.groupby(["binary_class", "pair"], as_index=False).agg(
+        seeds_with_abs_rho_ge_095=("seed", "nunique"),
+        minimum_abs_rho=("spearman_rho", lambda x: float(x.abs().min())),
+        maximum_abs_rho=("spearman_rho", lambda x: float(x.abs().max())),
+    )
+    grouped.to_csv(out / "fold2_spearman_high_correlation_pairs.csv", index=False)
+    # Retain the companion seed even when below threshold or undefined.
+    rho.merge(grouped[["binary_class", "pair", "seeds_with_abs_rho_ge_095"]],
+              on=["binary_class", "pair"]).to_csv(out / "fold2_spearman_strong_pair_seed_evidence.csv", index=False)
+    (grouped.groupby("binary_class").agg(
+        unique_pairs=("pair", "size"),
+        qualifying_pair_seed_observations=("seeds_with_abs_rho_ge_095", "sum"),
+        replicated_both_seeds=("seeds_with_abs_rho_ge_095", lambda x: int(x.eq(2).sum()))
+    ).reindex(["BENIGN", "ATTACK"], fill_value=0).reset_index()
+     .to_csv(out / "fold2_spearman_high_correlation_summary.csv", index=False))
+    wide = grouped.pivot(index="pair", columns="binary_class", values="seeds_with_abs_rho_ge_095")
+    wide.reindex(columns=["BENIGN", "ATTACK"]).dropna().to_csv(out / "fold2_spearman_pairs_both_classes.csv")
 
     # Independent rank agreement and raw/adjusted MI evidence.
     by_seed = {int(s): g.set_index("feature").sort_index() for s, g in mi.groupby("seed")}
@@ -153,33 +268,37 @@ def main() -> int:
 
     # Pairwise finite correlation matrices preserve undefined values as NaN.
     for cls in ("BENIGN", "ATTACK"):
-        cm = measured[(measured.binary_class == cls) & (measured.seed == measured.seed.min())]
-        # The source stores each unordered pair once. Reflect values; leave constants/undefined as NaN.
-        labels = sorted(set(cm.feature_left) | set(cm.feature_right))
-        mat = pd.DataFrame(float("nan"), index=labels, columns=labels)
-        for r in cm.itertuples(index=False):
-            mat.loc[r.feature_left, r.feature_right] = r.spearman_rho
-            mat.loc[r.feature_right, r.feature_left] = r.spearman_rho
-        for feature in labels:
-            mat.loc[feature, feature] = 1.0 if cm[(cm.feature_left == feature) | (cm.feature_right == feature)].status.eq("measured").any() else float("nan")
+        cm = rho[(rho.binary_class == cls) & (rho.seed == SEEDS[0])]
+        mat = correlation_matrix(cm, numeric)
         mat.to_csv(out / f"fold2_{cls.lower()}_spearman_matrix.csv", index_label="feature")
-        fig, ax = plt.subplots(figsize=(10, 9))
-        im = ax.imshow(mat.to_numpy(), vmin=-1, vmax=1, cmap="coolwarm", interpolation="nearest", aspect="auto")
-        ax.set_xticks(range(len(labels)), labels, rotation=90, fontsize=5)
-        ax.set_yticks(range(len(labels)), labels, fontsize=5)
-        ax.set_title(f"Fold 2 {cls.lower()} Spearman correlation (NaN = undefined)")
+        fig, ax = plt.subplots(figsize=(16, 15))
+        cmap = matplotlib.colormaps["coolwarm"].with_extremes(bad="#424242")
+        im = ax.imshow(np.ma.masked_invalid(mat.to_numpy()), vmin=-1, vmax=1, cmap=cmap,
+                       interpolation="nearest", aspect="equal")
+        ax.set_xticks(range(len(numeric)), numeric, rotation=90, fontsize=7)
+        ax.set_yticks(range(len(numeric)), numeric, fontsize=7)
+        ax.set_title(f"Fold 2 {cls} fit-only Spearman | seed {SEEDS[0]}")
+        ax.legend(handles=[Patch(facecolor="#424242", label="Undefined (NaN)")],
+                  loc="upper left", bbox_to_anchor=(1.01, 1.05), frameon=False)
         fig.colorbar(im, ax=ax, label="Spearman rho", shrink=.75)
         fig.tight_layout(); fig.savefig(figs / f"phase6_3_fold2_{cls.lower()}_spearman.png", dpi=300, bbox_inches="tight"); fig.savefig(figs / f"phase6_3_fold2_{cls.lower()}_spearman.pdf", bbox_inches="tight"); plt.close(fig)
 
     # Merge all 66 ordered baseline features with measured fit-only evidence and semantics.
-    inventory = pd.read_csv("reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv")
     f2q = pd.read_csv(f2 / "feature_quality_exact.csv").query("scope == 'all_fit'").set_index("feature")
     f2nat = pd.read_csv(f2 / "feature_distribution_sampled.csv").query("scope == 'natural' and seed == 20261205").set_index("feature")
-    f2rho = pd.read_csv(f2 / "spearman_pairwise.csv")
-    f2rho = f2rho[(f2rho.status == "measured") & f2rho.spearman_rho.notna()]
-    risk_pairs = set()
-    for r in high.itertuples(index=False):
-        risk_pairs.add(r.feature_left); risk_pairs.add(r.feature_right)
+    rate_rows = pd.read_csv(f2 / "rate_duration_audit.csv")
+    rates = ["Flow Bytes/s", "Flow Packets/s"]
+    duration_rows = int(summary.loc[summary.fold == "Fold 2", "zero_duration_rows"].iloc[0])
+    at_zero = rate_rows.groupby("feature").cleaned_missing_at_zero_duration.sum()
+    header_missing = int(f2q.loc["Bwd Header Length", "missing_n"])
+    if (any(at_zero[name] != duration_rows or f2q.loc[name, "missing_n"] != duration_rows for name in rates)
+            or f2q.missing_n.sum() != 2 * duration_rows + header_missing):
+        raise ValueError("missing-row bound prerequisites do not reconcile")
+    write_json(out / "fold2_missing_row_union_bounds.json", {
+        "lower": duration_rows, "upper": duration_rows + header_missing, "exact": None,
+        "scope": "Fold 2 eligible inner fit", "shared_rate_missing_rows": duration_rows,
+        "backward_header_missing_rows_unknown_overlap": header_missing,
+    })
     top_rank = rank_compare.rank_seed_20261205.to_dict()
     mi_score = rank_compare.adjusted_mi_seed_20261205.to_dict()
     integrated = []
@@ -187,12 +306,19 @@ def main() -> int:
         name = r.exact_feature_name
         q = f2q.loc[name] if name in f2q.index else None
         n = f2nat.loc[name] if name in f2nat.index else None
-        feature_pairs = f2rho[(f2rho.feature_left == name) | (f2rho.feature_right == name)]
-        strong_b = feature_pairs[(feature_pairs.binary_class == "BENIGN") & (feature_pairs.spearman_rho.abs() >= .95)]
-        strong_a = feature_pairs[(feature_pairs.binary_class == "ATTACK") & (feature_pairs.spearman_rho.abs() >= .95)]
+        incident = high[(high.feature_left == name) | (high.feature_right == name)]
+        correlation_counts = {}
+        for cls in ("BENIGN", "ATTACK"):
+            pair_seeds = incident[incident.binary_class == cls].groupby("pair").seed.nunique()
+            prefix = f"{cls.lower()}_abs_rho_ge_095"
+            correlation_counts.update({
+                f"{prefix}_unique_pairs": len(pair_seeds),
+                f"{prefix}_pair_seed_observations": int(pair_seeds.sum()),
+                f"{prefix}_pairs_replicated_both_seeds": int(pair_seeds.eq(2).sum()),
+            })
         categories = []
         if name in ("Source Port", "Destination Port", "Protocol") or r.potential_scenario_capture_shortcut_risk != "Low": categories.append("Investigate shortcut risk")
-        if strong_b.shape[0] or strong_a.shape[0]: categories.append("Investigate redundancy")
+        if not incident.empty: categories.append("Investigate redundancy")
         if n is not None and bool(n.sample_iqr_zero_flag): categories.append("Investigate distribution / transform")
         if str(r.deployment_availability_status).lower().startswith("unverified") or "unverified" in str(r.deployment_availability_status).lower(): categories.append("Unresolved semantics or availability")
         if not categories: categories.append("Retain for baseline; gather model-independent evidence")
@@ -207,7 +333,7 @@ def main() -> int:
             "sample_iqr_zero_seed_20261205":bool(n.sample_iqr_zero_flag) if n is not None else None,
             "exact_near_constant_sd_flag":bool(q.near_constant_sd_flag) if q is not None else None,
             "sample_near_constant_sd_flag":bool(n.near_constant_sd_flag) if n is not None else None,
-            "benign_abs_rho_ge_095_pairs":int(len(strong_b)),"attack_abs_rho_ge_095_pairs":int(len(strong_a)),
+            **correlation_counts,
             "fold2_mi_adjusted_nats_seed_20261205":mi_score.get(name),"fold2_mi_rank_seed_20261205":top_rank.get(name),
             "mi_rank_seed_20261206":rank_compare.rank_seed_20261206.get(name),"potential_shortcut_risk":r.potential_scenario_capture_shortcut_risk,
             "potential_redundancy_hypothesis":r.potential_algebraic_redundancy_hypothesis,
@@ -277,13 +403,30 @@ def main() -> int:
     ax.legend(title="Seed", labels=["20261205", "20261206"], frameon=False)
     fig.tight_layout(); fig.savefig(figs / "phase6_3_fold2_mi_screen.png", dpi=300, bbox_inches="tight"); fig.savefig(figs / "phase6_3_fold2_mi_screen.pdf", bbox_inches="tight"); plt.close(fig)
 
-    input_hashes = {}
-    for path in sorted(p for p in src.rglob("*") if p.is_file()):
-        input_hashes[path.relative_to(src).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
-    semantics_path = Path("reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv")
+    (out / "FIGURE_CAPTIONS.md").write_text(
+        "# Phase 6.3 corrected figure captions\n\n"
+        "- **Fit quality.** Exact missing-cell proportions and zero-duration counts, with separately "
+        "sampled zero-IQR indicators. The Phase 6 flag measures Q25 = Q75 in the pre-imputation natural "
+        "sample. Backing data: fold_summary.csv.\n"
+        "- **Fold 2 MI.** Top adjusted fit-only MI scores across the two balanced seeds. "
+        "Scores are descriptive. Backing data: fold2_fit_only_mi_all_seeds.csv.\n"
+        "- **Fold 2 BENIGN and ATTACK Spearman.** Signed pairwise finite rank correlations for "
+        "seed 20261205, all 62 numeric inputs in config order. Gray is undefined. Measured zero is "
+        "at the color scale midpoint. The diagonal is a guide where a feature has a measured pair. "
+        "The minimum finite pair support is 100. Backing data: the two Spearman matrices and "
+        "fold2_spearman_strong_pair_seed_evidence.csv.\n"
+        "- **Throughput.** Rows divided by transcribed reported per-file elapsed seconds. "
+        "Backing data: hpc_per_file_performance.csv. Timing scope differs from the end-to-end total.\n\n"
+        "All five figures use saved aggregates. See analysis_provenance.json for hashes and versions.\n",
+        encoding="utf-8")
     script_path = Path(__file__).resolve()
     (out / "analysis_provenance.json").write_text(json.dumps({
         "analysis_id": out.name,
+        "parent_analysis_id": PARENT.name,
+        "parent_analysis_provenance_sha256": digest(PARENT / "analysis_provenance.json"),
+        "feature_config_sha256": digest(CONFIG),
+        "output_sha256": {path.relative_to(out).as_posix(): digest(path)
+                          for path in sorted(out.rglob("*")) if path.is_file()},
         "input_run_id": "phase6_audit_fold12_20261217_v8_001",
         "release_id": "phase6_3_real_audit_activation_v8_20261217",
         "reviewed_source_commit": "74eae7fe515755999269a6bf23cd725cde038976",
@@ -298,7 +441,7 @@ def main() -> int:
         "numpy_version": np.__version__,
         "matplotlib_version": matplotlib.__version__,
         "aggregate_input_sha256": input_hashes,
-        "semantics_inventory_sha256": hashlib.sha256(semantics_path.read_bytes()).hexdigest(),
+        "semantics_inventory_sha256": digest(inventory_path),
         "fold2_preprocessing_artifact_sha256": "ed919521df1f13314a225bbfa2a728f05aaa192795a7c9756c00a42d2b16f4e1",
         "plot_backend": "Matplotlib Agg",
         "plot_dpi": 300,

@@ -1,0 +1,55 @@
+pair,BENIGN,ATTACK
+Active Max|Active Mean,2.0,2.0
+Active Max|Active Min,2.0,2.0
+Active Max|Idle Max,2.0,2.0
+Active Max|Idle Mean,2.0,2.0
+Active Max|Idle Min,2.0,2.0
+Active Mean|Active Min,2.0,2.0
+Active Mean|Idle Max,2.0,2.0
+Active Mean|Idle Mean,2.0,2.0
+Active Mean|Idle Min,2.0,2.0
+Active Min|Idle Max,2.0,2.0
+Active Min|Idle Mean,2.0,2.0
+Active Min|Idle Min,2.0,2.0
+Average Packet Size|Max Packet Length,2.0,2.0
+Average Packet Size|Packet Length Mean,2.0,2.0
+Avg Bwd Segment Size|Bwd Packet Length Max,2.0,2.0
+Avg Bwd Segment Size|Bwd Packet Length Mean,2.0,2.0
+Avg Bwd Segment Size|Subflow Bwd Bytes,2.0,2.0
+Avg Bwd Segment Size|Total Length of Bwd Packets,2.0,2.0
+Avg Fwd Segment Size|Fwd Packet Length Max,2.0,2.0
+Avg Fwd Segment Size|Fwd Packet Length Mean,2.0,2.0
+Avg Fwd Segment Size|Packet Length Mean,2.0,2.0
+Bwd IAT Max|Bwd IAT Mean,2.0,2.0
+Bwd IAT Max|Bwd IAT Total,2.0,2.0
+Bwd IAT Mean|Bwd IAT Total,2.0,2.0
+Bwd Packet Length Max|Bwd Packet Length Mean,2.0,2.0
+Bwd Packet Length Max|Subflow Bwd Bytes,2.0,2.0
+Bwd Packet Length Max|Total Length of Bwd Packets,2.0,2.0
+Bwd Packet Length Mean|Subflow Bwd Bytes,2.0,2.0
+Bwd Packet Length Mean|Total Length of Bwd Packets,2.0,2.0
+Flow Duration|Flow IAT Max,2.0,2.0
+Flow Duration|Flow IAT Mean,2.0,2.0
+Flow Duration|Flow Packets/s,2.0,2.0
+Flow IAT Max|Flow IAT Mean,2.0,2.0
+Flow IAT Max|Flow Packets/s,2.0,2.0
+Flow IAT Mean|Flow Packets/s,2.0,2.0
+Flow Packets/s|Fwd Packets/s,2.0,2.0
+Fwd IAT Max|Fwd IAT Mean,2.0,2.0
+Fwd IAT Max|Fwd IAT Total,2.0,2.0
+Fwd IAT Mean|Fwd IAT Total,2.0,2.0
+Fwd PSH Flags|RST Flag Count,2.0,1.0
+Fwd Packet Length Max|Fwd Packet Length Mean,2.0,2.0
+Fwd Packet Length Max|Subflow Fwd Bytes,2.0,2.0
+Fwd Packet Length Max|Total Length of Fwd Packets,2.0,2.0
+Fwd Packet Length Mean|Packet Length Mean,2.0,2.0
+Fwd Packet Length Min|Min Packet Length,2.0,2.0
+Idle Max|Idle Mean,2.0,2.0
+Idle Max|Idle Min,2.0,2.0
+Idle Mean|Idle Min,2.0,2.0
+Max Packet Length|Packet Length Mean,2.0,2.0
+Packet Length Std|Packet Length Variance,2.0,2.0
+Subflow Bwd Bytes|Total Length of Bwd Packets,2.0,2.0
+Subflow Bwd Packets|Total Backward Packets,2.0,2.0
+Subflow Fwd Bytes|Total Length of Fwd Packets,2.0,2.0
+Subflow Fwd Packets|Total Fwd Packets,2.0,2.0
