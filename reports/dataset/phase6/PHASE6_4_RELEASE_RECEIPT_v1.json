@@ -1,0 +1,15 @@
+{
+  "release_id": "phase6_4_fold2_preflight_v1",
+  "source_commit_sha": "b260ada332c4e61a6b6193584c751afe4da296e4",
+  "archive_sha256": "a05a69f96879a5ad63738297364e8680a6120aa4a7dea5fd7c46103e79eaee4e",
+  "manifest_sha256": "2a3b41249102511a7cf46aba2a6a18612a933647b4af61b3825c1ab3dd59e844",
+  "checksum_file_sha256": "2cff08a866f8a0f5943bd2f38c0005b64caf2e221ae879905b764cd847c08aaf",
+  "feature_config_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+  "fold2_manifest_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+  "fold2_support_reference_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+  "candidate_registry_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+  "source_file_count": 40,
+  "archive_bytes": 110268,
+  "scope": "synthetic verification only",
+  "target_hpc_verified": false
+}
