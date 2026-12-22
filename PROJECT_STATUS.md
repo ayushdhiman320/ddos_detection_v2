@@ -5,7 +5,7 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
-D066 records verified completion and interpretation of the authorized Phase 6.4 V2 real Fold 2 fit-only assessment. The evidence covers six candidates and two directional IAT support screens. Duration compression is the leading provisional replacement candidate. Packet share merits redundancy review, and the remaining ratio candidates have important support or redundancy limitations. The 66-feature baseline and 16 exclusions remain frozen. Owner decisions on Phase 6.4 closure and any Phase 6.5 work are pending. See reports/dataset/phase6/PHASE6_4_REAL_FOLD2_ASSESSMENT.md.
+D067 formally closes Phase 6.4 and accepts the verified V2 real Fold 2 assessment at ba6e82893123bbf58f7918b2076971fe5f2f0dc5. The authorized Phase 6.5 preparation produced an ordered 66-feature evidence matrix and a provisional 59-feature alternative with 58 unmodified inputs, one LOG-DURATION replacement, seven proposed omissions and no appends. Study scope and the 66-feature reference with its 16 exclusions are unchanged. Phase 6.5 remains open for owner review and Phase 6.6 is unfrozen. See reports/dataset/phase6/PHASE6_4_CLOSURE_RECORD.md and reports/dataset/phase6/PHASE6_5_FEATURE_REVIEW_PROPOSAL.md.
 
 D049 closed Phase 5 for Protocol A binary split, completed-flow eligibility, and independent fold preprocessing artifacts and previews. D060 recorded the executed V8 Fold 1/Fold 2 audit and its initial analysis. The owner provisionally accepted that audit and authorized analysis corrections and Phase 6.4 design only. The corrected aggregate analysis is under reports/dataset/phase6/real_audit_analysis_20261218_002/. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md and reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md.
 
@@ -76,7 +76,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Owner review of the verified real Phase 6.4 Fold 2 assessment and its provisional candidate recommendations. Formal closure, Phase 6.5 work, and any feature approval require a separate decision. Earlier synthetic and activation procedures describe historical checkpoints.
+Owner review of the proposed Phase 6.5 actions and ordered representation. Explicitly lock the final Fold 2 feature list, formula/lifecycle and evidence before any separate Fold 3 confirmation request. Formal Phase 6.5 closure and Phase 6.6 freeze remain separate decisions.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

@@ -1,0 +1,67 @@
+baseline_order,baseline_feature,action_in_B,output_feature,output_position_in_B,group_id,reason,status
+1,Source Port,retain,Source Port,1,,Keep the inherited flow-key field as nominal. Capture/service shortcut and encoding review remains open; numeric correlation does not apply.,proposed_for_owner_review
+2,Destination Port,retain,Destination Port,2,,Keep the inherited flow-key field as nominal. Capture/service shortcut and encoding review remains open; numeric correlation does not apply.,proposed_for_owner_review
+3,Protocol,retain,Protocol,3,,Keep the inherited flow-key field as nominal. Capture/service shortcut and encoding review remains open; numeric correlation does not apply.,proposed_for_owner_review
+4,Flow Duration,propose_replace,LOG-DURATION,4,,"Replace at the original relative position to compress the heavy tail. Full support, stable scale and preserved rank and matched MI.",proposed_for_owner_review
+5,Total Fwd Packets,retain,Total Fwd Packets,5,R01,Keep as representative of R01. Directional total is directly interpretable; subflow segmentation is exporter-dependent.,proposed_for_owner_review
+6,Total Backward Packets,retain,Total Backward Packets,6,R02,Keep as representative of R02. Directional total is directly interpretable; subflow segmentation is exporter-dependent.,proposed_for_owner_review
+7,Total Length of Fwd Packets,retain,Total Length of Fwd Packets,7,R03,Keep as representative of R03. Directional total is directly interpretable; subflow segmentation is exporter-dependent.,proposed_for_owner_review
+8,Total Length of Bwd Packets,retain,Total Length of Bwd Packets,8,R04,Keep as representative of R04. Directional total is directly interpretable; subflow segmentation is exporter-dependent. Preserve original units here; the secondary log replacement is deferred.,proposed_for_owner_review
+9,Fwd Packet Length Max,retain,Fwd Packet Length Max,9,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+10,Fwd Packet Length Min,retain,Fwd Packet Length Min,10,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+11,Fwd Packet Length Mean,retain,Fwd Packet Length Mean,11,R05,Keep as representative of R05. Directional packet-length mean has a clearer documented unit and scope than the segment-size alias.,proposed_for_owner_review
+12,Fwd Packet Length Std,retain,Fwd Packet Length Std,12,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+13,Bwd Packet Length Max,retain,Bwd Packet Length Max,13,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+14,Bwd Packet Length Min,retain,Bwd Packet Length Min,14,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+15,Bwd Packet Length Mean,retain,Bwd Packet Length Mean,15,R06,Keep as representative of R06. Directional packet-length mean has a clearer documented unit and scope than the segment-size alias.,proposed_for_owner_review
+16,Bwd Packet Length Std,retain,Bwd Packet Length Std,16,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+17,Flow Bytes/s,retain,Flow Bytes/s,17,,Keep the behavioral field under the existing mask-and-impute rule. Class-dependent missingness alone does not establish redundancy or invalidity.,proposed_for_owner_review
+18,Flow Packets/s,retain,Flow Packets/s,18,,Keep the behavioral field under the existing mask-and-impute rule. Class-dependent missingness alone does not establish redundancy or invalidity.,proposed_for_owner_review
+19,Flow IAT Mean,retain,Flow IAT Mean,19,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+20,Flow IAT Std,retain,Flow IAT Std,20,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+21,Flow IAT Max,retain,Flow IAT Max,21,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+22,Flow IAT Min,retain,Flow IAT Min,22,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+23,Fwd IAT Total,retain,Fwd IAT Total,23,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+24,Fwd IAT Mean,retain,Fwd IAT Mean,24,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+25,Fwd IAT Std,retain,Fwd IAT Std,25,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+26,Fwd IAT Max,retain,Fwd IAT Max,26,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+27,Fwd IAT Min,retain,Fwd IAT Min,27,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+28,Bwd IAT Total,retain,Bwd IAT Total,28,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+29,Bwd IAT Mean,retain,Bwd IAT Mean,29,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+30,Bwd IAT Std,retain,Bwd IAT Std,30,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+31,Bwd IAT Max,retain,Bwd IAT Max,31,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+32,Bwd IAT Min,retain,Bwd IAT Min,32,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+33,Fwd PSH Flags,retain,Fwd PSH Flags,33,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+34,Bwd Header Length,retain,Bwd Header Length,34,,Keep the behavioral field under the existing mask-and-impute rule. Class-dependent missingness alone does not establish redundancy or invalidity.,proposed_for_owner_review
+35,Fwd Packets/s,retain,Fwd Packets/s,35,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+36,Bwd Packets/s,retain,Bwd Packets/s,36,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+37,Min Packet Length,retain,Min Packet Length,37,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+38,Max Packet Length,retain,Max Packet Length,38,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+39,Packet Length Mean,retain,Packet Length Mean,39,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+40,Packet Length Std,retain,Packet Length Std,40,R07,Keep as representative of R07. Standard deviation preserves original packet-length units; exact historical squaring parity is unresolved.,proposed_for_owner_review
+41,Packet Length Variance,propose_omit,,,R07,Prefer Packet Length Std. Standard deviation preserves original packet-length units; exact historical squaring parity is unresolved. Corroborating pair evidence is in R07.,proposed_for_owner_review
+42,SYN Flag Count,retain,SYN Flag Count,41,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+43,RST Flag Count,retain,RST Flag Count,42,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+44,ACK Flag Count,retain,ACK Flag Count,43,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+45,URG Flag Count,retain,URG Flag Count,44,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+46,CWE Flag Count,retain,CWE Flag Count,45,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+47,Down/Up Ratio,retain,Down/Up Ratio,46,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+48,Average Packet Size,retain,Average Packet Size,47,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+49,Avg Fwd Segment Size,propose_omit,,,R05,Prefer Fwd Packet Length Mean. Directional packet-length mean has a clearer documented unit and scope than the segment-size alias. Corroborating pair evidence is in R05.,proposed_for_owner_review
+50,Avg Bwd Segment Size,propose_omit,,,R06,Prefer Bwd Packet Length Mean. Directional packet-length mean has a clearer documented unit and scope than the segment-size alias. Corroborating pair evidence is in R06.,proposed_for_owner_review
+51,Subflow Fwd Packets,propose_omit,,,R01,Prefer Total Fwd Packets. Directional total is directly interpretable; subflow segmentation is exporter-dependent. Corroborating pair evidence is in R01.,proposed_for_owner_review
+52,Subflow Fwd Bytes,propose_omit,,,R03,Prefer Total Length of Fwd Packets. Directional total is directly interpretable; subflow segmentation is exporter-dependent. Corroborating pair evidence is in R03.,proposed_for_owner_review
+53,Subflow Bwd Packets,propose_omit,,,R02,Prefer Total Backward Packets. Directional total is directly interpretable; subflow segmentation is exporter-dependent. Corroborating pair evidence is in R02.,proposed_for_owner_review
+54,Subflow Bwd Bytes,propose_omit,,,R04,Prefer Total Length of Bwd Packets. Directional total is directly interpretable; subflow segmentation is exporter-dependent. Corroborating pair evidence is in R04.,proposed_for_owner_review
+55,Init_Win_bytes_forward,retain,Init_Win_bytes_forward,48,,Retain the initial-window statistic and approved -1 treatment. Exact sentinel semantics and protocol applicability remain open.,proposed_for_owner_review
+56,Init_Win_bytes_backward,retain,Init_Win_bytes_backward,49,,Retain the initial-window statistic and approved -1 treatment. Exact sentinel semantics and protocol applicability remain open.,proposed_for_owner_review
+57,act_data_pkt_fwd,retain,act_data_pkt_fwd,50,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+58,Active Mean,retain,Active Mean,51,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+59,Active Std,retain,Active Std,52,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+60,Active Max,retain,Active Max,53,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+61,Active Min,retain,Active Min,54,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+62,Idle Mean,retain,Idle Mean,55,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+63,Idle Std,retain,Idle Std,56,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+64,Idle Max,retain,Idle Max,57,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+65,Idle Min,retain,Idle Min,58,,Retain this behavioral input under existing cleaning. No documented mechanism and comparable evidence justify omission.,proposed_for_owner_review
+66,Inbound,retain,Inbound,59,,"Keep for comparability in the research proposal. Historical field semantics, MI eligibility and operational availability are unresolved.",proposed_for_owner_review

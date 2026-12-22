@@ -1,0 +1,46 @@
+{
+  "proposal_id": "protocol_a_binary_fold2_evidence_proposal_v1",
+  "scope": "eligible November Fold 2 fit aggregates only",
+  "prepared_date": "2026-12-22",
+  "matplotlib_version": "3.11.2",
+  "seeds": [
+    20261205,
+    20261206
+  ],
+  "script": "scripts/plot_phase65_feature_review.py",
+  "script_sha256_lf": "57e9d06941097eddb259aa7ff87db68c11fd8c5522a1aeb4adc32c2eaa58c6ec",
+  "frozen_feature_config_sha256_lf": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+  "review_provenance_sha256_lf": "f01871b18036c38bdf4114ec3bb37861acd848290be059ee851bb8c77d205110",
+  "input_sha256": {
+    "baseline_feature_evidence.csv": "f53a1c3ceeaf2add3cfff843dbb744f483dc40dba2f7b7ad86420efdddabd681",
+    "provisional_feature_decisions.csv": "0581bee10a484af77a50c643ad0778bc1ec28e98ae7bc0ca9e1e6748fd6a99a7",
+    "redundancy_group_evidence.csv": "1c4b0f30af374e62dcb590503efa481bb25eff7486b6da6e33eeff30331f53e8"
+  },
+  "figures": {
+    "proposal_overview": {
+      "title": "Reference and provisional feature representations",
+      "inputs": [
+        "baseline_feature_evidence.csv",
+        "provisional_feature_decisions.csv"
+      ],
+      "caption": "The 66-feature reference is unchanged. Proposal B has seven audit nominations for omission and a same-column duration replacement. The lower panel relates two-seed MI to the fit quality review.",
+      "limitation": "MI is based on a balanced fit sample. Missingness is exact, IQR is sampled, and Inbound has no MI."
+    },
+    "redundancy_review": {
+      "title": "Redundancy evidence for the seven omission proposals",
+      "inputs": [
+        "redundancy_group_evidence.csv"
+      ],
+      "caption": "Directional totals, packet means, and packet-length standard deviation are the proposed representatives. The minimum signed rank correlation spans two classes and two seeds.",
+      "limitation": "Matching aggregate summaries or contingency tables does not establish row-wise equality."
+    }
+  },
+  "output_sha256": {
+    "proposal_overview.pdf": "260065d5d2c6608d1e95c7620cb29a18e77a813a28f646d28138652f33ff5c8b",
+    "proposal_overview.png": "e7c4c80f39b9641ca4fc3e7efb7ea73b769046a1156896e070f53863f547880f",
+    "proposal_overview.svg": "f3d3d2ade94bf86452595849d884a54810e456e16eb8ea162e1e0ee7ff1d03bc",
+    "redundancy_review.pdf": "523d859361c164f2941cee515b379a703af2bfde66f72cb9ecf18d17251268ef",
+    "redundancy_review.png": "1c5f45ffc07eb41fc4c9abc8bb13846da134368e4c380b805550d1f6369d6125",
+    "redundancy_review.svg": "07a40566a074401bb18c4063d6f57167549324eb6c1e765b6539042e5646bbec"
+  }
+}

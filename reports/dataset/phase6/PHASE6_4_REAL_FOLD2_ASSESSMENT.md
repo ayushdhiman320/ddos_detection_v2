@@ -1,6 +1,6 @@
 # Phase 6.4 real Fold 2 assessment — verification and interpretation
 
-Analysis version `phase64_real_fold2_v2_analysis_001`. Protocol A binary, November Fold 2 fit only. Assessment executed and aggregate review complete. Formal Phase 6.4 closure, feature approval, Phase 6.5 selection and Phase 6.6 freeze await owner review.
+Analysis version `phase64_real_fold2_v2_analysis_001`. Protocol A binary, November Fold 2 fit only. Assessment executed and aggregate review complete. D067 records formal owner acceptance and Phase 6.4 closure. Feature approval, the final Phase 6.5 decision and Phase 6.6 freeze are pending. See the [closure record](PHASE6_4_CLOSURE_RECORD.md).
 
 ## Independent verification
 

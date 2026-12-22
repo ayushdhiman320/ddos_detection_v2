@@ -3,3 +3,8 @@ reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/* -text whitespace=cr-
 reports/figures/phase6_feature_engineering/phase64_real_fold2_v2_analysis_001/figure_provenance.json -text whitespace=cr-at-eol
 reports/figures/phase6_feature_engineering/phase64_real_fold2_v2_analysis_001/*.svg -text -diff
 scripts/plot_phase64_real_results.py text eol=lf
+
+# Preserve the Phase 6.5 proposal and figure provenance digests across checkouts.
+reports/dataset/phase6/phase65_fold2_review_001/* -text
+reports/figures/phase6_feature_engineering/phase65_fold2_review_001/* -text
+reports/figures/phase6_feature_engineering/phase65_fold2_review_001/*.svg -diff

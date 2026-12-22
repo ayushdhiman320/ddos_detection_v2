@@ -127,3 +127,7 @@ Run 20261219_phase64_hpc_synthetic_001 plots the verified 260,000-row synthetic 
 ## Phase 6.4 verified real Fold 2 figures — 2026-12-22
 
 Version phase64_real_fold2_v2_analysis_001 records seven pilot figures in PNG (300 DPI), PDF and SVG. The inputs are verified public-safe aggregates from the authorized Fold 2 fit-only run. Panels cover exact validity and disposition, matched-population MI, signed Spearman dependence, seed sensitivity, finite quartiles and percentiles, log scale support, and synthetic versus real operating measurements with separate accounting scopes. Undefined rank correlations remain visually distinct. Numerical input hashes and captions are saved with the figures, with numerical paths in the global index. See reports/dataset/phase6/PHASE6_4_REAL_FOLD2_ASSESSMENT.md.
+
+## Phase 6.5 provisional feature review figures — 2026-12-22
+
+Version phase65_fold2_review_001 publishes two pilot figures in 300-DPI PNG, PDF and SVG. The representation overview shows the unchanged baseline and provisional alternative alongside seed-wise balanced-fit MI with exact missingness and sampled IQR cues. The redundancy figure shows measured signed-correlation support and the count of matching exact summary scopes for the seven omission proposals. The figures read only authorized versioned Fold 2 review aggregates and carry numerical provenance and explicit limits in the global index. See reports/dataset/phase6/PHASE6_5_FEATURE_REVIEW_PROPOSAL.md.

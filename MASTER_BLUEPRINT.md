@@ -93,7 +93,7 @@ The owner approved Protocol A binary cleaning: 16 exclusions from 82 candidates,
 
 ## Current status authority
 
-D049 closed Phase 5 for the three frozen Protocol A binary folds and their independent fit-only artifacts and previews. D060 records the V8 Fold 1/Fold 2 statistical audit and aggregate analysis. D062 closes Phase 6.3 after the owner accepted the analysis corrections. D066 records completed real Fold 2 assessment and aggregate interpretation of six provisional Phase 6.4 candidates. Phase closure and feature approval await owner review. See PROJECT_STATUS.md and Decision.md. Earlier preparation steps and checkpoints below describe their historical states.
+D049 closed Phase 5 for the three frozen Protocol A binary folds and their independent fit-only artifacts and previews. D060 records the V8 Fold 1/Fold 2 statistical audit and aggregate analysis. D062 closes Phase 6.3 after the owner accepted the analysis corrections. D066 records completed real Fold 2 assessment and aggregate interpretation of six provisional Phase 6.4 candidates. D067 closes Phase 6.4 after owner acceptance and authorizes aggregate-only Phase 6.5 preparation. The proposed alternative, with 59 features, awaits review and has no operational effect. See PROJECT_STATUS.md and Decision.md. Earlier preparation steps and checkpoints below describe their historical states.
 
 ## Work pending at the original blueprint checkpoint
 

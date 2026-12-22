@@ -1,0 +1,88 @@
+{
+  "proposal_id": "protocol_a_binary_fold2_evidence_proposal_v1",
+  "scope": "eligible November Fold 2 fit aggregates only",
+  "source_commits": {
+    "phase64": "ba6e82893123bbf58f7918b2076971fe5f2f0dc5"
+  },
+  "builder_sha256_lf": "947a5f701304e2a8df0b1005e5ebfc2eb3fb160a8d7ea3746970ac114b01837f",
+  "input_digests": {
+    "configs/data/protocol_a_binary.json": {
+      "sha256_lf": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+      "upstream_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39"
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/analysis_provenance.json": {
+      "sha256_lf": "4df4f25af16d0c1c14d87c2920881a74d15449233a57c7c6a16cb78a3b679a95",
+      "upstream_sha256": null
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/verification.json": {
+      "sha256_lf": "d20a7272788e17af160f1737223563537ec9049384f2e6b11b9caef590eab996",
+      "upstream_sha256": null
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/feature_quality_by_scope.csv": {
+      "sha256_lf": "55136b895c66f36896de61fd449d99b87a63cbc58a0b563a34d7936df0202bec",
+      "upstream_sha256": "25411f48e56f1a35eb3a402f4690eb45e225eb996d58180ea7a1761d83022ad6"
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/sampled_feature_distribution.csv": {
+      "sha256_lf": "643b75d845cee0034d605d90ba7a1b46b4feaed230489d7461d863e23067141f",
+      "upstream_sha256": "71a2fbb7eff5b1f4567a0706a1f736e86d262a711724169a22545114902fb63a"
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/fold2_fit_only_mi_all_seeds.csv": {
+      "sha256_lf": "72694e865158ff5c571d0dc231d908937cbf0459150f07623f67d29ac792a071",
+      "upstream_sha256": "007de9325de33d104c4377962696d364725d601289c7076bcd37b7ad8c7d31b2"
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/fold2_spearman_strong_pair_seed_evidence.csv": {
+      "sha256_lf": "07d92f83b9dba30a00672605bba2a6d6cbd5feffee932e27033af54e18c65f44",
+      "upstream_sha256": "9d35d7cf1c1431cd12235c90fe5d0a476ad6349aaeb6ed83c84ec4df487b4406"
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_quality_exact.csv": {
+      "sha256_lf": "fbab5d9c83ab708e3fe0df3e0fc045ba0bc14fc97c62a0760434bba32270efb3",
+      "upstream_sha256": "e6d74613541842ee89deb615ad5259b723885b75154c3a20db1f23bc03ee3188"
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_mi_recomputed.csv": {
+      "sha256_lf": "6267e32ccdf025ca66296cc7dd644dd9870eeca726579d69a38d50a61432dcf2",
+      "upstream_sha256": "e99ed2758e198af3b0ee00ad357639274444aea6d8fc4fb7ade7e393b3d4fc0d"
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_distribution_sampled.csv": {
+      "sha256_lf": "40a3424acc0633576514f401a5738351cd82a0a070005db954eedd4e9898f509",
+      "upstream_sha256": "c8652d3b3c6f6c103c8b294aae6ea5a5d473e7f336bbc0bd6ee86e8bf3b708d7"
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_scale_diagnostics.json": {
+      "sha256_lf": "9c6ba81ff9acfa25a5fe99b2da211e8446d5a20ef5d9b968cd451abc9046af4b",
+      "upstream_sha256": "9c6ba81ff9acfa25a5fe99b2da211e8446d5a20ef5d9b968cd451abc9046af4b"
+    },
+    "reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv": {
+      "sha256_lf": "7ebb2c923501134917f5a1c030179a2b6070868f397f44f1720cbfff7c2b9ceb",
+      "upstream_sha256": null
+    },
+    "reports/dataset/phase6/feature_engineering_candidate_registry_v1.csv": {
+      "sha256_lf": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+      "upstream_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa"
+    },
+    "reports/dataset/phase6/PHASE6_5_FEATURE_SELECTION_METHODOLOGY.md": {
+      "sha256_lf": "91dd3ea4547b63307adec59b7c99a87e67223b6e8c5241577318f2a4bf9a0e70",
+      "upstream_sha256": null
+    }
+  },
+  "output_sha256": {
+    "baseline_feature_evidence.csv": "f53a1c3ceeaf2add3cfff843dbb744f483dc40dba2f7b7ad86420efdddabd681",
+    "engineering_candidate_review.csv": "c0db9fab7260b1cf7766e2ce25588fc9feea2c5392edab5d67a3f44e90bbcaab",
+    "fold2_class_and_label_exact_quality.csv": "626495137fdd26b175800203f6cbcab19c59dc308a0c1414f23edb3192dd2590",
+    "fold2_sampled_distribution_evidence.csv": "742ab3730381bd66c80f771818a324a5422ee4ab87b796e5a327e885dc90697d",
+    "proposed_representation_v1.json": "f99c22d33bbcc9a8f66fb68fb73c029b0433cf5bb9fe0f878eaa5fd50f65a710",
+    "provisional_feature_decisions.csv": "0581bee10a484af77a50c643ad0778bc1ec28e98ae7bc0ca9e1e6748fd6a99a7",
+    "redundancy_group_evidence.csv": "1c4b0f30af374e62dcb590503efa481bb25eff7486b6da6e33eeff30331f53e8"
+  },
+  "counts": {
+    "baseline_features": 66,
+    "baseline_exclusions": 16,
+    "proposal_features": 59,
+    "exact_quality_rows": 528,
+    "sample_distribution_rows": 924,
+    "balanced_mi_rows": 130,
+    "signed_strong_pair_seed_rows": 452,
+    "engineered_candidate_rows": 8,
+    "retain": 58,
+    "propose_replace": 1,
+    "propose_omit": 7
+  }
+}

@@ -1,0 +1,13 @@
+# Phase 6.4 formal closure under D067
+
+On 2026-12-22 the owner accepted the verified real Fold 2 assessment published at `ba6e82893123bbf58f7918b2076971fe5f2f0dc5` and closed Phase 6.4. The owner authorized Phase 6.5 evidence-based preparation. Acceptance covers the completed assessment and its aggregate interpretation. Candidate adoption, the final feature decision, and a Phase 6.6 configuration freeze remain separate owner decisions.
+
+The Activation V2 run `phase64_real_fold2_v2_001` used the bound source commit `25642f29b09f3e1c2006d7728697c8ecb5260f97`. Archive SHA256 `bbaa5adb122ea61bb869321509fd026acd54a70491ff682e495d6303b09d0c5c`, complete archive/extraction inventory, all nine output hashes, provenance identity, frozen input identities, split/containment, application and PBS exits of zero, stageout zero, one execution and the completion marker were checked. Of 20,364,525 routed rows, 6,473,835 were assigned to fit and 6,473,810 were eligible after containment. Eligible fit includes 12,047 BENIGN and 6,461,763 ATTACK across LDAP, MSSQL, NetBIOS and Portmap. All 72 exported contingency-based MI results and their adjustments reproduced. Output reproduction was byte-identical in the verified local environment.
+
+The existing job used workq, one CPU, 8 GiB RAM, zero GPU and a 20,000-row chunk. The monotonic wrapper elapsed 717.191 s. PBS reported 717 s walltime and 95% CPU utilization. Application peak RSS was 722,800,640 bytes. The scheduler memory field reports a distinct counter. Absolute timestamps across hosts remain unsuitable for runtime inference. Stageout succeeded for this run and the earlier infrastructure discrepancy remains unresolved.
+
+The evidence cannot establish individual sampled memberships, row-wise feature equality, deployed exporter parity, robustness to additional attack labels, or predictive performance. The row-level source is untouched in this closure. No HPC job, preprocessing refit, dataset transformation or model training was performed. No V2.0 ML or DL model has been trained.
+
+D067 preserves the ordered 66-feature reference baseline and 16 exclusions. LOG-DURATION leads same-column replacement review, LOG-BWD-BYTES is secondary, and SHARE-PACKETS goes to redundancy review. SHARE-BYTES, ASYM-PACKET-SIZE and CV-IAT-FLOW remain deferred. Directional IAT variants remain support-screen-only. Fold 1 is descriptive, Fold 3 feature statistics and December data remain locked, and the 14 core plus two optional experiments stay in force.
+
+[Accepted analysis](PHASE6_4_REAL_FOLD2_ASSESSMENT.md) · [Verification receipt](phase64_real_fold2_v2_analysis_001/verification.json) · [Decision log](../../../Decision.md) · [Phase 6.5 methodology](PHASE6_5_FEATURE_SELECTION_METHODOLOGY.md)
