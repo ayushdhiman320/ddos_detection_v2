@@ -1,0 +1,47 @@
+{
+  "scope": "generated_synthetic_only",
+  "local_regression_tests": {
+    "data_pipeline": 84,
+    "phase6": 77,
+    "phase64": 30,
+    "analysis": 14,
+    "phase66": 13,
+    "total_passed": 218
+  },
+  "run": {
+    "source_rows": 3000,
+    "eligible_fit_rows": 900,
+    "fit_class_counts": {
+      "ATTACK": 600,
+      "BENIGN": 300
+    },
+    "fit_raw_label_counts": {
+      "BENIGN": 300,
+      "LDAP": 400,
+      "Portmap": 200
+    },
+    "fit_traversals": 2,
+    "chunk_size": 137,
+    "reference_positive_count": 600,
+    "reference_scale": 1496.5,
+    "model": "Logistic Regression preprocessing profile only",
+    "scaler": "standard",
+    "held_out_fixture_vectors_roundtrip_checked": 16,
+    "artifact_sha256": "68bd7c8d6d8d5489feb13ec510036df0c46ccb008258d13f05c95caa1f2eb04b",
+    "elapsed_seconds": 1.4863779000006616,
+    "process_peak_memory_bytes": 88289280,
+    "memory_metric": "Windows peak working set",
+    "software": {
+      "python": "3.14.6",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
+    }
+  },
+  "decision_sha256": "c437c627cdd709b3ec691d086f0b7c36374960189b18c3262f41938c375ece4f",
+  "ordered_schema_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+  "configuration_sha256_lf": "5412e16eb48892ebeb798c625908b77a9901198bb6a4ef0b7c7ca5a44e00d9be",
+  "target_hpc_verified": false,
+  "real_execution_enabled": false,
+  "operationally_frozen": false,
+  "model_training_occurred": false
+}

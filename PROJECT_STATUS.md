@@ -5,7 +5,9 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
-D068 records owner approval of the exact Fold 2 59-feature Representation B research decision, including the seven omissions, LOG-DURATION at the original estimator position, and no appends. The ordered 66-feature Representation A and 16 existing exclusions remain frozen. Phase 6.5 closure is ready for owner acceptance, Fold 3 confirmation is predeclared and locked pending separate access approval, and Phase 6.6 operational freeze is prepared without activation. No production configuration, fitted artifact or training changed. See reports/dataset/phase6/PHASE6_5_CLOSURE_READINESS_D068.md.
+D069 formally closes Phase 6.5 for owner acceptance of the immutable D068 feature selection. The canonical 14 core plus two optional portfolio is adopted. Representation B is the shared binary assignment for ML1–ML3 and DL1–DL2, subject to operational and execution gates. Representation A remains the intended reference for gated multiclass/hierarchical work requiring task-specific revalidation. The new B implementation is synthetic-only. Fold 3 confirmation remains locked pending a separate authorization for named checksummed aggregates. See reports/dataset/phase6/PHASE6_6_FOLD3_AGGREGATE_ACCESS_PROPOSAL_D069.md and reports/dataset/phase6/PHASE6_6_IMPLEMENTATION_CHECKPOINT_D069.md.
+
+D068 records owner approval of the exact Fold 2 59-feature Representation B research decision, including the seven omissions, LOG-DURATION at the original estimator position, and no appends. The ordered 66-feature Representation A and 16 existing exclusions remain frozen. At D068, Phase 6.5 closure was prepared for owner acceptance and the confirmation plan was predeclared. Its evidence remains immutable. No existing production configuration, fitted artifact or training changed. See reports/dataset/phase6/PHASE6_5_CLOSURE_READINESS_D068.md.
 
 D067 formally closes Phase 6.4 and accepts the verified V2 real Fold 2 assessment at ba6e82893123bbf58f7918b2076971fe5f2f0dc5. The original Phase 6.5 preparation produced the ordered evidence matrix and proposal that D068 subsequently approved as a research decision. The review package remains historical evidence. See reports/dataset/phase6/PHASE6_4_CLOSURE_RECORD.md and reports/dataset/phase6/PHASE6_5_FEATURE_REVIEW_PROPOSAL.md.
 
@@ -78,7 +80,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Owner acceptance of the Phase 6.5 closure record, separate approval of the narrowly scoped Fold 3 descriptive confirmation if desired, and review of the canonical portfolio crosswalk. Approve implementation, operational freeze, real fitting and training separately. The exact Fold 2 research decision is already locked in D068.
+Review the named Fold 3 aggregate-only access proposal, obtain owner permission for any protected verification and later interpretation, and review actual target-HPC synthetic compatibility. Phase 6.6 operational freeze, real per-fold artifact generation and ML1 Logistic Regression training remain separately gated.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

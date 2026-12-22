@@ -381,3 +381,7 @@ Prepared a versioned 66-feature evidence matrix, comparison of reference A with 
 ## 2026-12-22 D068 — Fold 2 research feature lock
 
 The owner accepted the Phase 6.5 review package and the exact B schema of 59 features with seven omissions, one duration replacement and no appends. The A baseline with 66 features and 16 exclusions remains frozen. Recorded the owner approval with immutable evidence identities and prepared the Phase 6.5 closure record, descriptive Fold 3 plan, proposed blueprint-aligned portfolio and Phase 6.6 freeze procedure. No new traffic evidence or figures were generated. The Fold 3/December locks, preparation-only fit method, and separate operational freeze and training approvals remain in force.
+
+## 2026-12-22 D069 — Phase 6.5 closed and Phase 6.6 synthetic preparation
+
+Owner acceptance closed the Phase 6.5 feature decision and adopted the canonical fourteen core plus two optional portfolio with Representation B shared across the five binary configurations. D068 remains immutable. The Phase 6.6 work introduced a distinct B config and generated-fixture fitter/loader with two fit traversals, approved log scaling and strict artifact binding. The fit/run and deployment gates remained closed. The Fold 3 access proposal names two historical Phase 5 aggregate members whose inventories do not cover paired ranks or log scale diagnostics. No protected contents were opened. No V2.0 ML or DL model has been trained.
