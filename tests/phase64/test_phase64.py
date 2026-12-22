@@ -21,7 +21,7 @@ from ddos_detection_v2.data.phase64_features import (
     BWD_BYTES, BWD_PACKETS, FWD_BYTES, FWD_PACKETS, INPUTS, REASONS,
     LogScale, candidate_representation, estimate_scale, evaluate,
 )
-from ddos_detection_v2.data.phase64_release import RELEASE_ID, REQUIRED_PATHS, authorization_window, check_release
+from ddos_detection_v2.data.phase64_release import RELEASE_ID, REQUIRED_PATHS, check_release
 from ddos_detection_v2.data.phase64_runtime import RSS_LIMIT_BYTES, enforce_memory_limit
 from ddos_detection_v2.data.release_identity import (
     CHECKSUM_INDEX_NAME, MANIFEST_NAME, create_release_checksum_file, create_release_manifest,
@@ -246,15 +246,7 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaisesRegex(MemoryError, "7 GiB"):
                 enforce_memory_limit()
 
-    def test_time_gate_and_real_fixture_separation(self):
-        from datetime import datetime, timezone
-        now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
-        self.assertEqual(authorization_window("2026-12-18T11:59:00Z", "2026-12-18T12:10:00Z", now=now).minute, 10)
-        for start, end in [("2026-12-18T12:11:00Z", "2026-12-18T12:30:00Z"),
-                           ("2026-12-18T11:00:00Z", "2026-12-18T12:00:00Z"),
-                           ("2026-12-18T11:00:00Z", "2026-12-20T11:00:00Z")]:
-            with self.assertRaises(PermissionError):
-                authorization_window(start, end, now=now)
+    def test_real_and_synthetic_fixture_separation(self):
         with self.assertRaisesRegex(PermissionError, "refuses synthetic"):
             collect_source(self.fixture, self.temp / "closed", synthetic_reference=self.expected)
         copy = self.temp / "copied-marker"
@@ -286,6 +278,9 @@ class IntegrationTests(unittest.TestCase):
                    "release_manifest_sha256": hashlib.sha256((root / MANIFEST_NAME).read_bytes()).hexdigest(),
                    "release_file_index_sha256": manifest["checksum_file_sha256"]}
         self.assertEqual(check_release(root, archive, commit, binding)["release_id"], RELEASE_ID)
+        for key in ("release_archive_sha256", "release_manifest_sha256", "release_file_index_sha256"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check_release(root, archive, commit, binding | {key: "0" * 64})
         extra = root / "tests/extra.py"
         extra.write_bytes(b"unexpected")
         with self.assertRaisesRegex(ValueError, "exact inventory"):

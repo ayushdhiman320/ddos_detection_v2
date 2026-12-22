@@ -1,5 +1,7 @@
 # Phase 6.4 guarded Fold 2 activation preparation
 
+Historical V1 procedure. D065 replaces it with the [V2 runbook](phase64_fold2_activation_v2_runbook.md). The original activation V1 archive and receipt remain immutable.
+
 The owner accepted synthetic HPC equivalence for **phase6_4_fold2_preflight_v1**. This is a separate activation release, **phase6_4_fold2_activation_v1**. Its exact identifiers are in the [activation receipt](../reports/dataset/phase6/PHASE6_4_ACTIVATION_RECEIPT_v1.json). The new package has a guarded real pathway in its exact versioned extraction. The local checkout remains closed. Do not create an operational authorization or submit a job under release preparation approval.
 
 ## Windows PowerShell transfer after owner review

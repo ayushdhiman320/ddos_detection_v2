@@ -6,6 +6,7 @@ import argparse
 from collections import Counter
 import csv
 from datetime import timedelta
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -15,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from ddos_detection_v2.data.containment import CONTAINMENT_POLICY_SHA256, fingerprint_intervals
 from ddos_detection_v2.data.phase64_assessment import collect_source, load_contract, write_json
-from ddos_detection_v2.data.phase64_release import FOLD_ID, SOURCE_FILES, authorize
+from ddos_detection_v2.data.phase64_release import (
+    CRITICAL_PATHS, FOLD_ID, SOURCE_FILES, authorization_binding, authorize, check_release,
+)
 from ddos_detection_v2.data.phase64_runtime import FIXTURE_MARKER, register_generated_fixture
 
 ATTACK_LABELS = ("LDAP", "MSSQL", "NetBIOS", "Portmap")
@@ -97,6 +100,8 @@ def main(argv=None) -> int:
     group.add_argument("--assert-real-disabled", action="store_true")
     group.add_argument("--real-data", action="store_true")
     group.add_argument("--synthetic", action="store_true")
+    group.add_argument("--draft-authorization", action="store_true")
+    group.add_argument("--validate-authorization", action="store_true")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--rows", type=int, default=20_000)
     parser.add_argument("--chunk-size", type=int, default=20_000)
@@ -104,26 +109,52 @@ def main(argv=None) -> int:
     parser.add_argument("--authorization-file", type=Path)
     parser.add_argument("--release-archive", type=Path)
     parser.add_argument("--reviewed-commit")
+    parser.add_argument("--release-receipt", type=Path)
     args = parser.parse_args(argv)
+    authorization_mode = args.real_data or args.draft_authorization or args.validate_authorization
+    if bool(args.release_receipt) != args.draft_authorization:
+        parser.error("--release-receipt is required only with --draft-authorization")
     context_given = any(value is not None for value in (
         args.dataset_root, args.authorization_file, args.release_archive, args.reviewed_commit))
-    if not args.real_data and context_given:
+    if not authorization_mode and context_given:
         parser.error("synthetic and gate-assert modes do not accept dataset or authorization parameters")
-    if args.real_data or args.assert_real_disabled:
+    if authorization_mode or args.assert_real_disabled:
         from ddos_detection_v2.data.phase64_release import REAL_DATA_EXECUTION_ENABLED
         if not REAL_DATA_EXECUTION_ENABLED:
             print("Phase 6.4 real-data gate CLOSED")
-            return 3 if args.real_data else 0
+            return 3 if authorization_mode else 0
         if args.assert_real_disabled:
             raise RuntimeError("Phase 6.4 real-data gate is open")
         _, plan, _, _, _ = load_contract()
-        authorize(authorization_file=args.authorization_file, code_root=ROOT, archive_path=args.release_archive,
-                  commit=args.reviewed_commit, dataset_root=args.dataset_root, output_dir=args.output_dir,
-                  chunk_size=args.chunk_size, interval_sha=fingerprint_intervals(plan),
-                  containment_sha=CONTAINMENT_POLICY_SHA256)
+        context = dict(authorization_file=args.authorization_file, code_root=ROOT, archive_path=args.release_archive,
+                       commit=args.reviewed_commit, dataset_root=args.dataset_root, output_dir=args.output_dir,
+                       chunk_size=args.chunk_size, interval_sha=fingerprint_intervals(plan),
+                       containment_sha=CONTAINMENT_POLICY_SHA256)
+        if args.draft_authorization:
+            binding = authorization_binding(**context)
+            receipt = json.loads(args.release_receipt.read_bytes())
+            identity = check_release(ROOT, args.release_archive, args.reviewed_commit, {
+                "release_id": receipt["release_id"], "reviewed_commit_sha": receipt["source_commit_sha"],
+                "release_archive_sha256": receipt["archive_sha256"],
+                "release_manifest_sha256": receipt["manifest_sha256"],
+                "release_file_index_sha256": receipt["checksum_file_sha256"],
+            })
+            print(json.dumps({
+                **binding, "owner_approved": False, "authorization_id": "", "reviewed_by": "",
+                "decision_reference": "", "reviewed_at_utc": "",
+                "release_archive_sha256": identity["archive_sha256"],
+                "release_manifest_sha256": identity["manifest_sha256"],
+                "release_file_index_sha256": identity["checksum_file_sha256"],
+                **{key: identity[key] for key in CRITICAL_PATHS},
+            }, indent=2))
+            return 0
+        _, approval = authorize(**context)
+        if args.validate_authorization:
+            print(f"PHASE64_AUTHORIZATION_VALID={approval['authorization_id']}")
+            return 0
         collect_source(args.dataset_root, args.output_dir, chunk_size=args.chunk_size,
                        authorization_file=args.authorization_file, archive_path=args.release_archive,
-                       commit=args.reviewed_commit)
+                       commit=args.reviewed_commit, approved_record_sha256=approval["record_sha256"])
         return 0
     if args.output_dir is None:
         parser.error("--output-dir is required in synthetic mode")

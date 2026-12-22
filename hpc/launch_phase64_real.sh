@@ -21,11 +21,12 @@ case "$run/" in
 esac
 mkdir -- "$run"
 exec > "$run/application.log" 2>&1
-start="$SECONDS"
+start="$("$PHASE64_PYTHON" -B -c 'import time; print(time.monotonic_ns())')"
 finish() {
   status=$?
   printf '%s\n' "$status" > "$run/exit_status"
-  printf 'FINISHED_UTC=%s ELAPSED_SECONDS=%s EXIT=%s\n' "$(date -u +%FT%TZ)" "$((SECONDS-start))" "$status"
+  elapsed="$("$PHASE64_PYTHON" -B -c 'import sys,time; print((time.monotonic_ns()-int(sys.argv[1]))/1e9)' "$start")"
+  printf 'FINISHED_UTC=%s ELAPSED_SECONDS=%s EXIT=%s\n' "$(date -u +%FT%TZ)" "$elapsed" "$status"
 }
 trap finish EXIT
 printf 'STARTED_UTC=%s PBS_JOB_ID=%s\n' "$(date -u +%FT%TZ)" "$PBS_JOBID"

@@ -17,7 +17,7 @@ import pandas as pd
 from .containment import CONTAINMENT_POLICY_SHA256, fingerprint_intervals
 from .eligibility import EligibilityAccumulator
 from .partitions import PartitionPlan
-from .phase64_release import EXPECTED_SUPPORT, FOLD_ID, NOVEMBER_RELATIVE, SOURCE_FILES, authorize
+from .phase64_release import EXPECTED_SUPPORT, FOLD_ID, NOVEMBER_RELATIVE, SOURCE_FILES, authorize, confirm_authorization
 from .phase64_runtime import RSS_LIMIT_BYTES, enforce_memory_limit, peak_memory, require_fixture_root, snapshot
 from .phase6_statistics import (
     ATTACK_CAP, NATURAL_CAP, RAW_LABEL_CAP, SEEDS, BottomKSampler, _source_key,
@@ -399,12 +399,12 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 def collect_source(dataset_root, output_dir, *, synthetic_fixture: bool = False, chunk_size: int = 20_000,
                    synthetic_reference: dict | None = None, authorization_file=None,
-                   archive_path=None, commit=None) -> dict:
+                   archive_path=None, commit=None, approved_record_sha256=None) -> dict:
     """Authorize the actual source adapter before inventory, headers or chunks are accessed."""
     real = synthetic_fixture is not True
     if real and synthetic_reference is not None:
         raise PermissionError("real assessment refuses synthetic support references")
-    release = deadline = None
+    release = approval = None
     if real:
         # Only non-source, pinned contract files may be inspected before authorization.
         from .phase64_release import REAL_DATA_EXECUTION_ENABLED
@@ -413,51 +413,61 @@ def collect_source(dataset_root, output_dir, *, synthetic_fixture: bool = False,
     start = time.perf_counter()
     config, plan, frozen_reference, identities, approved_quotas = load_contract()
     if real:
-        release, deadline = authorize(
+        release, approval = authorize(
             authorization_file=authorization_file, code_root=ROOT, archive_path=archive_path, commit=commit,
             dataset_root=dataset_root, output_dir=output_dir, chunk_size=chunk_size,
             interval_sha=fingerprint_intervals(plan), containment_sha=CONTAINMENT_POLICY_SHA256)
-        root = Path(dataset_root).resolve(strict=True)
-        if (root / ".phase64_synthetic_fixture.json").exists() or (root / ".phase6_synthetic_fixture.json").exists():
-            raise PermissionError("real assessment refuses synthetic fixture roots")
+        if approved_record_sha256 is not None and approval["record_sha256"] != approved_record_sha256:
+            raise PermissionError("run authorization changed between CLI and source adapter")
+        root = Path(dataset_root).resolve()
         reference = frozen_reference
     else:
-        if any(value is not None for value in (authorization_file, archive_path, commit)):
+        if any(value is not None for value in (authorization_file, archive_path, commit, approved_record_sha256)):
             raise PermissionError("synthetic mode does not accept real authorization context")
         root = require_fixture_root(dataset_root)
         if synthetic_reference is None or synthetic_reference.get("reference_id") != "phase64_generated_fixture":
             raise ValueError("independent constructed synthetic support is required")
         reference = synthetic_reference
-    paths = source_files(root, config)
-    expected = {f"{NOVEMBER_RELATIVE}/{name}" for name in SOURCE_FILES}
-    if ({path.relative_to(root).as_posix() for path in paths} != expected
-            or any(path != path.resolve() for path in paths)):
-        raise ValueError("source inventory differs from the exact November allowlist")
-    before = snapshot(paths, root)
     out = Path(output_dir).resolve()
     source_groups = {"csv-01-12", "csv-03-11"}
     if out == root or root in out.parents or source_groups.intersection(part.casefold() for part in out.parts):
         raise ValueError("output directory must be outside source trees")
-    assessment = FitAssessment(chunk_size)
-    out.mkdir(parents=True, exist_ok=False)
     eligibility = EligibilityAccumulator()
-    stage = "source_schema"
+    stage = "run_claim"
+    claimed = False
     scope = "real_fold2_fit_only" if real else "synthetic_only"
-
-    def checkpoint():
-        if deadline is not None and datetime.now(timezone.utc) >= deadline:
-            raise PermissionError("run-specific authorization expired")
-        return enforce_memory_limit()
+    execution = {"started_at_utc": datetime.now(timezone.utc).isoformat()} if real else {}
 
     try:
-        checkpoint()
+        if real:
+            # This leaf mkdir is atomic on PBS shared storage. Even a failed
+            # claimed run keeps its directory, so a retry needs new approval.
+            out.mkdir(parents=True, exist_ok=False)
+            claimed = True
+            confirm_authorization(authorization_file, approval["record_sha256"])
+            if any((root / name).exists() for name in (
+                    ".phase64_synthetic_fixture.json", ".phase6_synthetic_fixture.json")):
+                raise PermissionError("real assessment refuses synthetic fixture roots")
+        stage = "source_inventory"
+        paths = source_files(root, config)
+        expected = {f"{NOVEMBER_RELATIVE}/{name}" for name in SOURCE_FILES}
+        if ({path.relative_to(root).as_posix() for path in paths} != expected
+                or any(path != path.resolve() for path in paths)):
+            raise ValueError("source inventory differs from the exact November allowlist")
+        before = snapshot(paths, root)
+        assessment = FitAssessment(chunk_size)
+        if not real:
+            out.mkdir(parents=True, exist_ok=False)
+            claimed = True
+        stage = "source_schema"
+        enforce_memory_limit()
         source_schema = schema_fingerprint(paths)
         stage = "source_traversal"
         for index, row in enumerate(iter_prepared_rows(
                 root, config, plan, chunk_size=chunk_size, only_paths=paths,
                 feature_partitions={"inner_fit"}, eligibility_report=eligibility)):
             if index % 1024 == 0:
-                checkpoint()
+                enforce_memory_limit()
             assessment.observe(row)
         if snapshot(paths, root) != before:
             raise ValueError("source metadata changed during traversal")
@@ -472,12 +482,12 @@ def collect_source(dataset_root, output_dir, *, synthetic_fixture: bool = False,
         reconciled = verify_support_reference(observed, reference, fold_id=FOLD_ID)
         elapsed_stream = time.perf_counter() - start
         stage = "sample_finalization"
-        checkpoint()
+        enforce_memory_limit()
         finalize_start = time.perf_counter()
         tables, final = assessment.finalize(identities)
         finalization_elapsed = time.perf_counter() - finalize_start
         tables["support.csv"] = observed["aggregate_rows"]
-        current_rss = checkpoint()
+        current_rss = enforce_memory_limit()
         stage = "aggregate_publication"
         for name, content in tables.items():
             write_csv(out / name, content)
@@ -520,13 +530,23 @@ def collect_source(dataset_root, output_dir, *, synthetic_fixture: bool = False,
             "output_sha256": {p.name: digest(p.read_bytes()) for p in sorted(out.iterdir())},
             "contains_row_identifiers": False,
         }
+        if real:
+            provenance.update(authorization=approval, execution={
+                **execution, "finished_at_utc": datetime.now(timezone.utc).isoformat(),
+            })
         write_json(out / "assessment_provenance.json", provenance)
         return performance
     except (Exception, KeyboardInterrupt) as exc:
-        write_json(out / "assessment_provenance.json", {
-            "schema": "phase64-assessment-v2", "status": "failed", "scope": scope,
-            "stage": stage, "error_type": type(exc).__name__,
-            "routed_rows": eligibility.provenance()["total_rows"],
-            "partial_files": sorted(path.name for path in out.iterdir()),
-        })
+        if claimed:
+            failure = {
+                "schema": "phase64-assessment-v2", "status": "failed", "scope": scope,
+                "stage": stage, "error_type": type(exc).__name__,
+                "routed_rows": eligibility.provenance()["total_rows"],
+                "partial_files": sorted(path.name for path in out.iterdir()),
+            }
+            if real:
+                failure.update(authorization=approval, execution={
+                    **execution, "finished_at_utc": datetime.now(timezone.utc).isoformat(),
+                })
+            write_json(out / "assessment_provenance.json", failure)
         raise

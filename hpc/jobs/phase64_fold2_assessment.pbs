@@ -3,6 +3,7 @@
 #PBS -q workq
 #PBS -l select=1:ncpus=1:mem=8gb
 #PBS -l walltime=08:00:00
+#PBS -r n
 #PBS -j oe
 # Do not submit before the owner authorizes the exact real run.
 set -Eeuo pipefail

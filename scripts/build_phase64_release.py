@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an immutable synthetic-verification package from committed Git blobs."""
+"""Build the immutable Fold 2 activation package from committed Git blobs."""
 from __future__ import annotations
 
 import argparse
@@ -23,7 +23,6 @@ from ddos_detection_v2.data.release_identity import (
 PRIVATE_MODULES = {"phase6_authorization.py", "phase6_source_adapter.py"}
 EXTRAS = {
     "scripts/plot_phase64_assessment.py",
-    "runbooks/phase64_fold2_activation_runbook.md",
     "reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md",
     "reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md",
     "reports/dataset/phase6/PHASE6_4_FIT_ONLY_ASSESSMENT_SPEC.md",
