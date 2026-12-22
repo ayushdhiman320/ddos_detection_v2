@@ -5,7 +5,9 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
-D067 formally closes Phase 6.4 and accepts the verified V2 real Fold 2 assessment at ba6e82893123bbf58f7918b2076971fe5f2f0dc5. The authorized Phase 6.5 preparation produced an ordered 66-feature evidence matrix and a provisional 59-feature alternative with 58 unmodified inputs, one LOG-DURATION replacement, seven proposed omissions and no appends. Study scope and the 66-feature reference with its 16 exclusions are unchanged. Phase 6.5 remains open for owner review and Phase 6.6 is unfrozen. See reports/dataset/phase6/PHASE6_4_CLOSURE_RECORD.md and reports/dataset/phase6/PHASE6_5_FEATURE_REVIEW_PROPOSAL.md.
+D068 records owner approval of the exact Fold 2 59-feature Representation B research decision, including the seven omissions, LOG-DURATION at the original estimator position, and no appends. The ordered 66-feature Representation A and 16 existing exclusions remain frozen. Phase 6.5 closure is ready for owner acceptance, Fold 3 confirmation is predeclared and locked pending separate access approval, and Phase 6.6 operational freeze is prepared without activation. No production configuration, fitted artifact or training changed. See reports/dataset/phase6/PHASE6_5_CLOSURE_READINESS_D068.md.
+
+D067 formally closes Phase 6.4 and accepts the verified V2 real Fold 2 assessment at ba6e82893123bbf58f7918b2076971fe5f2f0dc5. The original Phase 6.5 preparation produced the ordered evidence matrix and proposal that D068 subsequently approved as a research decision. The review package remains historical evidence. See reports/dataset/phase6/PHASE6_4_CLOSURE_RECORD.md and reports/dataset/phase6/PHASE6_5_FEATURE_REVIEW_PROPOSAL.md.
 
 D049 closed Phase 5 for Protocol A binary split, completed-flow eligibility, and independent fold preprocessing artifacts and previews. D060 recorded the executed V8 Fold 1/Fold 2 audit and its initial analysis. The owner provisionally accepted that audit and authorized analysis corrections and Phase 6.4 design only. The corrected aggregate analysis is under reports/dataset/phase6/real_audit_analysis_20261218_002/. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md and reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md.
 
@@ -76,7 +78,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Owner review of the proposed Phase 6.5 actions and ordered representation. Explicitly lock the final Fold 2 feature list, formula/lifecycle and evidence before any separate Fold 3 confirmation request. Formal Phase 6.5 closure and Phase 6.6 freeze remain separate decisions.
+Owner acceptance of the Phase 6.5 closure record, separate approval of the narrowly scoped Fold 3 descriptive confirmation if desired, and review of the canonical portfolio crosswalk. Approve implementation, operational freeze, real fitting and training separately. The exact Fold 2 research decision is already locked in D068.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

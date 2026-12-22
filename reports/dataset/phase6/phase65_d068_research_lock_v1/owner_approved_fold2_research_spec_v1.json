@@ -1,0 +1,516 @@
+{
+  "schema": "phase65-owner-approved-research-decision-v1",
+  "decision_id": "D068",
+  "decision_date": "2026-12-22",
+  "representation_id": "protocol_a_binary_fold2_representation_b_d068_v1",
+  "status": "owner_approved_fold2_research_lock",
+  "research_locked": true,
+  "executable": false,
+  "operationally_frozen": false,
+  "phase65_formally_closed": false,
+  "protocol": "protocol_a_binary",
+  "accepted_evidence_commit": "3163288f8d48dbfd751c1b96f87f579b6b730c74",
+  "accepted_proposal_id": "protocol_a_binary_fold2_evidence_proposal_v1",
+  "accepted_proposal": {
+    "path": "reports/dataset/phase6/phase65_fold2_review_001/proposed_representation_v1.json",
+    "git_blob_sha256": "f99c22d33bbcc9a8f66fb68fb73c029b0433cf5bb9fe0f878eaa5fd50f65a710",
+    "sha256_lf": "f99c22d33bbcc9a8f66fb68fb73c029b0433cf5bb9fe0f878eaa5fd50f65a710"
+  },
+  "accepted_numerical_provenance": {
+    "path": "reports/dataset/phase6/phase65_fold2_review_001/provenance.json",
+    "git_blob_sha256": "f01871b18036c38bdf4114ec3bb37861acd848290be059ee851bb8c77d205110",
+    "sha256_lf": "f01871b18036c38bdf4114ec3bb37861acd848290be059ee851bb8c77d205110"
+  },
+  "accepted_derived_evidence": {
+    "baseline_feature_evidence.csv": {
+      "path": "reports/dataset/phase6/phase65_fold2_review_001/baseline_feature_evidence.csv",
+      "git_blob_sha256": "f53a1c3ceeaf2add3cfff843dbb744f483dc40dba2f7b7ad86420efdddabd681",
+      "sha256_lf": "f53a1c3ceeaf2add3cfff843dbb744f483dc40dba2f7b7ad86420efdddabd681"
+    },
+    "engineering_candidate_review.csv": {
+      "path": "reports/dataset/phase6/phase65_fold2_review_001/engineering_candidate_review.csv",
+      "git_blob_sha256": "c0db9fab7260b1cf7766e2ce25588fc9feea2c5392edab5d67a3f44e90bbcaab",
+      "sha256_lf": "c0db9fab7260b1cf7766e2ce25588fc9feea2c5392edab5d67a3f44e90bbcaab"
+    },
+    "fold2_class_and_label_exact_quality.csv": {
+      "path": "reports/dataset/phase6/phase65_fold2_review_001/fold2_class_and_label_exact_quality.csv",
+      "git_blob_sha256": "626495137fdd26b175800203f6cbcab19c59dc308a0c1414f23edb3192dd2590",
+      "sha256_lf": "626495137fdd26b175800203f6cbcab19c59dc308a0c1414f23edb3192dd2590"
+    },
+    "fold2_sampled_distribution_evidence.csv": {
+      "path": "reports/dataset/phase6/phase65_fold2_review_001/fold2_sampled_distribution_evidence.csv",
+      "git_blob_sha256": "742ab3730381bd66c80f771818a324a5422ee4ab87b796e5a327e885dc90697d",
+      "sha256_lf": "742ab3730381bd66c80f771818a324a5422ee4ab87b796e5a327e885dc90697d"
+    },
+    "proposed_representation_v1.json": {
+      "path": "reports/dataset/phase6/phase65_fold2_review_001/proposed_representation_v1.json",
+      "git_blob_sha256": "f99c22d33bbcc9a8f66fb68fb73c029b0433cf5bb9fe0f878eaa5fd50f65a710",
+      "sha256_lf": "f99c22d33bbcc9a8f66fb68fb73c029b0433cf5bb9fe0f878eaa5fd50f65a710"
+    },
+    "provisional_feature_decisions.csv": {
+      "path": "reports/dataset/phase6/phase65_fold2_review_001/provisional_feature_decisions.csv",
+      "git_blob_sha256": "0581bee10a484af77a50c643ad0778bc1ec28e98ae7bc0ca9e1e6748fd6a99a7",
+      "sha256_lf": "0581bee10a484af77a50c643ad0778bc1ec28e98ae7bc0ca9e1e6748fd6a99a7"
+    },
+    "redundancy_group_evidence.csv": {
+      "path": "reports/dataset/phase6/phase65_fold2_review_001/redundancy_group_evidence.csv",
+      "git_blob_sha256": "1c4b0f30af374e62dcb590503efa481bb25eff7486b6da6e33eeff30331f53e8",
+      "sha256_lf": "1c4b0f30af374e62dcb590503efa481bb25eff7486b6da6e33eeff30331f53e8"
+    }
+  },
+  "source_aggregate_and_provenance_bindings": {
+    "configs/data/protocol_a_binary.json": {
+      "path": "configs/data/protocol_a_binary.json",
+      "git_blob_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+      "sha256_lf": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+      "upstream_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39"
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/analysis_provenance.json": {
+      "path": "reports/dataset/phase6/real_audit_analysis_20261218_002/analysis_provenance.json",
+      "git_blob_sha256": "4df4f25af16d0c1c14d87c2920881a74d15449233a57c7c6a16cb78a3b679a95",
+      "sha256_lf": "4df4f25af16d0c1c14d87c2920881a74d15449233a57c7c6a16cb78a3b679a95",
+      "upstream_sha256": null
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/verification.json": {
+      "path": "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/verification.json",
+      "git_blob_sha256": "feeb680b4258bf0a4adf9111ea71e309d96ebc3eae7d82c5fd4f9b0ce1c1f467",
+      "sha256_lf": "d20a7272788e17af160f1737223563537ec9049384f2e6b11b9caef590eab996",
+      "upstream_sha256": null
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/feature_quality_by_scope.csv": {
+      "path": "reports/dataset/phase6/real_audit_analysis_20261218_002/feature_quality_by_scope.csv",
+      "git_blob_sha256": "55136b895c66f36896de61fd449d99b87a63cbc58a0b563a34d7936df0202bec",
+      "sha256_lf": "55136b895c66f36896de61fd449d99b87a63cbc58a0b563a34d7936df0202bec",
+      "upstream_sha256": "25411f48e56f1a35eb3a402f4690eb45e225eb996d58180ea7a1761d83022ad6"
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/sampled_feature_distribution.csv": {
+      "path": "reports/dataset/phase6/real_audit_analysis_20261218_002/sampled_feature_distribution.csv",
+      "git_blob_sha256": "643b75d845cee0034d605d90ba7a1b46b4feaed230489d7461d863e23067141f",
+      "sha256_lf": "643b75d845cee0034d605d90ba7a1b46b4feaed230489d7461d863e23067141f",
+      "upstream_sha256": "71a2fbb7eff5b1f4567a0706a1f736e86d262a711724169a22545114902fb63a"
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/fold2_fit_only_mi_all_seeds.csv": {
+      "path": "reports/dataset/phase6/real_audit_analysis_20261218_002/fold2_fit_only_mi_all_seeds.csv",
+      "git_blob_sha256": "72694e865158ff5c571d0dc231d908937cbf0459150f07623f67d29ac792a071",
+      "sha256_lf": "72694e865158ff5c571d0dc231d908937cbf0459150f07623f67d29ac792a071",
+      "upstream_sha256": "007de9325de33d104c4377962696d364725d601289c7076bcd37b7ad8c7d31b2"
+    },
+    "reports/dataset/phase6/real_audit_analysis_20261218_002/fold2_spearman_strong_pair_seed_evidence.csv": {
+      "path": "reports/dataset/phase6/real_audit_analysis_20261218_002/fold2_spearman_strong_pair_seed_evidence.csv",
+      "git_blob_sha256": "07d92f83b9dba30a00672605bba2a6d6cbd5feffee932e27033af54e18c65f44",
+      "sha256_lf": "07d92f83b9dba30a00672605bba2a6d6cbd5feffee932e27033af54e18c65f44",
+      "upstream_sha256": "9d35d7cf1c1431cd12235c90fe5d0a476ad6349aaeb6ed83c84ec4df487b4406"
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_quality_exact.csv": {
+      "path": "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_quality_exact.csv",
+      "git_blob_sha256": "e6d74613541842ee89deb615ad5259b723885b75154c3a20db1f23bc03ee3188",
+      "sha256_lf": "fbab5d9c83ab708e3fe0df3e0fc045ba0bc14fc97c62a0760434bba32270efb3",
+      "upstream_sha256": "e6d74613541842ee89deb615ad5259b723885b75154c3a20db1f23bc03ee3188"
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_mi_recomputed.csv": {
+      "path": "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_mi_recomputed.csv",
+      "git_blob_sha256": "e99ed2758e198af3b0ee00ad357639274444aea6d8fc4fb7ade7e393b3d4fc0d",
+      "sha256_lf": "6267e32ccdf025ca66296cc7dd644dd9870eeca726579d69a38d50a61432dcf2",
+      "upstream_sha256": "e99ed2758e198af3b0ee00ad357639274444aea6d8fc4fb7ade7e393b3d4fc0d"
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_distribution_sampled.csv": {
+      "path": "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_distribution_sampled.csv",
+      "git_blob_sha256": "c8652d3b3c6f6c103c8b294aae6ea5a5d473e7f336bbc0bd6ee86e8bf3b708d7",
+      "sha256_lf": "40a3424acc0633576514f401a5738351cd82a0a070005db954eedd4e9898f509",
+      "upstream_sha256": "c8652d3b3c6f6c103c8b294aae6ea5a5d473e7f336bbc0bd6ee86e8bf3b708d7"
+    },
+    "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_scale_diagnostics.json": {
+      "path": "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/candidate_scale_diagnostics.json",
+      "git_blob_sha256": "9c6ba81ff9acfa25a5fe99b2da211e8446d5a20ef5d9b968cd451abc9046af4b",
+      "sha256_lf": "9c6ba81ff9acfa25a5fe99b2da211e8446d5a20ef5d9b968cd451abc9046af4b",
+      "upstream_sha256": "9c6ba81ff9acfa25a5fe99b2da211e8446d5a20ef5d9b968cd451abc9046af4b"
+    },
+    "reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv": {
+      "path": "reports/dataset/phase6/feature_semantics_availability_inventory_v1.csv",
+      "git_blob_sha256": "7ebb2c923501134917f5a1c030179a2b6070868f397f44f1720cbfff7c2b9ceb",
+      "sha256_lf": "7ebb2c923501134917f5a1c030179a2b6070868f397f44f1720cbfff7c2b9ceb",
+      "upstream_sha256": null
+    },
+    "reports/dataset/phase6/feature_engineering_candidate_registry_v1.csv": {
+      "path": "reports/dataset/phase6/feature_engineering_candidate_registry_v1.csv",
+      "git_blob_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+      "sha256_lf": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+      "upstream_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa"
+    },
+    "reports/dataset/phase6/PHASE6_5_FEATURE_SELECTION_METHODOLOGY.md": {
+      "path": "reports/dataset/phase6/PHASE6_5_FEATURE_SELECTION_METHODOLOGY.md",
+      "git_blob_sha256": "91dd3ea4547b63307adec59b7c99a87e67223b6e8c5241577318f2a4bf9a0e70",
+      "sha256_lf": "91dd3ea4547b63307adec59b7c99a87e67223b6e8c5241577318f2a4bf9a0e70",
+      "upstream_sha256": null
+    }
+  },
+  "reference_A": {
+    "configuration": {
+      "path": "configs/data/protocol_a_binary.json",
+      "git_blob_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+      "sha256_lf": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39"
+    },
+    "config_version": "1.1.0",
+    "count": 66,
+    "features": [
+      "Source Port",
+      "Destination Port",
+      "Protocol",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min",
+      "Inbound"
+    ],
+    "preserved_exclusions": [
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "FIN Flag Count",
+      "PSH Flag Count",
+      "ECE Flag Count",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate",
+      "SimillarHTTP",
+      "Fwd Header Length",
+      "Fwd Header Length.1",
+      "min_seg_size_forward"
+    ],
+    "ordered_features_sha256": "6ddb583b9fc4478475723551ea26f2b129ecc28cd143f977dc6b9e6059624282",
+    "ordered_exclusions_sha256": "99ad604d415b716e07bee01fa702cb99331cdd947dd543fb768a028841b82f10"
+  },
+  "representation_B": {
+    "count": 59,
+    "ordered_features": [
+      "Source Port",
+      "Destination Port",
+      "Protocol",
+      "LOG-DURATION",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min",
+      "Inbound"
+    ],
+    "ordered_features_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+    "approved_omissions": [
+      {
+        "feature": "Subflow Fwd Packets",
+        "approved_representative": "Total Fwd Packets",
+        "evidence_group_id": "R01"
+      },
+      {
+        "feature": "Subflow Bwd Packets",
+        "approved_representative": "Total Backward Packets",
+        "evidence_group_id": "R02"
+      },
+      {
+        "feature": "Subflow Fwd Bytes",
+        "approved_representative": "Total Length of Fwd Packets",
+        "evidence_group_id": "R03"
+      },
+      {
+        "feature": "Subflow Bwd Bytes",
+        "approved_representative": "Total Length of Bwd Packets",
+        "evidence_group_id": "R04"
+      },
+      {
+        "feature": "Avg Fwd Segment Size",
+        "approved_representative": "Fwd Packet Length Mean",
+        "evidence_group_id": "R05"
+      },
+      {
+        "feature": "Avg Bwd Segment Size",
+        "approved_representative": "Bwd Packet Length Mean",
+        "evidence_group_id": "R06"
+      },
+      {
+        "feature": "Packet Length Variance",
+        "approved_representative": "Packet Length Std",
+        "evidence_group_id": "R07"
+      }
+    ],
+    "engineered_replacements": [
+      {
+        "input": "Flow Duration",
+        "output": "LOG-DURATION",
+        "formula": "log1p(x / s)",
+        "estimator_position_one_based": 4,
+        "preserve_original_duration_for": [
+          "routing",
+          "containment",
+          "cleaning"
+        ]
+      }
+    ],
+    "appended_features": []
+  },
+  "feature_list_digest_definition": "SHA256 over compact UTF-8 JSON array, no trailing newline, exact order, no ASCII escaping",
+  "candidate_registry": {
+    "path": "reports/dataset/phase6/feature_engineering_candidate_registry_v1.csv",
+    "git_blob_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+    "sha256_lf": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa"
+  },
+  "fold2": {
+    "fold_id": "coverage_priority_3fold-fold-2",
+    "manifest": {
+      "path": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json",
+      "git_blob_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+      "sha256_lf": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02"
+    },
+    "support_reference": {
+      "path": "configs/splits/protocol_a_binary_fold2_audit_reference_v1.json",
+      "git_blob_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+      "sha256_lf": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417"
+    },
+    "split_intervals_sha256": "59e1ece5d5db81bf9b1cdb7b834f5c325d8dabd219b76056ffdf36da0bed22c1",
+    "containment_policy_version": "protocol-a-completed-flow-v1",
+    "containment_policy_sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+    "accepted_phase64_review": {
+      "path": "reports/dataset/phase6/phase64_real_fold2_v2_analysis_001/verification.json",
+      "git_blob_sha256": "feeb680b4258bf0a4adf9111ea71e309d96ebc3eae7d82c5fd4f9b0ce1c1f467",
+      "sha256_lf": "d20a7272788e17af160f1737223563537ec9049384f2e6b11b9caef590eab996"
+    }
+  },
+  "preprocessing_methodology_for_preparation": {
+    "fit_scope": "independent eligible inner-fit rows per fold and representation; apply frozen fit parameters to held-out rows",
+    "order": [
+      "frozen split, eligibility and containment with original duration",
+      "existing cleaning and metadata separation",
+      "estimator projection with LOG-DURATION replacement",
+      "fit/apply fold-specific medians",
+      "fit/apply model-appropriate scaling profile"
+    ],
+    "cleaning_inherited_from_A": {
+      "nonfinite_numeric": "missing",
+      "nonnumeric_numeric_feature": "missing_and_count",
+      "flow_rate_features": [
+        "Flow Bytes/s",
+        "Flow Packets/s"
+      ],
+      "undefined_rate_values": "missing_keep_row_and_zero_duration",
+      "negative_to_missing_features": [
+        "Bwd Header Length"
+      ],
+      "preserve_values": {
+        "Init_Win_bytes_forward": [
+          -1
+        ],
+        "Init_Win_bytes_backward": [
+          -1
+        ]
+      },
+      "clip_outliers": false,
+      "drop_rows_for_undefined_rates": false
+    },
+    "log_duration_scale": {
+      "fit_population": "eligible inner-fit natural population of the same fold",
+      "sampler": "uniform deterministic bottom-k without labels or feature values in priority",
+      "bottom_k": 100000,
+      "reference_seed": 20261205,
+      "sensitivity_seed_diagnostic_only": 20261206,
+      "canonical_row_key": "seed|fold_id|relative_source_path|zero_based_data_row_ordinal",
+      "priority": "unsigned 64-bit BLAKE2b digest of UTF-8 key; numeric big-endian; ties use UTF-8 relative path bytes then ordinal",
+      "estimator": "Type-7 median over positive finite duration values",
+      "minimum_positive_count": 100,
+      "units": "same exported duration units as x",
+      "insufficient_support": "defer entire B representation for that fold and stop for owner review",
+      "invalid_scale": "reject nonfinite or nonpositive scale; no default or borrowed scale"
+    },
+    "log_duration_value_policy": {
+      "valid": "finite nonnegative cleaned duration, after routing and cleaning",
+      "missing_or_invalid": "propagate missing; prior containment/eligibility rules remain unchanged",
+      "zero": "valid zero maps to zero",
+      "overflow": "use numerically stable equivalent log1p evaluation and require a finite result for valid inputs"
+    },
+    "imputation": {
+      "method": "median",
+      "fit_partition": "inner_fit_only",
+      "max_exact_values_per_feature": 25000,
+      "reservoir_rows": 25000,
+      "seed": 20261202
+    },
+    "baseline_scalers": {
+      "Logistic Regression": "standard",
+      "Random Forest": "none",
+      "XGBoost": "none",
+      "BiLSTM": "standard",
+      "CNN-BiLSTM": "standard",
+      "BAH-CNN-BiLSTM": "standard"
+    },
+    "scaling_profiles": {
+      "none": {
+        "kind": "none"
+      },
+      "standard": {
+        "kind": "standard",
+        "variance_convention": "population",
+        "zero_variance_scale": 1.0
+      }
+    },
+    "artifact_isolation": "Fit and bind independently by representation, fold and applicable model profile. No incompatible Representation A or cross-fold artifacts."
+  },
+  "retained_research_inputs_with_open_risks": [
+    {
+      "features": [
+        "Source Port",
+        "Destination Port",
+        "Protocol"
+      ],
+      "risk": "nominal encoding, exporter orientation, service or capture shortcuts"
+    },
+    {
+      "features": [
+        "Inbound"
+      ],
+      "risk": "unknown producer, direction convention and availability; MI unscreened"
+    },
+    {
+      "features": [
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward"
+      ],
+      "risk": "retain -1; historical sentinel meaning and applicability unresolved"
+    }
+  ],
+  "authorization": {
+    "approved_fold2_feature_decision": true,
+    "preparation_only_methodology": true,
+    "fold3_confirmation_plan_preparation": true,
+    "fold3_artifact_access": false,
+    "phase66_operational_freeze": false,
+    "source_access": false,
+    "preprocessing_fit": false,
+    "transformed_dataset_generation": false,
+    "hpc_submission": false,
+    "model_training": false,
+    "december_access": false,
+    "protocol_b_activation": false,
+    "sequence_activation": false,
+    "deployment_approval": false
+  },
+  "budget": {
+    "core": 14,
+    "optional": 2,
+    "new_configurations_authorized": 0
+  },
+  "limits": [
+    "Aggregate agreement does not establish row-wise duplication or historical exporter equivalence.",
+    "The monotonic replacement is intended for numerical conditioning; there is no predictive or deployment validation.",
+    "Fold 1 remains descriptive; Fold 3 confirmation cannot tune this lock and needs separate access authorization.",
+    "Preserve disclosure of Phase 5 bounded validation previews and Fold 3 preprocessing aggregate exposure.",
+    "One fit attack mix and two seeded samples cannot establish transfer; timestamp semantics and Flow ID recurrence remain unresolved."
+  ]
+}

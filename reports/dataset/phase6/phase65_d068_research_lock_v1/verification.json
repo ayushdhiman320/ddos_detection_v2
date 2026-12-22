@@ -1,0 +1,69 @@
+{
+  "schema": "phase65-d068-preparation-verification-v1",
+  "decision_id": "D068",
+  "accepted_phase65_evidence_commit": "3163288f8d48dbfd751c1b96f87f579b6b730c74",
+  "specification": "owner_approved_fold2_research_spec_v1.json",
+  "specification_sha256": "c437c627cdd709b3ec691d086f0b7c36374960189b18c3262f41938c375ece4f",
+  "ordered_reference_A_sha256": "6ddb583b9fc4478475723551ea26f2b129ecc28cd143f977dc6b9e6059624282",
+  "ordered_representation_B_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+  "ordered_exclusions_sha256": "99ad604d415b716e07bee01fa702cb99331cdd947dd543fb768a028841b82f10",
+  "split_intervals_sha256": "59e1ece5d5db81bf9b1cdb7b834f5c325d8dabd219b76056ffdf36da0bed22c1",
+  "containment_policy_sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+  "checks": {
+    "unique_accepted_git_blobs_verified": 24,
+    "normalization": "Original accepted Git blob SHA256; separate LF-normalized verification against local text checkout",
+    "accepted_proposal_and_representatives": "PASS",
+    "preserved_A_count": 66,
+    "preserved_exclusion_count": 16,
+    "ordered_B_count": 59,
+    "approved_omissions": 7,
+    "sole_replacement": "LOG-DURATION",
+    "replacement_one_based_index": 4,
+    "appends": 0,
+    "scale_rule_and_seeds": "PASS",
+    "fit_split_and_containment_identity": "PASS",
+    "all_execution_gates_closed": true,
+    "core_experiment_ids": [
+      "ML1",
+      "ML2",
+      "ML3",
+      "ML4",
+      "ML5",
+      "ML6",
+      "DL1",
+      "DL2",
+      "DL3",
+      "DL4",
+      "H1",
+      "H2",
+      "H3",
+      "P1"
+    ],
+    "optional_experiment_ids": [
+      "P2",
+      "P3"
+    ],
+    "legacy_E_and_O_portfolio_rows_unchanged": true,
+    "unchanged_production_paths": [
+      "configs/",
+      "src/",
+      "hpc/"
+    ],
+    "fold3_feature_statistic_access": false,
+    "december_access": false,
+    "original_source_csv_access": false
+  },
+  "local_regression_tests": {
+    "data_pipeline": 84,
+    "phase6": 77,
+    "phase64": 30,
+    "analysis": 14,
+    "total_passed": 205
+  },
+  "prepared_document_sha256_lf": {
+    "PHASE6_5_CLOSURE_READINESS_D068.md": "7c91cb6069fce3144c63177e6fc8b2bbfb85ef36c32118ad2a688f2f36d01a18",
+    "PHASE6_5_FOLD3_DESCRIPTIVE_CONFIRMATION_PLAN.md": "7ecae70d13bebcb03859fb930bac56c3970b9885805f85805bc0c0551bf05bd4",
+    "PHASE6_6_OPERATIONAL_FREEZE_PREPARATION.md": "bf2c8b2855c3c7a35a9e1ef7a0c7bef3ab09ae22f587c531369c7140b382a602",
+    "PHASE6_6_EXPERIMENT_PORTFOLIO_MAPPING.md": "92d7dc2dafcce4c8b40b74e1a9de3e15aa1c03e18520a70f835e7349ba3932e5"
+  }
+}

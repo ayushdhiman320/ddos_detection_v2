@@ -8,3 +8,6 @@ scripts/plot_phase64_real_results.py text eol=lf
 reports/dataset/phase6/phase65_fold2_review_001/* -text
 reports/figures/phase6_feature_engineering/phase65_fold2_review_001/* -text
 reports/figures/phase6_feature_engineering/phase65_fold2_review_001/*.svg -diff
+
+# Preserve exact bytes for the D068 research lock and verification receipt.
+reports/dataset/phase6/phase65_d068_research_lock_v1/* -text

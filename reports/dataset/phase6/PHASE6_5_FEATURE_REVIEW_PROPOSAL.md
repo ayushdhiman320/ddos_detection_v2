@@ -1,6 +1,6 @@
 # Phase 6.5 Fold 2 feature review proposal
 
-**Approval status** · Owner review required. D067 closed Phase 6.4 and authorized preparation of this evidence package. This proposal does not close Phase 6.5, freeze Phase 6.6, or activate any feature. The [methodology](PHASE6_5_FEATURE_SELECTION_METHODOLOGY.md) defines the criteria and their evidence limits.
+**Historical proposal** · D067 closed Phase 6.4 and authorized preparation of this evidence package. D068 subsequently accepted the package and locked its exact Fold 2 feature decision for research. See the [closure-readiness record](PHASE6_5_CLOSURE_READINESS_D068.md) for current gates. This proposal does not close Phase 6.5, freeze Phase 6.6, or activate any feature. The [methodology](PHASE6_5_FEATURE_SELECTION_METHODOLOGY.md) defines the criteria and their evidence limits.
 
 ## Proposed representation
 
