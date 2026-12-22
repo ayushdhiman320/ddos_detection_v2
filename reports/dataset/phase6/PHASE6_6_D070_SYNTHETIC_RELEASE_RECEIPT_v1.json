@@ -1,0 +1,18 @@
+{
+  "release_id": "phase66_d070_paths_synthetic_v1",
+  "source_commit_sha": "f7bf702426e0e7beb49e18a1184a7a2429904b67",
+  "archive_sha256": "9bab1de4d0c4ac14314ac66a87618bb86518d3af1e8d6f335cf57ac224c8d9e3",
+  "manifest_sha256": "911800d70d987f2a6504539b8153c80244abeeafb86143e42cda2dbe2e3c94b4",
+  "file_index_sha256": "1c669cd55e2e24d0291478cfdfbbab13e851b6d551301a58079d3167a39f0ad3",
+  "archive_bytes": 115526,
+  "member_count": 41,
+  "scope": "two_generated_synthetic_paths_only",
+  "local_extracted_verification": "passed",
+  "local_extracted_tests": 22,
+  "target_hpc_verified": false,
+  "target_versions": {
+    "python": "3.11.11",
+    "pandas": "1.5.3",
+    "numpy": "1.26.4"
+  }
+}
