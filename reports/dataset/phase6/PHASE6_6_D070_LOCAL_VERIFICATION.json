@@ -1,0 +1,36 @@
+{
+  "scope": "local_generated_synthetic_only",
+  "regression_counts": {
+    "data_pipeline": 84,
+    "phase6": 77,
+    "phase64": 30,
+    "analysis": 14,
+    "phase66": 22,
+    "total_passed": 227
+  },
+  "runs": [
+    {
+      "operation": "representation_b_fit",
+      "generated_rows": 3000,
+      "fit_rows": 900,
+      "positive_n": 600,
+      "reference_scale": 1496.5,
+      "chunk_size": 137,
+      "source_passes": 2,
+      "elapsed_seconds": 2.829213900011382,
+      "peak_working_set_bytes": 102580224
+    },
+    {
+      "operation": "fold3_descriptive_confirmation",
+      "generated_rows": 3000,
+      "pair_observations": 28,
+      "chunk_size": 137,
+      "source_passes": 1,
+      "elapsed_seconds": 2.095602900008089,
+      "peak_working_set_bytes": 102178816
+    }
+  ],
+  "fixture_performance_is_not_real_fit_or_target_hpc_evidence": true,
+  "production_gate_open": false,
+  "new_target_hpc_verified": false
+}

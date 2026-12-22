@@ -1,0 +1,22 @@
+{
+  "scope": "opaque_byte_identity_only",
+  "archive_sha256": "12c02619ca0ef6525ba16ba9142b955f8b3e58be54ddd998d3ffe8f6d5b45a46",
+  "archive_regular_file_count": 10,
+  "archive_directory_count": 3,
+  "verified_members_sha256": {
+    "artifacts/preprocessing/protocol_a/fold-3/fold3_preprocessing_50473.mgmt01/eligibility_report.csv": "361ac5b677c776679c428d45cf480f4dc4a3d1c0bc660687bc2e00dc6dd41d15",
+    "reports/dataset/phase5/preprocessing_fit_fold3_50473.mgmt01/fit_run_report.json": "81c27436de4fda62011968fd5dd7abeede07c74452a2cf3c13079df623be090c"
+  },
+  "decision_sha256": "c437c627cdd709b3ec691d086f0b7c36374960189b18c3262f41938c375ece4f",
+  "ordered_schema_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+  "frozen_metadata_sha256_lf": {
+    "approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_3_v1_20261204.approved_frozen.json": "9f97e5fad1949ebd28e2885d8835cb3ba308737a40fab060b3a1a82644e8e715",
+    "protocol_a_binary_fold3_audit_reference_v1.json": "e5da6fb1a713d2fe9e0851aaadf1c7c9764f22edf86696a08c4f091b5fcf15cb"
+  },
+  "fold_id": "coverage_priority_3fold-fold-3",
+  "split_intervals_sha256": "343179fc13b7cd9180c03c23e37f6d0f902a52402db10e32c3533ba9404b7a17",
+  "containment_policy_sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+  "scope_check": "approved archive and member inventory match D069; no numerical interpretation",
+  "excluded_member_payloads_opened": false,
+  "numerical_interpretation_approved": false
+}

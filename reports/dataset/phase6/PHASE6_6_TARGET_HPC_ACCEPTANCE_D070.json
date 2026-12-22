@@ -1,0 +1,66 @@
+{
+  "scope": "generated_synthetic_only",
+  "accepted": true,
+  "release_identity": {
+    "release_id": "phase66_representation_b_synthetic_v1",
+    "source_commit_sha": "99b62da25e0eef001e7298cba36dff1272fe7aaf",
+    "archive_sha256": "b42367e273f3ce6928a759892d1cf38b0471baab4f924413ea090a75ff32249c",
+    "manifest_sha256": "4446d8ea23e8f41751837d525008e946b2b5019c03a8ba06a0c7feebee1fc21f",
+    "file_index_sha256": "91cf76d48d73274363d3b9093bcbdf06ed524f73afeb8a0db20acb5d54185f29"
+  },
+  "result_archive_sha256": "4715ab43eefae15d582b647dc8b494f5bfef382dbbd92228f2f648b9df7bbd6d",
+  "regular_members": [
+    "preprocessing_b.json",
+    "preprocessing_b.json.sha256",
+    "verification.json"
+  ],
+  "extracted_byte_identity": true,
+  "local_loader_compatibility": true,
+  "verified_target_artifact": {
+    "scope": "generated_synthetic_only",
+    "real_execution_enabled": false,
+    "target_hpc_verified": false,
+    "decision_sha256": "c437c627cdd709b3ec691d086f0b7c36374960189b18c3262f41938c375ece4f",
+    "config_sha256_lf": "5412e16eb48892ebeb798c625908b77a9901198bb6a4ef0b7c7ca5a44e00d9be",
+    "ordered_schema_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+    "artifact_sha256": "020e2a2ed3fcb81d4202d8c437326c0466ebd31479383fc199e4e8f38d80d355",
+    "source_rows": 3000,
+    "fit_rows": 900,
+    "eligible_fit_class_counts": {
+      "ATTACK": 600,
+      "BENIGN": 300
+    },
+    "eligible_fit_raw_label_counts": {
+      "BENIGN": 300,
+      "LDAP": 400,
+      "Portmap": 200
+    },
+    "reference_positive_count": 600,
+    "reference_scale": 1496.5,
+    "fit_traversals": 2,
+    "held_out_fixture_prefix_rows_checked": 16,
+    "chunk_size": 137,
+    "model": "Logistic Regression",
+    "scaler_kind": "standard",
+    "elapsed_seconds": 0.31717565562576056,
+    "process_peak_memory_bytes": 85983232,
+    "memory_metric": "resource.ru_maxrss peak RSS",
+    "software": {
+      "python": "3.11.11",
+      "numpy": "1.26.4",
+      "pandas": "1.5.3"
+    }
+  },
+  "independent_scope": "archive bytes, immutable release Git blobs, schema, regenerated synthetic inventory, loader, support and scale; target runner output preserved",
+  "owner_terminal_evidence": {
+    "tests_passed": 13,
+    "test_seconds": 1.655,
+    "closed_gate_assertion": true,
+    "real_mode_rejected": true,
+    "pre_and_post_release_checks_passed": true,
+    "marker": "PHASE66_TARGET_SYNTHETIC_CHECK=PASS",
+    "independently_rerun": false
+  },
+  "production_adapter_accepted": false,
+  "operationally_frozen": false
+}
