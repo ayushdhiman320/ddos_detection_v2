@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#PBS -N d071_binary_proposal
+#PBS -j oe
+#PBS -r n
+
+# Reviewed resource parameters would be supplied per homogeneous model job.
+# This placeholder deliberately handles no real source, state or output paths.
+set -euo pipefail
+printf '%s\n' 'D071_BINARY_RUNTIME_CLOSED: this draft has no runnable training command' >&2
+exit 78

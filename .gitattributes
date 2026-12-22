@@ -11,3 +11,6 @@ reports/figures/phase6_feature_engineering/phase65_fold2_review_001/*.svg -diff
 
 # Preserve exact bytes for the D068 research lock and verification receipt.
 reports/dataset/phase6/phase65_d068_research_lock_v1/* -text
+
+# Preserve the exact bytes of the reviewed D071 activation proposal and sidecar.
+reports/dataset/phase6/phase66_fold3_readonly_confirmation_v1_001/activation_review_v1.json* -text

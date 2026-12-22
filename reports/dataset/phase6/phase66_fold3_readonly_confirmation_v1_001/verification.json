@@ -1,0 +1,337 @@
+{
+  "scope": "D071 authorized restricted Fold 3 Phase 5 aggregate interpretation",
+  "archive_sha256": "12c02619ca0ef6525ba16ba9142b955f8b3e58be54ddd998d3ffe8f6d5b45a46",
+  "interpreted_member_sha256": {
+    "artifacts/preprocessing/protocol_a/fold-3/fold3_preprocessing_50473.mgmt01/eligibility_report.csv": "361ac5b677c776679c428d45cf480f4dc4a3d1c0bc660687bc2e00dc6dd41d15",
+    "reports/dataset/phase5/preprocessing_fit_fold3_50473.mgmt01/fit_run_report.json": "81c27436de4fda62011968fd5dd7abeede07c74452a2cf3c13079df623be090c"
+  },
+  "decision_sha256": "c437c627cdd709b3ec691d086f0b7c36374960189b18c3262f41938c375ece4f",
+  "schema_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+  "manifest_id": "protocol_a_binary_coverage_priority_3fold_fold_3_frozen_v1_20261204",
+  "split_intervals_sha256": "343179fc13b7cd9180c03c23e37f6d0f902a52402db10e32c3533ba9404b7a17",
+  "containment_policy_sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+  "source_rows": 20364525,
+  "routing_counts": {
+    "embargo": {
+      "eligible": 0,
+      "excluded": 875240
+    },
+    "excluded": {
+      "eligible": 0,
+      "excluded": 35171
+    },
+    "inner_fit": {
+      "eligible": 14555464,
+      "excluded": 633
+    },
+    "inner_validation": {
+      "eligible": 4890145,
+      "excluded": 93
+    },
+    "outer_validation": {
+      "eligible": 0,
+      "excluded": 7779
+    }
+  },
+  "fit_binary_class_rows": {
+    "ATTACK": 14538634,
+    "BENIGN": 16830
+  },
+  "fit_raw_label_rows": {
+    "LDAP": 1915122,
+    "MSSQL": 5787453,
+    "NetBIOS": 3657497,
+    "Portmap": 186960,
+    "UDP": 2991602,
+    "BENIGN": 16830
+  },
+  "support_reference_matched": true,
+  "pre_engineering_fit_quality": {
+    "Source Port": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Destination Port": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Protocol": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Flow Duration": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Total Fwd Packets": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Total Backward Packets": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Total Length of Fwd Packets": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Total Length of Bwd Packets": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd Packet Length Max": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd Packet Length Min": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd Packet Length Mean": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd Packet Length Std": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd Packet Length Max": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd Packet Length Min": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd Packet Length Mean": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd Packet Length Std": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Flow Bytes/s": {
+      "finite_fit_n": 14087117,
+      "missing_fit_n": 468347
+    },
+    "Flow Packets/s": {
+      "finite_fit_n": 14087117,
+      "missing_fit_n": 468347
+    },
+    "Flow IAT Mean": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Flow IAT Std": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Flow IAT Max": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Flow IAT Min": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd IAT Total": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd IAT Mean": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd IAT Std": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd IAT Max": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd IAT Min": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd IAT Total": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd IAT Mean": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd IAT Std": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd IAT Max": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd IAT Min": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Fwd PSH Flags": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd Header Length": {
+      "finite_fit_n": 14555418,
+      "missing_fit_n": 46
+    },
+    "Fwd Packets/s": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Bwd Packets/s": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Min Packet Length": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Max Packet Length": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Packet Length Mean": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Packet Length Std": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Packet Length Variance": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "SYN Flag Count": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "RST Flag Count": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "ACK Flag Count": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "URG Flag Count": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "CWE Flag Count": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Down/Up Ratio": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Average Packet Size": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Avg Fwd Segment Size": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Avg Bwd Segment Size": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Subflow Fwd Packets": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Subflow Fwd Bytes": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Subflow Bwd Packets": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Subflow Bwd Bytes": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Init_Win_bytes_forward": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Init_Win_bytes_backward": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "act_data_pkt_fwd": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Active Mean": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Active Std": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Active Max": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Active Min": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Idle Mean": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Idle Std": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Idle Max": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Idle Min": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    },
+    "Inbound": {
+      "finite_fit_n": 14555464,
+      "missing_fit_n": 0
+    }
+  },
+  "pre_engineering_cleaning": {
+    "missing": {
+      "Bwd Header Length": 46,
+      "Flow Bytes/s": 468347,
+      "Flow Packets/s": 468347
+    },
+    "negative_masked": {
+      "Bwd Header Length": 46
+    },
+    "nonfinite": {
+      "Flow Bytes/s": 468316,
+      "Flow Packets/s": 468347
+    },
+    "nonnumeric": {}
+  },
+  "zero_variance_features": [],
+  "remaining": [
+    "exact B eligibility by class and raw label",
+    "seven paired signed rank checks by class and seed",
+    "positive natural sample median and support",
+    "paired original and log distributions and endpoint checks"
+  ]
+}

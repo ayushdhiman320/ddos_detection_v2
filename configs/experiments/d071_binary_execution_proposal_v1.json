@@ -1,0 +1,64 @@
+{
+  "schema": "d071-binary-execution-proposal-v1",
+  "status": "proposal_only",
+  "real_execution_enabled": false,
+  "sequence_activated": false,
+  "experiment_budget": {
+    "core": 14,
+    "optional": 2,
+    "new": 0
+  },
+  "representation_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+  "scopes": {
+    "primary_folds": [
+      2,
+      3
+    ],
+    "stress_fold": 1,
+    "threshold": 0.5,
+    "validation_prevalence": "natural"
+  },
+  "proposed_concurrency": {
+    "cpu_jobs_max": 2,
+    "gpu_jobs_max": 1
+  },
+  "execution_unit": "model_id/fold_id/seed/run_id",
+  "automatic_rerun": false,
+  "profiles": {
+    "ML1": {
+      "cpus": 1,
+      "ram_gib": 8,
+      "gpus": 0,
+      "walltime": "02:00:00",
+      "scaler": "standard"
+    },
+    "ML2": {
+      "cpus": 4,
+      "ram_gib": 16,
+      "gpus": 0,
+      "walltime": "04:00:00",
+      "scaler": "none"
+    },
+    "ML3": {
+      "cpus": 4,
+      "ram_gib": 16,
+      "gpus": 0,
+      "walltime": "04:00:00",
+      "scaler": "none"
+    },
+    "DL1": {
+      "cpus": 4,
+      "ram_gib": 16,
+      "gpus": 1,
+      "walltime": "04:00:00",
+      "scaler": "standard"
+    },
+    "DL2": {
+      "cpus": 4,
+      "ram_gib": 16,
+      "gpus": 1,
+      "walltime": "04:00:00",
+      "scaler": "standard"
+    }
+  }
+}

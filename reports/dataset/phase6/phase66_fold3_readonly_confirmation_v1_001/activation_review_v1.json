@@ -1,0 +1,79 @@
+{
+  "schema": "phase66-fold3-activation-review-proposal-v1",
+  "status": "blocked_pending_d070_target_compatibility_and_review",
+  "candidate_release_id": "phase66_fold3_confirmation_activation_proposed_v1",
+  "operational_authorization": false,
+  "execution_enabled": false,
+  "activation_archive_built": false,
+  "required_synthetic_release": {
+    "release_id": "phase66_d070_paths_synthetic_v1",
+    "source_commit_sha": "f7bf702426e0e7beb49e18a1184a7a2429904b67",
+    "archive_sha256": "9bab1de4d0c4ac14314ac66a87618bb86518d3af1e8d6f335cf57ac224c8d9e3",
+    "manifest_sha256": "911800d70d987f2a6504539b8153c80244abeeafb86143e42cda2dbe2e3c94b4",
+    "file_index_sha256": "1c669cd55e2e24d0291478cfdfbbab13e851b6d551301a58079d3167a39f0ad3",
+    "archive_bytes": 115526,
+    "member_count": 41,
+    "scope": "two_generated_synthetic_paths_only",
+    "local_extracted_verification": "passed",
+    "local_extracted_tests": 22,
+    "target_hpc_verified": false,
+    "target_versions": {
+      "python": "3.11.11",
+      "pandas": "1.5.3",
+      "numpy": "1.26.4"
+    }
+  },
+  "decision_sha256": "c437c627cdd709b3ec691d086f0b7c36374960189b18c3262f41938c375ece4f",
+  "ordered_schema_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+  "split_intervals_sha256": "343179fc13b7cd9180c03c23e37f6d0f902a52402db10e32c3533ba9404b7a17",
+  "containment_policy_sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+  "fold_reference_fingerprints": {
+    "approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_3_v1_20261204.approved_frozen.json": "9f97e5fad1949ebd28e2885d8835cb3ba308737a40fab060b3a1a82644e8e715",
+    "protocol_a_binary_fold3_audit_reference_v1.json": "e5da6fb1a713d2fe9e0851aaadf1c7c9764f22edf86696a08c4f091b5fcf15cb"
+  },
+  "source_sha256_at_d070_release": {
+    "src/ddos_detection_v2/data/phase66_fold3_confirmation.py": "fdb3b678efbc66d61aff3095735f40b32777a434e5c1a694da50ba18f5793149",
+    "src/ddos_detection_v2/data/phase66_acquisition.py": "ae87312a587917e71d44437f60d6c6bf74e64362222210c2f3b46c3ff6094916",
+    "src/ddos_detection_v2/data/pipeline.py": "ac1d4c54bb22e0a180dd3c5c570a8ab48fc48ab9a892f8774c36d5eb68551739",
+    "src/ddos_detection_v2/data/containment.py": "c65a3a4e9385180092f232d048832ec6f63c0560438b26f610533aa3133a18f0",
+    "src/ddos_detection_v2/data/phase6_statistics.py": "5aef38d5f2e087f6940a1e21bfc06f6d4c47b61051d3f41f9e3320f69a676ec6",
+    "reports/dataset/phase6/PHASE6_6_D070_TARGETED_CONFIRMATION_SPEC.md": "8c54373013f04240096639b52954e238ee1a2544f33d91c742497c9e5397c698"
+  },
+  "source_allowlist": [
+    "CSV-03-11/03-11/LDAP.csv",
+    "CSV-03-11/03-11/MSSQL.csv",
+    "CSV-03-11/03-11/NetBIOS.csv",
+    "CSV-03-11/03-11/Portmap.csv",
+    "CSV-03-11/03-11/Syn.csv",
+    "CSV-03-11/03-11/UDP.csv",
+    "CSV-03-11/03-11/UDPLag.csv"
+  ],
+  "scope": "eligible Fold 3 November inner-fit descriptive confirmation",
+  "one_pass": true,
+  "natural_cap": 100000,
+  "reference_seed": 20261205,
+  "diagnostic_seed": 20261206,
+  "positive_minimum": 100,
+  "measurement_allowlist": [
+    "B exact class and raw label support",
+    "the seven D068 pair-by-class-by-seed rank observations",
+    "positive duration scale support",
+    "paired log distributions",
+    "finite log endpoints"
+  ],
+  "resource_proposal": {
+    "queue": "workq",
+    "cpus": 1,
+    "memory_gib": 8,
+    "gpus": 0,
+    "walltime": "08:00:00",
+    "chunk_size": 20000
+  },
+  "execution_requires": [
+    "verified target results for exact D070 synthetic release",
+    "separately reviewed activation-specific entry point and resource wrapper",
+    "new immutable release manifest, archive and file index",
+    "explicit run-bound owner approval without expiry",
+    "exact verified November input identity and unused immutable destination"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "generated_synthetic_software_verification",
+  "regression_total": 235,
+  "suite_counts": {
+    "data_pipeline": 84,
+    "phase6": 77,
+    "phase64": 30,
+    "analysis": 14,
+    "phase66": 22,
+    "binary": 8
+  },
+  "local_cpu_smokes": {
+    "ML1": [
+      5.5821313000051305,
+      171606016
+    ],
+    "ML2": [
+      5.500436699992861,
+      171266048
+    ],
+    "ML3": [
+      3.807591399992816,
+      242651136
+    ],
+    "DL1": [
+      6.333615900002769,
+      376512512
+    ],
+    "DL2": [
+      6.744245399997453,
+      374833152
+    ]
+  },
+  "smoke_observation_fields": [
+    "elapsed_seconds",
+    "process_peak_windows_working_set_bytes"
+  ],
+  "local_software": {
+    "python": "3.14.6",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "joblib": "1.6.0",
+    "torch": "2.16.0+cpu"
+  },
+  "target_gpu_verified": false,
+  "D070_target_execution_evidence_available": false,
+  "real_training_occurred": false
+}

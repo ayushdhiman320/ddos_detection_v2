@@ -36,3 +36,6 @@ phase5_upload.tar.gz
 /hpc/transfers/phase6_4_fold2_activation_v2/
 /hpc/transfers/phase66_representation_b_synthetic_v1/
 /hpc/transfers/phase66_d070_paths_synthetic_v1/
+/.venv-d071/
+/.uv-d071/
+/hpc/transfers/d071_binary_synthetic_v1/

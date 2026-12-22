@@ -5,6 +5,8 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
+D071 records the restricted interpretation of the two verified Fold 3 members and local generated-only ML1–ML3, DL1–DL2, genuine sequence and D040 evaluation checks. The new D070 target-HPC evidence has not been supplied locally, so its acceptance and the prospective real Fold 3 activation remain pending. Operational B freeze, real per-fold fitting, Phase 9 activation and binary training remain separately gated. See reports/dataset/phase6/PHASE7_D071_BINARY_PREPARATION.md and reports/dataset/phase6/PHASE6_6_D071_FOLD3_ACTIVATION_REVIEW.md.
+
 D070 accepts target-HPC compatibility of the original Phase 6.6 synthetic release, verifies two Fold 3 archive members by opaque checksums, and prepares the closed acquisition and targeted confirmation paths. Protected interpretation, actual new Fold 3 collection, operational B freeze, real per-fold fitting, sequence activation and training remain separately gated. The binary plan develops ML1–ML3 together and DL1–DL2 in parallel with a genuine sequence track. See reports/dataset/phase6/PHASE6_6_D070_CHECKPOINT.md.
 
 D069 formally closes Phase 6.5 for owner acceptance of the immutable D068 feature selection. The canonical 14 core plus two optional portfolio is adopted. Representation B is the shared binary assignment for ML1–ML3 and DL1–DL2, subject to operational and execution gates. Representation A remains the intended reference for gated multiclass/hierarchical work requiring task-specific revalidation. The new B implementation is synthetic-only. Fold 3 confirmation remains locked pending a separate authorization for named checksummed aggregates. See reports/dataset/phase6/PHASE6_6_FOLD3_AGGREGATE_ACCESS_PROPOSAL_D069.md and reports/dataset/phase6/PHASE6_6_IMPLEMENTATION_CHECKPOINT_D069.md.
@@ -82,7 +84,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Request separate owner authorization to interpret the two verified Fold 3 members. Review the new local synthetic package before separately approving target verification, and accept the Fold 3 confirmation disposition before any freeze. Operational freeze, real per-fold fits and batched ML/DL execution remain separately gated.
+Obtain the exact D070 target synthetic results and independently verify them. The D071 restricted Fold 3 interpretation is complete; the remaining measurements require separate activation review and owner-approved real collection. Operational freeze, independent per-fold fits, Phase 9 acceptance and real batched training remain separate.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

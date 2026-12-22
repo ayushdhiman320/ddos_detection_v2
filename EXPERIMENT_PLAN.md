@@ -169,3 +169,7 @@ The Phase 5 Fold 1/Fold 2 support references and locally retained artifacts were
 ## D070 batched binary strategy
 
 Prepare ML1–ML3 as one development track and DL1–DL2 alongside genuine Phase 9 sequence construction under separate future implementation approvals. Once ready and expressly authorized, ML fold/model units may run in a resource-aware batch with shared compatible immutable fold/profile artifacts and separate outputs. DL joins only after its sequence and runtime gates. This does not expand the configuration budget, change D040 or make ML1 completion a prerequisite for other independent ML units. See [batched execution preparation](reports/dataset/phase6/PHASE6_6_BATCHED_BINARY_PLAN_D070.md).
+
+## D071 generated-only implementation
+
+ML1, ML2 and ML3 share a synthetic Representation B fit, scoring and validation interface. DL1 and DL2 use genuine synthetic temporal windows, independently gated from any real sequence activation. The [preparation report](reports/dataset/phase6/PHASE7_D071_BINARY_PREPARATION.md) records proposed settings and imbalance policy, hardware estimates, artifact binding and the refusal-only PBS draft. Real fitting, batch submission, D040 evaluation and sequence activation remain separately gated. No experiment slot was added.

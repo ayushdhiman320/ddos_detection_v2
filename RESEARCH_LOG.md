@@ -389,3 +389,9 @@ Owner acceptance closed the Phase 6.5 feature decision and adopted the canonical
 ## D070 — synthetic target acceptance and closed source preparation
 
 Independently verified the original Phase 6.6 target result archive, extracted identity and synthetic artifact against the locked feature contract. The owner supplied the target terminal test claims. Fold 3 opaque checksums matched for the two prescribed members, with separate interpretation pending. Prepared the production-path fixture harness with exact November inventory, frozen support checks and replay stability, plus the one-pass targeted confirmation collector with only seven nominated pairs. Published a consolidated synthetic compatibility release and recorded the batched ML/DL development plan. No real run, fit, unlocked numerical interpretation or model training occurred.
+
+## 2026-12-23 D071 — restricted Fold 3 interpretation and binary fixture interfaces
+
+Revalidated only the two nominated Fold 3 members and reconciled 20,364,525 routed rows and 14,555,464 eligible fit rows, including 16,830 BENIGN. Remaining B availability, seven paired rank checks and positive-log-scale diagnostics require the separately gated confirmation. Published the immutable activation review proposal without a real activation archive. The exact D070 target bundle remains pending.
+
+Generated CPU fixtures exercised all three ML interfaces and both neural architectures, temporal availability and split isolation, known-answer binary metrics, and serialization. These are synthetic software checks, not a completed research experiment or accuracy result. No original source, December data, real model fit or HPC job was used.
