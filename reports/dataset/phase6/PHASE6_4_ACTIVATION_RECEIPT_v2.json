@@ -1,0 +1,15 @@
+{
+  "release_id": "phase6_4_fold2_activation_v2",
+  "source_commit_sha": "25642f29b09f3e1c2006d7728697c8ecb5260f97",
+  "archive_sha256": "b025b9bf37dc5caae2e108dcb1a72a5f49535836b8cb8b02bfb969131d9094fb",
+  "manifest_sha256": "004280381ca2d87afe62d610160d3ce80a20e59b869a4f130c722cb724340819",
+  "checksum_file_sha256": "db9d307d9c642b5cffda08554bc0c871bbe7f89b6d779b91d0cee4a903870dfc",
+  "feature_config_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+  "fold2_manifest_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+  "fold2_support_reference_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+  "candidate_registry_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+  "source_file_count": 40,
+  "archive_bytes": 114730,
+  "scope": "guarded Fold 2 activation preparation only",
+  "target_hpc_verified": false
+}

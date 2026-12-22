@@ -29,3 +29,5 @@ Preserved expectations are 20,364,525 November source rows and 6,473,810 eligibl
 ## Verification and release
 
 The local suites passed 84 data-pipeline, 77 Phase 6, 8 analysis and 30 Phase 6.4 tests. Targeted regressions cover exact identity and policy mismatches, V1 refusal, false approval, malformed/withdrawn approval, future/past informational timestamps and simulated skew, and a simultaneous single-claim race with retained failure evidence. No source CSV was read. The expensive saturation benchmark was not rerun. V2 target compatibility still needs the lightweight no-source checks in the [operator runbook](../../../runbooks/phase64_fold2_activation_v2_runbook.md). The accepted preflight and V1 packages remain historical and unchanged.
+
+An independent V2 extraction passed all 30 Phase 6.4 tests and exact-byte verification before and after testing. The draft CLI returned an unapproved record without creating a file. Both validation and real execution refused a missing approval before claiming output. See the [V2 release receipt](PHASE6_4_ACTIVATION_RECEIPT_v2.json) for the exact immutable ZIP, manifest and file-index checksums.
