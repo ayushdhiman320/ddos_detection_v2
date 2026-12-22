@@ -111,14 +111,27 @@ def verify_support_quality(path, prov):
     return len(support), len(quality)
 
 
-def verify_statistics(path, prov):
+def recompute_contingency_mi(counts):
+    """Compute plug-in MI and its approximate first-order correction in nats."""
+    require(counts and all(len(line) == 2 and all(type(cell) is int and cell >= 0 for cell in line)
+                           and sum(line) for line in counts), "nonnegative occupied MI cells")
+    totals = [sum(column) for column in zip(*counts)]
+    require(all(totals), "two occupied MI classes")
+    n = sum(totals)
+    raw = sum(cell / n * math.log(cell * n / (sum(line) * total))
+              for line in counts for cell, total in zip(line, totals) if cell)
+    adjustment = (len(counts) - 1) / (2 * n)
+    return raw, adjustment, max(0, raw - adjustment)
+
+
+def verify_statistics(path, prov, *, benign_count=6500, retained_vectors=179688, recomputed=None):
     samples = prov["samples"]
     require({s["seed"] for s in samples} == SEEDS and len(samples) == 2, "seed inventory")
     for s in samples:
-        require(s["natural"] == 100000 and s["attack_selected"] == 25000 and s["benign"] == 6500, "sample caps")
+        require(s["natural"] == 100000 and s["attack_selected"] == 25000 and s["benign"] == benign_count, "sample caps")
         require(s["per_attack_label_retained"] == dict.fromkeys(("LDAP", "MSSQL", "NetBIOS", "Portmap"), 12047)
-                and sum(s["balanced_mi_attack_quotas"].values()) == 6500, "label capacities")
-        require(s["retained_vectors"] == 179688 and len(s["membership_sha256"]) == 12 and
+                and sum(s["balanced_mi_attack_quotas"].values()) == benign_count, "label capacities")
+        require(s["retained_vectors"] == retained_vectors and len(s["membership_sha256"]) == 12 and
                 all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in s["membership_sha256"].values()), "membership provenance")
     scales = json.loads((path / "candidate_scale_diagnostics.json").read_bytes())
     require({(s["candidate"], s["seed"]) for s in scales["scales"]} ==
@@ -165,23 +178,26 @@ def verify_statistics(path, prov):
     for row in mi:
         key = tuple(row[k] for k in ("candidate", "comparator", "seed"))
         n, b, a = (int(row[k]) for k in ("retained_support", "retained_benign", "retained_attack"))
-        require(n == a + b and 0 < a <= 6500 and 0 < b <= 6500 and row["population"] == "matched_pair_complete_case"
-                and [int(row[k]) for k in ("original_support", "original_benign", "original_attack")] == [13000, 6500, 6500],
+        require(n == a + b and 0 < a <= benign_count and 0 < b <= benign_count
+                and row["population"] == "matched_pair_complete_case" and row["status"] == "measured"
+                and [int(row[k]) for k in ("original_support", "original_benign", "original_attack")]
+                == [2 * benign_count, benign_count, benign_count],
                 "matched MI support")
         p = a / n
         require(math.isclose(float(row["attack_prevalence"]), p) and
                 math.isclose(float(row["target_entropy_nats"]), -p * math.log(p) - (1-p) * math.log1p(-p)), "MI entropy")
         counts = json.loads(row["contingency_table"])
+        raw, adjust, corrected = recompute_contingency_mi(counts)
         require([sum(x[0] for x in counts), sum(x[1] for x in counts)] == [b, a] and
                 int(row["sample_n"]) == n and int(row["effective_x_categories"]) == len(counts)
                 and int(row["effective_y_categories"]) == 2 and json.loads(row["encoding"])["method"], "MI contingency and bins")
-        raw = sum(cell / n * math.log(cell * n / (sum(line) * total))
-                  for line in counts for cell, total in zip(line, (b, a)) if cell)
-        adjust = (len(counts)-1)/(2*n)
         require(math.isclose(raw, float(row["raw_mi_nats"]), abs_tol=1e-12) and
                 math.isclose(adjust, float(row["first_order_adjustment_nats"]), abs_tol=1e-12) and
-                math.isclose(max(0, raw-adjust), float(row["adjusted_mi_nats"]), abs_tol=1e-12), "MI calculation")
+                math.isclose(corrected, float(row["adjusted_mi_nats"]), abs_tol=1e-12), "MI calculation")
         pairs.setdefault(key, []).append((row["feature"], n, b, a))
+        if recomputed is not None:
+            recomputed.append({**row, "recomputed_raw_mi_nats": raw, "recomputed_adjustment_nats": adjust,
+                               "recomputed_adjusted_mi_nats": corrected})
     for (candidate, comparator, _), pair in pairs.items():
         require(len(pair) == 2 and {r[0] for r in pair} == {candidate, comparator}
                 and pair[0][1:] == pair[1][1:], "pairwise MI population consistency")

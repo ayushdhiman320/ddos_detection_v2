@@ -114,12 +114,16 @@ The results report is `reports/dataset/phase6/PHASE6_SYNTHETIC_BENCHMARK_RESULTS
 
 ## Phase 6.3 corrected aggregate figures
 
-Version 002 replaces the five Phase 6.3 display entries with corrected pilot figures, keeps version 001 marked superseded, and retains numerical sources and lineage. Both Spearman heatmaps show 62 features with distinct NaN shading. The global index uses repository-relative figure paths and its documented status vocabulary. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md. Phase 6.4 remains design only and has no measured figures.
+Version 002 replaces the five Phase 6.3 display entries with corrected pilot figures, keeps version 001 marked superseded, and retains numerical sources and lineage. Both Spearman heatmaps show 62 features with distinct NaN shading. The global index uses repository-relative figure paths and its documented status vocabulary. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md. At the Phase 6.3 correction checkpoint, Phase 6.4 was design only.
 
 ## Phase 6.4 synthetic rendering preparation
 
-The optional aggregate-only renderer writes 300-DPI PNG, PDF and SVG with numerical backing and provenance. It requires a completed synthetic assessment and labels the fixture explicitly. Synthetic figures in the local tests are temporary. No measured Phase 6.4 network-traffic figure is indexed. Matplotlib is optional for the assessment and HPC compatibility checks.
+The optional aggregate-only renderer writes 300-DPI PNG, PDF and SVG with numerical backing and provenance. It requires a completed synthetic assessment and labels the fixture explicitly. Synthetic figures in the local tests are temporary. This synthetic preparation produced no measured network-traffic figure. Matplotlib is optional for the assessment and HPC compatibility checks.
 
 ## Phase 6.4 target synthetic verification figures — 2026-12-19
 
-Run 20261219_phase64_hpc_synthetic_001 plots the verified 260,000-row synthetic workload from saved aggregates. The three figures cover runtime components and local/HPC wall time, memory accounting relative to request, and sample saturation. The figures are 320-DPI PNG and vector PDF with source hashes, captions and numerical provenance. No synthetic MI or correlation is visualized as traffic evidence. The real assessment remains pending approval.
+Run 20261219_phase64_hpc_synthetic_001 plots the verified 260,000-row synthetic workload from saved aggregates. The three figures cover runtime components and local/HPC wall time, memory accounting relative to request, and sample saturation. The figures are 320-DPI PNG and vector PDF with source hashes, captions and numerical provenance. No synthetic MI or correlation is visualized as traffic evidence. The real assessment was still pending at this historical checkpoint.
+
+## Phase 6.4 verified real Fold 2 figures — 2026-12-22
+
+Version phase64_real_fold2_v2_analysis_001 records seven pilot figures in PNG (300 DPI), PDF and SVG. The inputs are verified public-safe aggregates from the authorized Fold 2 fit-only run. Panels cover exact validity and disposition, matched-population MI, signed Spearman dependence, seed sensitivity, finite quartiles and percentiles, log scale support, and synthetic versus real operating measurements with separate accounting scopes. Undefined rank correlations remain visually distinct. Numerical input hashes and captions are saved with the figures, with numerical paths in the global index. See reports/dataset/phase6/PHASE6_4_REAL_FOLD2_ASSESSMENT.md.

@@ -365,3 +365,9 @@ Published three verification-only figures and a sanitized numerical summary. Pre
 Owner reports the previous approval expired, the clock diagnostic job 53089 entered system hold after 21 failed launches with exit -10 and was cancelled, and smoke job 53390 finished in one second with PBS_SMOKE_TEST=PASS. The smoke used workq, one CPU, 1 GB, no GPU, one run and exit 0. Stageout_status=1 persisted while the direct log was retrieved. The previously observed clock discrepancy was approximately 691 seconds. The cause of the launch failure remains unconfirmed.
 
 Prepared immutable V2 approval semantics and a new release. V2 enforces release, run, data scope, resource, and byte-identity binding with a single directory claim. Clock values remain provenance. No scientific implementation changed or real source job ran. No new figure is needed for this operational change.
+
+## 2026-12-22 Phase 6.4 real Fold 2 assessment review — D066
+
+The authorized real V2 assessment finished with application and PBS exit 0, stageout 0 and one run. Verified 20,364,525 routed rows and 6,473,810 eligible fit rows including 12,047 BENIGN. Recomputed all 72 exported MI results and approximate bias adjustments. Seven pilot figures accompany versioned numerical evidence. The 717.191 s monotonic wrapper time and recorded peak RSS of 722,800,640 bytes are operating measurements for this run. The apparent cross-node offset remains conditional on the scheduler timezone and did not prevent execution.
+
+Duration compression reduced skew while preserving ranks and matched MI. Packet share was fully available with strong redundancy. Byte share, asymmetry and flow IAT metrics show class-dependent availability or weak ATTACK complete-case evidence. The review did not access source CSVs, run a job, or train models. Candidate recommendations remain provisional. See reports/dataset/phase6/PHASE6_4_REAL_FOLD2_ASSESSMENT.md.

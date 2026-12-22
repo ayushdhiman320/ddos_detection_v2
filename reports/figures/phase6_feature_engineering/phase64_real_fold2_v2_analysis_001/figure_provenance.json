@@ -1,0 +1,58 @@
+{
+  "run_id": "phase64_real_fold2_v2_001",
+  "matplotlib_version": "3.11.2",
+  "verification_json_sha256": "feeb680b4258bf0a4adf9111ea71e309d96ebc3eae7d82c5fd4f9b0ce1c1f467",
+  "renderer_sha256": "3fdea3121ce208330a1693877da9321a2d703faaa302ffb1082c6232090c80fa",
+  "figures": {
+    "validity": {
+      "caption": "Exact fit quality. Log rows show domain support plus a separately verified finite endpoint check. Unavailable-output reasons are mutually exclusive. The SHARE-BYTES missing fraction is 0.0358%.",
+      "numerical_inputs": [
+        "candidate_quality_exact.csv"
+      ]
+    },
+    "matched_mi": {
+      "caption": "Within each comparator and seed, the candidate and baseline use identical retained rows and class support. Panels have different populations and scales. Compare within pairs only.",
+      "numerical_inputs": [
+        "candidate_mi_recomputed.csv"
+      ]
+    },
+    "rank_dependence": {
+      "caption": "Signed paired Spearman by population and seed. NA includes its pairwise finite sample count and is kept separate from zero correlation.",
+      "numerical_inputs": [
+        "candidate_spearman.csv"
+      ]
+    },
+    "seed_sensitivity": {
+      "caption": "Natural samples contain 100,000 rows each. ATTACK-conditioned samples contain 25,000 rows each. Point masses use only the finite candidate outputs, which can be scarce.",
+      "numerical_inputs": [
+        "candidate_distribution_sampled.csv"
+      ]
+    },
+    "quantiles": {
+      "caption": "Exported quantiles for each seed and population. Very small ATTACK-conditioned subsets make asymmetry and flow IAT quantiles unstable. These summaries do not reconstruct histograms.",
+      "numerical_inputs": [
+        "candidate_distribution_sampled.csv"
+      ]
+    },
+    "scale_support": {
+      "caption": "Scales are positive-only Type-7 sample medians. Both outcomes use the same reference scale. Panel axes differ to make the scarce backward-byte positives visible.",
+      "numerical_inputs": [
+        "candidate_scale_diagnostics.json"
+      ]
+    },
+    "runtime_memory": {
+      "caption": "The synthetic wrapper includes fixture generation and checks. The real wrapper includes release/preflight and production routing. Scheduler memory and application peak RSS use distinct accounting.",
+      "numerical_inputs": [
+        "runtime_memory.csv"
+      ]
+    }
+  },
+  "source_sha256": {
+    "candidate_distribution_sampled.csv": "c8652d3b3c6f6c103c8b294aae6ea5a5d473e7f336bbc0bd6ee86e8bf3b708d7",
+    "candidate_mi_recomputed.csv": "e99ed2758e198af3b0ee00ad357639274444aea6d8fc4fb7ade7e393b3d4fc0d",
+    "candidate_quality_exact.csv": "e6d74613541842ee89deb615ad5259b723885b75154c3a20db1f23bc03ee3188",
+    "candidate_scale_diagnostics.json": "9c6ba81ff9acfa25a5fe99b2da211e8446d5a20ef5d9b968cd451abc9046af4b",
+    "candidate_spearman.csv": "7f483ab5bfbcb083f3eb31e736d51e6eafddb74498241bc1bd947d3c11f482fa",
+    "runtime_memory.csv": "3d3aa231d15b4ffb3362f1e971db200ca834a2e777f5e14aaf3cba876f4b137d"
+  }
+}

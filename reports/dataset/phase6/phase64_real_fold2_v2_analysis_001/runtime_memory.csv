@@ -1,0 +1,3 @@
+workload,source_rows,wrapper_seconds,app_peak_rss_bytes,scheduler_memory_bytes
+HPC generated synthetic verification,260000,37,743153664,660373504
+HPC real Fold 2 fit-only assessment,20364525,717.191282698,722800640,661569536

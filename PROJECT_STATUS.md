@@ -5,6 +5,8 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
+D066 records verified completion and interpretation of the authorized Phase 6.4 V2 real Fold 2 fit-only assessment. The evidence covers six candidates and two directional IAT support screens. Duration compression is the leading provisional replacement candidate. Packet share merits redundancy review, and the remaining ratio candidates have important support or redundancy limitations. The 66-feature baseline and 16 exclusions remain frozen. Owner decisions on Phase 6.4 closure and any Phase 6.5 work are pending. See reports/dataset/phase6/PHASE6_4_REAL_FOLD2_ASSESSMENT.md.
+
 D049 closed Phase 5 for Protocol A binary split, completed-flow eligibility, and independent fold preprocessing artifacts and previews. D060 recorded the executed V8 Fold 1/Fold 2 audit and its initial analysis. The owner provisionally accepted that audit and authorized analysis corrections and Phase 6.4 design only. The corrected aggregate analysis is under reports/dataset/phase6/real_audit_analysis_20261218_002/. See reports/dataset/phase6/PHASE6_3_CLOSURE_CORRECTIONS.md and reports/dataset/phase6/PHASE6_4_FEATURE_ENGINEERING_DESIGN.md.
 
 D062 formally closes Phase 6.3 following owner acceptance. Phase 6.4 candidate implementation and local synthetic verification are complete. Real execution remains disabled at both entry points, and no candidate or final schema is approved. Details and verification: reports/dataset/phase6/PHASE6_4_IMPLEMENTATION_CHECKPOINT.md.
@@ -13,9 +15,9 @@ D063 records final Phase 6.4 hardening and the prepared Phase 6.4 Fold 2 synthet
 
 D064 accepts the target-HPC synthetic verification of phase6_4_fold2_preflight_v1. The guarded real Fold 2 activation package is a separate release under preparation approval only. The local checkout remains closed, and the verified activation extraction requires distinct owner approval before either CLI or adapter can access source files. See reports/dataset/phase6/PHASE6_4_HPC_SYNTHETIC_VERIFICATION_RESULTS_20261219.md and runbooks/phase64_fold2_activation_runbook.md.
 
-D065 prepares Phase 6.4 activation V2 with one immutable run-specific approval and no clock-dependent execution conditions. V1 preparation remains historical. The lightweight V2 HPC check and separate owner approval for the real assessment are pending. No real assessment has run. See reports/dataset/phase6/PHASE6_4_AUTHORIZATION_V2_CHECKPOINT.md and runbooks/phase64_fold2_activation_v2_runbook.md.
+D065 records the preparation of Phase 6.4 activation V2 with immutable run-specific approval and no clock-dependent execution conditions. The V1 and V2 preparation checkpoints are historical. See reports/dataset/phase6/PHASE6_4_AUTHORIZATION_V2_CHECKPOINT.md and runbooks/phase64_fold2_activation_v2_runbook.md.
 
-The approved ordered baseline retains 66 features and 16 exclusions. Fold 1 is descriptive stress evidence. Fold 2 fit is primary for feature decisions. Fold 3 statistical release, December source access, Protocol B, sequence construction and deployment remain gated. Earlier validation preview and Fold 3 preprocessing aggregate exposure remain disclosed. HPC stageout and node-clock observations remain unresolved. No V2.0 model has been trained or scored.
+The approved ordered baseline retains 66 features and 16 exclusions. Fold 1 is descriptive stress evidence. Fold 2 fit is primary for feature decisions. Fold 3 statistical release, December source access, Protocol B, sequence construction and deployment remain gated. Earlier validation preview and Fold 3 preprocessing aggregate exposure remain disclosed. Stageout succeeded for this assessment. The historical stageout incident and cross-node clock discrepancy remain unresolved. No V2.0 model has been trained or scored.
 
 ## Completed
 - Phase 0 HPC/workspace inspection from user-provided evidence.
@@ -74,7 +76,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Owner review of the Phase 6.4 synthetic implementation checkpoint and proposed bounded Fold 2 assessment. Target verification, real activation and source execution remain subject to separate scope approval. The v4 upload and benchmark steps below the earlier dated checkpoints are historical.
+Owner review of the verified real Phase 6.4 Fold 2 assessment and its provisional candidate recommendations. Formal closure, Phase 6.5 work, and any feature approval require a separate decision. Earlier synthetic and activation procedures describe historical checkpoints.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

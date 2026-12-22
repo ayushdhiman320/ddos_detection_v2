@@ -1,0 +1,264 @@
+{
+  "scales": [
+    {
+      "candidate": "LOG-DURATION",
+      "fold_id": "coverage_priority_3fold-fold-2",
+      "seed": 20261205,
+      "positive_n": 96425,
+      "sample_n": 100000,
+      "value": 1.0,
+      "units": "exported duration units",
+      "estimator": "Type-7 median of positive finite natural-sample values",
+      "status": "ready",
+      "role": "reference",
+      "sample_sha256": "b7c14c21f0dff652d84afaed9f240bc11c39655acb5c7e1c24e7c447aa8d368c",
+      "sample_membership_sha256": "a84a01fc3859ecd1a303f76adaa2cd81bf4533f898835894748426462baa9f66",
+      "sample_scope": "natural",
+      "source_columns": [
+        "Flow Duration",
+        "Total Length of Bwd Packets",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Mean",
+        "Flow IAT Std",
+        "Flow IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Mean",
+        "Down/Up Ratio",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Bytes",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Flow IAT Min",
+        "Flow IAT Max"
+      ],
+      "fingerprints": {
+        "config": {
+          "path": "configs/data/protocol_a_binary.json",
+          "lf_normalized_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+          "file_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39"
+        },
+        "manifest": {
+          "path": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json",
+          "lf_normalized_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+          "file_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02"
+        },
+        "support_reference": {
+          "path": "configs/splits/protocol_a_binary_fold2_audit_reference_v1.json",
+          "lf_normalized_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+          "file_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417"
+        },
+        "candidate_registry": {
+          "path": "reports/dataset/phase6/feature_engineering_candidate_registry_v1.csv",
+          "lf_normalized_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+          "file_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa"
+        }
+      }
+    },
+    {
+      "candidate": "LOG-BWD-BYTES",
+      "fold_id": "coverage_priority_3fold-fold-2",
+      "seed": 20261205,
+      "positive_n": 112,
+      "sample_n": 100000,
+      "value": 188.0,
+      "units": "exported byte units",
+      "estimator": "Type-7 median of positive finite natural-sample values",
+      "status": "ready",
+      "role": "reference",
+      "sample_sha256": "b7c14c21f0dff652d84afaed9f240bc11c39655acb5c7e1c24e7c447aa8d368c",
+      "sample_membership_sha256": "a84a01fc3859ecd1a303f76adaa2cd81bf4533f898835894748426462baa9f66",
+      "sample_scope": "natural",
+      "source_columns": [
+        "Flow Duration",
+        "Total Length of Bwd Packets",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Mean",
+        "Flow IAT Std",
+        "Flow IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Mean",
+        "Down/Up Ratio",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Bytes",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Flow IAT Min",
+        "Flow IAT Max"
+      ],
+      "fingerprints": {
+        "config": {
+          "path": "configs/data/protocol_a_binary.json",
+          "lf_normalized_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+          "file_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39"
+        },
+        "manifest": {
+          "path": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json",
+          "lf_normalized_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+          "file_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02"
+        },
+        "support_reference": {
+          "path": "configs/splits/protocol_a_binary_fold2_audit_reference_v1.json",
+          "lf_normalized_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+          "file_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417"
+        },
+        "candidate_registry": {
+          "path": "reports/dataset/phase6/feature_engineering_candidate_registry_v1.csv",
+          "lf_normalized_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+          "file_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa"
+        }
+      }
+    },
+    {
+      "candidate": "LOG-DURATION",
+      "fold_id": "coverage_priority_3fold-fold-2",
+      "seed": 20261206,
+      "positive_n": 96489,
+      "sample_n": 100000,
+      "value": 1.0,
+      "units": "exported duration units",
+      "estimator": "Type-7 median of positive finite natural-sample values",
+      "status": "ready",
+      "role": "sensitivity_only",
+      "sample_sha256": "70ec3e4ae85c2c578e1257bbd301d68f388e4c5a8bf2f6dcc6453ac6a9ca571d",
+      "sample_membership_sha256": "7cf0102e2b027a1e2aa377c6fc02ee0339e7983a9add7bbb16ad202b1bf73443",
+      "sample_scope": "natural",
+      "source_columns": [
+        "Flow Duration",
+        "Total Length of Bwd Packets",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Mean",
+        "Flow IAT Std",
+        "Flow IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Mean",
+        "Down/Up Ratio",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Bytes",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Flow IAT Min",
+        "Flow IAT Max"
+      ],
+      "fingerprints": {
+        "config": {
+          "path": "configs/data/protocol_a_binary.json",
+          "lf_normalized_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+          "file_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39"
+        },
+        "manifest": {
+          "path": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json",
+          "lf_normalized_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+          "file_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02"
+        },
+        "support_reference": {
+          "path": "configs/splits/protocol_a_binary_fold2_audit_reference_v1.json",
+          "lf_normalized_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+          "file_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417"
+        },
+        "candidate_registry": {
+          "path": "reports/dataset/phase6/feature_engineering_candidate_registry_v1.csv",
+          "lf_normalized_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+          "file_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa"
+        }
+      }
+    },
+    {
+      "candidate": "LOG-BWD-BYTES",
+      "fold_id": "coverage_priority_3fold-fold-2",
+      "seed": 20261206,
+      "positive_n": 137,
+      "sample_n": 100000,
+      "value": 166.0,
+      "units": "exported byte units",
+      "estimator": "Type-7 median of positive finite natural-sample values",
+      "status": "ready",
+      "role": "sensitivity_only",
+      "sample_sha256": "70ec3e4ae85c2c578e1257bbd301d68f388e4c5a8bf2f6dcc6453ac6a9ca571d",
+      "sample_membership_sha256": "7cf0102e2b027a1e2aa377c6fc02ee0339e7983a9add7bbb16ad202b1bf73443",
+      "sample_scope": "natural",
+      "source_columns": [
+        "Flow Duration",
+        "Total Length of Bwd Packets",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Mean",
+        "Flow IAT Std",
+        "Flow IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Mean",
+        "Down/Up Ratio",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Bytes",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Flow IAT Min",
+        "Flow IAT Max"
+      ],
+      "fingerprints": {
+        "config": {
+          "path": "configs/data/protocol_a_binary.json",
+          "lf_normalized_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+          "file_sha256": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39"
+        },
+        "manifest": {
+          "path": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json",
+          "lf_normalized_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+          "file_sha256": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02"
+        },
+        "support_reference": {
+          "path": "configs/splits/protocol_a_binary_fold2_audit_reference_v1.json",
+          "lf_normalized_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+          "file_sha256": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417"
+        },
+        "candidate_registry": {
+          "path": "reports/dataset/phase6/feature_engineering_candidate_registry_v1.csv",
+          "lf_normalized_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa",
+          "file_sha256": "379869b834fb327c55085b2d052d79a37df642a6b3496cbd457f89295ee618aa"
+        }
+      }
+    }
+  ],
+  "exact_log_range_checks": {
+    "LOG-DURATION": {
+      "exact_eligible_fit_valid_input_extrema": [
+        0.0,
+        119947408.0
+      ],
+      "monotonic_output_endpoints": [
+        0.0,
+        18.602563946349736
+      ],
+      "status": "finite_endpoint_check"
+    },
+    "LOG-BWD-BYTES": {
+      "exact_eligible_fit_valid_input_extrema": [
+        0.0,
+        58429504.0
+      ],
+      "monotonic_output_endpoints": [
+        0.0,
+        12.646892780422016
+      ],
+      "status": "finite_endpoint_check"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "real_fold2_fit_only",
+  "source_rows": 20364525,
+  "stream_and_setup_seconds": 707.768072322011,
+  "sample_finalization_seconds": 5.830860212445259,
+  "candidate_screen_seconds": {
+    "LOG-DURATION": 0.9133829213678837,
+    "LOG-BWD-BYTES": 0.7188723012804985,
+    "SHARE-PACKETS": 0.9135886803269386,
+    "SHARE-BYTES": 0.8510660752654076,
+    "ASYM-PACKET-SIZE": 0.9147210605442524,
+    "CV-IAT-FLOW": 0.8972450532019138,
+    "CV-IAT-FWD": 0.8119023218750954,
+    "CV-IAT-BWD": 0.793004710227251
+  },
+  "candidate_sample_seconds": {
+    "LOG-DURATION": 0.7044443674385548,
+    "LOG-BWD-BYTES": 0.31395913660526276,
+    "SHARE-PACKETS": 0.6807510331273079,
+    "SHARE-BYTES": 0.99995157122612,
+    "ASYM-PACKET-SIZE": 0.3030186891555786,
+    "CV-IAT-FLOW": 0.48597076907753944
+  },
+  "elapsed_before_provenance_seconds": 713.6496363468468,
+  "peak_rss_bytes": 722800640,
+  "peak_working_set_bytes": null,
+  "peak_memory_method": "resource.ru_maxrss peak RSS",
+  "current_linux_rss_after_finalization_bytes": 721948672,
+  "current_linux_rss_guard_bytes": 7516192768
+}
