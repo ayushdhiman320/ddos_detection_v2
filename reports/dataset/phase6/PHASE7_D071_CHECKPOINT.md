@@ -1,0 +1,20 @@
+# D071 consolidated owner-review checkpoint
+
+**D071 records the approved continuation.** The two nominated Fold 3 historical reports were interpreted within their restricted scope. Development of all five binary configurations was exercised using generated fixtures. The D068 feature decision remains immutable and Representation B is operationally unfrozen.
+
+| Track | Verified outcome | Remaining gate |
+| --- | --- | --- |
+| D070 target-HPC package | Exact released identity recorded. No downloaded D070 evidence bundle was available. | Verify exact target software, archive and extraction, 22 tests, both closed gates, both output bundles and unchanged release bytes after execution. |
+| Historical Fold 3 evidence | Revalidated the permitted archive/member digests and accepted manifest/containment/support matches. Fit reconciles to 14,555,464 eligible rows and 633 exclusions, with 16,830 BENIGN and 14,538,634 ATTACK. | The seven paired ranks, valid positive scale/support, B class/raw-label coverage, paired log distributions and endpoints remain unmeasured. |
+| Proposed Fold 3 activation | Versioned read-only proposal and checksum bind the exact D070 code, seven inputs, fold, output and descriptive scope. | Accept target synthetic evidence, then review and approve a dedicated activation release and one exact real run. No operational approval record or ZIP with an active source path exists. |
+| ML1–ML3 | Logistic Regression, Random Forest and XGBoost each passed a tiny generated fit and artifact/score round trip. | Approve a production loader, independent fit artifacts, model/imbalance settings, and explicit batch authorization. |
+| Phase 9 and DL1–DL2 | Generated completed-flow windows enforced common chronology under both timestamp interpretations. Both CPU neural models passed backward passes, tiny loop and checkpoint reload. | Genuine grouping, coverage/memory and Phase 9 remain gated. Target GPU and runtime compatibility are unknown. |
+| Evaluation and jobs | Known-answer streaming D040 metrics, fold summary and fail-closed PBS draft passed. The planned 14+2 budget is unchanged. | Operational preprocessing freeze and owner-approved real job resources, exact bindings and per-unit checkpoint/resume policy. |
+
+All 235 local tests passed, including eight D071 model/sequence/metric tests with all five CPU backends exercised. Individual generated smoke processes measured 3.81–5.58 s for ML and 6.33–6.74 s for DL. Peak Windows working set ranged from 171,266,048 to 376,512,512 bytes. The observations are local software checks and do not estimate real training capacity or research accuracy. No V2.0 model has been trained on project data.
+
+A consolidated source-only synthetic package `d071_binary_synthetic_v1.zip` was built from commit `075e6e33a47a01db9ed554fa6ef497fc12c6a3c7`. All 40 members matched committed source or generated release metadata. A fresh local extraction passed the closed-gate assertion and eight tests without skips, with all files unchanged. The ZIP SHA256 is `3b77d3b1ca7a97152bd812d48028bc73c605db5358479fcca3ffaf63e841105f`. No transfer or target execution occurred. The local package and environment stay out of Git.
+
+Next review the exact D070 target evidence when supplied, then review the missing-evidence activation separately. Once Fold 3 findings and production B readiness are reviewed, decide operational freeze and authorize independent real fit artifacts. Review bounded sampling, model resources and batch authorization. ML2 and ML3 may proceed independently of ML1 when ready. DL remains contingent on Phase 9 and compatibility.
+
+[Restricted Fold 3 report](phase66_fold3_readonly_confirmation_v1_001/INTERPRETATION.md) · [Activation review](PHASE6_6_D071_FOLD3_ACTIVATION_REVIEW.md) · [Model policies and orchestration](PHASE7_D071_BINARY_PREPARATION.md) · [Local verification](PHASE7_D071_LOCAL_VERIFICATION.json) · [Synthetic release receipt](PHASE7_D071_SYNTHETIC_RELEASE_RECEIPT_v1.json) · [Synthetic runbook](PHASE7_D071_BINARY_SYNTHETIC_RUNBOOK.md)

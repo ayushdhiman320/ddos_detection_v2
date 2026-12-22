@@ -1,0 +1,12 @@
+{
+  "release_id": "d071_binary_synthetic_v1",
+  "scope": "generated_only_binary_software_verification",
+  "source_commit_sha": "075e6e33a47a01db9ed554fa6ef497fc12c6a3c7",
+  "archive_sha256": "3b77d3b1ca7a97152bd812d48028bc73c605db5358479fcca3ffaf63e841105f",
+  "manifest_sha256": "ed86fccb20d2c705421bec343165f7eab8a428837b88c3327aee55d24ac81fad",
+  "file_index_sha256": "35c1fc53e4129be96c2a3d65ff1e281fd13d4d7cea10e518c5e61c3e9fcd28b4",
+  "member_count": 40,
+  "local_extracted_tests_passed": 8,
+  "target_hpc_verified": false,
+  "real_execution_enabled": false
+}
