@@ -1,0 +1,17 @@
+{
+  "release_id": "phase66_representation_b_synthetic_v1",
+  "source_commit_sha": "99b62da25e0eef001e7298cba36dff1272fe7aaf",
+  "archive_sha256": "b42367e273f3ce6928a759892d1cf38b0471baab4f924413ea090a75ff32249c",
+  "manifest_sha256": "4446d8ea23e8f41751837d525008e946b2b5019c03a8ba06a0c7feebee1fc21f",
+  "file_index_sha256": "91cf76d48d73274363d3b9093bcbdf06ed524f73afeb8a0db20acb5d54185f29",
+  "scope": "generated_synthetic_only",
+  "member_count": 29,
+  "archive_bytes": 85580,
+  "local_extracted_verification": "passed",
+  "target_hpc_verified": false,
+  "target_versions": {
+    "python": "3.11.11",
+    "pandas": "1.5.3",
+    "numpy": "1.26.4"
+  }
+}
