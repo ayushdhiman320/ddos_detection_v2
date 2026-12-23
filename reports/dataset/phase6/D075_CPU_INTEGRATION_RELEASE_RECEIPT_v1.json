@@ -1,0 +1,56 @@
+{
+  "release_id": "d075_cpu_integration_v1",
+  "source_commit_sha": "d55b475ad0f7decd1cb4b118b3cab303067a470c",
+  "archive_sha256": "8beb22b07f774481dd4f75f3863b937e65011725f8469b476bf615c74b03f1c2",
+  "manifest_sha256": "e8dc0da3e932c05353352301fcd67cf4df0cad869362cffcbccecd823d2663d1",
+  "file_index_sha256": "f544bfb94fda73df99a84da48e0fcab75e1971ba331ba1dcc2b81db9e11b31bb",
+  "members": 58,
+  "target_cpu_verified": false,
+  "real_execution_enabled": false,
+  "local_extracted_evidence": {
+    "release": {
+      "release_id": "d075_cpu_integration_v1",
+      "reviewed_commit_sha": "d55b475ad0f7decd1cb4b118b3cab303067a470c",
+      "release_archive_sha256": "8beb22b07f774481dd4f75f3863b937e65011725f8469b476bf615c74b03f1c2",
+      "release_manifest_sha256": "e8dc0da3e932c05353352301fcd67cf4df0cad869362cffcbccecd823d2663d1",
+      "release_file_index_sha256": "f544bfb94fda73df99a84da48e0fcab75e1971ba331ba1dcc2b81db9e11b31bb"
+    },
+    "scope": "generated_cpu_integration_only",
+    "versions": {
+      "python": "3.10.20",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "xgboost": "3.2.0",
+      "joblib": "1.5.3",
+      "torch": "2.5.1+cpu"
+    },
+    "local_cpu_build": true,
+    "tests_passed": 13,
+    "compiled_modules": 40,
+    "test_log_sha256": "026010ca98fea3763ac40bbb86a38116098c09ee123d1144e8690b9ed725b42e",
+    "release_unchanged_before_after": true,
+    "ml_model_fold_units": [
+      "ML1/fold_1",
+      "ML2/fold_1",
+      "ML3/fold_1",
+      "ML1/fold_2",
+      "ML2/fold_2",
+      "ML3/fold_2",
+      "ML1/fold_3",
+      "ML2/fold_3",
+      "ML3/fold_3"
+    ],
+    "generated_fit_rows_per_fold": 100,
+    "generated_validation_rows_per_unit": 120,
+    "dl_cpu_models": [
+      "DL1",
+      "DL2"
+    ],
+    "reference_causal_windows": 26,
+    "gpu_verified": false,
+    "real_ml_enabled": false,
+    "real_sequences_enabled": false,
+    "protocol_b_enabled": false
+  }
+}
