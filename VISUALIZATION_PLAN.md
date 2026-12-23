@@ -131,3 +131,7 @@ Version phase64_real_fold2_v2_analysis_001 records seven pilot figures in PNG (3
 ## Phase 6.5 provisional feature review figures — 2026-12-22
 
 Version phase65_fold2_review_001 publishes two pilot figures in 300-DPI PNG, PDF and SVG. The representation overview shows the unchanged baseline and provisional alternative alongside seed-wise balanced-fit MI with exact missingness and sampled IQR cues. The redundancy figure shows measured signed-correlation support and the count of matching exact summary scopes for the seven omission proposals. The figures read only authorized versioned Fold 2 review aggregates and carry numerical provenance and explicit limits in the global index. See reports/dataset/phase6/PHASE6_5_FEATURE_REVIEW_PROPOSAL.md.
+
+## D072 measured Fold 3 duration comparison
+
+Run `d072_fold3_confirmation_v1` uses the paired natural-sample adjusted skew from both fixed seeds in Fold 2 and Fold 3. It creates 320-DPI PNG, PDF and SVG using `Agg`. The versioned aggregate input, lineage and caption are linked through the index. This is eligible-fit distribution evidence. No source CSVs, predictions or training measurements were used. See `reports/dataset/phase6/PHASE6_6_D072_FOLD3_AND_CPU_ACCEPTANCE.md`.

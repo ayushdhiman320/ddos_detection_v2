@@ -1242,3 +1242,7 @@ Prepare a separate review-only release containing the frozen eligible-fit descri
 ### D072 follow-up — proposed binary target environment
 
 Propose the installed `ddos_env` as the common model runtime for ML1–ML3 and DL1–DL2. Keep the verified `pandas1.5.3` data-processing runtime. Require a generated cross-environment B bridge and five-model CPU verification on the target, with separate CUDA acceptance for DL. Local tests establish package readiness. D068, D040, the frozen boundary and containment rules, and the 14 core plus two optional portfolio still apply. No gate has been changed. See `reports/dataset/phase6/PHASE7_D072_DDOS_ENV_COMPATIBILITY.md`.
+
+### D072 follow-up — descriptive Fold 3 and synthetic target CPU acceptance
+
+The owner authorized interpretation of the named Fold 3 result. Independent support, availability, signed rank and paired duration checks corroborate D068, with descriptive distribution shifts documented. The target evidence supports `ddos_env` acceptance for generated CPU compatibility. The GPU probe correctly refused eight visible devices under a one-device request. Scheduler binding requires validation independently of the CPU ML path. The pinned plan prepares acquisition and bounded ML review, with production contract, activation release and exact jobs still requiring separate decisions. See `reports/dataset/phase6/PHASE6_6_D072_FOLD3_AND_CPU_ACCEPTANCE.md`.

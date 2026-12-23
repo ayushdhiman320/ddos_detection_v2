@@ -1,0 +1,80 @@
+{
+  "schema": "d072-b-acquisition-review-manifest-v1",
+  "purpose": "immutable review-only proposal",
+  "operational_freeze_approved": false,
+  "real_execution_enabled": false,
+  "production_release_id": null,
+  "approval_records_prepared": false,
+  "training_enabled": false,
+  "decision_sha256_lf": "c437c627cdd709b3ec691d086f0b7c36374960189b18c3262f41938c375ece4f",
+  "schema_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+  "current_synthetic_config_sha256_lf": "5412e16eb48892ebeb798c625908b77a9901198bb6a4ef0b7c7ca5a44e00d9be",
+  "containment_sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+  "prior_target_synthetic_receipt": {
+    "path": "reports/dataset/phase6/PHASE6_6_D070_TARGET_ACCEPTANCE_D072.json",
+    "sha256_lf": "71a680d51a332f956307d07a2a509f7c3d2717f2c5e8017b557ffe5831306f88"
+  },
+  "source_allowlist": [
+    "CSV-03-11/03-11/LDAP.csv",
+    "CSV-03-11/03-11/MSSQL.csv",
+    "CSV-03-11/03-11/NetBIOS.csv",
+    "CSV-03-11/03-11/Portmap.csv",
+    "CSV-03-11/03-11/Syn.csv",
+    "CSV-03-11/03-11/UDP.csv",
+    "CSV-03-11/03-11/UDPLag.csv"
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "manifest": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_1_v1_20261204.approved_frozen.json",
+      "manifest_sha256_lf": "a2e848500d60321cf513c74c04633ab8d21869c89da8b070599c60a3a07578bc",
+      "support": "configs/splits/protocol_a_binary_fold1_audit_reference_v1.json",
+      "support_sha256_lf": "da4a87db5a2b54933e08e0024676bc04ad68880def20ea5b9435a3ea388fc2be",
+      "planned_runs": 1,
+      "planned_passes_per_fold": 2
+    },
+    {
+      "fold": 2,
+      "manifest": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_2_v1_20261204.approved_frozen.json",
+      "manifest_sha256_lf": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+      "support": "configs/splits/protocol_a_binary_fold2_audit_reference_v1.json",
+      "support_sha256_lf": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417",
+      "planned_runs": 1,
+      "planned_passes_per_fold": 2
+    },
+    {
+      "fold": 3,
+      "manifest": "configs/splits/approved_frozen/protocol_a_binary_coverage_priority_3fold_fold_3_v1_20261204.approved_frozen.json",
+      "manifest_sha256_lf": "9f97e5fad1949ebd28e2885d8835cb3ba308737a40fab060b3a1a82644e8e715",
+      "support": "configs/splits/protocol_a_binary_fold3_audit_reference_v1.json",
+      "support_sha256_lf": "e5da6fb1a713d2fe9e0851aaadf1c7c9764f22edf86696a08c4f091b5fcf15cb",
+      "planned_runs": 1,
+      "planned_passes_per_fold": 2
+    }
+  ],
+  "fit_resources": {
+    "queue": "workq",
+    "cpus": 1,
+    "memory_gib": 8,
+    "walltime": "08:00:00",
+    "gpus": 0
+  },
+  "chunk_rows": 20000,
+  "minimum_headroom_bytes": 1073741824,
+  "producer": {
+    "python": "3.11.11",
+    "pandas": "1.5.3",
+    "numpy": "1.26.4"
+  },
+  "planned_artifact_profiles": {
+    "ML1": "standard",
+    "ML2": "none",
+    "ML3": "none"
+  },
+  "planned_artifact_path": "fold_<n>/<model>/preprocessing_b.json",
+  "shared_replay_requires_parity_and_owner_review": true,
+  "planned_production_tests_required": true,
+  "d040_attack_threshold": 0.5,
+  "core_experiments": 14,
+  "optional_experiments": 2
+}

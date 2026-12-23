@@ -1,0 +1,29 @@
+seed,scope,feature_left,feature_right,pairwise_valid_n,spearman_rho,status,investigation_cue,classification,passes_099,passes_0999,group_id,fold2_min_signed_rho
+20261205,BENIGN,Subflow Fwd Packets,Total Fwd Packets,16830,1.0,measured,True,corroborated,True,True,R01,1.0
+20261205,BENIGN,Subflow Bwd Packets,Total Backward Packets,16830,1.0,measured,True,corroborated,True,True,R02,1.0
+20261205,BENIGN,Subflow Fwd Bytes,Total Length of Fwd Packets,16830,1.0,measured,True,corroborated,True,True,R03,1.0
+20261205,BENIGN,Subflow Bwd Bytes,Total Length of Bwd Packets,16830,1.0,measured,True,corroborated,True,True,R04,1.0
+20261205,BENIGN,Avg Fwd Segment Size,Fwd Packet Length Mean,16830,0.9999977971311491,measured,True,corroborated,True,True,R05,0.9999980616133967
+20261205,BENIGN,Avg Bwd Segment Size,Bwd Packet Length Mean,16830,0.9999999641973727,measured,True,corroborated,True,True,R06,0.9999999410343667
+20261205,BENIGN,Packet Length Variance,Packet Length Std,16830,0.9999998773246533,measured,True,corroborated,True,True,R07,0.9999998997536905
+20261205,ATTACK,Subflow Fwd Packets,Total Fwd Packets,25000,1.0,measured,True,corroborated,True,True,R01,1.0
+20261205,ATTACK,Subflow Bwd Packets,Total Backward Packets,25000,1.0,measured,True,corroborated,True,True,R02,1.0
+20261205,ATTACK,Subflow Fwd Bytes,Total Length of Fwd Packets,25000,0.9999999999999999,measured,True,corroborated,True,True,R03,1.0
+20261205,ATTACK,Subflow Bwd Bytes,Total Length of Bwd Packets,25000,1.0,measured,True,corroborated,True,True,R04,1.0
+20261205,ATTACK,Avg Fwd Segment Size,Fwd Packet Length Mean,25000,0.9999999999999999,measured,True,corroborated,True,True,R05,0.9999980616133967
+20261205,ATTACK,Avg Bwd Segment Size,Bwd Packet Length Mean,25000,1.0,measured,True,corroborated,True,True,R06,0.9999999410343667
+20261205,ATTACK,Packet Length Variance,Packet Length Std,25000,1.0,measured,True,corroborated,True,True,R07,0.9999998997536905
+20261206,BENIGN,Subflow Fwd Packets,Total Fwd Packets,16830,1.0,measured,True,corroborated,True,True,R01,1.0
+20261206,BENIGN,Subflow Bwd Packets,Total Backward Packets,16830,1.0,measured,True,corroborated,True,True,R02,1.0
+20261206,BENIGN,Subflow Fwd Bytes,Total Length of Fwd Packets,16830,1.0,measured,True,corroborated,True,True,R03,1.0
+20261206,BENIGN,Subflow Bwd Bytes,Total Length of Bwd Packets,16830,1.0,measured,True,corroborated,True,True,R04,1.0
+20261206,BENIGN,Avg Fwd Segment Size,Fwd Packet Length Mean,16830,0.9999977971311491,measured,True,corroborated,True,True,R05,0.9999980616133967
+20261206,BENIGN,Avg Bwd Segment Size,Bwd Packet Length Mean,16830,0.9999999641973727,measured,True,corroborated,True,True,R06,0.9999999410343667
+20261206,BENIGN,Packet Length Variance,Packet Length Std,16830,0.9999998773246533,measured,True,corroborated,True,True,R07,0.9999998997536905
+20261206,ATTACK,Subflow Fwd Packets,Total Fwd Packets,25000,1.0,measured,True,corroborated,True,True,R01,1.0
+20261206,ATTACK,Subflow Bwd Packets,Total Backward Packets,25000,1.0,measured,True,corroborated,True,True,R02,1.0
+20261206,ATTACK,Subflow Fwd Bytes,Total Length of Fwd Packets,25000,0.9999999999999999,measured,True,corroborated,True,True,R03,1.0
+20261206,ATTACK,Subflow Bwd Bytes,Total Length of Bwd Packets,25000,1.0,measured,True,corroborated,True,True,R04,1.0
+20261206,ATTACK,Avg Fwd Segment Size,Fwd Packet Length Mean,25000,0.9999999999998057,measured,True,corroborated,True,True,R05,0.9999980616133967
+20261206,ATTACK,Avg Bwd Segment Size,Bwd Packet Length Mean,25000,1.0,measured,True,corroborated,True,True,R06,0.9999999410343667
+20261206,ATTACK,Packet Length Variance,Packet Length Std,25000,0.9999999999894562,measured,True,corroborated,True,True,R07,0.9999998997536905

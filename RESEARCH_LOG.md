@@ -403,3 +403,7 @@ Verified the D070 target synthetic archive and extraction, exact release bytes, 
 ## D072 follow-up — binary target preparation
 
 Compared D071 APIs with the reported target versions and packaged a generated Representation B JSON bridge, five-model CPU smoke, and separate CUDA probe. Generated ML3 checkpoints now use native XGBoost JSON. Local CPU verification evidence, release identity, estimates and target acceptance commands are linked from `reports/dataset/phase6/PHASE7_D072_DDOS_ENV_COMPATIBILITY.md`. Compatibility testing produces no research figures or model performance results. Target CPU/GPU checks, Phase 9, per-fold real preprocessing and real training remain separately gated.
+
+## D072 follow-up — Fold 3 confirmation and target CPU acceptance
+
+Verified the named Fold 3 archive and application receipt, reconciled 20,364,525 routed rows and 14,555,464 eligible fit rows, and verified 28 pair observations, 59-feature availability by stratum and paired duration diagnostics. Fold 3 corroborates D068. Its duration tail differs substantially from Fold 2 and its fitted-parameter proposal still requires separate acquisition. Independently verified the target CPU artifacts and 11-test log. The recorded GPU attempt stopped at eight visible devices. Published an aggregate figure and a pinned acquisition and ML batch proposal for owner review. No additional source traversal, preprocessing fit, job or real model training occurred.
