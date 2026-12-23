@@ -55,6 +55,9 @@ read -rp 'Approved project root (absolute): ' FOLD3_PROJECT_ROOT
 read -rp 'User quota filesystem mount (absolute): ' FOLD3_LUSTRE_MOUNT
 read -rp 'Unused output directory (absolute, parent exists): ' FOLD3_RUN_DIR
 read -rp 'Private approval file location (absolute, outside data/release/output): ' FOLD3_APPROVAL_FILE
+FOLD3_RUN_DIR="$(realpath -m -- "$FOLD3_RUN_DIR")"
+test ! -L "$FOLD3_APPROVAL_FILE"
+FOLD3_APPROVAL_FILE="$(realpath -m -- "$FOLD3_APPROVAL_FILE")"
 FOLD3_RUN_ID="$(basename -- "$FOLD3_RUN_DIR")"
 FOLD3_INVENTORY_SHA="$("$FOLD3_PYTHON" -B scripts/run_phase66_fold3_activation.py --inventory-metadata "${identity[@]}" --dataset-root "$FOLD3_DATASET_ROOT")"
 export FOLD3_DATASET_ROOT FOLD3_PROJECT_ROOT FOLD3_LUSTRE_MOUNT FOLD3_RUN_DIR FOLD3_RUN_ID FOLD3_APPROVAL_FILE FOLD3_INVENTORY_SHA

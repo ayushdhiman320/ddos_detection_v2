@@ -29,7 +29,7 @@ def build(commit, destination):
     destination.mkdir(parents=True, exist_ok=False)
     archive = destination / f"{RELEASE_ID}.zip"
     with tempfile.TemporaryDirectory(prefix="d072-activation-") as tmp:
-        work = Path(tmp)
+        work = Path(tmp).resolve()
         staging = work / "staging" / RELEASE_ID
         payload = {file: git("show", f"{commit}:{file}") for file in REQUIRED}
         for name, data in payload.items():
@@ -68,7 +68,8 @@ def build(commit, destination):
                                   "--approval-path", str(work/"not_created.json"), "--source-inventory-sha256", "0"*64],
                                  cwd=extracted, env=env, capture_output=True, text=True)
         if blocked.returncode == 0 or "explicit private run approval missing" not in blocked.stderr or (work/"must_not_exist").exists():
-            raise ValueError("candidate did not fail closed on absent approval")
+            detail = blocked.stderr.strip().splitlines()
+            raise ValueError(f"unexpected missing-approval result: {detail[-1] if detail else blocked.returncode}")
         checked = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests/phase66_activation"],
                                  cwd=extracted, env=env, check=True, capture_output=True, text=True)
         print(checked.stderr)
