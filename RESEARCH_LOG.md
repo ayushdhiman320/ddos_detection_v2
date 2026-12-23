@@ -419,3 +419,7 @@ Verified the downloaded target archive against its sidecar and extraction. Indep
 ## D073 follow-up — production activation target verification and freeze review
 
 Verified nine target evidence members against their archive, repeated the exact ZIP regression suites and confirmed shared-pass parity through the target test identity and independent local execution. Recorded generated-only compatibility acceptance. Prepared the checksummed operational freeze specification, three fold-isolated run proposals and bounded CPU pilot methodology. Historical infrastructure clock discrepancy remains unresolved. PBS and quota snapshots inform planning only. No new jobs, source reads, private grants, real fits or models were created.
+
+## D074 — operational freeze recorded and Fold 1 instructions prepared
+
+Recorded the explicit owner approval for the immutable release and specification. Prepared and locally validated the exact private freeze grant. Prepared Fold 1 operator commands for stat-only binding, live quota checks, exclusive run approval, one submission after successful checks, and independent returned-evidence review. The live source-inventory digest and private run record still depend on the operator's HPC context. No new job, real source read, preprocessing fit, or model training was performed in this checkpoint.

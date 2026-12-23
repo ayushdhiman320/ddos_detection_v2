@@ -5,6 +5,8 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
+The owner approved Phase 6.6 operational freeze for the exact verified activation release and public specification, and authorized one Fold 1 acquisition after live preflight. The private freeze grant is prepared and held outside Git. The Fold 1 run record will be bound on HPC to canonical paths, live November stat inventory and quota. No job has been submitted. See `reports/dataset/phase6/PHASE6_6_B_FOLD1_APPROVED_RUNBOOK.md`. Folds 2 and 3 still require successful Fold 1 verification and separate execution approval.
+
 The production activation ZIP passed target synthetic verification. Independent review matched all nine evidence files, reproduced all 33 generated tests from the reviewed ZIP and verified the scope of the PBS and Lustre snapshots. The immutable operational freeze specification and three per-fold run proposals are ready for owner review. Operational freeze, real fits, model training, December access and Phase 9 remain pending. See `reports/dataset/phase6/PHASE6_6_B_OPERATIONAL_FREEZE_REVIEW.md`.
 
 The D073 acquisition candidate passed independent target synthetic evidence verification, including all nine artifacts, three bundle completion markers, 28 tests and the recomputed 72-vector bridge. The distinct production activation candidate enforces independent CLI, adapter and loader checks and was prepared using generated-only local verification. Operational freeze, target verification of the new activation bytes and exact per-fold run approvals remain pending. See `reports/dataset/phase6/PHASE6_6_B_PRODUCTION_ACTIVATION_RUNBOOK.md`.
@@ -97,7 +99,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Review the immutable Phase 6.6 operational freeze specification and three exact per-fold proposals. Decide the freeze and each run separately. Real artifacts, Phase 7 training and Phase 9 remain separately gated.
+Execute the one approved Fold 1 run only after live preflight, then independently review the returned bundle and PBS/application evidence. Fold 2/3 acquisition, Phase 7 training and Phase 9 require separate decisions.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.
