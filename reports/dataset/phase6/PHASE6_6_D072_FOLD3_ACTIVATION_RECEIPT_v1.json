@@ -1,0 +1,22 @@
+{
+  "release_id": "phase66_fold3_confirmation_activation_v1",
+  "source_commit_sha": "9e4daaaed11a7dae8e79c08c6a1476d00eed72e8",
+  "archive_sha256": "f409c569efff742a1efc4b1e1856e1f07571948cb30b199eed29a7979dc130e1",
+  "manifest_sha256": "4915858e00864756462fccb5ad388c45dc20da8ced61c10174d6e1adcfb42596",
+  "file_index_sha256": "09cc2b856db50e0d43325f21d62dcf6d4558848f0dce6c067c5392258f2bb189",
+  "member_count": 35,
+  "archive_bytes": 101128,
+  "target_versions": {
+    "python": "3.11.11",
+    "pandas": "1.5.3",
+    "numpy": "1.26.4"
+  },
+  "activation_approved": false,
+  "real_data_run": false,
+  "target_activation_candidate_verified": false,
+  "local_verification": {
+    "targeted_tests_passed": 7,
+    "missing_approval_refused": true,
+    "release_identity_before_after": true
+  }
+}
