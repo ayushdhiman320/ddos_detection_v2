@@ -185,3 +185,59 @@ The completed follow-up accepts the generated target CPU results and records the
 The activation target tests are accepted for generated acquisition. The Phase 6.6 owner checkpoint includes the exact fit quotas, preset settings, resource requests and no-extra-weighting policy for the separate Phase 7 CPU pilot. See `reports/dataset/phase6/PHASE6_6_B_OPERATIONAL_FREEZE_REVIEW.md`. The proposed pilot requires verified production artifacts and separate training approval before fitting. GPU scheduling and genuine temporal sequence acceptance remain independent.
 
 D074 approves the Phase 6.6 operational freeze and one conditional Fold 1 acquisition. This approval does not authorize Fold 2/3 acquisition or any pilot. A later paired Fold 2/3 plan requires both run approvals and current evidence for safe shared-system capacity. The 50,000-row CPU pilot remains pending separate review and requires verified per-fold model-bound artifacts.
+
+## D075 dependency-based core execution plan
+
+Prepare ready work in parallel and advance each execution unit through its own gates. The canonical portfolio assigns ML1–ML3 and DL1–DL2 to Protocol A binary Representation B. ML4–ML6, DL3–DL4, H1–H3 and P1 retain A as the intended reference, subject to task-specific approval and fit-only preprocessing. These are the 14 core slots. P2/O01 and P3/O02 remain deferred until the core configurations and essential deliverables are complete. Use the [canonical portfolio mapping](reports/dataset/phase6/PHASE6_6_EXPERIMENT_PORTFOLIO_MAPPING.md) as accepted in D069. No extra Protocol B replication matrix or artifact reuse across incompatible tasks is in scope.
+
+```mermaid
+flowchart LR
+    F1[Existing D074 Fold 1 workflow] --> E1[Independent Fold 1 acceptance]
+    E1 --> F23[Separate Fold 2 and Fold 3 approvals + live capacity]
+    F23 --> B23[Verified Fold 2 and Fold 3 artifacts]
+    E1 --> B[Verified B artifact for the applicable fold]
+    B23 --> B
+    B --> ML[Approved ML pilot or training]
+    AP[ML1–ML3 adapter and shared D040 evaluation prep] --> ML
+    W[Phase 9 causal sequence prep] --> S[Approved real sequence evidence]
+    G[Scheduler binding and target CUDA verification] --> DL[DL1 and DL2 training approval]
+    S --> DL
+    B --> DL
+    T[Authorized aggregate taxonomy and Protocol B methodology] --> P[Approved taxonomy, source and split + fit-only evidence]
+    P --> M[ML4–ML6 and gated hierarchy work]
+    P --> N[DL3–DL4 and neural hierarchy work]
+    S --> N
+    G --> N
+    R[Reporting, inference and dashboard prep] --> V[Verified results and separately approved deployment checks]
+    ML --> V
+    DL --> V
+    M --> V
+    N --> V
+```
+
+Arrows show evidence dependencies. Each real fit, sequence run, evaluation and job still requires applicable authorization. An approved execution unit can advance as soon as its own required artifacts are verified.
+
+### Ready work and acceptance conditions
+
+| Track | Prepare now | Evidence needed for the next release |
+| --- | --- | --- |
+| A · Binary ML | Preserve the [Fold 1 runbook](reports/dataset/phase6/PHASE6_6_B_FOLD1_APPROVED_RUNBOOK.md). Build the returned-evidence checklist around both exits, support and artifact hashes. Prepare disjoint Fold 2/3 contexts and a reusable ML1–ML3 adapter, bounded per-stratum sampler, job definitions and D040 evaluator. Reuse the verified CPU runtime and existing estimators and accumulator. | Independently accept Fold 1 output. Confirm separate Fold 2/3 approvals and actual PBS capacity, Lustre quota and I/O before overlap. Require model/fold-bound artifacts, a reviewed release and explicit pilot or training scope. Keep the [50,000-row pilot](reports/dataset/phase6/phase66_b_operational_freeze_review_v1/ml_pilot_proposal_v1.json) a separate decision. |
+| B · Deep learning | Extend the genuine generated sequence prototype with completed-flow ordering, group isolation, split/embargo containment, cold-start accounting and coverage diagnostics. Prepare DL1–DL2 loaders, checkpoints and shared evaluation using the existing model components. Request site-confirmed allocation isolation and prepare the exact target CUDA probe after binding is confirmed. | Phase 9 real sequence access and validation approval, completed-flow causality and matching artifacts. A device count other than one remains a refusal. No arbitrary GPU selection or bypass. Require a passing isolated CUDA probe and separate real training approval. |
+| C · Multiclass and hierarchy | Use the [existing Phase 4 taxonomy inventory and checkpoint](reports/dataset/phase4/phase4_taxonomy_split_checkpoint.md) to review raw-label aliases, unknown-class policy and candidate split/support requirements. Keep raw values, candidate aliases and approved classes distinct. Prepare ML4–ML6, DL3–DL4, Phase 8 group evaluation and H1–H3/P1 stage/routing interfaces from existing components. Use generated interfaces and evidence already authorized for the specific use. | Approve taxonomy and any Protocol B source, capture/temporal split and holdout decisions separately. Reconcile per-partition class support and fit artifacts independently. Neural items also require Phase 9 and target GPU acceptance. Form and freeze behavior-driven groups only with authorized training-side behavior evidence, under the existing P1 selection budget. Require end-to-end and conditional evaluation views on the approved partitions. |
+| D · Deployment and documentation | Draft method descriptions, architecture and asymmetric routing diagrams, inference/artifact contracts and dashboard fixtures. Define result/provenance exports once and reuse them across tracks. Keep generated demonstrations identified as fixtures. | Independently accepted runs before adding performance results. Completed-record availability, historical exporter and serving parity evidence and separate approval before any live validation or deployment claim. |
+
+Protocol B remains inactive. Existing December aggregates, when already authorized, remain descriptive provenance only and cannot inform Protocol A tuning. Opening December or reallocating it for a Protocol B split requires an explicit scope decision and an approved independent holdout plan. A capture-aware class-coverage gap remains a documented gate, with no label merges to create artificial coverage. Preserve the same fit-only imputation/scaling, causal windows and held-out isolation required in the approved method. Under D040, binary ATTACK uses 0.5 with full natural-prevalence eligible validation. Report Fold 1 separately and compute the unweighted mean of the separately scored Fold 2 and Fold 3 macro-F1 values.
+
+For the first taxonomy review, preserve DrDoS_UDP and UDP as separate leaves, carry unverified LDAP/MSSQL/NetBIOS and UDP-lag spelling aliases as candidates, and retain the provisional WebDDoS handling. Record unsupported leaves using the existing aggregate support with its provenance. For Phase 8, prepare the training-only behavior profiles, group-selection record and matched manual-versus-behavioral P1 comparison. Keep fold/partition IDs, preprocessing hashes, route decisions and class support in the shared results contract so that H1–H3 and P1 can be compared on the approved evaluation views.
+
+### Critical path and working-day targets
+
+| Working-day target | Parallel milestone |
+| --- | --- |
+| 1–3 | Continue Fold 1 and review the evidence as soon as it arrives. Prepare CPU runner and metric integration, causal sequence and GPU diagnosis work, aggregate taxonomy and blocked Protocol B proposal, and report/inference contracts. |
+| 4–8 | If Fold 1 is accepted and individual approvals and live capacity are available, run the ready Fold 2/3 acquisitions as an independent batch. Review the bounded CPU pilot package, Phase 9 and GPU evidence, and taxonomy/split requirements in parallel. Release only work within the explicitly accepted scope. |
+| 9–15 | Under the required approvals, batch verified ready model/fold jobs. Check runtime and memory after the authorized pilot before committing larger jobs. Complete core comparisons, independently verify evidence and assemble the methodology, reproducibility and deployment-interface deliverables as those results arrive. |
+
+The first real CPU path is Fold 1 evidence acceptance → separately authorized Fold 2/3 acquisition and verification → approved model jobs and D040 evaluation. The neural critical path runs independently through Phase 9 and GPU binding. The multiclass and hierarchy critical path runs through taxonomy, Protocol B scope and training-only group evidence. The 15-working-day horizon depends on all three and may extend with queued jobs, unresolved coverage or owner gates. Re-estimate after the first relevant measured benchmark and track the active blocker per branch. Advance another ready branch when the critical path stalls. Keep P2/P3 off the schedule until all accepted core and essential deliverables are complete.
+
+Batch owner reviews by dependency: Fold 1 evidence plus the separate Fold 2/3 resource and approval proposals, Phase 7 pilot and production training scope, Phase 9 plus independently reported GPU evidence, and taxonomy/Protocol B plus the required holdout design. For later jobs, batch only units whose specific approvals and artifacts are verified, within current PBS, memory, storage and shared-I/O availability. Keep independent job IDs, outputs, provenance and failure handling. Reuse accepted synthetic verification for the same code, environment, release and scope. When any relevant surface changes, test the changed code and its affected interfaces and rerun target checks if the change reaches the target runtime. Use [the permanent visualization and logging plan](VISUALIZATION_PLAN.md) for versioned, evidence-backed reporting.

@@ -423,3 +423,7 @@ Verified nine target evidence members against their archive, repeated the exact 
 ## D074 — operational freeze recorded and Fold 1 instructions prepared
 
 Recorded the explicit owner approval for the immutable release and specification. Prepared and locally validated the exact private freeze grant. Prepared Fold 1 operator commands for stat-only binding, live quota checks, exclusive run approval, one submission after successful checks, and independent returned-evidence review. The live source-inventory digest and private run record still depend on the operator's HPC context. No new job, real source read, preprocessing fit, or model training was performed in this checkpoint.
+
+## D075 — parallel preparation and core critical path
+
+Recorded dependency-based work across Tracks A–D and linked the immediate preparation and review packages to the accepted portfolio and evidence. Kept the active D074 Fold 1 operator workflow in place. Deferred P2/P3 until core and essential deliverables are complete. The plan reuses accepted verification within its recorded scope and calls for targeted checks on affected components. The 15-working-day horizon is conditional on approvals and measured HPC and GPU availability. This documentation checkpoint opened no data, ran no models, and made no HPC or activation changes.
