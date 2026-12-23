@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N ddos_d075_cpu_syn
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=00:20:00
+#PBS -j oe
+#PBS -r n
+
+set -Eeuo pipefail
+umask 077
+[[ ${D075_SYNTHETIC:-} == 1 ]]
+cd "${PBS_O_WORKDIR:?}"
+unset PYTHONPYCACHEPREFIX
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD/scripts" CUDA_VISIBLE_DEVICES=''
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+"${D075_PYTHON:?}" -B scripts/verify_d075_target_integration.py --archive "${D075_ARCHIVE:?}" \
+  --commit "${D075_COMMIT:?}" --archive-sha "${D075_ARCHIVE_SHA:?}" \
+  --manifest-sha "${D075_MANIFEST_SHA:?}" --index-sha "${D075_INDEX_SHA:?}" --output "${D075_OUTPUT:?}"

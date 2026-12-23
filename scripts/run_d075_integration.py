@@ -9,12 +9,13 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ddos_detection_v2.data.binary_batch import GeneratedBatchReplay, publish_generated_batch, run_production_batch
+from ddos_detection_v2.data.binary_batch import GeneratedBatchReplay, publish_generated_batch
 from ddos_detection_v2.data.binary_sequences import refuse_real_sequences
+from ddos_detection_v2.data.learner_approval import refuse_unactivated_learner
 from ddos_detection_v2.data.phase66_acquisition import load_frozen_scope
 from ddos_detection_v2.data.phase66_b_candidate import CandidateReplay, fit_shared_generated
 from ddos_detection_v2.data.phase66_representation import _save_new_artifact, load_contract
-from ddos_detection_v2.data.protocol_b_review import refuse_protocol_b, taxonomy_review
+from ddos_detection_v2.data.protocol_b_review import refuse_protocol_b, taxonomy_review, write_provisional_mapping
 from run_phase66_b_candidate import fixture
 
 
@@ -32,12 +33,14 @@ def run_batch(output, fold):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     mode = cli.add_mutually_exclusive_group(required=True)
-    for option in ("synthetic-batch", "taxonomy-review", "real-ml", "real-sequences", "real-protocol-b"):
+    for option in ("synthetic-batch", "taxonomy-review", "taxonomy-mapping", "real-ml", "real-sequences", "real-protocol-b"):
         mode.add_argument(f"--{option}", action="store_true")
     cli.add_argument("--fold", type=int, choices=(1, 2, 3))
+    cli.add_argument("--model", choices=("ML1", "ML2", "ML3"))
+    cli.add_argument("--run-id")
     cli.add_argument("--output", type=Path)
     args = cli.parse_args()
-    for flag, gate in ((args.real_ml, run_production_batch), (args.real_sequences, refuse_real_sequences),
+    for flag, gate in ((args.real_ml, refuse_unactivated_learner), (args.real_sequences, refuse_real_sequences),
                        (args.real_protocol_b, refuse_protocol_b)):
         if flag:
             try:
@@ -46,10 +49,14 @@ def main():
                 cli.error(str(exc))
     if args.output is None or args.output.exists():
         cli.error("a new output path is required")
+    if args.model is not None or args.run_id is not None:
+        cli.error("model and run identities belong to the closed real learner entry point")
     if args.taxonomy_review:
         with args.output.open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(taxonomy_review(), stream, indent=2)
             stream.write("\n")
+    elif args.taxonomy_mapping:
+        write_provisional_mapping(args.output)
     else:
         if args.fold is None:
             cli.error("a generated fold identifier is required")

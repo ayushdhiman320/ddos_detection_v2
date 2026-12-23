@@ -144,6 +144,7 @@ class GeneratedSequenceReplay:
         self.max_groups = max_groups
         self.max_pending = max_pending
         self.counts = Counter()
+        self.label_inputs = Counter()
         self.label_windows = Counter()
         self.used = False
         self.complete = False
@@ -170,6 +171,7 @@ class GeneratedSequenceReplay:
                 raise ValueError("duplicate or excessive simultaneous source observations")
             same_time.add(row.ordinal)
             self.counts["rows"] += 1
+            self.label_inputs[row.raw_label] += 1
             if not _contained(row):
                 self.counts["boundary_excluded"] += 1
                 continue
@@ -200,7 +202,23 @@ class GeneratedSequenceReplay:
         if (not self.complete or counts["rows"] != sum(n for k, n in counts.items() if k != "rows")
                 or counts["emitted"] != sum(self.label_windows.values())):
             raise ValueError("incomplete sequence replay or inconsistent coverage")
-        return {**counts, "raw_anchor_support": dict(sorted(self.label_windows.items()))}
+        if sum(self.label_inputs.values()) != counts["rows"]:
+            raise ValueError("raw input support does not conserve the sequence denominator")
+        return {**counts, "raw_input_support": dict(sorted(self.label_inputs.items())),
+                "raw_anchor_support": dict(sorted(self.label_windows.items()))}
+
+
+def verify_sequence_coverage(report, *, expected_raw_input):
+    """Reconcile the pre-window cohort and expose labels lost by windowing."""
+    observed, anchors = report["raw_input_support"], report["raw_anchor_support"]
+    if (observed != expected_raw_input or report["rows"] != sum(observed.values())
+            or report["emitted"] != sum(anchors.values())
+            or any(not isinstance(label, str) or not label or type(n) is not int or n <= 0 for label, n in observed.items())
+            or any(type(n) is not int or n <= 0 or n > observed.get(label, 0) for label, n in anchors.items())):
+        raise ValueError("sequence coverage differs from the declared input cohort")
+    return {"eligible_temporal_inputs": report["rows"], "emitted_windows": report["emitted"],
+            "labels_without_windows": sorted(set(observed) - anchors.keys()),
+            "raw_window_fraction": {label: anchors.get(label, 0) / n for label, n in sorted(observed.items()) if n}}
 
 
 def generated_window_batches(windows, *, segment, length, batch_size):

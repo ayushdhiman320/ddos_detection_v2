@@ -26,9 +26,12 @@ def taxonomy_review():
     for row in csv.DictReader(StringIO(payload.decode("utf-8-sig"), newline="")):
         label = row["raw_label"]
         observed = row["count_CSV-03-11"]
-        if not label or label in labels or not (observed.isdecimal() or observed == "not observed"):
+        december = row["count_CSV-01-12"]
+        if (not label or label in labels or not (observed.isdecimal() or observed == "not observed")
+                or not (december.isdecimal() or december == "not observed")):
             raise ValueError("invalid label or November support in taxonomy inventory")
         labels[label] = {"november_group_rows": int(observed) if observed.isdecimal() else 0,
+                         "recorded_december_group_presence": december.isdecimal() and int(december) > 0,
                          "candidate_label": row["candidate_canonical_label"],
                          "candidate_family": row["candidate_mechanism_family"],
                          "unresolved": row["unresolved_issues"],
@@ -36,11 +39,25 @@ def taxonomy_review():
     return {"scope": "authorized_aggregate_preparation_only", "source": EVIDENCE_PATH, "source_sha256_lf": EVIDENCE_SHA,
             "support_scope": "November capture group aggregate, not a fit split", "raw_labels": labels,
             "absent_in_november_group": sorted(k for k, v in labels.items() if not v["november_group_rows"]),
+            "recorded_december_only_labels": sorted(k for k, v in labels.items() if not v["november_group_rows"]
+                                                   and v["recorded_december_group_presence"]),
             "retained_distinct_leaves_pending_review": ["DrDoS_UDP", "UDP"],
             "candidate_aliases": [["DrDoS_LDAP", "LDAP"], ["DrDoS_MSSQL", "MSSQL"],
                                   ["DrDoS_NetBIOS", "NetBIOS"], ["UDP-lag", "UDPLag"]],
             "webddos": {"binary": "ATTACK", "closed_set": "provisional_exclusion", "unknown_evaluation": "candidate"},
             "protocol_b_active": False}
+
+
+def write_provisional_mapping(path):
+    evidence = taxonomy_review()
+    fields = ["raw_label", "november_group_rows", "recorded_december_group_presence", "candidate_label",
+              "candidate_family", "unresolved", "approval_status", "source_sha256_lf"]
+    with path.open("x", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        for label, info in evidence["raw_labels"].items():
+            writer.writerow({"raw_label": label, **{key: info[key] for key in fields if key in info},
+                             "approval_status": "provisional", "source_sha256_lf": EVIDENCE_SHA})
 
 
 @dataclass(frozen=True)

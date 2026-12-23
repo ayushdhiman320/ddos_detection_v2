@@ -1,0 +1,78 @@
+"""Taxonomy-independent hard routing and conditional support accounting."""
+from collections import Counter
+
+
+class HierarchyRouter:
+    """A supplied tree defines stage IDs and their allowed outputs. Leaves are opaque."""
+
+    def __init__(self, root, routes, *, leaf_ids):
+        self.root = root
+        self.routes = {stage: dict(edges) for stage, edges in routes.items()}
+        self.leaves = frozenset(leaf_ids)
+        self.paths = {}
+        seen = set()
+
+        def visit(node, prefix):
+            if not isinstance(node, str) or not node or node in seen:
+                raise ValueError("cycle, duplicate path, or invalid hierarchy node")
+            seen.add(node)
+            if node in self.leaves:
+                self.paths[node] = prefix
+                return
+            edges = self.routes.get(node)
+            if not edges or any(not isinstance(choice, str) or not choice for choice in edges):
+                raise ValueError("unresolved hierarchy route")
+            for choice, child in edges.items():
+                visit(child, (*prefix, (node, choice)))
+
+        if root not in self.routes or not self.leaves or self.leaves & self.routes.keys():
+            raise ValueError("disjoint stage and terminal identities are required")
+        visit(root, ())
+        if seen != self.leaves | self.routes.keys():
+            raise ValueError("unreachable hierarchy components")
+
+    def route(self, predict_stage):
+        """Get one hard decision per visited stage. No calibration or confidence fallback."""
+        node = self.root
+        trace = []
+        while node not in self.leaves:
+            choice = predict_stage(node)
+            if not isinstance(choice, str) or choice not in self.routes[node]:
+                raise ValueError("stage prediction is outside the supplied route table")
+            trace.append((node, choice))
+            node = self.routes[node][choice]
+        return node, tuple(trace)
+
+
+class HierarchyCounts:
+    """Keep full routed results and correct-parent conditional stage counts."""
+
+    def __init__(self, router):
+        self.router = router
+        self.expected = Counter()
+        self.routed = Counter()
+        self.conditional = Counter()
+        self.correct = Counter()
+        self.end_to_end = Counter()
+
+    def update(self, true_leaf, predicted_leaf, trace):
+        if true_leaf not in self.router.paths or self.router.paths.get(predicted_leaf) != tuple(trace):
+            raise ValueError("unmapped true leaf or inconsistent predicted trace")
+        expected = self.router.paths[true_leaf]
+        self.expected.update(stage for stage, _ in expected)
+        self.routed.update(stage for stage, _ in trace)
+        self.end_to_end[(true_leaf, predicted_leaf)] += 1
+        for (stage, target), (actual_stage, prediction) in zip(expected, trace):
+            if stage != actual_stage:
+                break
+            self.conditional[stage] += 1
+            if target != prediction:
+                break
+            self.correct[stage] += 1
+
+    def report(self):
+        return {"stages": {stage: {"expected_support": self.expected[stage], "routed_support": self.routed[stage],
+                                   "correct_parent_support": self.conditional[stage], "conditional_correct": self.correct[stage]}
+                           for stage in sorted(self.router.routes)},
+                "end_to_end": [{"true_leaf": actual, "predicted_leaf": predicted, "rows": count}
+                               for (actual, predicted), count in sorted(self.end_to_end.items())]}

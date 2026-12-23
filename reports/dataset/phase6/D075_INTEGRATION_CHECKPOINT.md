@@ -41,3 +41,76 @@ The regression suite exercises all three folds and the five existing binary mode
 All changed Python modules compiled locally. The three real CLI routes refused before creating output, and the taxonomy CLI produced the 19-label review from the pinned inventory. The activation ZIP retained its D074 digest. Target-HPC verification of the changed ML and Phase 9 code is pending.
 
 Batch the next owner review around independently verified Fold 1 evidence when it arrives, the still-pending ML pilot and learner activation proposal, Phase 9 real sequencing and GPU checks, and taxonomy/Protocol B data scope. Keep their gates independent. The 14 core configurations and two deferred options remain fixed.
+
+## Consolidated D075 target CPU release
+
+The owner accepted the integration checkpoint at `e18be3b1cad8b965b03daf8ccfddc9fc0192b474` for further preparation. `d075_cpu_integration_v1` combines the changed D075 paths in one CPU session on the accepted `ddos_env` stack. It runs 13 focused tests, including nine generated model/fold cases, equal deterministic cohort membership, per-model artifact hashes, full validation, reload and D040 aggregation, plus Phase 9 causal coverage and both existing DL interfaces on CPU. It also checks the new authorization, taxonomy and hierarchy components and independently exercises all three real CLI refusals. The checks preserve the previous target evidence and do not rerun its unchanged suites. The [release receipt](D075_CPU_INTEGRATION_RELEASE_RECEIPT_v1.json) binds the ZIP, source revision, manifest, file index and local generated verification. The ZIP is source plus approved aggregate and review inputs. Generated model files, private grants and original source data are excluded.
+
+Use an approved CPU allocation after separate authorization for this verification session. The resource proposal is one CPU, 8 GiB, 20 minutes and no GPU. From Windows PowerShell in the project root, verify and transfer only the source ZIP.
+
+```powershell
+$tag = 'd075_cpu_integration_v1'
+$receipt = Get-Content 'reports\dataset\phase6\D075_CPU_INTEGRATION_RELEASE_RECEIPT_v1.json' -Raw | ConvertFrom-Json
+$zip = "hpc\transfers\$tag\$tag.zip"
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne $receipt.archive_sha256) { throw 'Archive digest differs' }
+$target = Read-Host 'Authorized HPC SSH alias or user@host'
+scp $zip "${target}:."
+if ($LASTEXITCODE -ne 0) { throw 'Transfer failed' }
+```
+
+In the authorized Linux shell, enter the four reviewed identities from the public receipt. The verification command opens no real data and runs no PBS submission. Use the existing allocation or review the packaged synthetic PBS wrapper separately. Keep logs and results outside the exact extracted tree.
+
+```bash
+set -euo pipefail
+umask 077
+tag=d075_cpu_integration_v1
+archive="$HOME/$tag.zip"
+read -r -p 'Reviewed source commit: ' commit
+read -r -p 'Reviewed archive SHA256: ' archive_sha
+read -r -p 'Reviewed manifest SHA256: ' manifest_sha
+read -r -p 'Reviewed file-index SHA256: ' index_sha
+[[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+for digest in "$archive_sha" "$manifest_sha" "$index_sha"; do [[ "$digest" =~ ^[0-9a-f]{64}$ ]]; done
+printf '%s  %s\n' "$archive_sha" "$archive" | sha256sum -c -
+private=$(mktemp -d "$HOME/$tag.XXXXXX")
+unzip -q "$archive" -d "$private"
+cd "$private/$tag"
+printf '%s  %s\n' "$manifest_sha" phase6_release_manifest.json "$index_sha" phase6_release.sha256 | sha256sum -c -
+sha256sum -c phase6_release.sha256
+unset PYTHONPYCACHEPREFIX
+export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=''
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+py="$HOME/.conda/envs/ddos_env/bin/python"
+test -x "$py"
+bash -n hpc/jobs/d075_cpu_integration_v1.pbs
+"$py" -B scripts/verify_d075_target_integration.py --archive "$archive" --commit "$commit" \
+  --archive-sha "$archive_sha" --manifest-sha "$manifest_sha" --index-sha "$index_sha" --output "$private/verification"
+printf 'Evidence directory: %s\n' "$private/verification"
+```
+
+Target acceptance requires the exact `ddos_env` versions, PyTorch `2.5.1+cu121` using CPU, 13 passes without skips, all nine generated ML units and both CPU DL interfaces, verified closed gates and matching release bytes before and after. The local Windows verification uses PyTorch `2.5.1+cpu` and records that build explicitly. This release omits real learner and GPU authority. The existing single-device GPU probe remains a separately approved step after scheduler binding is fixed.
+
+## Independent learner authorization and scheduling
+
+`learner_approval.py` builds the expected context from the pinned public pilot proposal and frozen fold support. Each unit binds the learner release, source inventory and acquisition-approval hash, exact model/fold B artifact and complete bundle digests, split and containment identities, preset and 50,000-row policy, full validation support, seed, configuration and resource limits, threshold 0.5, and a unique output. The grant validator checks separate owner-record bytes and digest against this independently built context. No command creates a grant. A D074 acquisition record cannot grant model fitting. The final production adapter must still independently verify the learner release, complete real preprocessing bundle and canonical paths on the target before it may open any inputs. Its real entry point remains an unconditional refusal in this release.
+
+The independent command shape below demonstrates that refusal for any one model/fold unit and is retained for later wiring to a separately approved production release. Use one unique run ID and output leaf per unit. The proposed resources stay at 1 CPU/8 GiB/2 hours for ML1 and 4 CPUs/16 GiB/4 hours for each of ML2 and ML3, all CPU-only. Keep at most two later approved CPU units in flight subject to current PBS and Lustre capacity. The 50,000-row fit cap, with the existing protected class/raw-label allocation, full eligible validation and fixed D040 threshold, remains a separate pilot decision.
+
+```bash
+model=ML1
+fold=1
+run_id=prepared_unit_001
+"$py" -B scripts/run_d075_integration.py --real-ml --model "$model" --fold "$fold" --run-id "$run_id"
+```
+
+## Phase 9 and Protocol B owner review
+
+Phase 9 coverage now checks the declared input raw-label denominator against actual segment replay support, counts emitted windows by label and reports zero-window labels explicitly. Preserve canonical chronology, verified event identity, partition-local history and fold-specific fitted state at any real interface. The packaged session exercises actual generated tensors and checkpoints without approving a real sequence run or operating a GPU. Production DL still needs approved sequence access, a reviewed tensor/checkpoint binding and explicit training authorization.
+
+The [exact provisional mapping table](../phase4/d075_provisional_taxonomy_v1.csv) carries all 19 raw labels, November group counts, recorded December group presence, candidate label/family and unresolved evidence. Its LF SHA256 is `29a81b4d77a3b75e3d2661886937fbea524e781bb79397a87db6135b3b7713ae`. It uses the pinned historical [Phase 4 inventory](../phase4/taxonomy_label_inventory.csv). December presence flags are historical aggregate evidence. They are excluded from fitting, tuning and split selection, and no December source was opened.
+
+The 11 raw labels recorded only in December are DrDoS_DNS, DrDoS_LDAP, DrDoS_MSSQL, DrDoS_NetBIOS, DrDoS_NTP, DrDoS_SNMP, DrDoS_SSDP, DrDoS_UDP, TFTP, UDP-lag and WebDDoS. LDAP, MSSQL, NetBIOS and UDP-lag candidates require capture/event evidence before aliases are approved. DrDoS_UDP and UDP stay separate. Reflection mechanism assignments, Portmap placement and WebDDoS closed-set versus unknown evaluation remain provisional. A November-only supervised fit cannot cover December-only raw leaves. Even if some aliases are confirmed, remaining leaves still require an approved support strategy. Group-level totals cannot establish feasible independent temporal blocks, minimum support or train/validation/test class coverage.
+
+The requested Protocol B owner decision should therefore cover the exact taxonomy and unknown-class treatment, a separate authorized data scope, capture/half-open block boundaries, class support and an independent holdout that preserves the current December lock. Use the existing block checker to reject overlaps and report missing fit/validation/test classes. Do not allocate a split from aggregate totals alone. Keep A as the task-specific reference pending revalidation, fit only within the approved training partition, and freeze any P1 behavioral grouping only after approved fit-side evidence. The new hierarchy router validates an explicitly supplied tree with opaque leaf IDs and records correct-parent conditional support alongside end-to-end decisions. It assumes no canonical taxonomy, learned group or confidence routing.
+
+Review the CPU release evidence, Fold 1 return when available, the future model/fold learner grant and unchanged pilot, Phase 9/GPU readiness, and Protocol B taxonomy/data scope together as separate decisions. No real job, fit or model evaluation was started by this checkpoint. P2/P3 remain deferred.

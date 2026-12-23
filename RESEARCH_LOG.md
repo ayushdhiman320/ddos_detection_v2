@@ -431,3 +431,7 @@ Recorded dependency-based work across Tracks A–D and linked the immediate prep
 ## D075 implementation — binary, temporal and taxonomy integration
 
 Implemented bounded shared ML1–ML3 fit sampling and separate full validation replay through the existing D040 accumulator. Added a bounded genuine-sequence replay, prepared-row bridge and DL1/DL2 batch evaluation, plus an authorized aggregate taxonomy report and generated Protocol B overlap/support checks. The unchanged D074 release and workflow remain independent. The checkpoint exercises generated inputs and published aggregates only. See `reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md`.
+
+## D075 follow-up — consolidated target preparation
+
+Prepared one CPU synthetic release, independent model/fold learner approval validation, exact sequence coverage reconciliation and taxonomy-independent hard routing. Exported the 19-label provisional mapping table with historical availability flags and no December source access. The target review remains pending. The local tests cover software behavior only. Fold 1 workflow, training and source authorizations were not touched.

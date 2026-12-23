@@ -1,0 +1,20 @@
+raw_label,november_group_rows,recorded_december_group_presence,candidate_label,candidate_family,unresolved,approval_status,source_sha256_lf
+BENIGN,56965,True,BENIGN,Not an attack family,None for binary negative label; hierarchy root is project-defined,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+DrDoS_DNS,0,True,DNS,Reflection,Cross-day capture/event equivalence is unverified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+DrDoS_LDAP,0,True,LDAP,Reflection,Cross-day capture/event equivalence is unverified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+DrDoS_MSSQL,0,True,MSSQL,Reflection,Cross-day capture/event equivalence is unverified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+DrDoS_NetBIOS,0,True,NetBIOS,Reflection,Cross-day capture/event equivalence is unverified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+DrDoS_NTP,0,True,NTP,Reflection,Extractor/capture generation identity remains unverified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+DrDoS_SNMP,0,True,SNMP,Reflection,Extractor/capture generation identity remains unverified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+DrDoS_SSDP,0,True,SSDP,Reflection,Extractor/capture generation identity remains unverified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+DrDoS_UDP,0,True,DrDoS_UDP (separate candidate leaf),Unresolved UDP mechanism,Conflicts within official description; relationship to raw UDP label is unproven,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+Syn,4891500,True,SYN flood,Exploitation,Canonical capitalization/name should be fixed by owner,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+TFTP,0,True,TFTP,Reflection,Confirm role in requested hierarchy,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+UDP-lag,0,True,UDPLag,Exploitation,Spelling alias to UDPLag is likely but capture/event identity not verified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+WebDDoS,0,True,WebDDoS,Web/application-layer DDoS candidate,Only 439 rows in existing group count; sufficiency by temporal block unknown,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+LDAP,1915122,False,LDAP candidate shared with DrDoS_LDAP,Reflection,Same name/mechanism does not prove cross-group capture equivalence,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+MSSQL,5787453,False,MSSQL candidate shared with DrDoS_MSSQL,Reflection,Same name/mechanism does not prove cross-group capture equivalence,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+NetBIOS,3657497,False,NetBIOS candidate shared with DrDoS_NetBIOS,Reflection,Same name/mechanism does not prove cross-group capture equivalence,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+Portmap,186960,False,Portmap,Reflection candidate,Detailed taxonomy prose does not explicitly place PortMap,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+UDP,3867155,False,UDP flood candidate (separate from DrDoS_UDP),Exploitation candidate; CIC page also calls UDP reflective,Keep separate from DrDoS_UDP; owner decision pending,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837
+UDPLag,1873,False,UDPLag candidate shared with UDP-lag,Exploitation,Spelling alias is likely but capture/event identity not verified,provisional,57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837

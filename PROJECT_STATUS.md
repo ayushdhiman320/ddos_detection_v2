@@ -5,6 +5,8 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
+The owner accepted the D075 integration checkpoint at `e18be3b1cad8b965b03daf8ccfddc9fc0192b474` for further preparation. A single immutable CPU synthetic integration release is prepared for target review, with independent binary learner authorization checks, sequence coverage verification and taxonomy-independent hard routing. Protocol B remains preparation-only, using the existing 19-label aggregate inventory. Real learner, GPU, Phase 9 and Protocol B gates remain separate. See the [consolidated checkpoint and owner review](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md).
+
 D075 implementation adds bounded ML1–ML3 fit sampling and full validation replay, bounded causal Phase 9 window batches connected to DL1/DL2, and a pinned Phase 4 aggregate reader with a generated Protocol B block validator. These paths are exercised locally on generated fixtures. D074 Fold 1 proceeds under its existing authorization, and all other real execution gates remain closed. See `reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md`.
 
 D075 adopts dependency-based parallel preparation. Keep the [D074 Fold 1 workflow](reports/dataset/phase6/PHASE6_6_B_FOLD1_APPROVED_RUNBOOK.md) in place. The current checkpoint does not inspect or infer its live execution state. Independent work can advance on the binary ML adapter and evaluation, Phase 9 and GPU binding, authorized aggregate taxonomy and gated hierarchy preparation, and research and deployment interfaces. See the [dependency graph, milestones and owner review batches](EXPERIMENT_PLAN.md#d075-dependency-based-core-execution-plan).
