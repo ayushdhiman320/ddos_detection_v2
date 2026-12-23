@@ -1246,3 +1246,7 @@ Propose the installed `ddos_env` as the common model runtime for ML1–ML3 and D
 ### D072 follow-up — descriptive Fold 3 and synthetic target CPU acceptance
 
 The owner authorized interpretation of the named Fold 3 result. Independent support, availability, signed rank and paired duration checks corroborate D068, with descriptive distribution shifts documented. The target evidence supports `ddos_env` acceptance for generated CPU compatibility. The GPU probe correctly refused eight visible devices under a one-device request. Scheduler binding requires validation independently of the CPU ML path. The pinned plan prepares acquisition and bounded ML review, with production contract, activation release and exact jobs still requiring separate decisions. See `reports/dataset/phase6/PHASE6_6_D072_FOLD3_AND_CPU_ACCEPTANCE.md`.
+
+## Decision ID: D073 — closed B acquisition candidate preparation
+
+The owner accepted the Fold 3 interpretation at `2c9a355ddafae5f967f8939ccacc06d1cab0c3d0`, D068, `ddos_env` generated CPU compatibility and the retained `pandas1.5.3` producer. Approved preparation of the shared two-pass-per-fold acquisition path subject to parity with independent model-specific fits, nine bound generated envelopes, synthetic-only verification and an immutable closed candidate release. A parity failure stops for owner review. No operational freeze, activation, real acquisition or ML run is approved. The 50,000-row methodology is a proposal. D040, Phase 9, GPU isolation and the experiment budget stay in force.

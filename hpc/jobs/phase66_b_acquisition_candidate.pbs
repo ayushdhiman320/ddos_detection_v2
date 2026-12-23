@@ -1,0 +1,26 @@
+#!/bin/bash
+#PBS -N ddos_b_acq_verify
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=08:00:00
+#PBS -r n
+#PBS -j oe
+
+set -Eeuo pipefail
+umask 077
+trap 'status=$?; printf "B_CANDIDATE_EXIT=%s finish=%s\n" "$status" "$(date -Is)"; exit "$status"' EXIT
+if [[ ${B_ACQ_MODE:-} != synthetic ]]; then
+  printf '%s\n' 'B_PRODUCTION_CLI=CLOSED' >&2
+  exit 78
+fi
+cd "${PBS_O_WORKDIR:?}"
+unset PYTHONPYCACHEPREFIX
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD/scripts"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES=''
+printf 'B_CANDIDATE_JOB=%s host=%s start=%s\n' "${PBS_JOBID:?}" "$(hostname)" "$(date -Is)"
+"${B_ACQ_PYTHON:?}" -B scripts/run_phase66_b_candidate.py --assert-closed
+"$B_ACQ_PYTHON" -B scripts/run_phase66_b_candidate.py --produce \
+  --archive "${B_ACQ_ARCHIVE:?}" --commit "${B_ACQ_COMMIT:?}" \
+  --archive-sha "${B_ACQ_ARCHIVE_SHA:?}" --manifest-sha "${B_ACQ_MANIFEST_SHA:?}" \
+  --index-sha "${B_ACQ_INDEX_SHA:?}" --output "${B_ACQ_GENERATED_DIR:?}"

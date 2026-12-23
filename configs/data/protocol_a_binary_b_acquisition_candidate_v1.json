@@ -1,0 +1,27 @@
+{
+  "schema": "phase66-b-production-acquisition-candidate-v1",
+  "status": "review_candidate_closed",
+  "operational_freeze_approved": false,
+  "production_enabled": false,
+  "release_id": "phase66_b_acquisition_candidate_v1",
+  "review_plan": {
+    "path": "reports/dataset/phase6/d072_followup_verification_v1/b_acquisition_review_manifest_v1.json",
+    "sha256_lf": "60eff403d1f2a410e4a618415a2efd6692bd19707588a4626d330816dbb2b67c"
+  },
+  "operation": "representation_b_shared_fit",
+  "folds": [1, 2, 3],
+  "profiles": {"ML1": "standard", "ML2": "none", "ML3": "none"},
+  "source_passes_per_fold": 2,
+  "feature_partition": "inner_fit",
+  "rows_per_chunk": 20000,
+  "resources": {"queue": "workq", "cpus": 1, "memory_gib": 8, "walltime": "08:00:00", "gpus": 0},
+  "minimum_headroom_bytes": 1073741824,
+  "future_binding_fields": ["operation", "activation_release_identity", "operational_freeze_decision_sha256",
+    "run_id", "fold_id", "manifest_sha256_lf", "support_reference_sha256_lf", "containment_sha256",
+    "representation_sha256", "decision_sha256", "config_sha256", "exact_source_allowlist",
+    "source_inventory_sha256", "canonical_dataset_root", "canonical_output_dir", "approval_path",
+    "chunk_size", "profiles", "resources", "producer_versions"],
+  "artifact_name": "fold_<n>/<ML1|ML2|ML3>/preprocessing_b.json",
+  "completion": "exclusive_output_bundle_index_with_atomic_final_marker",
+  "fallback_on_parity_failure": "stop_for_owner_review"
+}

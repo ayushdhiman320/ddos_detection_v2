@@ -5,6 +5,8 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
+The owner accepted the D072 Fold 3 interpretation at `2c9a355ddafae5f967f8939ccacc06d1cab0c3d0` and generated CPU compatibility, then approved the closed shared two-pass acquisition candidate subject to parity. The candidate verifies nine generated model/fold envelopes with separate producer and consumer runtimes. Production use, operational freeze and real artifact acquisition remain closed. See `reports/dataset/phase6/PHASE6_6_B_ACQUISITION_CANDIDATE_RUNBOOK.md`.
+
 The D072 result review independently verified the real November Fold 3 confirmation and target CPU compatibility downloads. Fold 3 corroborates the locked 59-feature D068 decision. The exact `ddos_env` stack is accepted for the generated CPU scope. GPU verification stopped at unconfirmed single-device PBS binding. The next owner decision covers the pinned acquisition proposal and production readiness. Operational freeze, real per-fold preprocessing, Phase 9 and all real training remain gated. See `reports/dataset/phase6/PHASE6_6_D072_FOLD3_AND_CPU_ACCEPTANCE.md`.
 
 The D072 binary environment follow-up proposes `ddos_env` for ML1–ML3 and DL1–DL2 and preserves `pandas1.5.3` for data processing. Locally verified generated CPU compatibility and the Representation B bridge are packaged with a separate CUDA probe. Target CPU and GPU acceptance remain pending. The owner reported the separately authorized real Fold 3 confirmation was running during preparation. This checkpoint did not inspect its source files, job, or results. See `reports/dataset/phase6/PHASE7_D072_DDOS_ENV_COMPATIBILITY.md`.
@@ -91,7 +93,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Review the verified D072 Fold 3 results and pinned acquisition proposal. Decide whether to approve production acquisition preparation and the shared-pass parity requirement. Operational freeze, independent per-fold fit approval, Phase 9 acceptance and real batched training remain separate.
+Review the closed acquisition candidate and its local release receipt. Accept target synthetic parity and review the future operational contract before any separate freeze decision. Exact per-fold fit approvals, Phase 9 and real batched training remain separate.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

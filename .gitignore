@@ -44,3 +44,4 @@ phase5_upload.tar.gz
 /.venv-producer-compat/
 /.venv-target-compat/
 /hpc/transfers/binary_ddos_env_synthetic_v1/
+/hpc/transfers/phase66_b_acquisition_candidate_v1/
