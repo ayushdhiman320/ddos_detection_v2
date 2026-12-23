@@ -66,8 +66,26 @@ def require_device(name):
     if name == "cpu":
         return torch.device("cpu")
     if name == "cuda" and torch.cuda.is_available():
+        if torch.cuda.device_count() != 1:
+            raise ValueError("CUDA requires exactly one scheduler-visible GPU")
         return torch.device("cuda")
     raise ValueError("requested CPU/CUDA runtime is unavailable")
+
+
+def refuse_real_temporal_training(*_args, **_kwargs):
+    raise PermissionError("real DL training is closed before source, sequence or checkpoint access")
+
+
+def evaluate_temporal_batches(model, batches, device):
+    """Score validated batches through the shared fixed-threshold accumulator."""
+    metrics = BinaryMetrics()
+    model.eval()
+    with torch.inference_mode():
+        for values, targets, raw_labels in batches:
+            x = torch.as_tensor(values, dtype=torch.float32, device=device)
+            scores = torch.sigmoid(model(x)).cpu().numpy()
+            metrics.update(scores, targets, raw_labels)
+    return metrics.report()
 
 
 def _fixture_windows(length):
@@ -138,19 +156,17 @@ def run_generated_dl(config, output):
     loaded = BinaryTemporal(config).to(device)
     loaded.load_state_dict(verified["state"])
     loaded.eval()
-    metrics = BinaryMetrics()
-    with torch.inference_mode():
-        for start in range(0,len(validation),config.batch_size):
-            ids = validation[start:start+config.batch_size]
-            pcs = torch.sigmoid(loaded(x[ids])).cpu().numpy()
-            metrics.update(pcs,y[ids].cpu().numpy(),[windows[i].anchor.raw_label for i in ids])
+    batches = ((x[ids], y[ids].cpu().numpy(), [windows[i].anchor.raw_label for i in ids])
+               for start in range(0, len(validation), config.batch_size)
+               for ids in [validation[start:start + config.batch_size]])
+    metrics = evaluate_temporal_batches(loaded, batches, device)
     peak,method = peak_memory()
     result = {"scope":"generated_synthetic_software_verification","status":"complete","fold_id":2,
               "model_id":config.model_id,"representation_sha256":SCHEMA_SHA256,
               "preprocessing_artifact_sha256":None,"feature_fixture":"generated finite sequence vectors",
               "model_artifact_sha256":sha256(checkpoint.read_bytes()),"sample_support":support,
               "hyperparameters":asdict(config),"seeds":{"fit":config.seed},"sequence_length":config.length,"train_steps":train_steps,
-              "metrics":metrics.report(),"software":{"torch":str(torch.__version__),"device":"cpu",
+              "metrics":metrics,"software":{"torch":str(torch.__version__),"device":"cpu",
                                                      "deterministic_algorithms":torch.are_deterministic_algorithms_enabled()},
               "resource_usage":{"elapsed_seconds":time.perf_counter()-started,"peak_memory_bytes":peak,"memory_method":method}}
     with (output/"result.json").open("x",encoding="utf-8",newline="\n") as stream:

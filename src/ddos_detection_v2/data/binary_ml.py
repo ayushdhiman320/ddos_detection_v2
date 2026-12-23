@@ -109,10 +109,28 @@ def evaluate_chunks(chunks):
     return metrics.report()
 
 
+def save_generated_checkpoint(model_id, estimator, output, *, seed, parameters):
+    """Round-trip only the checkpoint created by this process."""
+    if model_id == "ML3":
+        path = output / "generated_model.json"
+        if path.exists():
+            raise FileExistsError(path)
+        estimator.save_model(path)
+        clone = create_estimator(model_id, seed, generated_fixture=True, overrides=parameters)
+        clone.load_model(path)
+    else:
+        import joblib
+
+        path = output / "generated_model.joblib"
+        with path.open("xb") as stream:
+            joblib.dump(estimator, stream)
+        clone = joblib.load(path)
+    return path, clone
+
+
 def run_generated_estimator(model_id, root, *, seed=SEED):
     """Own the fixture source and fitted artifact; no path into an external dataset."""
     import tempfile
-    import joblib
 
     from .phase66_representation import (
         SCHEMA_SHA256, _fit_generated, _load_artifact, _save_new_artifact, _transform_generated, load_contract, sha256,
@@ -154,17 +172,7 @@ def run_generated_estimator(model_id, root, *, seed=SEED):
         parameters = ({"n_estimators":8,"n_jobs":1} if model_id in {"ML2","ML3"} else {"max_iter":80})
         estimator = create_estimator(model_id,seed,generated_fixture=True,overrides=parameters)
         estimator.fit(x[index],y[index])
-        if model_id == "ML3":
-            model_path = output / "generated_model.json"
-            estimator.save_model(model_path)
-            clone = create_estimator(model_id, seed, generated_fixture=True, overrides=parameters)
-            clone.load_model(model_path)
-        else:
-            model_path = output / "generated_model.joblib"
-            with model_path.open("xb") as stream:
-                joblib.dump(estimator, stream)
-            # Only reload these freshly produced bytes with the same dependency stack.
-            clone = joblib.load(model_path)
+        model_path, clone = save_generated_checkpoint(model_id, estimator, output, seed=seed, parameters=parameters)
         np.testing.assert_array_equal(attack_scores(estimator,x[val]),attack_scores(clone,x[val]))
         metrics = evaluate_chunks((attack_scores(clone,x[idx]),y[idx],[labels[i] for i in idx])
                                   for start in range(0,len(val),32) for idx in [val[start:start+32]])

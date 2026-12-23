@@ -1,0 +1,81 @@
+"""Preparation-only taxonomy evidence and generated Protocol B block checks."""
+import csv
+from collections import Counter
+from dataclasses import dataclass
+from io import StringIO
+from pathlib import Path
+
+from .phase66_representation import sha256
+
+EVIDENCE_PATH = "reports/dataset/phase4/taxonomy_label_inventory.csv"
+EVIDENCE_SHA = "57d3e0b58e542fbf82ea729546f3daba61610666f84443ef5ba4918a16480837"
+PARTITIONS = ("fit", "validation", "test")
+
+
+def refuse_protocol_b(*_args, **_kwargs):
+    raise PermissionError("Protocol B real source routing, fitting and scoring remain inactive")
+
+
+def taxonomy_review():
+    """Use the pinned published label inventory, with November support only."""
+    root = Path(__file__).resolve().parents[3]
+    payload = (root / EVIDENCE_PATH).read_bytes().replace(b"\r\n", b"\n")
+    if sha256(payload) != EVIDENCE_SHA:
+        raise ValueError("authorized taxonomy aggregate identity differs")
+    labels = {}
+    for row in csv.DictReader(StringIO(payload.decode("utf-8-sig"), newline="")):
+        label = row["raw_label"]
+        observed = row["count_CSV-03-11"]
+        if not label or label in labels or not (observed.isdecimal() or observed == "not observed"):
+            raise ValueError("invalid label or November support in taxonomy inventory")
+        labels[label] = {"november_group_rows": int(observed) if observed.isdecimal() else 0,
+                         "candidate_label": row["candidate_canonical_label"],
+                         "candidate_family": row["candidate_mechanism_family"],
+                         "unresolved": row["unresolved_issues"],
+                         "approved_mapping": None}
+    return {"scope": "authorized_aggregate_preparation_only", "source": EVIDENCE_PATH, "source_sha256_lf": EVIDENCE_SHA,
+            "support_scope": "November capture group aggregate, not a fit split", "raw_labels": labels,
+            "absent_in_november_group": sorted(k for k, v in labels.items() if not v["november_group_rows"]),
+            "retained_distinct_leaves_pending_review": ["DrDoS_UDP", "UDP"],
+            "candidate_aliases": [["DrDoS_LDAP", "LDAP"], ["DrDoS_MSSQL", "MSSQL"],
+                                  ["DrDoS_NetBIOS", "NetBIOS"], ["UDP-lag", "UDPLag"]],
+            "webddos": {"binary": "ATTACK", "closed_set": "provisional_exclusion", "unknown_evaluation": "candidate"},
+            "protocol_b_active": False}
+
+
+@dataclass(frozen=True)
+class GeneratedCaptureBlock:
+    block_id: str
+    capture: str
+    start: int
+    stop: int
+    partition: str
+    raw_label_counts: dict
+
+
+def review_generated_blocks(blocks, *, expected_labels):
+    """Check half-open partition separation and supervised coverage without assigning a split."""
+    expected = set(expected_labels)
+    if not expected or any(not isinstance(label, str) or not label for label in expected):
+        raise ValueError("declare a generated supervised label inventory")
+    identifiers = set()
+    counts = {part: Counter() for part in PARTITIONS}
+    previous_by_capture = {}
+    for block in sorted(blocks, key=lambda item: (item.capture, item.start, item.stop, item.block_id)):
+        if (not block.block_id or block.block_id in identifiers or not block.capture or type(block.start) is not int
+                or type(block.stop) is not int or block.start >= block.stop or block.partition not in PARTITIONS
+                or not block.raw_label_counts or any(not isinstance(label, str) or not label or type(n) is not int or n <= 0
+                                                      for label, n in block.raw_label_counts.items())):
+            raise ValueError("invalid generated capture block")
+        if block.capture in previous_by_capture and block.start < previous_by_capture[block.capture]:
+            raise ValueError("overlapping blocks in the same capture")
+        identifiers.add(block.block_id)
+        previous_by_capture[block.capture] = block.stop
+        counts[block.partition].update(block.raw_label_counts)
+    missing = {part: sorted(expected - total.keys()) for part, total in counts.items()}
+    return {"scope": "generated_block_verification_only", "protocol_b_active": False,
+            "raw_support": {part: dict(sorted(total.items())) for part, total in counts.items()},
+            "missing_supervised_labels": missing,
+            "unmapped_raw_labels": sorted(set().union(*(total.keys() for total in counts.values())) - expected),
+            "empty_partitions": [part for part, total in counts.items() if not total],
+            "generated_fit_coverage_met": not missing["fit"]}

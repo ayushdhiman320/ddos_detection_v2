@@ -191,13 +191,16 @@ class _BoundRows:
         self.report = None
 
     def __call__(self):
+        yield from self._read_partition("inner_fit")
+
+    def _read_partition(self, feature_partition):
         enforce_memory_limit()
         if _inspect_inventory(self.root, self.contract.baseline) != (self.files, self.inventory):
             raise ValueError("source identity changed before canonical replay")
         tracker = EligibilityAccumulator()
         for i, row in enumerate(iter_prepared_rows(
                 self.root, self.contract.baseline, self.plan, only_paths=list(self.files),
-                chunk_size=self.chunk_size, feature_partitions={"inner_fit"})):
+                chunk_size=self.chunk_size, feature_partitions={feature_partition})):
             if i % self.chunk_size == 0:
                 enforce_memory_limit()
             tracker.record(row)

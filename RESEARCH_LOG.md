@@ -427,3 +427,7 @@ Recorded the explicit owner approval for the immutable release and specification
 ## D075 — parallel preparation and core critical path
 
 Recorded dependency-based work across Tracks A–D and linked the immediate preparation and review packages to the accepted portfolio and evidence. Kept the active D074 Fold 1 operator workflow in place. Deferred P2/P3 until core and essential deliverables are complete. The plan reuses accepted verification within its recorded scope and calls for targeted checks on affected components. The 15-working-day horizon is conditional on approvals and measured HPC and GPU availability. This documentation checkpoint opened no data, ran no models, and made no HPC or activation changes.
+
+## D075 implementation — binary, temporal and taxonomy integration
+
+Implemented bounded shared ML1–ML3 fit sampling and separate full validation replay through the existing D040 accumulator. Added a bounded genuine-sequence replay, prepared-row bridge and DL1/DL2 batch evaluation, plus an authorized aggregate taxonomy report and generated Protocol B overlap/support checks. The unchanged D074 release and workflow remain independent. The checkpoint exercises generated inputs and published aggregates only. See `reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md`.
