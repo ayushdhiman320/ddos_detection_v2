@@ -1,0 +1,31 @@
+{
+  "release_id": "phase66_b_production_activation_v1",
+  "source_commit_sha": "5175b0bb27ff4d0c230be5d8c19e300640740388",
+  "archive_sha256": "9c21f38e3a937d763a073fc4e355e187a471d52f5f87da1c144efd12f1278b85",
+  "manifest_sha256": "2608eb8f52485f77c49d5966daaa660a3a5ef532a5f217bcf5f7a466d74c191f",
+  "file_index_sha256": "95a068b8a0b7b4a76caccbd4ba1a460ef96e31ab9a0583344b921d0d29d39ff1",
+  "members": 49,
+  "compiled_python_modules": 33,
+  "tests_passed": {
+    "phase66": 22,
+    "phase66_candidate": 6,
+    "phase66_b_activation": 5
+  },
+  "local_producer": {
+    "python": "3.11.11",
+    "numpy": "1.26.4",
+    "pandas": "1.5.3"
+  },
+  "production_style_generated_parity": {
+    "folds": [
+      1,
+      2,
+      3
+    ],
+    "artifact_bindings": 9,
+    "shared_full_passes_per_fold": 2
+  },
+  "operational_freeze_approved": false,
+  "owner_run_approvals_created": false,
+  "target_activation_verified": false
+}
