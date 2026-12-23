@@ -399,3 +399,7 @@ Generated CPU fixtures exercised all three ML interfaces and both neural archite
 ## 2026-12-23 D072 — target compatibility acceptance and Fold 3 activation preparation
 
 Verified the D070 target synthetic archive and extraction, exact release bytes, independent fixture support/paired diagnostics and acquired state with the local B loader. Recorded owner-reported terminal evidence separately. Prepared a dedicated Fold 3 candidate with independent approvals, one immutable run claim, quota/resource checks and aggregate-only publication. Prepared a read-only binary dependency and GPU inventory probe. No real analysis, fit, package transfer, HPC job or real training occurred.
+
+## D072 follow-up — binary target preparation
+
+Compared D071 APIs with the reported target versions and packaged a generated Representation B JSON bridge, five-model CPU smoke, and separate CUDA probe. Generated ML3 checkpoints now use native XGBoost JSON. Local CPU verification evidence, release identity, estimates and target acceptance commands are linked from `reports/dataset/phase6/PHASE7_D072_DDOS_ENV_COMPATIBILITY.md`. Compatibility testing produces no research figures or model performance results. Target CPU/GPU checks, Phase 9, per-fold real preprocessing and real training remain separately gated.

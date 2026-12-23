@@ -154,11 +154,17 @@ def run_generated_estimator(model_id, root, *, seed=SEED):
         parameters = ({"n_estimators":8,"n_jobs":1} if model_id in {"ML2","ML3"} else {"max_iter":80})
         estimator = create_estimator(model_id,seed,generated_fixture=True,overrides=parameters)
         estimator.fit(x[index],y[index])
-        model_path = output/"generated_model.joblib"
-        with model_path.open("xb") as stream:
-            joblib.dump(estimator,stream)
-        # Only reload these freshly produced local bytes; never deserialize external pickle artifacts.
-        clone = joblib.load(model_path)
+        if model_id == "ML3":
+            model_path = output / "generated_model.json"
+            estimator.save_model(model_path)
+            clone = create_estimator(model_id, seed, generated_fixture=True, overrides=parameters)
+            clone.load_model(model_path)
+        else:
+            model_path = output / "generated_model.joblib"
+            with model_path.open("xb") as stream:
+                joblib.dump(estimator, stream)
+            # Only reload these freshly produced bytes with the same dependency stack.
+            clone = joblib.load(model_path)
         np.testing.assert_array_equal(attack_scores(estimator,x[val]),attack_scores(clone,x[val]))
         metrics = evaluate_chunks((attack_scores(clone,x[idx]),y[idx],[labels[i] for i in idx])
                                   for start in range(0,len(val),32) for idx in [val[start:start+32]])

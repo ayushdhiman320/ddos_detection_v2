@@ -177,3 +177,5 @@ ML1, ML2 and ML3 share a synthetic Representation B fit, scoring and validation 
 ## D072 target dependency inventory
 
 Use the read-only binary diagnostic before any separately approved target synthetic compatibility checks. This preserves independent ML1–ML3 readiness and batching. DL remains dependent on genuine Phase 9 sequence acceptance and independently tested target GPU/runtime compatibility. The Fold 3 activation candidate does not change D040 or any model slot.
+
+The D072 follow-up proposes `ddos_env` for all five binary learners and keeps `pandas1.5.3` for data processing. The bridge verifies generated B artifact identity and numerical transformation in both stacks. CPU verification covers all five model implementations; target CUDA verification is an independent requirement for DL. Neither is a research experiment. Use the commands and acceptance criteria in `reports/dataset/phase6/PHASE7_D072_DDOS_ENV_COMPATIBILITY.md` after separate approval.

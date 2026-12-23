@@ -5,6 +5,9 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
+The D072 binary environment follow-up proposes `ddos_env` for ML1–ML3 and DL1–DL2 and preserves `pandas1.5.3` for data processing. Locally verified generated CPU compatibility and the Representation B bridge are packaged with a separate CUDA probe. Target CPU and GPU acceptance remain pending. The owner reported the separately authorized real Fold 3 confirmation was running during preparation. This checkpoint did not inspect its source files, job, or results. See `reports/dataset/phase6/PHASE7_D072_DDOS_ENV_COMPATIBILITY.md`.
+
+
 D072 accepts the exact D070 target synthetic release after independent verification of the results archive, confirmation statistics and acquired B artifact. It prepares a dedicated Fold 3 descriptive activation candidate for separate release and run approval. No source access or activation took place. Operational freeze, real per-fold fitting, Phase 9 and training remain separately gated. See reports/dataset/phase6/PHASE6_6_D072_CHECKPOINT.md.
 
 D071 records the restricted interpretation of the two verified Fold 3 members and local generated-only ML1–ML3, DL1–DL2, genuine sequence and D040 evaluation checks. The new D070 target-HPC evidence has not been supplied locally, so its acceptance and the prospective real Fold 3 activation remain pending. Operational B freeze, real per-fold fitting, Phase 9 activation and binary training remain separately gated. See reports/dataset/phase6/PHASE7_D071_BINARY_PREPARATION.md and reports/dataset/phase6/PHASE6_6_D071_FOLD3_ACTIVATION_REVIEW.md.

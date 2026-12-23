@@ -40,3 +40,7 @@ phase5_upload.tar.gz
 /.uv-d071/
 /hpc/transfers/d071_binary_synthetic_v1/
 /hpc/transfers/phase66_fold3_confirmation_activation_v1/
+/.uv-target-compat/
+/.venv-producer-compat/
+/.venv-target-compat/
+/hpc/transfers/binary_ddos_env_synthetic_v1/
