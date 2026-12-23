@@ -1,0 +1,81 @@
+{
+  "release_id": "binary_ddos_env_synthetic_v1",
+  "source_commit_sha": "e64d3bb96bdfe7dd0ef9fa8c3d32b2ca68b76ad7",
+  "archive_sha256": "e727a9fadf206923c967e41021a2dad2a83e500e9f123c3994129e02aaa652d7",
+  "manifest_sha256": "a1ed06d69743cc3c552e704b997c91d2dc91fbe73a9fb132e85c9bd3ed524a7e",
+  "file_index_sha256": "9465a9130f46dc78c4664227938f6a4dde2ef28d6ab32de3153331b8401b8cf7",
+  "member_count": 41,
+  "gpu_test_source_sha256": "56a67148cd775f8a8905131e72b71bdb2ac16a3797be17a7f5a65b68de05ea1e",
+  "local_extracted_tests": 11,
+  "local_compiled_modules": 33,
+  "target_cpu_verified": false,
+  "target_gpu_verified": false,
+  "real_execution_enabled": false,
+  "local_generated_cross_environment_evidence": {
+    "scope": "generated_cpu_software_verification",
+    "local_cpu_build": true,
+    "versions": {
+      "python": "3.10.20",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "xgboost": "3.2.0",
+      "joblib": "1.5.3",
+      "torch": "2.5.1+cpu"
+    },
+    "bridge": {
+      "ML1": {
+        "artifact_sha256": "7aa3495f3c6ec4b1bffff5cdcf80b01bdbfc70037ba6fd82a9ca83ea9042ed70",
+        "vectors_compared": 16,
+        "max_absolute_error": 0.0
+      },
+      "ML2": {
+        "artifact_sha256": "7e71756a8422b70fa3265d79e45f365defdf23d7606cb29b332ee8ead6e7d483",
+        "vectors_compared": 16,
+        "max_absolute_error": 0.0
+      },
+      "ML3": {
+        "artifact_sha256": "5f066f9e871d192e8976d76f5bee86d8528512929d0815616b90d13e76e37a46",
+        "vectors_compared": 16,
+        "max_absolute_error": 0.0
+      }
+    },
+    "models": {
+      "ML1": {
+        "status": "complete",
+        "elapsed_seconds": 2.3545417000132147,
+        "peak_memory_bytes": 278867968,
+        "memory_method": "Windows peak working set"
+      },
+      "ML2": {
+        "status": "complete",
+        "elapsed_seconds": 0.6208462999784388,
+        "peak_memory_bytes": 283570176,
+        "memory_method": "Windows peak working set"
+      },
+      "ML3": {
+        "status": "complete",
+        "elapsed_seconds": 1.857787200016901,
+        "peak_memory_bytes": 407867392,
+        "memory_method": "Windows peak working set"
+      },
+      "DL1": {
+        "status": "complete",
+        "elapsed_seconds": 4.084802700002911,
+        "peak_memory_bytes": 472346624,
+        "memory_method": "Windows peak working set"
+      },
+      "DL2": {
+        "status": "complete",
+        "elapsed_seconds": 0.06546569999773055,
+        "peak_memory_bytes": 476241920,
+        "memory_method": "Windows peak working set"
+      }
+    },
+    "producer_versions": {
+      "python": "3.11.11",
+      "numpy": "1.26.4",
+      "pandas": "1.5.3"
+    }
+  }
+}
