@@ -18,3 +18,6 @@ reports/dataset/phase6/phase66_fold3_readonly_confirmation_v1_001/activation_rev
 # Keep D072 aggregate export and rendered vector figure bytes stable.
 reports/dataset/phase6/d072_followup_verification_v1/* -text
 reports/figures/phase6_feature_engineering/d072_fold3_confirmation_v1/*.svg -text -diff
+
+# Preserve checksummed Phase 6.6 review proposal bytes across checkouts.
+reports/dataset/phase6/phase66_b_operational_freeze_review_v1/* -text

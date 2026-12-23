@@ -1,0 +1,107 @@
+{
+  "attack_threshold": 0.5,
+  "explicit_parameter_resolution": {
+    "ML1": {
+      "class_weight": null,
+      "penalty": "l2"
+    },
+    "ML2": {
+      "class_weight": null
+    },
+    "ML3": {
+      "objective": "binary:logistic",
+      "scale_pos_weight": 1
+    }
+  },
+  "fit_cap": 50000,
+  "fit_quotas_by_fold": {
+    "1": {
+      "BENIGN": 3846,
+      "Portmap": 1298
+    },
+    "2": {
+      "BENIGN": 10012,
+      "LDAP": 11759,
+      "MSSQL": 4626,
+      "NetBIOS": 22006,
+      "Portmap": 1597
+    },
+    "3": {
+      "BENIGN": 10017,
+      "LDAP": 5437,
+      "MSSQL": 15422,
+      "NetBIOS": 9930,
+      "Portmap": 981,
+      "UDP": 8213
+    }
+  },
+  "learner_runtime": "ddos_env",
+  "maximum_concurrent_cpu_units_proposed": 2,
+  "models": {
+    "ML1": {
+      "model": "Logistic Regression",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 200,
+        "solver": "lbfgs"
+      },
+      "resources": {
+        "cpus": 1,
+        "gpus": 0,
+        "ram_gib": 8,
+        "scaler": "standard",
+        "walltime": "02:00:00"
+      }
+    },
+    "ML2": {
+      "model": "Random Forest",
+      "parameters": {
+        "max_depth": 16,
+        "min_samples_leaf": 4,
+        "n_estimators": 200,
+        "n_jobs": 4
+      },
+      "resources": {
+        "cpus": 4,
+        "gpus": 0,
+        "ram_gib": 16,
+        "scaler": "none",
+        "walltime": "04:00:00"
+      }
+    },
+    "ML3": {
+      "model": "XGBoost",
+      "parameters": {
+        "colsample_bytree": 0.9,
+        "eval_metric": "logloss",
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 250,
+        "n_jobs": 4,
+        "subsample": 0.8,
+        "tree_method": "hist"
+      },
+      "resources": {
+        "cpus": 4,
+        "gpus": 0,
+        "ram_gib": 16,
+        "scaler": "none",
+        "walltime": "04:00:00"
+      }
+    }
+  },
+  "primary_folds": [
+    2,
+    3
+  ],
+  "producer_artifacts_required": true,
+  "protected_benign_cap": 10000,
+  "protected_per_raw_attack_cap": 500,
+  "seed": 20261202,
+  "selection": "fit-only stratified bottom-k, count-proportional largest remainder, lexical label tie-break",
+  "status": "proposal_only",
+  "stress_fold": 1,
+  "training_approved": false,
+  "validation": "all eligible at natural prevalence",
+  "weighting": "none beyond fit sampling"
+}

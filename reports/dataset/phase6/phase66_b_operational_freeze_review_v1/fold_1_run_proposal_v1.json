@@ -1,0 +1,92 @@
+{
+  "artifact_members": [
+    "bundle/ML1/preprocessing_b.json",
+    "bundle/ML2/preprocessing_b.json",
+    "bundle/ML3/preprocessing_b.json"
+  ],
+  "chunk_size": 20000,
+  "expected_rows_per_pass": 20364525,
+  "freeze_review_spec_sha256": "519e783cf2bf1fcad756d6546f20867aef80104f9dabe7f4b72cd2419d5377ce",
+  "full_passes": 2,
+  "grant_created": false,
+  "model_profiles": {
+    "ML1": "standard",
+    "ML2": "none",
+    "ML3": "none"
+  },
+  "output_relative_to_project": "artifacts/phase66_b/phase66_b_fold1_acquisition_001",
+  "pending_private_bindings": [
+    "canonical dataset and project roots",
+    "Lustre mount",
+    "approved stat inventory SHA256",
+    "private freeze record and SHA256",
+    "run-specific private approval and SHA256"
+  ],
+  "producer": {
+    "numpy": "1.26.4",
+    "pandas": "1.5.3",
+    "python": "3.11.11"
+  },
+  "proposed_run_id": "phase66_b_fold1_acquisition_001",
+  "release": {
+    "archive_sha256": "9c21f38e3a937d763a073fc4e355e187a471d52f5f87da1c144efd12f1278b85",
+    "file_index_sha256": "95a068b8a0b7b4a76caccbd4ba1a460ef96e31ab9a0583344b921d0d29d39ff1",
+    "manifest_sha256": "2608eb8f52485f77c49d5966daaa660a3a5ef532a5f217bcf5f7a466d74c191f",
+    "release_id": "phase66_b_production_activation_v1",
+    "source_commit_sha": "5175b0bb27ff4d0c230be5d8c19e300640740388"
+  },
+  "resources": {
+    "cpus": 1,
+    "gpus": 0,
+    "memory_gib": 8,
+    "queue": "workq",
+    "walltime": "08:00:00"
+  },
+  "schema": "phase66-b-per-fold-review-proposal-v1",
+  "scope": {
+    "fold": 1,
+    "fold_id": "coverage_priority_3fold-fold-1",
+    "manifest_id": "protocol_a_binary_coverage_priority_3fold_fold_1_frozen_v1_20261204",
+    "manifest_sha256_lf": "a2e848500d60321cf513c74c04633ab8d21869c89da8b070599c60a3a07578bc",
+    "split_intervals_sha256": "d0c95549aef2550b6c9d905da0d879c867f5a0f88d7faaf124be2e10dd30b40f",
+    "support": {
+      "inner_fit": {
+        "assigned_rows": 5167,
+        "eligible_binary_class_rows": {
+          "ATTACK": 1298,
+          "BENIGN": 3846
+        },
+        "eligible_raw_attack_label_rows": {
+          "Portmap": 1298
+        },
+        "eligible_rows": 5144,
+        "excluded_rows": 23
+      },
+      "inner_validation": {
+        "assigned_rows": 5764656,
+        "eligible_binary_class_rows": {
+          "ATTACK": 5757929,
+          "BENIGN": 6717
+        },
+        "eligible_raw_attack_label_rows": {
+          "LDAP": 1914811,
+          "NetBIOS": 3657497,
+          "Portmap": 185621
+        },
+        "eligible_rows": 5764646,
+        "excluded_rows": 10
+      }
+    },
+    "support_reference_sha256_lf": "da4a87db5a2b54933e08e0024676bc04ad68880def20ea5b9435a3ea388fc2be"
+  },
+  "source_allowlist": [
+    "CSV-03-11/03-11/LDAP.csv",
+    "CSV-03-11/03-11/MSSQL.csv",
+    "CSV-03-11/03-11/NetBIOS.csv",
+    "CSV-03-11/03-11/Portmap.csv",
+    "CSV-03-11/03-11/Syn.csv",
+    "CSV-03-11/03-11/UDP.csv",
+    "CSV-03-11/03-11/UDPLag.csv"
+  ],
+  "status": "proposal_only"
+}

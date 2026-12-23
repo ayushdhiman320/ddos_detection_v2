@@ -415,3 +415,7 @@ Prepared exclusive bundle publication, independently gated source and artifact i
 ## D073 follow-up — accepted target evidence and activation candidate
 
 Verified the downloaded target archive against its sidecar and extraction. Independently loaded all nine generated artifacts and reproduced 72 exact vectors. Accepted the closed candidate's 28-test target evidence. Prepared a separate activation candidate with private freeze and run records required independently at all real interfaces. Production-style parity and failure tests use generated rows and in-memory approval stubs exclusively. No real fits, approvals, jobs, December reads or training occurred.
+
+## D073 follow-up — production activation target verification and freeze review
+
+Verified nine target evidence members against their archive, repeated the exact ZIP regression suites and confirmed shared-pass parity through the target test identity and independent local execution. Recorded generated-only compatibility acceptance. Prepared the checksummed operational freeze specification, three fold-isolated run proposals and bounded CPU pilot methodology. Historical infrastructure clock discrepancy remains unresolved. PBS and quota snapshots inform planning only. No new jobs, source reads, private grants, real fits or models were created.

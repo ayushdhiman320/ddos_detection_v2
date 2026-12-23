@@ -5,6 +5,8 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
+The production activation ZIP passed target synthetic verification. Independent review matched all nine evidence files, reproduced all 33 generated tests from the reviewed ZIP and verified the scope of the PBS and Lustre snapshots. The immutable operational freeze specification and three per-fold run proposals are ready for owner review. Operational freeze, real fits, model training, December access and Phase 9 remain pending. See `reports/dataset/phase6/PHASE6_6_B_OPERATIONAL_FREEZE_REVIEW.md`.
+
 The D073 acquisition candidate passed independent target synthetic evidence verification, including all nine artifacts, three bundle completion markers, 28 tests and the recomputed 72-vector bridge. The distinct production activation candidate enforces independent CLI, adapter and loader checks and was prepared using generated-only local verification. Operational freeze, target verification of the new activation bytes and exact per-fold run approvals remain pending. See `reports/dataset/phase6/PHASE6_6_B_PRODUCTION_ACTIVATION_RUNBOOK.md`.
 
 The owner accepted the D072 Fold 3 interpretation at `2c9a355ddafae5f967f8939ccacc06d1cab0c3d0` and generated CPU compatibility, then approved the closed shared two-pass acquisition candidate subject to parity. The candidate verifies nine generated model/fold envelopes with separate producer and consumer runtimes. Production use, operational freeze and real artifact acquisition remain closed. See `reports/dataset/phase6/PHASE6_6_B_ACQUISITION_CANDIDATE_RUNBOOK.md`.
@@ -95,7 +97,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Review the separate production activation release and its target verification checklist before deciding operational freeze. Exact per-fold approvals, Phase 9 and real batched training remain separate.
+Review the immutable Phase 6.6 operational freeze specification and three exact per-fold proposals. Decide the freeze and each run separately. Real artifacts, Phase 7 training and Phase 9 remain separately gated.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

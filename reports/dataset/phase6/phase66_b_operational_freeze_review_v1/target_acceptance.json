@@ -1,0 +1,67 @@
+{
+  "absence_of_approval_refused": true,
+  "download_sha256": "ff0df91b0444d4ddb1c5dd8fef9c3ee1c8372097d8d7d2a639d43b643238ccdf",
+  "independent_local_parity_cases": 9,
+  "local_exact_release_verified_before_and_after": true,
+  "local_packaged_tests_passed": {
+    "phase66": 22,
+    "phase66_b_activation": 5,
+    "phase66_candidate": 6
+  },
+  "parity_cases_asserted_by_target_test": 9,
+  "pbs": {
+    "completion_exit_captured": false,
+    "gpu_requested": 0,
+    "memory_gib": 8,
+    "ncpus": 1,
+    "queue": "workq",
+    "snapshot_state": "running",
+    "synthetic_walltime": "00:30:00"
+  },
+  "real_execution_approved": false,
+  "release": {
+    "archive_sha256": "9c21f38e3a937d763a073fc4e355e187a471d52f5f87da1c144efd12f1278b85",
+    "file_index_sha256": "95a068b8a0b7b4a76caccbd4ba1a460ef96e31ab9a0583344b921d0d29d39ff1",
+    "manifest_sha256": "2608eb8f52485f77c49d5966daaa660a3a5ef532a5f217bcf5f7a466d74c191f",
+    "release_id": "phase66_b_production_activation_v1",
+    "source_commit_sha": "5175b0bb27ff4d0c230be5d8c19e300640740388"
+  },
+  "scope": "generated_only_target_acceptance",
+  "storage": {
+    "approximate_effective_headroom_g": 23.45,
+    "file_quota": "unlimited",
+    "grace": "clear",
+    "hard_quota_g": 200.0,
+    "human_readable_filesystem_available": "110T",
+    "live_kib_probe_verified": false,
+    "soft_quota_g": 100.0,
+    "user_files": 108613,
+    "user_used_g": 76.55
+  },
+  "target_release_pass_markers": [
+    "before",
+    "after"
+  ],
+  "target_synthetic_accepted": true,
+  "target_tests_passed": {
+    "phase66": 22,
+    "phase66_b_activation": 5,
+    "phase66_candidate": 6
+  },
+  "test_seconds": {
+    "phase66": 2.336,
+    "phase66_b_activation": 1.112,
+    "phase66_candidate": 1.624
+  },
+  "verified_members": {
+    "filesystem.log": "5039be7bdcfb671785ef9c72307cd90584c0ea03463c7422d0cc9ebac32117c3",
+    "pbs_resources.log": "7c37d9cd6fb4d756ca7726857252791c160095f195962d228c2c19b6f5f0e888",
+    "phase66.log": "7b578a7510d09b4759954cf046255744d59d42c4e8b82bad3cc4a46c739eb380",
+    "phase66_b_activation.log": "1cc92b7d8973eefc15a28e3f22d565f84102c135babcd4cad22cebd1dc327dc1",
+    "phase66_candidate.log": "6bbad63716865d66d287ce6867d54d783b8e78a9a316760ad234993c2cb149ff",
+    "quota.log": "2ee9b388cd9dfb9bfd1342bd2bab13539d62f5eb07aa2cded13cdf18877afc3a",
+    "real_refusal.log": "74f0fd6ba3ec3c166b5a93b5c8f4ab374947990ecffdf53b78dddf9cb97ab7d7",
+    "release_after.log": "f9c98ba2a144556830311d61bf7460afbd171ef4560274df1aff34b5837480ba",
+    "release_before.log": "f9c98ba2a144556830311d61bf7460afbd171ef4560274df1aff34b5837480ba"
+  }
+}

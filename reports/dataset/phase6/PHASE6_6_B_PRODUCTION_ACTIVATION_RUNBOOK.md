@@ -1,5 +1,7 @@
 # Representation B production activation candidate v1
 
+**Current owner checkpoint.** The exact activation target evidence has been accepted for generated-only verification. Use the [freeze review and three run proposals](PHASE6_6_B_OPERATIONAL_FREEZE_REVIEW.md) for current status and planning. The original ZIP and its embedded runbook remain immutable.
+
 **State.** The prior closed candidate has accepted target synthetic evidence. This distinct ZIP prepares the guarded production path. It requires a later owner decision on operational freeze and a distinct, exact run approval per fold. No operational approval record, real source traversal, production artifact or job submission belongs to this checkpoint.
 
 ## Accepted evidence and scope

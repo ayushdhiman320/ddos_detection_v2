@@ -1,0 +1,376 @@
+{
+  "chunk_size": 20000,
+  "cleaning_implementation_sha256": "a315aa3a47abccf63f6f61702d3aae83ef55c780e0ca5335d46f2803e55ecc68",
+  "configuration": {
+    "baseline_path": "configs/data/protocol_a_binary.json",
+    "baseline_sha256_lf": "3f5b65ec55a4f3c12b6f35c6f1e015288aad174b01590fb6fa24cb9f7ebb4b39",
+    "path": "configs/data/protocol_a_binary_representation_b_synthetic_v1.json",
+    "sha256_lf": "5412e16eb48892ebeb798c625908b77a9901198bb6a4ef0b7c7ca5a44e00d9be"
+  },
+  "containment_sha256": "546a29ceaba60fdaa82fc6474ea408745ffc1db7e41310dbde12410ff837a563",
+  "december_locked": true,
+  "decision": {
+    "id": "D068",
+    "path": "reports/dataset/phase6/phase65_d068_research_lock_v1/owner_approved_fold2_research_spec_v1.json",
+    "sha256_lf": "c437c627cdd709b3ec691d086f0b7c36374960189b18c3262f41938c375ece4f"
+  },
+  "evaluation": {
+    "aggregation": "unweighted arithmetic mean of Fold 2 and Fold 3",
+    "attack_threshold": 0.5,
+    "decision": "D040",
+    "primary_folds": [
+      2,
+      3
+    ],
+    "primary_metric": "binary_macro_f1",
+    "stress_fold": 1
+  },
+  "experiment_budget": {
+    "core": 14,
+    "optional": 2
+  },
+  "feature_partition": "inner_fit",
+  "folds": [
+    {
+      "fold": 1,
+      "fold_id": "coverage_priority_3fold-fold-1",
+      "manifest_id": "protocol_a_binary_coverage_priority_3fold_fold_1_frozen_v1_20261204",
+      "manifest_sha256_lf": "a2e848500d60321cf513c74c04633ab8d21869c89da8b070599c60a3a07578bc",
+      "split_intervals_sha256": "d0c95549aef2550b6c9d905da0d879c867f5a0f88d7faaf124be2e10dd30b40f",
+      "support": {
+        "inner_fit": {
+          "assigned_rows": 5167,
+          "eligible_binary_class_rows": {
+            "ATTACK": 1298,
+            "BENIGN": 3846
+          },
+          "eligible_raw_attack_label_rows": {
+            "Portmap": 1298
+          },
+          "eligible_rows": 5144,
+          "excluded_rows": 23
+        },
+        "inner_validation": {
+          "assigned_rows": 5764656,
+          "eligible_binary_class_rows": {
+            "ATTACK": 5757929,
+            "BENIGN": 6717
+          },
+          "eligible_raw_attack_label_rows": {
+            "LDAP": 1914811,
+            "NetBIOS": 3657497,
+            "Portmap": 185621
+          },
+          "eligible_rows": 5764646,
+          "excluded_rows": 10
+        }
+      },
+      "support_reference_sha256_lf": "da4a87db5a2b54933e08e0024676bc04ad68880def20ea5b9435a3ea388fc2be"
+    },
+    {
+      "fold": 2,
+      "fold_id": "coverage_priority_3fold-fold-2",
+      "manifest_id": "protocol_a_binary_coverage_priority_3fold_fold_2_frozen_v1_20261204",
+      "manifest_sha256_lf": "23886cabcd1447ff1e0226fd09dd90e299d70436a350688e17674d63be985a02",
+      "split_intervals_sha256": "59e1ece5d5db81bf9b1cdb7b834f5c325d8dabd219b76056ffdf36da0bed22c1",
+      "support": {
+        "inner_fit": {
+          "assigned_rows": 6473835,
+          "eligible_binary_class_rows": {
+            "ATTACK": 6461763,
+            "BENIGN": 12047
+          },
+          "eligible_raw_attack_label_rows": {
+            "LDAP": 1915122,
+            "MSSQL": 702184,
+            "NetBIOS": 3657497,
+            "Portmap": 186960
+          },
+          "eligible_rows": 6473810,
+          "excluded_rows": 25
+        },
+        "inner_validation": {
+          "assigned_rows": 5092330,
+          "eligible_binary_class_rows": {
+            "ATTACK": 5088392,
+            "BENIGN": 3275
+          },
+          "eligible_raw_attack_label_rows": {
+            "MSSQL": 2096790,
+            "UDP": 2991602
+          },
+          "eligible_rows": 5091667,
+          "excluded_rows": 663
+        }
+      },
+      "support_reference_sha256_lf": "f1d8ea3c4448039fad15ed5e0b956f4636f7dafbf75e0da747b657938c2db417"
+    },
+    {
+      "fold": 3,
+      "fold_id": "coverage_priority_3fold-fold-3",
+      "manifest_id": "protocol_a_binary_coverage_priority_3fold_fold_3_frozen_v1_20261204",
+      "manifest_sha256_lf": "9f97e5fad1949ebd28e2885d8835cb3ba308737a40fab060b3a1a82644e8e715",
+      "split_intervals_sha256": "343179fc13b7cd9180c03c23e37f6d0f902a52402db10e32c3533ba9404b7a17",
+      "support": {
+        "inner_fit": {
+          "assigned_rows": 14556097,
+          "eligible_binary_class_rows": {
+            "ATTACK": 14538634,
+            "BENIGN": 16830
+          },
+          "eligible_raw_attack_label_rows": {
+            "LDAP": 1915122,
+            "MSSQL": 5787453,
+            "NetBIOS": 3657497,
+            "Portmap": 186960,
+            "UDP": 2991602
+          },
+          "eligible_rows": 14555464,
+          "excluded_rows": 633
+        },
+        "inner_validation": {
+          "assigned_rows": 4890238,
+          "eligible_binary_class_rows": {
+            "ATTACK": 4885223,
+            "BENIGN": 4922
+          },
+          "eligible_raw_attack_label_rows": {
+            "Syn": 4882800,
+            "UDP": 550,
+            "UDPLag": 1873
+          },
+          "eligible_rows": 4890145,
+          "excluded_rows": 93
+        }
+      },
+      "support_reference_sha256_lf": "e5da6fb1a713d2fe9e0851aaadf1c7c9764f22edf86696a08c4f091b5fcf15cb"
+    }
+  ],
+  "full_passes_per_fold": 2,
+  "grant_created": false,
+  "method": {
+    "imputation": {
+      "fit_partition": "inner_fit_only",
+      "max_exact_values_per_feature": 25000,
+      "method": "median",
+      "reservoir_rows": 25000,
+      "seed": 20261202
+    },
+    "replacement": {
+      "algorithm": "phase64-stable-log1p-v1",
+      "formula": "log1p(x / s)",
+      "output": "LOG-DURATION",
+      "source": "Flow Duration"
+    },
+    "scale": {
+      "algorithm": "blake2b64-bottom-k-type7-positive-median-v1",
+      "capacity": 100000,
+      "diagnostic_seed": 20261206,
+      "minimum_positive": 100,
+      "reference_seed": 20261205
+    },
+    "scaling_profiles": {
+      "none": {
+        "kind": "none"
+      },
+      "standard": {
+        "kind": "standard",
+        "variance_convention": "population",
+        "zero_variance_scale": 1.0
+      }
+    }
+  },
+  "minimum_headroom_bytes": 1073741824,
+  "producer": {
+    "numpy": "1.26.4",
+    "pandas": "1.5.3",
+    "python": "3.11.11"
+  },
+  "profiles": {
+    "ML1": "standard",
+    "ML2": "none",
+    "ML3": "none"
+  },
+  "release": {
+    "archive_sha256": "9c21f38e3a937d763a073fc4e355e187a471d52f5f87da1c144efd12f1278b85",
+    "file_index_sha256": "95a068b8a0b7b4a76caccbd4ba1a460ef96e31ab9a0583344b921d0d29d39ff1",
+    "manifest_sha256": "2608eb8f52485f77c49d5966daaa660a3a5ef532a5f217bcf5f7a466d74c191f",
+    "release_id": "phase66_b_production_activation_v1",
+    "source_commit_sha": "5175b0bb27ff4d0c230be5d8c19e300640740388"
+  },
+  "representation_a_ordered": [
+    "Source Port",
+    "Destination Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Bwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Fwd IAT Min",
+    "Bwd IAT Total",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Bwd Header Length",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "CWE Flag Count",
+    "Down/Up Ratio",
+    "Average Packet Size",
+    "Avg Fwd Segment Size",
+    "Avg Bwd Segment Size",
+    "Subflow Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Subflow Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "act_data_pkt_fwd",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min",
+    "Inbound"
+  ],
+  "representation_b_ordered": [
+    "Source Port",
+    "Destination Port",
+    "Protocol",
+    "LOG-DURATION",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Bwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Fwd IAT Min",
+    "Bwd IAT Total",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Bwd Header Length",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "CWE Flag Count",
+    "Down/Up Ratio",
+    "Average Packet Size",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "act_data_pkt_fwd",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min",
+    "Inbound"
+  ],
+  "representation_b_schema_sha256": "3888118cd6edb5ae37ba9cfe90fe610e6e916d02754a587afa91294358f0e44f",
+  "resources": {
+    "cpus": 1,
+    "gpus": 0,
+    "memory_gib": 8,
+    "queue": "workq",
+    "walltime": "08:00:00"
+  },
+  "schema": "phase66-b-operational-freeze-review-v1",
+  "separate_gates": [
+    "per_fold_run_approval",
+    "real_ml_training",
+    "phase9_sequences",
+    "gpu_binding",
+    "protocol_b",
+    "deployment"
+  ],
+  "source_allowlist": [
+    "CSV-03-11/03-11/LDAP.csv",
+    "CSV-03-11/03-11/MSSQL.csv",
+    "CSV-03-11/03-11/NetBIOS.csv",
+    "CSV-03-11/03-11/Portmap.csv",
+    "CSV-03-11/03-11/Syn.csv",
+    "CSV-03-11/03-11/UDP.csv",
+    "CSV-03-11/03-11/UDPLag.csv"
+  ],
+  "source_exclusions_ordered": [
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "Bwd URG Flags",
+    "FIN Flag Count",
+    "PSH Flag Count",
+    "ECE Flag Count",
+    "Fwd Avg Bytes/Bulk",
+    "Fwd Avg Packets/Bulk",
+    "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk",
+    "Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate",
+    "SimillarHTTP",
+    "Fwd Header Length",
+    "Fwd Header Length.1",
+    "min_seg_size_forward"
+  ],
+  "status": "owner_review_pending",
+  "target_acceptance_sha256": "01ec2f9b8752207bd88aa0b5d7ae880634b3862f02a53fce8687d5f9dfdf183a"
+}

@@ -1254,3 +1254,7 @@ The owner accepted the Fold 3 interpretation at `2c9a355ddafae5f967f8939ccacc06d
 ### D073 follow-up — target acceptance and production activation preparation
 
 Accept the exact closed candidate's target results following independent archive, extraction, test, bundle, artifact and consumer verification. Prepare one distinct production activation release and guard each real acquisition with separately reviewed immutable freeze and run records. The prepared release does not grant either approval. Preserve shared two-pass parity, D068 and D040, the producer and model runtimes, and all independent GPU/sequence/training gates. See `reports/dataset/phase6/PHASE6_6_B_PRODUCTION_ACTIVATION_RUNBOOK.md`.
+
+### D073 follow-up — activation target acceptance and operational freeze proposal
+
+Accept target compatibility of the immutable production activation release for generated-only verification after independent checks of all nine members, before/after release markers, 33 tests and fixture parity. PBS allocation and human-readable Lustre logs are point-in-time evidence. Propose the exact public freeze specification and three distinct per-fold private authorization contexts for separate owner decisions. No freeze grant, run approval or training approval has been created. Use Fold 1 first if approved, and reassess live quotas, scheduler limits and I/O before considering overlap. D068, D040, all 16 exclusions, the December lock and the 14 core plus two optional budget remain authoritative. See `reports/dataset/phase6/PHASE6_6_B_OPERATIONAL_FREEZE_REVIEW.md`.
