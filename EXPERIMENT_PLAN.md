@@ -173,3 +173,7 @@ Prepare ML1–ML3 as one development track and DL1–DL2 alongside genuine Phase
 ## D071 generated-only implementation
 
 ML1, ML2 and ML3 share a synthetic Representation B fit, scoring and validation interface. DL1 and DL2 use genuine synthetic temporal windows, independently gated from any real sequence activation. The [preparation report](reports/dataset/phase6/PHASE7_D071_BINARY_PREPARATION.md) records proposed settings and imbalance policy, hardware estimates, artifact binding and the refusal-only PBS draft. Real fitting, batch submission, D040 evaluation and sequence activation remain separately gated. No experiment slot was added.
+
+## D072 target dependency inventory
+
+Use the read-only binary diagnostic before any separately approved target synthetic compatibility checks. This preserves independent ML1–ML3 readiness and batching. DL remains dependent on genuine Phase 9 sequence acceptance and independently tested target GPU/runtime compatibility. The Fold 3 activation candidate does not change D040 or any model slot.

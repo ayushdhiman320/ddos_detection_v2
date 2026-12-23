@@ -1,0 +1,82 @@
+{
+  "decision": "D072",
+  "accepted_target_synthetic_compatibility": true,
+  "release": {
+    "release_id": "phase66_d070_paths_synthetic_v1",
+    "source_commit_sha": "f7bf702426e0e7beb49e18a1184a7a2429904b67",
+    "archive_sha256": "9bab1de4d0c4ac14314ac66a87618bb86518d3af1e8d6f335cf57ac224c8d9e3",
+    "manifest_sha256": "911800d70d987f2a6504539b8153c80244abeeafb86143e42cda2dbe2e3c94b4",
+    "file_index_sha256": "1c669cd55e2e24d0291478cfdfbbab13e851b6d551301a58079d3167a39f0ad3",
+    "archive_bytes": 115526,
+    "member_count": 41,
+    "scope": "two_generated_synthetic_paths_only",
+    "local_extracted_verification": "passed",
+    "local_extracted_tests": 22,
+    "target_hpc_verified": false,
+    "target_versions": {
+      "python": "3.11.11",
+      "pandas": "1.5.3",
+      "numpy": "1.26.4"
+    }
+  },
+  "results_archive_sha256": "7b6e941104140fc987dbcacf3a6bce927532fcc470b254124e2eea8c8f813698",
+  "exact_regular_members": [
+    "generated_fold3_descriptive_confirmation/confirmation.json",
+    "generated_fold3_descriptive_confirmation/verification.json",
+    "generated_representation_b_fit/artifact/preprocessing_b.json",
+    "generated_representation_b_fit/artifact/preprocessing_b.json.sha256",
+    "generated_representation_b_fit/verification.json"
+  ],
+  "independent": {
+    "archive_extract_and_release_git_bytes_matched": true,
+    "loader_accepted": true,
+    "fixture_support_scale_and_correlations_verified": true,
+    "target_software_from_fitted_artifact": {
+      "numpy": "1.26.4",
+      "pandas": "1.5.3",
+      "python": "3.11.11"
+    }
+  },
+  "owner_terminal": {
+    "tests_passed": 22,
+    "test_seconds": 2.551,
+    "no_skips": true,
+    "both_cli_and_adapter_gates_closed": true,
+    "both_real_requests_rejected": true,
+    "pre_post_release_checks": true,
+    "marker": "D070_TARGET_SYNTHETIC_VERIFICATION=PASS",
+    "independently_rerun_on_target": false
+  },
+  "confirmation_summary": {
+    "scope": "generated_synthetic_only",
+    "operation": "fold3_descriptive_confirmation",
+    "fold_id": "coverage_priority_3fold-fold-3",
+    "real_execution_enabled": false,
+    "source_passes": 1,
+    "fixture_rows": 3000,
+    "chunk_size": 137,
+    "elapsed_seconds": 0.38269403018057346,
+    "peak_memory_bytes": 102760448,
+    "memory_method": "resource.ru_maxrss peak RSS",
+    "report_sha256": "9d8daeb5c59e0ad68e82d131cdece1bc3603636c477aeab1a9164f8aa65c6d9a",
+    "pair_observations": 28,
+    "classification": "corroborated"
+  },
+  "acquisition_summary": {
+    "scope": "generated_synthetic_only",
+    "operation": "representation_b_fit",
+    "fold_id": "coverage_priority_3fold-fold-2",
+    "real_execution_enabled": false,
+    "source_passes": 2,
+    "fixture_rows": 3000,
+    "chunk_size": 137,
+    "elapsed_seconds": 0.357934826053679,
+    "peak_memory_bytes": 103809024,
+    "memory_method": "resource.ru_maxrss peak RSS",
+    "artifact_sha256": "830d4355084d9e2384eed0efe9e523dc6bb265534e7ea467dad1c00e55e693c9",
+    "fit_rows": 900,
+    "reference_positive_n": 600,
+    "reference_scale": 1496.5
+  },
+  "real_activation_approved": false
+}

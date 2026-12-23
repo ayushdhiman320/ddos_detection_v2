@@ -395,3 +395,7 @@ Independently verified the original Phase 6.6 target result archive, extracted i
 Revalidated only the two nominated Fold 3 members and reconciled 20,364,525 routed rows and 14,555,464 eligible fit rows, including 16,830 BENIGN. Remaining B availability, seven paired rank checks and positive-log-scale diagnostics require the separately gated confirmation. Published the immutable activation review proposal without a real activation archive. The exact D070 target bundle remains pending.
 
 Generated CPU fixtures exercised all three ML interfaces and both neural architectures, temporal availability and split isolation, known-answer binary metrics, and serialization. These are synthetic software checks, not a completed research experiment or accuracy result. No original source, December data, real model fit or HPC job was used.
+
+## 2026-12-23 D072 — target compatibility acceptance and Fold 3 activation preparation
+
+Verified the D070 target synthetic archive and extraction, exact release bytes, independent fixture support/paired diagnostics and acquired state with the local B loader. Recorded owner-reported terminal evidence separately. Prepared a dedicated Fold 3 candidate with independent approvals, one immutable run claim, quota/resource checks and aggregate-only publication. Prepared a read-only binary dependency and GPU inventory probe. No real analysis, fit, package transfer, HPC job or real training occurred.
