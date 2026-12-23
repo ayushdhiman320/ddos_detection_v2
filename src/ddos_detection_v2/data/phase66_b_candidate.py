@@ -68,6 +68,10 @@ def fit_shared_generated(contract, plan, replay):
     """Two passes: estimate duration scale, then compute medians and standardization once."""
     if type(replay) is not CandidateReplay or replay.passes:
         raise ValueError("shared fit requires a new, generated candidate replay")
+    return _fit_shared(contract, plan, replay)
+
+
+def _fit_shared(contract, plan, replay, *, production=False):
     if {key: contract.profile(model) for key, model in MODELS.items()} != PROFILES:
         raise ValueError("candidate model profiles differ from D068")
     standard = _fit_bound_generated(contract, plan, MODELS["ML1"], replay)
@@ -77,12 +81,13 @@ def fit_shared_generated(contract, plan, replay):
         "scaler_scale": dict.fromkeys(contract.output_order, 1.0),
         "scaler_statistics": {name: {"method": "none", "exact": True} for name in contract.output_order},
     }
-    documents = {"ML1": standard}
-    for key in ("ML2", "ML3"):
+    documents = {}
+    for key in MODELS:
         model = MODELS[key]
-        doc = {**standard, **_artifact_binding(contract, plan, model, replay.inventory),
-               "fit_state": unscaled, "fit_state_sha256": sha256(_json_bytes(unscaled))}
-        _validate_artifact(doc, contract, plan, model, replay.inventory)
+        state = standard["fit_state"] if key == "ML1" else unscaled
+        doc = {**standard, **_artifact_binding(contract, plan, model, replay.inventory, production=production),
+               "fit_state": state, "fit_state_sha256": sha256(_json_bytes(state))}
+        _validate_artifact(doc, contract, plan, model, replay.inventory, production=production)
         documents[key] = doc
     return documents
 
@@ -115,8 +120,16 @@ def publish_generated(directory, binding, documents, contract, plan, support):
     """Publish a write-once bundle; consumers require the final marker and all members."""
     if binding["scope"] != SCOPE or binding["production_enabled"] is not False or documents.keys() != MODELS.keys():
         raise ValueError("invalid generated publication scope or artifact inventory")
+    return _publish_member_bundle(directory, binding, documents, contract, plan, support)
+
+
+def _publish_member_bundle(directory, binding, documents, contract, plan, support, *, production=False):
+    if documents.keys() != MODELS.keys():
+        raise ValueError("unexpected model inventory")
     for code, doc in documents.items():
-        state, _ = _validate_artifact(doc, contract, plan, MODELS[code], binding["source_inventory_sha256"])
+        state, _ = _validate_artifact(doc, contract, plan, MODELS[code], binding["source_inventory_sha256"], production=production)
+        if production and doc["software"] != binding["producer"]:
+            raise ValueError("artifact producer versions differ from the production binding")
         verify_support_reference(state.eligibility_report, support, fold_id=plan.fold_id)
     directory.mkdir(exist_ok=False)
     hashes = {}
@@ -136,6 +149,11 @@ def load_generated_bundle(directory, *, expected_digest, binding, contract, plan
     """Validate all three members against independent expected run, fold and source bindings."""
     if binding["scope"] != SCOPE or binding["production_enabled"] is not False:
         raise PermissionError("only generated candidate artifacts are loadable")
+    return _load_member_bundle(directory, expected_digest=expected_digest, binding=binding, contract=contract,
+                               plan=plan, support=support)
+
+
+def _load_member_bundle(directory, *, expected_digest, binding, contract, plan, support, production=False):
     directory = Path(directory)
     names = {f"{model}/preprocessing_b.json{suffix}" for model in MODELS for suffix in ("", ".sha256")}
     members = list(directory.rglob("*"))
@@ -160,7 +178,9 @@ def load_generated_bundle(directory, *, expected_digest, binding, contract, plan
                 or sidecar != f"{sha256(raw)}  preprocessing_b.json\n".encode("ascii")):
             raise ValueError(f"{code} artifact checksum differs")
         doc = _strict_json(raw)
-        state, scale = _validate_artifact(doc, contract, plan, model, binding["source_inventory_sha256"])
+        state, scale = _validate_artifact(doc, contract, plan, model, binding["source_inventory_sha256"], production=production)
+        if production and doc["software"] != binding["producer"]:
+            raise ValueError("artifact producer versions differ from the production binding")
         if state.eligibility_report["total_rows"] != binding["source_rows"]:
             raise ValueError("candidate artifact total rows differ")
         verify_support_reference(state.eligibility_report, support, fold_id=plan.fold_id)

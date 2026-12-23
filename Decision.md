@@ -1250,3 +1250,7 @@ The owner authorized interpretation of the named Fold 3 result. Independent supp
 ## Decision ID: D073 — closed B acquisition candidate preparation
 
 The owner accepted the Fold 3 interpretation at `2c9a355ddafae5f967f8939ccacc06d1cab0c3d0`, D068, `ddos_env` generated CPU compatibility and the retained `pandas1.5.3` producer. Approved preparation of the shared two-pass-per-fold acquisition path subject to parity with independent model-specific fits, nine bound generated envelopes, synthetic-only verification and an immutable closed candidate release. A parity failure stops for owner review. No operational freeze, activation, real acquisition or ML run is approved. The 50,000-row methodology is a proposal. D040, Phase 9, GPU isolation and the experiment budget stay in force.
+
+### D073 follow-up — target acceptance and production activation preparation
+
+Accept the exact closed candidate's target results following independent archive, extraction, test, bundle, artifact and consumer verification. Prepare one distinct production activation release and guard each real acquisition with separately reviewed immutable freeze and run records. The prepared release does not grant either approval. Preserve shared two-pass parity, D068 and D040, the producer and model runtimes, and all independent GPU/sequence/training gates. See `reports/dataset/phase6/PHASE6_6_B_PRODUCTION_ACTIVATION_RUNBOOK.md`.

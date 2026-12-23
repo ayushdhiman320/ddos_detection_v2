@@ -193,9 +193,10 @@ def _fit_generated(contract, plan, model, rows, source_inventory_sha256):
     return doc
 
 
-def _artifact_binding(contract, plan, model, inventory):
+def _artifact_binding(contract, plan, model, inventory, *, production=False):
     return {
-        "artifact_schema": ARTIFACT_SCHEMA, "scope": "generated_synthetic_only",
+        "artifact_schema": "phase66-representation-b-production-artifact-v1" if production else ARTIFACT_SCHEMA,
+        "scope": "real_november_fold_inner_fit" if production else "generated_synthetic_only",
         "representation_id": contract.proposal["representation_id"], "decision_sha256": DECISION_SHA256,
         "representation_config_sha256": CONFIG_SHA256, "estimator_schema_sha256": SCHEMA_SHA256,
         "estimator_features": list(contract.output_order), "estimator_dtype": "float64",
@@ -206,8 +207,8 @@ def _artifact_binding(contract, plan, model, inventory):
     }
 
 
-def _validate_artifact(doc, contract, plan, model, source_inventory_sha256):
-    expected = _artifact_binding(contract, plan, model, source_inventory_sha256)
+def _validate_artifact(doc, contract, plan, model, source_inventory_sha256, *, production=False):
+    expected = _artifact_binding(contract, plan, model, source_inventory_sha256, production=production)
     _require(set(doc) == set(expected) | {"fit_state", "fit_state_sha256", "log_scale_samples", "software"}
              and all(doc[key] == value for key, value in expected.items()), "artifact representation, fold, source or profile differs")
     _require(_is_digest(source_inventory_sha256), "invalid source-inventory fingerprint")

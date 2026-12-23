@@ -411,3 +411,7 @@ Verified the named Fold 3 archive and application receipt, reconciled 20,364,525
 ## D073 — closed acquisition candidate
 
 Prepared exclusive bundle publication, independently gated source and artifact interfaces, and an immutable generated-verification release. Local candidate replay compares all three model states for all three folds with independent fits. The closed-mode and cross-environment evidence is software verification. No additional traffic statistics, research figures, real artifacts, model training or target execution occurred.
+
+## D073 follow-up — accepted target evidence and activation candidate
+
+Verified the downloaded target archive against its sidecar and extraction. Independently loaded all nine generated artifacts and reproduced 72 exact vectors. Accepted the closed candidate's 28-test target evidence. Prepared a separate activation candidate with private freeze and run records required independently at all real interfaces. Production-style parity and failure tests use generated rows and in-memory approval stubs exclusively. No real fits, approvals, jobs, December reads or training occurred.

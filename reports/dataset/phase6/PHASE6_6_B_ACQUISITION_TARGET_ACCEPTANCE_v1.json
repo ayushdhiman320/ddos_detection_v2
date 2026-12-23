@@ -1,0 +1,125 @@
+{
+  "scope": "target_generated_compatibility_only",
+  "target_accepted": true,
+  "real_execution_authorized": false,
+  "release": {
+    "release_id": "phase66_b_acquisition_candidate_v1",
+    "source_commit_sha": "fc272acc756ffd169342d2bd84bf9aff1c1df46b",
+    "archive_sha256": "8cbd0c84e11f67dc3feb4f022f62b0009de59a1b3eea12509e05b28e23a26de0",
+    "manifest_sha256": "be00d7673d6ee5f1f85d9c58458ee13d6a7e0e3deefb03c4028ba91371e2452e",
+    "file_index_sha256": "083707a5538bdcf342673c0f68650156f028a6b98a61231a401667d255ad686b"
+  },
+  "download_sha256": "f7886faf07e7e463e868c02b8f66383208514b9359ab25b5e6a68059ef98f149",
+  "producer_receipt_sha256": "230ed931d43d9407533157486eebc9129a6c299afd086cf8b4cf2cc1591f5318",
+  "consumer_receipt_sha256": "d8a22d1db788b04bccb0b5600166e157463d09c996619de7ea292ec9aea80c5d",
+  "verified_files": 34,
+  "tests_passed": {
+    "phase66_tests.log": 22,
+    "candidate_tests.log": 6
+  },
+  "test_seconds": {
+    "phase66_tests.log": 2.521,
+    "candidate_tests.log": 1.584
+  },
+  "folds": {
+    "1": {
+      "artifact_sha256": {
+        "ML1": "bf0aaeb8d246712e45704b6a43869f19c984e40a33f8e0a2057a1339010925ff",
+        "ML2": "f6a80fad3aba02607a69d5a10a34c8762923dc806c5ed278f700984a3e45f10e",
+        "ML3": "6786389d449e23f41d9bd235aaf3e7571d04f66a5e2466431e1fb9ee15e81731"
+      },
+      "bundle_sha256": "b98eaee0d33d1b5d1b56302120b7e91d1a1ab0d0e355c31d837dd2f098a2f5b5",
+      "exact_model_parity": [
+        "ML1",
+        "ML2",
+        "ML3"
+      ],
+      "fit_rows": 180,
+      "independent_reference_passes": 6,
+      "shared_source_passes": 2,
+      "source_inventory_sha256": "860a7c4c807a56008ab40cbc3f89cca434447bba47b2d7d1150a59027260ce59"
+    },
+    "2": {
+      "artifact_sha256": {
+        "ML1": "5551f5420c69a548656c8bcde62aad85fb6c0cbadeb528f3b38a4a23b4ddcd68",
+        "ML2": "b7fd334ada68ee48eb2c7f248cab9b9a62763556ccb865e109a6a614516c025a",
+        "ML3": "f5e66d6e75edcd944ffb756ee1f715baf13a4024b97778ac1070a97d2075c84e"
+      },
+      "bundle_sha256": "60a52282e6577a17bb2ec76143832c44f4213006691ace60d3af5a029738ef9c",
+      "exact_model_parity": [
+        "ML1",
+        "ML2",
+        "ML3"
+      ],
+      "fit_rows": 180,
+      "independent_reference_passes": 6,
+      "shared_source_passes": 2,
+      "source_inventory_sha256": "74692cfcab3acaf08a4b33830789fdcb19c280f194e4f7f2864deaced58aa87e"
+    },
+    "3": {
+      "artifact_sha256": {
+        "ML1": "43e5be5bfe8ba830ff0127c833534c685086867fbd0d54f2611f8c0066e7c610",
+        "ML2": "8b9c43c0d38abbec90fb3dbd5c7c284881fff1b140064ebd561536092af7e882",
+        "ML3": "d4ecc1cff977ec1dec13b9d26d15c7475b8fef89e78bb1b648bbfa2e7a04b6c5"
+      },
+      "bundle_sha256": "c5202671e84425fc614de6dc1f484029d6513e7ec33c887e735b2d6411c05eb8",
+      "exact_model_parity": [
+        "ML1",
+        "ML2",
+        "ML3"
+      ],
+      "fit_rows": 180,
+      "independent_reference_passes": 6,
+      "shared_source_passes": 2,
+      "source_inventory_sha256": "2dd9e2ae9606448cc356dd9d323f1a849f0f52bce9915913ee717c2433d51953"
+    }
+  },
+  "independent_cross_environment": {
+    "comparisons": {
+      "fold_1/ML1": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      },
+      "fold_1/ML2": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      },
+      "fold_1/ML3": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      },
+      "fold_2/ML1": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      },
+      "fold_2/ML2": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      },
+      "fold_2/ML3": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      },
+      "fold_3/ML1": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      },
+      "fold_3/ML2": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      },
+      "fold_3/ML3": {
+        "max_absolute_error": 0.0,
+        "vectors_compared": 8
+      }
+    },
+    "producer_receipt_sha256": "230ed931d43d9407533157486eebc9129a6c299afd086cf8b4cf2cc1591f5318",
+    "production_enabled": false,
+    "scope": "generated_candidate_cross_environment_verification_only",
+    "versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "python": "3.10.20"
+    }
+  }
+}
