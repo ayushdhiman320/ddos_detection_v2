@@ -443,3 +443,7 @@ Reconciled the target archive, two extracted files, receipt, exact stack, 13 tes
 ## D075 follow-up — confirmed Fold 1 deletion and independent interface work
 
 The supplied scheduler trace shows a delete request followed by `TermJob`. The first pass stopped after 9,800,000 routed rows. PBS exit 271 and stageout 1 were reported, with no completion marker and an empty claimed output directory. The administrator's reason remains unresolved. Recorded an `_002` recovery proposal without creating approvals or submissions. Prepared CPU-wave checks, bounded generated DL evaluation with coverage reconciliation, generated candidate leaf/holdout review, and streaming hard-routing support accounting. Retained the accepted target evidence without rerunning it.
+
+## D075 follow-up — consolidated independent implementation
+
+Prepared the independent model/fold worker and its production artifact-binding checks, temporary ordered Phase 9 replay and coverage assessment, November class-coverage comparison and H1–H3/P1 fit-stage targets. Recorded one taxonomy and Protocol B owner-review package. New checks use generated fixtures and published aggregate evidence. No accepted verification was repeated, and the Fold 1 proposal and all real gates remain in force.

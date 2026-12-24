@@ -5,6 +5,8 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
+The owner accepted `bd5755bcd4d81aaaa572ff685f3dd4d411b40f1d`. Consolidated D075 preparation adds independent learner unit execution on generated fixtures, production-format byte binding, bounded Phase 9 ordering and assessment, a [single Protocol B owner-review package](reports/dataset/phase4/D075_PROTOCOL_B_OWNER_REVIEW.md), and fit-only hierarchy stage targets. Fold 1 recovery remains review-only pending administrator clarification and explicit retry approval. All real learner, GPU, sequence, Protocol B and December gates remain closed.
+
 The owner accepted the D075 target CPU verification and independent checkpoint at `8f9d0ea7ab23af530d71143d57e15c5d9fc6b688`. Supplied diagnostics confirm an administrator delete request terminated D074 Fold 1 in pass 1. The reason remains unknown. Preserve the failed attempt and await administrator clarification and separate owner approval for the proposed `_002` retry. Independent learner waves, Phase 9 evaluation and Protocol B/hierarchy preparation advance with real gates closed. See the [recovery proposal](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md#fold-1-termination-and-review-only-recovery).
 
 The owner accepted the D075 integration checkpoint at `e18be3b1cad8b965b03daf8ccfddc9fc0192b474` for further preparation. It led to the immutable CPU release, independent learner authorization checks, sequence coverage verification and taxonomy-independent hard routing. Protocol B remains preparation-only using the existing 19-label aggregate inventory. See the [consolidated checkpoint](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md).

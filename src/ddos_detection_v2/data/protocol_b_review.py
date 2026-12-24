@@ -60,6 +60,22 @@ def write_provisional_mapping(path):
                              "approval_status": "provisional", "source_sha256_lf": EVIDENCE_SHA})
 
 
+def review_november_development_feasibility():
+    """Quantify coverage constraints from the pinned aggregate without choosing a taxonomy or split."""
+    evidence = taxonomy_review()
+    observed = evidence["raw_labels"]
+    provisional_aliases = evidence["candidate_aliases"]
+    missing_raw = set(evidence["recorded_december_only_labels"])
+    potentially_covered = {old for old, candidate in provisional_aliases if old in missing_raw
+                           and observed[candidate]["november_group_rows"] > 0}
+    return {"scope": "published_capture_group_aggregate_only", "source_sha256_lf": evidence["source_sha256_lf"],
+            "november_observed_raw_labels": sorted(k for k, v in observed.items() if v["november_group_rows"]),
+            "december_only_raw_labels": sorted(missing_raw), "unapproved_alias_coverage": sorted(potentially_covered),
+            "still_missing_if_all_four_aliases_approved": sorted(missing_raw - potentially_covered),
+            "independent_holdout_established": False, "capture_block_coverage_established": False,
+            "protocol_b_active": False}
+
+
 @dataclass(frozen=True)
 class GeneratedCaptureBlock:
     block_id: str

@@ -6,7 +6,7 @@ from .binary_evaluation import THRESHOLD
 from .binary_ml import MODELS, SEED, refuse_real_training
 from .containment import CONTAINMENT_POLICY_SHA256, fingerprint_intervals
 from .phase66_acquisition import FOLD_HASHES, load_frozen_scope
-from .phase66_representation import DECISION_SHA256, SCHEMA_SHA256, _json_bytes, _strict_json, sha256
+from .phase66_representation import DECISION_SHA256, SCHEMA_SHA256, _json_bytes, _strict_json, _validate_artifact, sha256
 
 PILOT_PATH = "reports/dataset/phase6/phase66_b_operational_freeze_review_v1/ml_pilot_proposal_v1.json"
 PILOT_SHA = "099827a7c1b490f90105d70eec8a6ff8ff7770c79f916e327be47b252bf0ebfc"
@@ -101,6 +101,28 @@ def verify_production_acceptance(raw, expected_sha, binding):
     if _json_bytes(receipt) != _json_bytes(expected):
         raise PermissionError("production acceptance does not match this learner and completed acquisition")
     return expected_sha
+
+
+def check_production_learner_inputs(*, binding, approval, acquisition_acceptance, artifact_bytes, contract, plan):
+    """Reconcile already-read bytes at the future worker boundary; no path or fit is opened."""
+    verify_learner_grant(*approval, binding)
+    verify_production_acceptance(*acquisition_acceptance, binding)
+    provenance = binding["preprocessing"]
+    if (sha256(artifact_bytes) != provenance["artifact_sha256"] or plan.fold_id != binding["fold_id"]
+            or fingerprint_intervals(plan) != binding["split_intervals_sha256"]):
+        raise PermissionError("worker artifact bytes or frozen fold identity differ")
+    artifact = _strict_json(artifact_bytes)
+    from .phase66_b_activation import PRODUCER
+
+    if artifact["software"] != PRODUCER:
+        raise PermissionError("worker preprocessing artifact producer differs")
+    state, scale = _validate_artifact(artifact, contract, plan, MODELS[binding["model"]][0],
+                                      provenance["source_inventory_sha256"], production=True)
+    fit = binding["expected_fit"]
+    labels = {"BENIGN": fit["eligible_binary_class_rows"]["BENIGN"], **fit["eligible_raw_attack_label_rows"]}
+    if state.fit_row_count != fit["eligible_rows"] or state.fit_raw_label_counts != labels:
+        raise PermissionError("worker preprocessing artifact fit support differs")
+    return state, scale
 
 
 def refuse_unactivated_learner(*_args, **_kwargs):

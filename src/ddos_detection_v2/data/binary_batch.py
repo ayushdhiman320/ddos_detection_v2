@@ -102,18 +102,21 @@ def matrices(rows, states, contract, plan):
             for code, (state, scale) in states.items()}
 
 
-def publish_generated_batch(output, replay, artifacts, *, fold, seed=SEED, chunk_size=32):
-    """Exercise batch integration with generated artifacts and a registered fixture only."""
-    if (type(replay) is not GeneratedBatchReplay or replay.passes or artifacts.keys() != MODELS.keys()
+def publish_generated_batch(output, replay, artifacts, *, fold, seed=SEED, chunk_size=32, model=None):
+    """Exercise a fold batch or an independently scheduled unit on a fresh registered fixture."""
+    selected = tuple(MODELS) if model is None else (model,)
+    if (type(replay) is not GeneratedBatchReplay or replay.passes or set(artifacts) != set(selected)
+            or any(code not in MODELS for code in selected)
             or fold not in (1, 2, 3) or replay.plan.fold_id != f"coverage_priority_3fold-fold-{fold}"
             or not 1 <= chunk_size <= 20_000):
         raise ValueError("batch requires matched, unused generated inputs")
     started = time.monotonic()
     contract, plan = replay.contract, replay.plan
     states, digests = {}, {}
-    for code, (model, _, _) in MODELS.items():
+    for code in selected:
+        model_name = MODELS[code][0]
         path = artifacts[code]
-        doc, state, scale = _load_artifact(path, contract, plan, model, replay.inventory)
+        doc, state, scale = _load_artifact(path, contract, plan, model_name, replay.inventory)
         if doc["fit_state"]["fit_raw_label_counts"] != label_support(replay.support, "inner_fit"):
             raise ValueError("artifact fit support differs from the independent reference")
         raw = path.read_bytes()
@@ -129,9 +132,9 @@ def publish_generated_batch(output, replay, artifacts, *, fold, seed=SEED, chunk
     output.mkdir(exist_ok=False)
     candidates = matrices(sample, states, contract, plan)
     target = np.asarray([row.target for row in sample])
-    parameters = {code: ({"max_iter": 80} if code == "ML1" else {"n_estimators": 8, "n_jobs": 1}) for code in MODELS}
+    parameters = {code: ({"max_iter": 80} if code == "ML1" else {"n_estimators": 8, "n_jobs": 1}) for code in selected}
     learners, paths, checkpoints = {}, {}, {}
-    for code in MODELS:
+    for code in selected:
         (output / code).mkdir()
         trained = create_estimator(code, seed, generated_fixture=True, overrides=parameters[code])
         trained.fit(candidates[code], target)
@@ -142,7 +145,7 @@ def publish_generated_batch(output, replay, artifacts, *, fold, seed=SEED, chunk
         checkpoints[code] = sha256(model_path.read_bytes())
     del candidates, sample
 
-    metrics = {code: BinaryMetrics() for code in MODELS}
+    metrics = {code: BinaryMetrics() for code in selected}
     observed = Counter()
     buffer = []
 
@@ -166,7 +169,8 @@ def publish_generated_batch(output, replay, artifacts, *, fold, seed=SEED, chunk
     peak, method = peak_memory()
     timing = {"elapsed_seconds": time.monotonic() - started, "peak_memory_bytes": peak, "memory_method": method}
     manifest = {}
-    for code, (_, scaler, defaults) in MODELS.items():
+    for code in selected:
+        _, scaler, defaults = MODELS[code]
         result = {"scope": SCOPE, "status": "complete", "model_id": code, "fold_id": fold,
                   "representation_sha256": SCHEMA_SHA256, "split_manifest_id": plan.manifest_id,
                   "split_intervals_sha256": states[code][0].split_intervals_sha256,
@@ -181,7 +185,7 @@ def publish_generated_batch(output, replay, artifacts, *, fold, seed=SEED, chunk
         manifest[path.relative_to(output).as_posix()] = _write(path, result)
         manifest[paths[code].relative_to(output).as_posix()] = checkpoints[code]
     summary = {"scope": SCOPE, "fit_passes": 1, "validation_passes": 1, "fit_sample_rows": sum(quotas.values()),
-               "validation_rows": sum(observed.values()), "fold_id": fold, "model_ids": list(MODELS), "files": manifest}
+               "validation_rows": sum(observed.values()), "fold_id": fold, "model_ids": list(selected), "files": manifest}
     complete = _write(output / "batch.json", summary)
     with (output / ".complete.pending").open("x", encoding="ascii", newline="\n") as stream:
         stream.write(f"{complete}\n")
@@ -196,11 +200,14 @@ def _write(path, value):
     return sha256(payload)
 
 
-def read_generated_batch(output, *, fold):
+def read_generated_batch(output, *, fold, model=None):
     """Accept only a complete, checksum-consistent generated batch."""
     output = Path(output)
-    expected = {f"{code}/result.json" for code in MODELS} | {
-        f"{code}/generated_model.{('json' if code == 'ML3' else 'joblib')}" for code in MODELS}
+    selected = tuple(MODELS) if model is None else (model,)
+    if any(code not in MODELS for code in selected):
+        raise ValueError("unknown generated model selection")
+    expected = {f"{code}/result.json" for code in selected} | {
+        f"{code}/generated_model.{('json' if code == 'ML3' else 'joblib')}" for code in selected}
     files = {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()}
     if output.is_symlink() or any(p.is_symlink() for p in output.rglob("*")) or files != expected | {"batch.json", "COMPLETE"}:
         raise ValueError("incomplete generated batch inventory")
@@ -208,7 +215,7 @@ def read_generated_batch(output, *, fold):
     if (output / "COMPLETE").read_bytes() != f"{sha256(raw)}\n".encode("ascii"):
         raise ValueError("generated batch completion digest differs")
     bundle = _strict_json(raw)
-    if bundle["scope"] != SCOPE or bundle["fold_id"] != fold or set(bundle["files"]) != expected:
+    if bundle["scope"] != SCOPE or bundle["fold_id"] != fold or bundle["model_ids"] != list(selected) or set(bundle["files"]) != expected:
         raise ValueError("wrong generated batch context")
     for name, value in bundle["files"].items():
         if sha256((output / name).read_bytes()) != value:

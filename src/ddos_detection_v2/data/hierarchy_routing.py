@@ -99,3 +99,14 @@ def evaluate_generated_hierarchy(router, observations, *, raw_to_leaf):
     return {"scope": "generated_hard_routing_only", **counts.report(),
             "raw_end_to_end": {raw: {"support": rows, "correct": raw_correct[raw]}
                                for raw, rows in sorted(raw_support.items())}}
+
+
+def generated_stage_targets(router, labels, *, raw_to_leaf, fit_partition):
+    """Stream teacher-forced stage targets from supplied fit observations and routes."""
+    if fit_partition != "inner_fit" or not raw_to_leaf or any(leaf not in router.leaves for leaf in raw_to_leaf.values()):
+        raise ValueError("hierarchy stage preparation requires an explicit fit-only mapping")
+    for raw_label, value in labels:
+        if raw_label not in raw_to_leaf:
+            raise ValueError("unmapped raw hierarchy fit label")
+        for stage, decision in router.paths[raw_to_leaf[raw_label]]:
+            yield stage, decision, raw_label, value

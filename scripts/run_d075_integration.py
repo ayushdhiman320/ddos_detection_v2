@@ -19,15 +19,17 @@ from ddos_detection_v2.data.protocol_b_review import refuse_protocol_b, taxonomy
 from run_phase66_b_candidate import fixture
 
 
-def run_batch(output, fold):
+def run_batch(output, fold, model=None):
     contract = load_contract(ROOT)
     plan, _ = load_frozen_scope(ROOT, fold)
     with fixture(contract, plan) as (source, support):
         with TemporaryDirectory(prefix="d075-batch-artifacts-") as directory:
             replay = CandidateReplay(source, contract, plan, support, 73)
             documents = fit_shared_generated(contract, plan, replay)
-            paths = {code: _save_new_artifact(Path(directory) / code, doc) for code, doc in documents.items()}
-            return publish_generated_batch(output, GeneratedBatchReplay(source, contract, plan, support, 127), paths, fold=fold)
+            paths = {code: _save_new_artifact(Path(directory) / code, doc) for code, doc in documents.items()
+                     if model is None or code == model}
+            return publish_generated_batch(output, GeneratedBatchReplay(source, contract, plan, support, 127),
+                                           paths, fold=fold, model=model)
 
 
 def main():
@@ -49,8 +51,8 @@ def main():
                 cli.error(str(exc))
     if args.output is None or args.output.exists():
         cli.error("a new output path is required")
-    if args.model is not None or args.run_id is not None:
-        cli.error("model and run identities belong to the closed real learner entry point")
+    if args.run_id is not None or (args.model is not None and not args.synthetic_batch):
+        cli.error("a model can select a generated unit; real run identities remain closed")
     if args.taxonomy_review:
         with args.output.open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(taxonomy_review(), stream, indent=2)
@@ -60,7 +62,7 @@ def main():
     else:
         if args.fold is None:
             cli.error("a generated fold identifier is required")
-        print(json.dumps(run_batch(args.output, args.fold), indent=2))
+        print(json.dumps(run_batch(args.output, args.fold, args.model), indent=2))
 
 
 if __name__ == "__main__":
