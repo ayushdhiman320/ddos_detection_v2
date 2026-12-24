@@ -1,5 +1,6 @@
 """Taxonomy-independent hard routing and conditional support accounting."""
 from collections import Counter
+from itertools import islice
 
 
 class HierarchyRouter:
@@ -110,3 +111,36 @@ def generated_stage_targets(router, labels, *, raw_to_leaf, fit_partition):
             raise ValueError("unmapped raw hierarchy fit label")
         for stage, decision in router.paths[raw_to_leaf[raw_label]]:
             yield stage, decision, raw_label, value
+
+
+def evaluate_generated_specialists(router, observations, *, raw_to_leaf, specialists, batch_size):
+    """Batch only observations routed to each specialist, then report end-to-end counts."""
+    if set(specialists) != set(router.routes) or not all(callable(p) for p in specialists.values()):
+        raise ValueError("every supplied stage requires exactly one specialist interface")
+    if type(batch_size) is not int or batch_size < 1:
+        raise ValueError("specialist batch size must be bounded and positive")
+
+    def decisions():
+        source = iter(observations)
+        while rows := list(islice(source, batch_size)):
+            if any(raw not in raw_to_leaf for raw, _ in rows):
+                raise ValueError("unmapped raw hierarchy label")
+            trace = [{} for _ in rows]
+            active = {router.root: list(range(len(rows)))}
+            while active:
+                stage, indices = active.popitem()
+                predictions = iter(specialists[stage]([rows[i][1] for i in indices]))
+                choices = list(islice(predictions, len(indices) + 1))
+                if len(choices) != len(indices):
+                    raise ValueError("specialist returned a different number of decisions than routed inputs")
+                for index, choice in zip(indices, choices):
+                    if not isinstance(choice, str) or choice not in router.routes[stage]:
+                        raise ValueError("specialist decision is outside the supplied route table")
+                    trace[index][stage] = choice
+                    child = router.routes[stage][choice]
+                    if child in router.routes:
+                        active.setdefault(child, []).append(index)
+            for (raw, _), path in zip(rows, trace):
+                yield raw, path.__getitem__
+
+    return evaluate_generated_hierarchy(router, decisions(), raw_to_leaf=raw_to_leaf)

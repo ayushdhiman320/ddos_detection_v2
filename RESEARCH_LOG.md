@@ -447,3 +447,7 @@ The supplied scheduler trace shows a delete request followed by `TermJob`. The f
 ## D075 follow-up — consolidated independent implementation
 
 Prepared the independent model/fold worker and its production artifact-binding checks, temporary ordered Phase 9 replay and coverage assessment, November class-coverage comparison and H1–H3/P1 fit-stage targets. Recorded one taxonomy and Protocol B owner-review package. New checks use generated fixtures and published aggregate evidence. No accepted verification was repeated, and the Fold 1 proposal and all real gates remain in force.
+
+## D075 follow-up — consolidated dependency checkpoint
+
+Recorded the owner-reported queued Fold 1 retry. Added CPU wave planning and mixed-unit consolidation, independent aggregate coverage for Phase 9, shared bounded DL1/DL2 training interfaces on generated data, specialist routing, Protocol B support conservation, and a D040 table and figure interface. Ten targeted regressions passed in 4.316 seconds, 44 Python modules compiled and the generated Agg figure rendered in memory at 300 DPI. Prior target release verification carries forward for its accepted scope. This checkpoint used no real source or GPU and issued no releases or HPC submissions.

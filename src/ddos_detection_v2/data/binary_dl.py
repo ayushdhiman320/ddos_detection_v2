@@ -88,7 +88,7 @@ def evaluate_temporal_batches(model, batches, device):
     return metrics.report()
 
 
-def evaluate_generated_validation_segments(model, segments, *, fold):
+def evaluate_generated_validation_segments(model, segments, *, fold, expected_segments=None):
     """Score generated held-out windows only, releasing metrics after coverage reconciliation."""
     seen = set()
     verified = []
@@ -96,8 +96,11 @@ def evaluate_generated_validation_segments(model, segments, *, fold):
     def batches():
         for replay, rows, expected_raw in segments:
             scope = replay.segment
-            if scope[0] != fold or scope[1] != "inner_validation" or scope in seen or replay.length != model.config.length:
+            if (scope[0] != fold or scope[1] != "inner_validation" or scope in seen
+                    or replay.length != model.config.length):
                 raise ValueError("wrong or repeated held-out temporal segment")
+            if expected_segments is not None and (scope not in expected_segments or expected_segments[scope] != expected_raw):
+                raise ValueError("held-out temporal segment differs from its independent declaration")
             seen.add(scope)
             yield from generated_window_batches(replay.windows(rows), segment=scope, length=model.config.length,
                                                 batch_size=model.config.batch_size)
@@ -105,7 +108,8 @@ def evaluate_generated_validation_segments(model, segments, *, fold):
 
     metrics = evaluate_temporal_batches(model, batches(), require_device("cpu"))
     emitted = sum(item["emitted_windows"] for item in verified)
-    if not emitted or metrics["evaluated_rows"] != emitted:
+    if (not emitted or metrics["evaluated_rows"] != emitted
+            or (expected_segments is not None and seen != expected_segments.keys())):
         raise ValueError("held-out temporal evaluation lacks complete window support")
     return {"scope": "generated_temporal_validation_only", "fold": fold,
             "segments": len(verified), "verified_window_rows": emitted, "metrics": metrics}
@@ -120,6 +124,73 @@ def _fixture_windows(length):
             vectors.append(Flow("fold-2",partition,"generated",str(offset),offset+i,offset+(i+1)*5000,1,
                                 (offset,offset+400_000),values,target,"Syn" if target else "BENIGN"))
     return list(build_generated_windows(vectors,length=length))
+
+
+def _fit_temporal_batches(config, fit_batches, tuning_batches, output, device):
+    """Shared bounded training core. Each factory supplies a fresh fit-side replay per epoch."""
+    model = BinaryTemporal(config).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config.lr)
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, patience=config.lr_patience)
+    criterion = nn.BCEWithLogitsLoss(pos_weight=torch.tensor(config.positive_loss_weight, device=device))
+
+    def epoch(batches, *, train):
+        model.train(train)
+        total, rows, steps = 0.0, 0, 0
+        with torch.set_grad_enabled(train):
+            for values, targets in batches:
+                x = torch.as_tensor(values, dtype=torch.float32, device=device)
+                y = torch.as_tensor(targets, dtype=torch.float32, device=device)
+                if (y.ndim != 1 or not 1 <= len(y) <= config.batch_size or len(y) != len(x)
+                        or not ((y == 0) | (y == 1)).all()):
+                    raise ValueError("bounded temporal batches require aligned binary targets")
+                if train:
+                    optimizer.zero_grad(set_to_none=True)
+                loss = criterion(model(x), y)
+                numeric = float(loss.detach())
+                if not np.isfinite(numeric):
+                    raise ValueError("temporal epoch produced nonfinite loss")
+                if train:
+                    loss.backward()
+                    optimizer.step()
+                total += numeric * len(y)
+                rows += len(y)
+                steps += 1
+        if not rows:
+            raise ValueError("fit and fit-only tuning each require complete, nonempty batches")
+        return total / rows, rows, steps
+
+    best, stale, checkpoint = float("inf"), 0, None
+    history = []
+    for index in range(config.epochs):
+        fit_loss, fit_rows, steps = epoch(fit_batches(), train=True)
+        loss, tuning_rows, _ = epoch(tuning_batches(), train=False)
+        if history and (fit_rows, tuning_rows) != (history[0]["fit_rows"], history[0]["tuning_rows"]):
+            raise ValueError("temporal fit-side row support changed between epochs")
+        history.append({"epoch": index + 1, "fit_loss": fit_loss, "fit_only_tuning_loss": loss,
+                        "fit_rows": fit_rows, "tuning_rows": tuning_rows, "train_steps": steps,
+                        "learning_rate": optimizer.param_groups[0]["lr"]})
+        scheduler.step(loss)
+        if loss < best:
+            best, stale = loss, 0
+            checkpoint = output / f"epoch_{index + 1:03d}.pt"
+            with checkpoint.open("xb") as stream:
+                torch.save({"model_id": config.model_id, "schema_sha256": SCHEMA_SHA256,
+                            "state": model.state_dict(), "config": asdict(config)}, stream)
+        else:
+            stale += 1
+            if stale >= config.patience:
+                break
+    return checkpoint, history
+
+
+def _load_temporal_checkpoint(config, checkpoint, device):
+    verified = torch.load(checkpoint, map_location=device, weights_only=True)
+    if (verified["schema_sha256"], verified["config"], verified["model_id"]) != (
+            SCHEMA_SHA256, asdict(config), config.model_id):
+        raise ValueError("wrong temporal checkpoint identity")
+    model = BinaryTemporal(config).to(device)
+    model.load_state_dict(verified["state"])
+    return model
 
 
 def run_generated_dl(config, output):
@@ -140,45 +211,19 @@ def run_generated_dl(config, output):
                                          cap=32,seed=config.seed,benign_min=8,attack_min=8)
     tuning = [i for i,w in enumerate(windows) if w.anchor.monitored_group == "500000"]
     validation = [i for i,w in enumerate(windows) if w.anchor.partition == "inner_validation"]
-    model = BinaryTemporal(config).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(),lr=config.lr)
-    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer,patience=config.lr_patience)
-    criterion = nn.BCEWithLogitsLoss(pos_weight=torch.tensor(config.positive_loss_weight,device=device))
     generator = torch.Generator().manual_seed(config.seed)
-    best, stale = float("inf"),0
-    train_steps = 0
-    for epoch in range(config.epochs):
-        model.train()
-        ids = torch.tensor(samples)[torch.randperm(len(samples),generator=generator)].tolist()
-        for start in range(0,len(ids),config.batch_size):
-            batch = ids[start:start+config.batch_size]
-            optimizer.zero_grad(set_to_none=True)
-            loss = criterion(model(x[batch]), y[batch])
-            loss.backward()
-            optimizer.step()
-            train_steps += 1
-        model.eval()
-        with torch.inference_mode():
-            loss = float(criterion(model(x[tuning]),y[tuning]))
-        if not np.isfinite(loss):
-            raise ValueError("synthetic DL training produced nonfinite loss")
-        scheduler.step(loss)
-        if loss < best:
-            best,stale = loss,0
-            checkpoint = output/f"epoch_{epoch+1:03d}.pt"
-            with checkpoint.open("xb") as stream:
-                torch.save({"model_id":config.model_id,"schema_sha256":SCHEMA_SHA256,
-                            "state":model.state_dict(),"config":asdict(config)},stream)
-        else:
-            stale += 1
-            if stale >= config.patience:
-                break
-    verified = torch.load(checkpoint,map_location=device,weights_only=True)
-    if verified["schema_sha256"]!=SCHEMA_SHA256 or verified["config"]!=asdict(config) or verified["model_id"]!=config.model_id:
-        raise ValueError("wrong generated checkpoint identity")
-    loaded = BinaryTemporal(config).to(device)
-    loaded.load_state_dict(verified["state"])
-    loaded.eval()
+
+    def batches_for(ids):
+        for offset in range(0, len(ids), config.batch_size):
+            batch = ids[offset:offset + config.batch_size]
+            yield x[batch], y[batch]
+
+    def fit_batches():
+        ids = torch.tensor(samples)[torch.randperm(len(samples), generator=generator)].tolist()
+        return batches_for(ids)
+
+    checkpoint, history = _fit_temporal_batches(config, fit_batches, lambda: batches_for(tuning), output, device)
+    loaded = _load_temporal_checkpoint(config, checkpoint, device)
     batches = ((x[ids], y[ids].cpu().numpy(), [windows[i].anchor.raw_label for i in ids])
                for start in range(0, len(validation), config.batch_size)
                for ids in [validation[start:start + config.batch_size]])
@@ -188,7 +233,8 @@ def run_generated_dl(config, output):
               "model_id":config.model_id,"representation_sha256":SCHEMA_SHA256,
               "preprocessing_artifact_sha256":None,"feature_fixture":"generated finite sequence vectors",
               "model_artifact_sha256":sha256(checkpoint.read_bytes()),"sample_support":support,
-              "hyperparameters":asdict(config),"seeds":{"fit":config.seed},"sequence_length":config.length,"train_steps":train_steps,
+              "hyperparameters":asdict(config),"seeds":{"fit":config.seed},"sequence_length":config.length,
+              "train_steps":sum(row["train_steps"] for row in history),"fit_history":history,
               "metrics":metrics,"software":{"torch":str(torch.__version__),"device":"cpu",
                                                      "deterministic_algorithms":torch.are_deterministic_algorithms_enabled()},
               "resource_usage":{"elapsed_seconds":time.perf_counter()-started,"peak_memory_bytes":peak,"memory_method":method}}

@@ -72,3 +72,54 @@ def summarize_folds(results):
     return {"primary_folds": {str(fold):folds.get(fold) for fold in (2,3)},
             "primary_macro_f1_mean": sum(primary)/2 if all(x is not None for x in primary) else None,
             "fold1_stress": folds.get(1)}
+
+
+def fold_metric_table(summaries):
+    """Expose measured per-fold values for reporting without filling missing folds."""
+    for model, summary in sorted(summaries.items()):
+        folds = {"1": summary["fold1_stress"], **summary["primary_folds"]}
+        for fold, metrics in sorted(folds.items()):
+            if metrics is None:
+                continue
+            yield {"model_id": model, "fold_id": int(fold), "role": "stress" if fold == "1" else "primary",
+                   **{key: metrics[key] for key in ("evaluated_rows", "threshold", "macro_f1",
+                                                   "balanced_accuracy", "benign_fpr", "attack_recall")}}
+
+
+def plot_fold_metric_table(rows, *, metric, evidence_label):
+    """Render a fold table to an Agg figure. The caller owns provenance and publication."""
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+
+    labels = {"macro_f1": "Macro-F1", "balanced_accuracy": "Balanced accuracy",
+              "benign_fpr": "BENIGN false-positive rate", "attack_recall": "ATTACK recall"}
+    if metric not in labels or not isinstance(evidence_label, str) or not evidence_label.strip():
+        raise ValueError("select a supported metric and identify its evidence")
+    cohorts = {}
+    for row in rows:
+        key = row["model_id"], row["fold_id"]
+        value = row[metric]
+        if (key in cohorts or key[1] not in {1, 2, 3}
+                or row["role"] != ("stress" if key[1] == 1 else "primary")
+                or (value is not None and (not np.isfinite(value) or not 0 <= value <= 1))):
+            raise ValueError("invalid or repeated fold metric")
+        cohorts[key] = value
+    if not any(value is not None for value in cohorts.values()):
+        raise ValueError("no measured values for the selected fold metric")
+    models = sorted({model for model, _ in cohorts})
+    figure = Figure(figsize=(7.1, 3.6), layout="constrained", facecolor="white")
+    FigureCanvasAgg(figure)
+    axes = figure.subplots()
+    for fold, offset, marker, color, name in (
+            (1, -0.2, "o", "#A04716", "Fold 1 (stress)"),
+            (2, 0, "s", "#0072B2", "Fold 2 (primary)"),
+            (3, 0.2, "^", "#007F5F", "Fold 3 (primary)")):
+        points = [(i + offset, cohorts[(model, fold)]) for i, model in enumerate(models)
+                  if cohorts.get((model, fold)) is not None]
+        if points:
+            x, y = zip(*points)
+            axes.scatter(x, y, marker=marker, color=color, label=name)
+    axes.set(xticks=range(len(models)), xticklabels=models, ylim=(-0.03, 1.03), ylabel=labels[metric],
+             title=evidence_label)
+    axes.legend()
+    return figure

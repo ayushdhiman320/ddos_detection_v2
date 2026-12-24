@@ -225,12 +225,32 @@ def read_generated_batch(output, *, fold, model=None):
 
 def summarize_generated_batches(outputs):
     """Consolidate only verified fold outputs, following D040's per-model rules."""
+    return summarize_generated_units((output, fold, None) for output, fold in outputs)
+
+
+def summarize_generated_units(outputs, *, require_complete=False):
+    """Combine independent units and/or shared batches without opening model checkpoints."""
     models = {key: [] for key in MODELS}
-    for output, fold in outputs:
-        read_generated_batch(output, fold=fold)
-        for code in MODELS:
+    seen = set()
+    cohorts = {}
+    for output, fold, model in outputs:
+        output = Path(output)
+        bundle = read_generated_batch(output, fold=fold, model=model)
+        for code in bundle["model_ids"]:
+            if (code, fold) in seen:
+                raise ValueError("duplicate learner model/fold unit")
+            seen.add((code, fold))
             row = _strict_json((output / code / "result.json").read_bytes())
             if (row["model_id"], row["fold_id"], row["scope"], row["representation_sha256"]) != (code, fold, SCOPE, SCHEMA_SHA256):
                 raise ValueError("generated metric record identity differs from its model/fold boundary")
+            if (row["metrics"]["evaluated_rows"] != bundle["validation_rows"]
+                    or sum(row["validation_support"].values()) != bundle["validation_rows"]):
+                raise ValueError("learner metrics do not reconcile with validation support")
+            cohort = tuple(row[key] for key in ("split_intervals_sha256", "sample_membership_sha256",
+                                               "validation_eligibility_sha256", "validation_support"))
+            if cohorts.setdefault(fold, cohort) != cohort:
+                raise ValueError("learner peers do not have the same fit cohort and validation support")
             models[code].append(row)
+    if require_complete and seen != {(code, fold) for code in MODELS for fold in (1, 2, 3)}:
+        raise ValueError("the consolidated learner portfolio requires all nine units")
     return {code: summarize_folds(rows) for code, rows in models.items()}

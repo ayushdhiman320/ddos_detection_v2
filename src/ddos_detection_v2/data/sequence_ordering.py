@@ -6,7 +6,10 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from .binary_sequences import Flow, GeneratedSequenceReplay, PARTITIONS, WIDTH, _validate_flow, verify_sequence_coverage
+from .binary_sequences import (
+    Flow, GeneratedSequenceReplay, PARTITIONS, WIDTH, _validate_flow,
+    reconcile_generated_fold_coverage, verify_sequence_coverage,
+)
 
 
 @contextmanager
@@ -79,11 +82,12 @@ def order_generated_segments(rows, *, expected_segments, max_rows, max_spool_byt
 
 
 def assess_generated_ordered_fold(rows, *, expected_segments, fold, length, max_groups, max_pending,
-                                  max_rows, max_spool_bytes):
+                                  max_rows, max_spool_bytes, expected_partitions=None):
     """Run the complete ordering and coverage path on generated inputs, without retaining windows."""
     if {scope[0] for scope in expected_segments} != {fold} or {scope[1] for scope in expected_segments} != PARTITIONS:
         raise ValueError("declare both internal partitions of exactly one fold")
     summaries = {partition: [] for partition in PARTITIONS}
+    completed = []
     with order_generated_segments(rows, expected_segments=expected_segments, max_rows=max_rows,
                                   max_spool_bytes=max_spool_bytes) as read:
         for segment, expected_raw in expected_segments.items():
@@ -92,7 +96,14 @@ def assess_generated_ordered_fold(rows, *, expected_segments, fold, length, max_
                 pass
             report = replay.report()
             coverage = verify_sequence_coverage(report, expected_raw_input=expected_raw)
-            summaries[segment[1]].append({"coverage": coverage, "boundary_excluded": report["boundary_excluded"],
+            completed.append(replay)
+            summaries[segment[1]].append({"capture": segment[2], "interval_ns": list(segment[3]),
+                                          "coverage": coverage, "raw_input_support": report["raw_input_support"],
+                                          "raw_anchor_support": report["raw_anchor_support"],
+                                          "boundary_excluded": report["boundary_excluded"],
                                           "cold_start": report["cold_start"], "ambiguous_order": report["ambiguous_order"]})
+    partition_totals = (reconcile_generated_fold_coverage(completed, fold=fold, expected=expected_partitions)
+                        if expected_partitions is not None else None)
     return {"scope": "generated_phase9_assessment_only", "fold_id": fold, "sequence_length": length,
-            "partition_coverage": summaries, "real_sequences_enabled": False}
+            "partition_coverage": summaries, "independently_reconciled_partition_coverage": partition_totals,
+            "real_sequences_enabled": False}

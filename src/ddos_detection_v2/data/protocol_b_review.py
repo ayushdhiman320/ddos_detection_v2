@@ -149,6 +149,12 @@ def review_generated_leaf_coverage(blocks, *, raw_to_leaf, expected_leaves, hold
             else:
                 counts[raw_to_leaf[raw]] += n
         tables[partition] = {"leaf_support": dict(sorted(counts.items())), "missing_leaves": sorted(leaves - counts.keys()),
-                             "unresolved_raw_labels": sorted(unresolved), "explicitly_out_of_scope_rows": excluded}
+                             "unresolved_raw_labels": sorted(unresolved),
+                             "unresolved_rows": sum(raw_support[label] for label in unresolved),
+                             "explicitly_out_of_scope_rows": excluded, "raw_rows": sum(raw_support.values()),
+                             "supervised_rows": sum(counts.values())}
+    fit = tables["fit"]
     return {"scope": "generated_taxonomy_holdout_review_only", "protocol_b_active": False,
-            "capture_holdout_disjoint": True, "raw_support": review["raw_support"], "partitions": tables}
+            "capture_holdout_disjoint": True, "raw_support": review["raw_support"], "partitions": tables,
+            "fit_leaf_coverage_complete": not fit["missing_leaves"] and not fit["unresolved_raw_labels"],
+            "leaves_absent_from_independent_test": tables["test"]["missing_leaves"]}

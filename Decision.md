@@ -1294,3 +1294,7 @@ Prepare only `phase66_b_fold1_acquisition_002` against the existing immutable ac
 ### D074 follow-up — one controlled retry under existing HPC authorization
 
 The owner confirms authorized college HPC access and explicitly approves one ordinary PBS retry, `phase66_b_fold1_acquisition_002`, if current cluster policies permit resubmission, no administrative prohibition is known and live preflight passes. This supersedes the prior project precaution requiring individual administrator clearance. The reason for the first deletion remains unknown. The operator records the policy check and owner approval without claiming an administrator approved the retry. Preserve D074, `_001` evidence, the original resource and scientific constraints, and all separate downstream gates. If an administrator terminates the retry, pause further workflow submissions pending clarification. The [active retry runbook](reports/dataset/phase6/PHASE6_6_B_FOLD1_RECOVERY_002_RUNBOOK.md) provides the manual commands.
+
+### D075 follow-up — implementation while Fold 1 is queued
+
+Record the owner's report that the authorized `_002` job is queued for node availability. Preserve its submission and private claim. Advance generated CPU wave orchestration, independent sequence support checking, shared binary DL interfaces and hierarchy specialist evaluation under unchanged gates. Keep the pilot proposal and Protocol B scope pending. See the [consolidated dependency review](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md#dependency-checkpoint-while-fold-1-is-queued).

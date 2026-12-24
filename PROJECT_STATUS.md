@@ -1,5 +1,7 @@
 # Project Status
 
+The owner reports Fold 1 retry `phase66_b_fold1_acquisition_002` (PBS `54113.mgmt01`) queued for free nodes after verification, authorization and submission. Keep the job, private authorization and claim in place. The [D075 dependency checkpoint](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md#dependency-checkpoint-while-fold-1-is-queued) records the consolidated ML wave planner, Phase 9 coverage, binary DL replay and checkpoint interface, and bounded hierarchical evaluation. This checkpoint uses generated verification and published aggregate evidence.
+
 Last updated: 2026-12-22
 Project version: DDoS Detection V2.0
 

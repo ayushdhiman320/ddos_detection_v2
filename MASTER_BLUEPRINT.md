@@ -108,6 +108,8 @@ The phase numbers define scientific gates and deliverables. Preparation proceeds
 
 Keep D068, D074, D040, the frozen intervals and containment, both ordered representations, all 16 exclusions and the D069 portfolio authoritative. The 14 core slots are ML1–ML6, DL1–DL4, H1–H3 and P1. P2 and P3 are deferred until the core configurations and essential project deliverables are complete. The earlier Phase 4 suggestion of a second full Protocol B matrix remains historical. No additional slots, feature methods or models enter the current plan. Unchanged accepted artifacts, code paths and environments keep their verification status within the accepted scope. Relevant changes require targeted regression and target checks where they affect target behavior. The roughly 15-working-day target is a planning horizon conditioned on benchmarks, infrastructure, availability and explicit approvals. See the [dependency graph and critical path](EXPERIMENT_PLAN.md#d075-dependency-based-core-execution-plan).
 
+The preparation interfaces stream ordered completed-flow windows and independently reconcile raw-label support by segment and frozen partition. DL1/DL2 use shared fit-only tuning, checkpoint reload and held-out evaluation. The hard hierarchy uses supplied routes with true-path fit targets and bounded specialist evaluation on the routed population. H1/H2 retain mechanism-level routing, H3 retains service-based asymmetry, and P1 requires separately approved training-side behavioral grouping. See the [activation review and verification](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md#dependency-checkpoint-while-fold-1-is-queued).
+
 ## Work pending at the original blueprint checkpoint
 
 - Final attack taxonomy and canonical mappings.
