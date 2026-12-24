@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N d075_binary
+#PBS -q workq
+#PBS -r n
+#PBS -j oe
+
+set -Eeuo pipefail
+umask 077
+cd -- "${PBS_O_WORKDIR:?}"
+readonly unit="${D075_UNIT:?}"
+[[ -d "$unit/submission_claim" && ! -L "$unit/submission_claim" && -O "$unit/submission_claim" ]]
+set -o noclobber
+exec > "$unit/application.log" 2>&1
+set +o noclobber
+trap 'code=$?; printf "D075_LEARNER_EXIT=%s finish=%s\n" "$code" "$(date -Is)"; exit "$code"' EXIT
+printf 'D075_LEARNER_JOB=%s host=%s start=%s\n' "${PBS_JOBID:?}" "$(hostname)" "$(date -Is)"
+unset PYTHONPYCACHEPREFIX
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 CUDA_VISIBLE_DEVICES=''
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+"${D075_PYTHON:?}" -B scripts/run_d075_learner_activation.py --execute --unit "$unit" \
+  --archive "${D075_ARCHIVE:?}" --commit "${D075_COMMIT:?}" --archive-sha "${D075_ARCHIVE_SHA:?}" \
+  --manifest-sha "${D075_MANIFEST_SHA:?}" --index-sha "${D075_INDEX_SHA:?}"

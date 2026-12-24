@@ -83,14 +83,18 @@ def create_estimator(model_id, seed, *, generated_fixture=False, overrides=None)
         if not set(overrides) <= set(proposed):
             raise ValueError("unexpected estimator parameter name")
         proposed.update(overrides)
+    return _estimator(model_id, seed, proposed)
+
+
+def _estimator(model_id, seed, parameters):
     if model_id == "ML1":
         from sklearn.linear_model import LogisticRegression
-        return LogisticRegression(random_state=seed, **proposed)
+        return LogisticRegression(random_state=seed, **parameters)
     if model_id == "ML2":
         from sklearn.ensemble import RandomForestClassifier
-        return RandomForestClassifier(random_state=seed, **proposed)
+        return RandomForestClassifier(random_state=seed, **parameters)
     from xgboost import XGBClassifier
-    return XGBClassifier(random_state=seed, objective="binary:logistic", **proposed)
+    return XGBClassifier(random_state=seed, **{"objective": "binary:logistic", **parameters})
 
 
 def attack_scores(estimator, values):

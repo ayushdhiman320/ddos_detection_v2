@@ -24,7 +24,7 @@ def _absolute_posix(value):
                     for segment in value.split("/")[1:]))
 
 
-def learner_binding(root, *, model, fold, run_id, learner_release, preprocessing, source_root, output_dir):
+def learner_binding(root, *, model, fold, run_id, learner_release, preprocessing, source_root, output_dir, execution=None):
     """Construct expected review fields independently of a submitted owner record."""
     if (model not in MODELS or type(fold) is not int or fold not in FOLD_HASHES
             or not isinstance(run_id, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}", run_id)):
@@ -52,6 +52,14 @@ def learner_binding(root, *, model, fold, run_id, learner_release, preprocessing
     if pilot["training_approved"] is not False or pilot["attack_threshold"] != THRESHOLD:
         raise ValueError("pilot scope or D040 threshold differs")
     manifest, support = FOLD_HASHES[fold]
+    if execution is not None:
+        if (set(execution) != {"artifact_path", "source_metadata_sha256", "lustre_mount"}
+                or not _digest(execution["source_metadata_sha256"])
+                or not all(_absolute_posix(execution[key]) for key in ("artifact_path", "lustre_mount"))
+                or not output_dir.startswith(execution["lustre_mount"] + "/")
+                or execution["artifact_path"].startswith(source_root + "/")
+                or execution["artifact_path"].startswith(output_dir + "/")):
+            raise ValueError("invalid learner execution paths or source metadata binding")
     return {"schema": "d075-binary-learner-pilot-run-v1", "operation": "protocol_a_binary_bounded_pilot",
             "model": model, "fold_id": plan.fold_id, "run_id": run_id, "learner_release": learner_release,
             "preprocessing": preprocessing, "source_root": source_root, "output_dir": output_dir,
@@ -63,7 +71,7 @@ def learner_binding(root, *, model, fold, run_id, learner_release, preprocessing
             "model_preset": pilot["models"][model], "resolved_parameters": pilot["explicit_parameter_resolution"][model],
             "runtime": pilot["learner_runtime"], "expected_fit": reference["partitions"]["inner_fit"],
             "expected_validation": reference["partitions"]["inner_validation"],
-            "attack_threshold": THRESHOLD}
+            "attack_threshold": THRESHOLD, **({"execution": execution} if execution is not None else {})}
 
 
 def verify_learner_grant(raw, expected_sha, binding):
@@ -83,11 +91,9 @@ def verify_learner_grant(raw, expected_sha, binding):
     return expected_sha
 
 
-def verify_production_acceptance(raw, expected_sha, binding):
-    """Reconcile a separately reviewed production acquisition receipt without opening artifacts."""
-    if not _digest(expected_sha) or sha256(raw) != expected_sha:
-        raise PermissionError("production acceptance receipt checksum differs")
-    expected = {
+def expected_production_acceptance(binding):
+    """Exact receipt fields for independent review of a completed acquisition."""
+    return {
         "schema": "d075-production-preprocessing-acceptance-v1",
         "scope": "real_november_fold_inner_fit", "accepted": True,
         "fold_id": binding["fold_id"], "preprocessing": binding["preprocessing"],
@@ -97,6 +103,13 @@ def verify_production_acceptance(raw, expected_sha, binding):
         "fit_support": binding["expected_fit"], "source_traversals": 2,
         "pbs_exit_status": 0, "application_exit_status": 0, "complete_bundle_verified": True,
     }
+
+
+def verify_production_acceptance(raw, expected_sha, binding):
+    """Reconcile a separately reviewed production acquisition receipt without opening artifacts."""
+    if not _digest(expected_sha) or sha256(raw) != expected_sha:
+        raise PermissionError("production acceptance receipt checksum differs")
+    expected = expected_production_acceptance(binding)
     receipt = _strict_json(raw)
     if _json_bytes(receipt) != _json_bytes(expected):
         raise PermissionError("production acceptance does not match this learner and completed acquisition")
