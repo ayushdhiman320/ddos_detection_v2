@@ -109,7 +109,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Await administrator clarification and separate approval before initiating any Fold 1 recovery. Preserve D074 inputs and claims. Prepare Fold 2/3 together and release each only after Fold 1 acceptance, its separate approval and live resource checks. Continue independent CPU learner, Phase 9/GPU and taxonomy/Protocol B preparation. P2/P3 remain deferred.
+The owner authorized preparation of Fold 1 retry `phase66_b_fold1_acquisition_002`, subject to administrator clearance and successful live preflight. The [retry runbook](reports/dataset/phase6/PHASE6_6_B_FOLD1_RECOVERY_002_RUNBOOK.md) prepares a fresh private record, exclusive claim and direct application log. The retry has not been submitted. Preserve the failed `_001` evidence and D074 inputs. Prepare Fold 2/3 together and release each only after Fold 1 acceptance, its separate approval and live resource checks. Continue independent CPU learner, Phase 9/GPU and taxonomy/Protocol B preparation. P2/P3 remain deferred.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

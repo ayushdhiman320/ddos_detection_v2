@@ -1286,3 +1286,7 @@ Accept the D075 target CPU verification and checkpoint `8f9d0ea7ab23af530d71143d
 ### D075 follow-up — consolidated worker, Phase 9 and taxonomy review
 
 Accept `bd5755bcd4d81aaaa572ff685f3dd4d411b40f1d` for continued preparation. Preserve the Fold 1 retry hold. The consolidated checkpoint prepares individual learner units and a production-format input check, a bounded ordering and coverage path for Phase 9, exact Protocol B owner decisions and fit-only routing targets for the existing hierarchy. No real data, grant, model, experiment slot, optional enhancement or activation is approved. See `reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md` and `reports/dataset/phase4/D075_PROTOCOL_B_OWNER_REVIEW.md`.
+
+### D074 follow-up — conditional preparation of Fold 1 retry
+
+Prepare only `phase66_b_fold1_acquisition_002` against the existing immutable activation release and approved operational freeze. Require administrator clearance and a successful live preflight before preparing the run-specific private record and manually submitting. Use an independent output path and exclusive submission claim. Write the direct application log outside scheduler stageout and the extracted release. Preserve all failed-run evidence from job 54060. The [retry runbook](reports/dataset/phase6/PHASE6_6_B_FOLD1_RECOVERY_002_RUNBOOK.md) records the exact environment-specific commands and targeted verification.

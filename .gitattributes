@@ -22,4 +22,6 @@ reports/figures/phase6_feature_engineering/d072_fold3_confirmation_v1/*.svg -tex
 # Preserve checksummed Phase 6.6 review proposal bytes across checkouts.
 reports/dataset/phase6/phase66_b_operational_freeze_review_v1/* -text
 scripts/prepare_phase66_b_fold1_approval.py text eol=lf
+scripts/prepare_phase66_b_fold1_recovery.py text eol=lf
+hpc/jobs/phase66_b_fold1_recovery_002.pbs text eol=lf
 reports/dataset/phase4/d075_provisional_taxonomy_v1.csv -text

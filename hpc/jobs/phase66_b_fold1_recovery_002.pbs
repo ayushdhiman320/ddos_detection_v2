@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -N ddos_b_fold1_r2
+#PBS -q workq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=08:00:00
+#PBS -r n
+#PBS -j oe
+
+set -Eeuo pipefail
+umask 077
+run=phase66_b_fold1_acquisition_002
+release=phase66_b_production_activation_v1
+stage="$(realpath -e -- "${HOME:?}")/phase66_b_fold1_operator_v2"
+[[ -d "$stage" && ! -L "$stage" && -O "$stage" && "$(stat -c %a -- "$stage")" == 700 ]]
+[[ "${B_ACT_RUN_ID:?}" == "$run" && "${B_ACT_FOLD:?}" == 1 ]]
+[[ "${PBS_O_WORKDIR:?}" == "$stage/$release" && "${B_ACT_ARCHIVE:?}" == "$stage/$release.zip" ]]
+[[ "${B_ACT_APPROVAL:?}" == "$stage/$run.json" && "${B_ACT_FREEZE:?}" == "$stage/phase66_b_operational_freeze_v1.json" ]]
+[[ "${B_ACT_OUT:?}" == "${B_ACT_PROJECT_ROOT:?}/artifacts/phase66_b/$run" ]]
+[[ -d "$stage/fold1_submission_claim" && ! -L "$stage/fold1_submission_claim" && -O "$stage/fold1_submission_claim" ]]
+[[ ! -e "$B_ACT_OUT" && ! -L "$B_ACT_OUT" ]]
+
+log="$stage/fold1_application_direct.log"
+# Open exclusively before the archived wrapper starts. PBS stageout uses a separate path.
+set -o noclobber
+exec > "$log" 2>&1
+set +o noclobber
+printf 'B_RECOVERY_JOB=%s run=%s host=%s start=%s\n' "${PBS_JOBID:?}" "$run" "$(hostname)" "$(date -Is)"
+cd -- "$PBS_O_WORKDIR"
+export PYTHONUNBUFFERED=1
+exec /bin/bash hpc/jobs/phase66_b_activation_v1.pbs
