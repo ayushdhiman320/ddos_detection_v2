@@ -61,7 +61,8 @@ def learner_binding(root, *, model, fold, run_id, learner_release, preprocessing
             "pilot_sha256_lf": PILOT_SHA, "seed": SEED, "fit_cap": pilot["fit_cap"],
             "fit_quotas": pilot["fit_quotas_by_fold"][str(fold)], "weighting": pilot["weighting"],
             "model_preset": pilot["models"][model], "resolved_parameters": pilot["explicit_parameter_resolution"][model],
-            "runtime": pilot["learner_runtime"], "expected_validation": reference["partitions"]["inner_validation"],
+            "runtime": pilot["learner_runtime"], "expected_fit": reference["partitions"]["inner_fit"],
+            "expected_validation": reference["partitions"]["inner_validation"],
             "attack_threshold": THRESHOLD}
 
 
@@ -79,6 +80,26 @@ def verify_learner_grant(raw, expected_sha, binding):
     if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z", date):
         raise PermissionError("learner review timestamp must use UTC")
     datetime.fromisoformat(date.replace("Z", "+00:00"))
+    return expected_sha
+
+
+def verify_production_acceptance(raw, expected_sha, binding):
+    """Reconcile a separately reviewed production acquisition receipt without opening artifacts."""
+    if not _digest(expected_sha) or sha256(raw) != expected_sha:
+        raise PermissionError("production acceptance receipt checksum differs")
+    expected = {
+        "schema": "d075-production-preprocessing-acceptance-v1",
+        "scope": "real_november_fold_inner_fit", "accepted": True,
+        "fold_id": binding["fold_id"], "preprocessing": binding["preprocessing"],
+        "decision_sha256": binding["decision_sha256"], "schema_sha256": binding["schema_sha256"],
+        "split_intervals_sha256": binding["split_intervals_sha256"], "containment_sha256": binding["containment_sha256"],
+        "support_reference_sha256_lf": binding["support_reference_sha256_lf"],
+        "fit_support": binding["expected_fit"], "source_traversals": 2,
+        "pbs_exit_status": 0, "application_exit_status": 0, "complete_bundle_verified": True,
+    }
+    receipt = _strict_json(raw)
+    if _json_bytes(receipt) != _json_bytes(expected):
+        raise PermissionError("production acceptance does not match this learner and completed acquisition")
     return expected_sha
 
 

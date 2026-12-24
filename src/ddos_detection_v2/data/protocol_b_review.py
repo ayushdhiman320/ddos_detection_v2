@@ -96,3 +96,16 @@ def review_generated_blocks(blocks, *, expected_labels):
             "unmapped_raw_labels": sorted(set().union(*(total.keys() for total in counts.values())) - expected),
             "empty_partitions": [part for part, total in counts.items() if not total],
             "generated_fit_coverage_met": not missing["fit"]}
+
+
+def review_generated_holdout(blocks, *, expected_labels, holdout_captures):
+    """Exercise a proposed capture-level independent holdout without activating Protocol B."""
+    held_out = frozenset(holdout_captures)
+    if not held_out or any(not isinstance(capture, str) or not capture for capture in held_out):
+        raise ValueError("declare an independent generated holdout inventory")
+    records = tuple(blocks)
+    review = review_generated_blocks(records, expected_labels=expected_labels)
+    test_captures = {block.capture for block in records if block.partition == "test"}
+    if test_captures != held_out or any(block.capture in held_out for block in records if block.partition != "test"):
+        raise ValueError("held-out capture entered development or test inventory differs")
+    return {**review, "held_out_captures": sorted(held_out), "capture_holdout_disjoint": True}

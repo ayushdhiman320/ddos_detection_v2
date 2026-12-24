@@ -435,3 +435,7 @@ Implemented bounded shared ML1–ML3 fit sampling and separate full validation r
 ## D075 follow-up — consolidated target preparation
 
 Prepared one CPU synthetic release, independent model/fold learner approval validation, exact sequence coverage reconciliation and taxonomy-independent hard routing. Exported the 19-label provisional mapping table with historical availability flags and no December source access. The target review remains pending. The local tests cover software behavior only. Fold 1 workflow, training and source authorizations were not touched.
+
+## D075 follow-up — target CPU evidence accepted and Fold 1 awaiting diagnostics
+
+Reconciled the target archive, two extracted files, receipt, exact stack, 13 test identities and log hash with the immutable CPU release. Recorded the owner-reported unsuccessful Fold 1 separately from generated compatibility. Added preparation-only checks for accepted production preprocessing receipts, partition-local sequence coverage and generated holdout capture isolation. No retry, source reads, job submission or operational gate changes occurred.

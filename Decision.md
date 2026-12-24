@@ -1274,3 +1274,7 @@ Retain the Master Blueprint and D068, D069, D074 and D040, all frozen split and 
 ### D075 follow-up — consolidated CPU release and remaining owner gates
 
 Accept `e18be3b1cad8b965b03daf8ccfddc9fc0192b474` for preparation. Package a single CPU verification session for all nine ML units and the compatible temporal and DL checks. Prepare independent learner bindings and expected grant checks, with activation still closed. Prepare provisional taxonomy and Protocol B review from published authorized aggregates and reuse a hard-routing component that requires explicit user-supplied stage and leaf definitions. No taxonomy mapping, new group, real run, revised feature method or additional model is approved. Preserve the existing acquisition, training, GPU, sequence and December gates. See `reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md`.
+
+### D075 follow-up — target CPU acceptance and Fold 1 diagnostics hold
+
+Accept `d075_cpu_integration_v1` only for generated CPU integration based on the independently reconciled target receipt and test log. The owner reported a real Fold 1 failure with PBS exit 271, stageout status 1 and 174 seconds elapsed. No Fold 1 artifact acceptance, retry approval or recovery is recorded. Preserve the D074 release, private approvals, claims and partial artifacts while awaiting scheduler and output diagnostics. Independent production learner, Phase 9 and Protocol B preparation stays within generated fixtures and approved aggregate evidence. Existing authorization gates remain in force.

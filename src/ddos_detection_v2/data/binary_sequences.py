@@ -221,6 +221,34 @@ def verify_sequence_coverage(report, *, expected_raw_input):
             "raw_window_fraction": {label: anchors.get(label, 0) / n for label, n in sorted(observed.items()) if n}}
 
 
+def reconcile_generated_fold_coverage(segments, *, fold, expected):
+    """Reconcile fit and validation denominators independently before any temporal score."""
+    expected = dict(expected)
+    if set(expected) != PARTITIONS:
+        raise ValueError("both frozen internal partitions must be represented")
+    seen = set()
+    inputs = {partition: Counter() for partition in PARTITIONS}
+    anchors = {partition: Counter() for partition in PARTITIONS}
+    for replay in segments:
+        segment = replay.segment
+        segment_fold, partition, _, _ = segment
+        if segment_fold != fold or partition not in PARTITIONS or segment in seen:
+            raise ValueError("duplicate or foreign temporal replay segment")
+        seen.add(segment)
+        report = replay.report()
+        inputs[partition].update(report["raw_input_support"])
+        anchors[partition].update(report["raw_anchor_support"])
+    if {segment[1] for segment in seen} != PARTITIONS:
+        raise ValueError("missing temporal replay partition")
+    return {
+        partition: verify_sequence_coverage({"raw_input_support": dict(inputs[partition]),
+                                             "raw_anchor_support": dict(anchors[partition]),
+                                             "rows": sum(inputs[partition].values()), "emitted": sum(anchors[partition].values())},
+                                            expected_raw_input=expected[partition])
+        for partition in sorted(PARTITIONS)
+    }
+
+
 def generated_window_batches(windows, *, segment, length, batch_size):
     """Feed completed-flow windows into the exact DL1/DL2 tensor boundary."""
     if length not in LENGTHS or not 1 <= batch_size <= 1024:
