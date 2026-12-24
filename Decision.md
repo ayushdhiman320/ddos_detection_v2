@@ -1278,3 +1278,7 @@ Accept `e18be3b1cad8b965b03daf8ccfddc9fc0192b474` for preparation. Package a sin
 ### D075 follow-up — target CPU acceptance and Fold 1 diagnostics hold
 
 Accept `d075_cpu_integration_v1` only for generated CPU integration based on the independently reconciled target receipt and test log. The owner reported a real Fold 1 failure with PBS exit 271, stageout status 1 and 174 seconds elapsed. No Fold 1 artifact acceptance, retry approval or recovery is recorded. Preserve the D074 release, private approvals, claims and partial artifacts while awaiting scheduler and output diagnostics. Independent production learner, Phase 9 and Protocol B preparation stays within generated fixtures and approved aggregate evidence. Existing authorization gates remain in force.
+
+### D075 follow-up — external Fold 1 termination and recovery review
+
+Accept the D075 target CPU verification and checkpoint `8f9d0ea7ab23af530d71143d57e15c5d9fc6b688` without repeating its verification. The supplied scheduler record confirms external deletion in pass 1. The operator's reason remains unknown. Preserve the immutable D074 release and the entire failed `_001` context. Propose `phase66_b_fold1_acquisition_002` with fresh approval, a separate output and submission claim, and direct diagnostic logging. Administrator clarification and separate owner approval are required before any retry. Added review-only CPU-wave and generated temporal, holdout and hierarchy integration with all real gates closed. Preserve D068, D040, the core budget and deferred options.

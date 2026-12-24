@@ -124,3 +124,31 @@ The owner separately reported that the one real Fold 1 acquisition stopped after
 Independent preparation continues in the working tree. The learner review now requires a separate checksummed production acceptance receipt matching the exact model/fold acquisition evidence, two passes, support and successful exits. That receipt check does not replace direct verification of the returned bundle and a distinct learner grant. Phase 9 reconciles fit and validation raw-label denominators independently across ordered segments and rejects duplicate or missing scope. The Protocol B generated checker tests disjoint holdout captures and retains explicit missing class coverage. These changes are locally tested under generated fixtures after the immutable target release. Protocol B, real training, real sequence creation, December, GPU binding and deployment remain separately gated.
 
 Reproduce the downloaded target review without rerunning accepted HPC tests with `python -B scripts/verify_d075_target_download.py --output <new-local-receipt.json>`. Use the named target archive, sidecar, extracted receipt and log, and the reviewed release transfer files at their existing local paths.
+
+## Fold 1 termination and review-only recovery
+
+The owner supplied scheduler and application diagnostics for the failed D074 Fold 1 acquisition. The first pass had routed 9,800,000 rows. PBS reported 174 seconds, 368,076 KiB memory, `Exit_status=271` and `Stageout_status=1`. The application log has no completion marker, and the exclusively claimed output directory is empty. The supplied scheduler trace records an administrator delete request and `TermJob` at 12:21:39 on 24 December 2026. This confirms external scheduler termination. The reason for deletion is unresolved. The observations do not establish quota failure, memory exhaustion, defective code or the cause of the stageout status. The diagnostics were supplied by the owner, and the private trace remains outside Git.
+
+| Proposed context | Review value |
+| --- | --- |
+| Run ID | `phase66_b_fold1_acquisition_002` |
+| New private operator stage | `$HOME/phase66_b_fold1_operator_v2` |
+| Separate submission claim | `$HOME/phase66_b_fold1_operator_v2/fold1_submission_claim` |
+| Fresh output claim | `<project>/artifacts/phase66_b/phase66_b_fold1_acquisition_002` |
+| Approval | Separate owner-only run JSON and digest bound to `_002`, the latest stat inventory and its exact canonical context. No record exists for this proposal. |
+| Release and science | Exact immutable D074 ZIP and existing freeze, 5,144 eligible fit rows and two complete passes. Preserve three model-bound artifacts and all support and quota checks. |
+| Resource request | One CPU, 8 GiB RAM, eight hours, zero GPUs, `workq`; retain the 1 GiB effective headroom requirement. |
+
+1. Obtain HPC administrator clarification for the delete request and confirm the planned run is permitted. Then obtain separate explicit owner approval of this exact proposed run. Keep `_001`, its private approval, both claims and all logs intact. The existing standard approval helper is bound to `_001` and cannot prepare `_002`.
+2. After those decisions, use reviewed `_002` run-binding preparation against the unchanged activation ZIP. Recheck the exact release and freeze, current seven-file November stat digest, quota, allocation fields and independent paths. Create the new approval and submission claim only for `_002`; let the original adapter exclusively claim the new output path. Start from pass 1. The empty directory supplies no resumable state.
+3. In the later reviewed launcher, put PBS `-o` and application capture in the private operator stage outside the immutable extraction. Use a separate direct-to-shared-storage log created exclusively at launcher start. From within the assigned job, redirect stdout and stderr to that log before invoking the unchanged archived wrapper, keeping its flush-on-progress messages. Log job/run identity and receipt time, and record exit status when observable. Preserve scheduler and PBS output even if a kill prevents a final shell line. Verify final scheduler/application status, both full passes, support conservation, the completion marker and all three checksummed artifacts before independent acceptance. Avoid automatic retry on any ambiguous submission or failure.
+
+No recovery code, input operations, grant or submission is enabled by this proposal. Fold 2/3 remain gated on a verified and separately accepted Fold 1.
+
+## Independent implementation while the retry is held
+
+- **Binary learner review.** `review_learner_wave` rebuilds each independently bound model/fold context, verifies separate production acceptance and learner-grant bytes, rejects duplicate units and output collisions, checks same-fold acquisition identity, and checks the proposed two-unit CPU/RAM envelope. It has no scheduler calls and accepts only review metadata. Runtime acquisition, grant enforcement at real entry points and training activation remain separately gated.
+- **Phase 9 and DL.** The generated validation adapter streams bounded sequence batches through the existing D040 DL scorer. It reconciles each segment's declared raw-label denominator and publishes a report only after full window consumption and count checks. Foreign folds, fit partition input, duplicate segments and missing coverage fail closed. The GPU and real sequence gates remain closed.
+- **Protocol B and hierarchy.** The generated holdout reviewer now reports candidate leaf coverage while retaining verbatim raw support, unresolved aliases and explicit exclusions. The reusable hard-routing evaluator requires an explicit supplied mapping and reports raw-label end-to-end counts alongside stage-conditional support. No provisional mapping, holdout or behavior grouping is approved by these checks.
+
+The already accepted target verification at `8f9d0ea7ab23af530d71143d57e15c5d9fc6b688` was retained. All four targeted local checks for the new interfaces passed. Reproduce with `python -B -m unittest discover -s tests/d075 -p test_parallel_interfaces.py -v` with `src` and `scripts` on `PYTHONPATH`.

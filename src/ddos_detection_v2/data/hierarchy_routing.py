@@ -76,3 +76,26 @@ class HierarchyCounts:
                            for stage in sorted(self.router.routes)},
                 "end_to_end": [{"true_leaf": actual, "predicted_leaf": predicted, "rows": count}
                                for (actual, predicted), count in sorted(self.end_to_end.items())]}
+
+
+def evaluate_generated_hierarchy(router, observations, *, raw_to_leaf):
+    """Stream labeled decisions from explicitly supplied generated stage callbacks."""
+    if not raw_to_leaf or any(not isinstance(raw, str) or not raw or leaf not in router.leaves
+                              for raw, leaf in raw_to_leaf.items()):
+        raise ValueError("invalid explicit hierarchy mapping")
+    counts = HierarchyCounts(router)
+    raw_support = Counter()
+    raw_correct = Counter()
+    for raw, predict_stage in observations:
+        if raw not in raw_to_leaf:
+            raise ValueError("unmapped raw hierarchy label")
+        expected = raw_to_leaf[raw]
+        predicted, trace = router.route(predict_stage)
+        counts.update(expected, predicted, trace)
+        raw_support[raw] += 1
+        raw_correct[raw] += predicted == expected
+    if not raw_support:
+        raise ValueError("no generated hierarchy observations")
+    return {"scope": "generated_hard_routing_only", **counts.report(),
+            "raw_end_to_end": {raw: {"support": rows, "correct": raw_correct[raw]}
+                               for raw, rows in sorted(raw_support.items())}}

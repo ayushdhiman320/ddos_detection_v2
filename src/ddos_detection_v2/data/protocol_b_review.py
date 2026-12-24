@@ -109,3 +109,30 @@ def review_generated_holdout(blocks, *, expected_labels, holdout_captures):
     if test_captures != held_out or any(block.capture in held_out for block in records if block.partition != "test"):
         raise ValueError("held-out capture entered development or test inventory differs")
     return {**review, "held_out_captures": sorted(held_out), "capture_holdout_disjoint": True}
+
+
+def review_generated_leaf_coverage(blocks, *, raw_to_leaf, expected_leaves, holdout_captures):
+    """Review explicit candidate aliases after capture isolation, preserving raw support."""
+    leaves = frozenset(expected_leaves)
+    if not leaves or any(not isinstance(leaf, str) or not leaf for leaf in leaves):
+        raise ValueError("declare proposed generated leaves")
+    if not raw_to_leaf or any(not isinstance(raw, str) or not raw or (leaf is not None and leaf not in leaves)
+                              for raw, leaf in raw_to_leaf.items()):
+        raise ValueError("invalid explicit candidate mapping")
+    review = review_generated_holdout(blocks, expected_labels=raw_to_leaf, holdout_captures=holdout_captures)
+    tables = {}
+    for partition, raw_support in review["raw_support"].items():
+        counts = Counter()
+        excluded = 0
+        unresolved = []
+        for raw, n in raw_support.items():
+            if raw not in raw_to_leaf:
+                unresolved.append(raw)
+            elif raw_to_leaf[raw] is None:
+                excluded += n
+            else:
+                counts[raw_to_leaf[raw]] += n
+        tables[partition] = {"leaf_support": dict(sorted(counts.items())), "missing_leaves": sorted(leaves - counts.keys()),
+                             "unresolved_raw_labels": sorted(unresolved), "explicitly_out_of_scope_rows": excluded}
+    return {"scope": "generated_taxonomy_holdout_review_only", "protocol_b_active": False,
+            "capture_holdout_disjoint": True, "raw_support": review["raw_support"], "partitions": tables}

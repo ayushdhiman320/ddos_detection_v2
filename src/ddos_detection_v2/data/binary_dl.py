@@ -12,7 +12,7 @@ from torch import nn
 
 from .binary_evaluation import BinaryMetrics
 from .binary_ml import sample_fit_indices, validate_matrix
-from .binary_sequences import LENGTHS, Flow, WIDTH, build_generated_windows
+from .binary_sequences import LENGTHS, Flow, WIDTH, build_generated_windows, generated_window_batches, verify_sequence_coverage
 from .phase64_runtime import peak_memory
 from .phase66_representation import SCHEMA_SHA256, load_contract, sha256
 
@@ -86,6 +86,29 @@ def evaluate_temporal_batches(model, batches, device):
             scores = torch.sigmoid(model(x)).cpu().numpy()
             metrics.update(scores, targets, raw_labels)
     return metrics.report()
+
+
+def evaluate_generated_validation_segments(model, segments, *, fold):
+    """Score generated held-out windows only, releasing metrics after coverage reconciliation."""
+    seen = set()
+    verified = []
+
+    def batches():
+        for replay, rows, expected_raw in segments:
+            scope = replay.segment
+            if scope[0] != fold or scope[1] != "inner_validation" or scope in seen or replay.length != model.config.length:
+                raise ValueError("wrong or repeated held-out temporal segment")
+            seen.add(scope)
+            yield from generated_window_batches(replay.windows(rows), segment=scope, length=model.config.length,
+                                                batch_size=model.config.batch_size)
+            verified.append(verify_sequence_coverage(replay.report(), expected_raw_input=expected_raw))
+
+    metrics = evaluate_temporal_batches(model, batches(), require_device("cpu"))
+    emitted = sum(item["emitted_windows"] for item in verified)
+    if not emitted or metrics["evaluated_rows"] != emitted:
+        raise ValueError("held-out temporal evaluation lacks complete window support")
+    return {"scope": "generated_temporal_validation_only", "fold": fold,
+            "segments": len(verified), "verified_window_rows": emitted, "metrics": metrics}
 
 
 def _fixture_windows(length):

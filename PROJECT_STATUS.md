@@ -5,7 +5,7 @@ Project version: DDoS Detection V2.0
 
 ## Current checkpoint
 
-The immutable D075 release passed independent target CPU evidence review for generated integration. The owner reported that real D074 Fold 1 ended unsuccessfully. Preserve all existing run records and partial output, and wait for scheduler and output diagnostics before recovery. No retry or Fold 2/3 execution is approved. Independent learner, Phase 9 and Protocol B preparation continues with real gates closed. See [target acceptance and Fold 1 hold](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md#target-cpu-acceptance-and-independent-fold-1-hold).
+The owner accepted the D075 target CPU verification and independent checkpoint at `8f9d0ea7ab23af530d71143d57e15c5d9fc6b688`. Supplied diagnostics confirm an administrator delete request terminated D074 Fold 1 in pass 1. The reason remains unknown. Preserve the failed attempt and await administrator clarification and separate owner approval for the proposed `_002` retry. Independent learner waves, Phase 9 evaluation and Protocol B/hierarchy preparation advance with real gates closed. See the [recovery proposal](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md#fold-1-termination-and-review-only-recovery).
 
 The owner accepted the D075 integration checkpoint at `e18be3b1cad8b965b03daf8ccfddc9fc0192b474` for further preparation. It led to the immutable CPU release, independent learner authorization checks, sequence coverage verification and taxonomy-independent hard routing. Protocol B remains preparation-only using the existing 19-label aggregate inventory. See the [consolidated checkpoint](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md).
 
@@ -107,7 +107,7 @@ Visualization policy: `VISUALIZATION_PLAN.md`; policy is also in `AGENTS.md`. Th
 
 ## Immediate next action
 
-Await final PBS and application logs and a read-only output listing for the failed Fold 1 run before preparing recovery. Preserve D074 inputs and claims. Prepare Fold 2/3 together and release each only after Fold 1 acceptance, its separate approval and live resource checks. Continue independent CPU learner, Phase 9/GPU and taxonomy/Protocol B preparation. P2/P3 remain deferred.
+Await administrator clarification and separate approval before initiating any Fold 1 recovery. Preserve D074 inputs and claims. Prepare Fold 2/3 together and release each only after Fold 1 acceptance, its separate approval and live resource checks. Continue independent CPU learner, Phase 9/GPU and taxonomy/Protocol B preparation. P2/P3 remain deferred.
 
 ## Phase completion criteria
 - Phase 0: environment/path/resource facts recorded with evidence.

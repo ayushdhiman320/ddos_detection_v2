@@ -439,3 +439,7 @@ Prepared one CPU synthetic release, independent model/fold learner approval vali
 ## D075 follow-up — target CPU evidence accepted and Fold 1 awaiting diagnostics
 
 Reconciled the target archive, two extracted files, receipt, exact stack, 13 test identities and log hash with the immutable CPU release. Recorded the owner-reported unsuccessful Fold 1 separately from generated compatibility. Added preparation-only checks for accepted production preprocessing receipts, partition-local sequence coverage and generated holdout capture isolation. No retry, source reads, job submission or operational gate changes occurred.
+
+## D075 follow-up — confirmed Fold 1 deletion and independent interface work
+
+The supplied scheduler trace shows a delete request followed by `TermJob`. The first pass stopped after 9,800,000 routed rows. PBS exit 271 and stageout 1 were reported, with no completion marker and an empty claimed output directory. The administrator's reason remains unresolved. Recorded an `_002` recovery proposal without creating approvals or submissions. Prepared CPU-wave checks, bounded generated DL evaluation with coverage reconciliation, generated candidate leaf/holdout review, and streaming hard-routing support accounting. Retained the accepted target evidence without rerunning it.
