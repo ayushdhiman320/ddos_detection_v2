@@ -1298,3 +1298,7 @@ The owner confirms authorized college HPC access and explicitly approves one ord
 ### D075 follow-up — implementation while Fold 1 is queued
 
 Record the owner's report that the authorized `_002` job is queued for node availability. Preserve its submission and private claim. Advance generated CPU wave orchestration, independent sequence support checking, shared binary DL interfaces and hierarchy specialist evaluation under unchanged gates. Keep the pilot proposal and Protocol B scope pending. See the [consolidated dependency review](reports/dataset/phase6/D075_INTEGRATION_CHECKPOINT.md#dependency-checkpoint-while-fold-1-is-queued).
+
+### D075 follow-up — production pilot preparation
+
+Accept `0b273855435f0764a9cf502f406b19c87e4ceba8` and the existing pilot sampling, presets, resources and D040 for production preparation. Build and independently check one immutable learner candidate with a maximum of two CPU units subject to availability. Separate owner run approval and accepted D074 preprocessing remain prerequisites. Phase 9 coverage-only and Protocol B data scope are proposals. Preserve the existing Fold 1 job and every real source, training, sequence and GPU gate. See the [execution-readiness package](reports/dataset/phase6/D075_EXECUTION_READINESS.md).

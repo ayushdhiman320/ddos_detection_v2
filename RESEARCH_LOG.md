@@ -451,3 +451,7 @@ Prepared the independent model/fold worker and its production artifact-binding c
 ## D075 follow-up — consolidated dependency checkpoint
 
 Recorded the owner-reported queued Fold 1 retry. Added CPU wave planning and mixed-unit consolidation, independent aggregate coverage for Phase 9, shared bounded DL1/DL2 training interfaces on generated data, specialist routing, Protocol B support conservation, and a D040 table and figure interface. Ten targeted regressions passed in 4.316 seconds, 44 Python modules compiled and the generated Agg figure rendered in memory at 300 DPI. Prior target release verification carries forward for its accepted scope. This checkpoint used no real source or GPU and issued no releases or HPC submissions.
+
+## D075 follow-up — immutable production learner candidate
+
+Built the candidate from its exact Git source. The three targeted tests passed on the local extraction, with release integrity checked before and after. Added immutable nine-unit request planning, separate private grant and D074 receipt checks, CPU/quota enforcement and bounded two-pass replay, reload and full D040 validation. Recorded the CPU-only Phase 9 coverage proposal and both Protocol B development scope options. No target job, real authority, source access or training occurred. See the [execution-readiness package](reports/dataset/phase6/D075_EXECUTION_READINESS.md).

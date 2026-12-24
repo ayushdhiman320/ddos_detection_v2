@@ -1,0 +1,12 @@
+{
+  "release_id": "d075_learner_activation_candidate_v1",
+  "commit": "26368f3d8be7537256ba252297335c92c6f0442f",
+  "archive_sha256": "b4ed553a7d3eae01568be26235e1e2a886e9233d02be14541ed580c2ced4b581",
+  "manifest_sha256": "338856b18d676cbfe9a76e3cda3f4aad82e807f97dccd0bc7aeedb1e5fe70190",
+  "file_index_sha256": "a814aabaf5dc03573c8f462c7e8a4ab885169ae6cdd12bffbc6dbce20a24f716",
+  "members": 58,
+  "target_verified": false,
+  "real_execution_approved": false,
+  "local_tests_sha256": "1a73633ea541ff62daf4a1281359225a46f9331724d861f9b54c2cd0d44ee97c",
+  "local_candidate_checks": 3
+}
