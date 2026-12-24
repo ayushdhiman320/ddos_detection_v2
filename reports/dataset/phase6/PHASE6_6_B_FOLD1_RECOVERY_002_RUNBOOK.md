@@ -1,6 +1,6 @@
 # Phase 6.6 Fold 1 recovery run `phase66_b_fold1_acquisition_002`
 
-The owner approved preparation, conditional on administrator clearance and live preflight. Obtain explicit clearance to rerun before creating the new private approval or submitting. Keep the private record of who granted clearance, when, and any administrator instructions. Job `54060.mgmt01` ended after an external deletion request. Its reason has not been established in the project record. Preserve the entire `_001` stage, approval, submission claim, output directory and logs. The retry starts from pass 1.
+The owner explicitly approved one controlled PBS retry under existing authorized college HPC access, provided current cluster policies permit resubmission, no administrative prohibition is known, and live preflight passes. The prior individual clearance requirement was a project precaution. The operator confirms the applicable policy and honors any scheduler restrictions and administrative instructions. If policy is unclear, stop until it can be confirmed. Job `54060.mgmt01` ended after an administrator deletion request. The reason remains unknown. Preserve the entire `_001` stage, approval, submission claim, output directory and logs. The retry starts from pass 1. If an administrator terminates `_002`, pause all further submissions for this workflow until the situation is clarified.
 
 The original D074 ZIP and freeze grant are reused by digest. The retry uses the same seven November files, 20,000-row chunks, two passes of 20,364,525 routed rows per pass and 5,144 eligible fit rows. PBS requests one CPU, 8 GiB, eight hours, no GPU, in `workq`. Effective filesystem and user-quota headroom must each support at least 1 GiB. The retry launcher lives outside the extracted release. The unchanged archived wrapper independently verifies the actual allocation, storage and approvals before loading any CSV.
 
@@ -19,7 +19,7 @@ $freezeSha = ((Get-Content "$freeze.sha256" -Raw).Trim() -split '\s+')[0]
 $expected = @{
     $zip = '9c21f38e3a937d763a073fc4e355e187a471d52f5f87da1c144efd12f1278b85'
     $baseHelper = 'c27821cd1254c097cd7e697b51eb66d7a40852e0bc6b238ef46e1975eceea541'
-    $helper = '08b647a14fd679307f8f26a93a96300196eb1cfbd8e027485f432b89f74214a8'
+    $helper = '2848977ece5c4844abd10726593be73983840d51dd03386224c59abbdf06f650'
     $launcher = '13319d8ed85ec645b06bfdd99652a0382af8225eccd1889bb6341e6f90e09288'
     $freeze = $freezeSha
 }
@@ -36,9 +36,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Transfer failed. Inspect the retry stage befor
 Write-Output "Trusted private freeze SHA256 for the HPC prompt: $freezeSha"
 ```
 
-## 2. HPC Bash — check clearance, verify bytes and prepare the private approval
+## 2. HPC Bash — check current policy, verify bytes and prepare the private approval
 
-Use a Bash shell. Only the seven-file November stat inventory is read at this step. Use the actual administrator clearance reference, the identity of the person transcribing the owner decision, and its actual verified transcription time in UTC. Keep these values private and use a trustworthy time source given the previously observed HPC clock discrepancy. An existing approval, claim, job receipt or output requires manual review.
+Use a Bash shell. Confirm that current cluster policy permits ordinary PBS resubmission and that you know of no administrative prohibition. Use the actual identity of the person recording the owner decision and its verified transcription time in UTC. Keep these values private and use a trustworthy time source given the previously observed HPC clock discrepancy. The dataset check is limited to the seven November files' metadata. An existing approval, claim, job receipt or output requires manual review.
 
 ```bash
 set -euo pipefail
@@ -60,7 +60,7 @@ read -r -p 'Trusted private freeze SHA256 printed on Windows: ' B_ACT_FREEZE_SHA
 [[ "$B_ACT_FREEZE_SHA" =~ ^[0-9a-f]{64}$ ]]
 printf '%s  %s\n' "$B_ACT_ARCHIVE_SHA" "$B_ACT_ARCHIVE" "$B_ACT_FREEZE_SHA" "$B_ACT_FREEZE" \
   c27821cd1254c097cd7e697b51eb66d7a40852e0bc6b238ef46e1975eceea541 prepare_phase66_b_fold1_approval.py \
-  08b647a14fd679307f8f26a93a96300196eb1cfbd8e027485f432b89f74214a8 "$helper" \
+  2848977ece5c4844abd10726593be73983840d51dd03386224c59abbdf06f650 "$helper" \
   13319d8ed85ec645b06bfdd99652a0382af8225eccd1889bb6341e6f90e09288 "$launcher" | sha256sum -c -
 sha256sum -c "$release.zip.sha256"
 [[ ! -e "$stage/$release" && ! -L "$stage/$release" ]]
@@ -71,10 +71,11 @@ sha256sum -c phase6_release.sha256
 bash -n "$launcher"
 bash -n hpc/jobs/phase66_b_activation_v1.pbs
 
-read -r -p 'Confirmed administrator clearance reference for retry: ' clearance
+read -r -p 'Current policy permits resubmission and no administrative prohibition is known. Type yes to confirm: ' policy_confirmed
+[[ "$policy_confirmed" == yes ]]
 read -r -p 'Person transcribing the owner decision: ' reviewer
 read -r -p 'Verified UTC transcription time (YYYY-MM-DDTHH:MM:SSZ): ' reviewed_at
-[[ -n "$clearance" && -n "$reviewer" ]]
+[[ -n "$reviewer" ]]
 read -r -p 'Existing pandas1.5.3 Python executable: ' B_ACT_PYTHON
 read -r -p 'Existing dataset root: ' B_ACT_DATASET_ROOT
 read -r -p 'Existing project root: ' B_ACT_PROJECT_ROOT
@@ -102,7 +103,7 @@ B_ACT_INVENTORY_SHA=$("$B_ACT_PYTHON" -B "$cli" --inventory-metadata "${release_
 B_ACT_APPROVAL_SHA=$("$B_ACT_PYTHON" -B "$helper" \
   --project-root "$B_ACT_PROJECT_ROOT" --dataset-root "$B_ACT_DATASET_ROOT" --lustre-mount "$B_ACT_MOUNT" \
   --freeze-sha "$B_ACT_FREEZE_SHA" --source-metadata-sha "$B_ACT_INVENTORY_SHA" \
-  --admin-clearance-ref "$clearance" --reviewed-by "$reviewer" --reviewed-at-utc "$reviewed_at")
+  --confirm-resubmission-permitted --reviewed-by "$reviewer" --reviewed-at-utc "$reviewed_at")
 [[ "$B_ACT_APPROVAL_SHA" =~ ^[0-9a-f]{64}$ ]]
 export B_ACT_PYTHON B_ACT_PROJECT_ROOT B_ACT_DATASET_ROOT B_ACT_MOUNT B_ACT_FREEZE_SHA B_ACT_INVENTORY_SHA B_ACT_APPROVAL_SHA
 printf '%s  %s\n' "$B_ACT_APPROVAL_SHA" "$B_ACT_APPROVAL" | sha256sum -c -
@@ -110,7 +111,7 @@ printf '%s  %s\n' "$B_ACT_APPROVAL_SHA" "$B_ACT_APPROVAL" | sha256sum -c -
 
 ## 3. HPC Bash — optional manual submission after successful preflight
 
-Run this block only once, in the same shell, after confirming the administrator clearance and successful checks above. The claim is created immediately before `qsub` and stays in place on any error or interruption. Check PBS and the administrator before acting on an ambiguous submission. Never remove the claim and resubmit.
+Run this block only once, in the same shell, after the policy check and successful live preflight above. Reconfirm policy before submitting if circumstances have changed. The claim is created immediately before `qsub` and stays in place on any error or interruption. Check PBS if the submission outcome is ambiguous. Keep the claim and stop if the job is rejected or administratively terminated. An administrator termination requires clarification before any further submissions.
 
 ```bash
 [[ "$PWD" == "$stage/$release" && "$B_ACT_RUN_ID" == phase66_b_fold1_acquisition_002 ]]
@@ -182,4 +183,6 @@ Independent acceptance requires both-pass support conservation, exact run identi
 
 ## Targeted preparation verification
 
-The five command blocks parsed, the retry launcher passed Bash syntax checking and the approval helper compiled. A local generated launcher fixture rejected the old run ID and a missing claim, captured stdout and stderr directly, propagated a nonzero application exit, and rejected a duplicate log without changing its bytes. An in-memory record check against the exact D074 ZIP verified that only the run ID, approval path and output path change in the bound context. It accepted the retry-shaped fixture for `_002` and rejected it for `_001`. These checks reuse the earlier target verification of the immutable ZIP. Real HPC allocation, Lustre quota, administrator clearance, private approval and submission remain operator-side steps.
+The launcher and D074 release retain their previous verification. The generated launcher check rejected the old run ID and a missing claim, captured stdout and stderr directly, propagated a nonzero application exit, and protected existing log bytes. The previous in-memory binding check accepted the retry-shaped fixture for `_002` and rejected it for `_001`. The revised helper requires the operator's policy confirmation and records the owner's single-retry approval. Live policy confirmation, allocation, Lustre quota, private approval creation and submission remain operator-side steps.
+
+The revised helper compiled locally. Its CLI rejected an absent confirmation and the retired clearance argument. A supplied confirmation reached the expected Linux guard on Windows. The helper digest matched both transfer checks and all five PowerShell and Bash blocks parsed. The previously accepted tests were not rerun.

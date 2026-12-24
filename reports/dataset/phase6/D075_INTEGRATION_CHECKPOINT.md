@@ -127,6 +127,8 @@ Reproduce the downloaded target review without rerunning accepted HPC tests with
 
 ## Fold 1 termination and review-only recovery
 
+This section records the historical proposal. The owner later approved a single conditional retry under existing HPC authorization. The [active runbook](PHASE6_6_B_FOLD1_RECOVERY_002_RUNBOOK.md) governs preparation and submission.
+
 The owner supplied scheduler and application diagnostics for the failed D074 Fold 1 acquisition. The first pass had routed 9,800,000 rows. PBS reported 174 seconds, 368,076 KiB memory, `Exit_status=271` and `Stageout_status=1`. The application log has no completion marker, and the exclusively claimed output directory is empty. The supplied scheduler trace records an administrator delete request and `TermJob` at 12:21:39 on 24 December 2026. This confirms external scheduler termination. The reason for deletion is unresolved. The observations do not establish quota failure, memory exhaustion, defective code or the cause of the stageout status. The diagnostics were supplied by the owner, and the private trace remains outside Git.
 
 | Proposed context | Review value |

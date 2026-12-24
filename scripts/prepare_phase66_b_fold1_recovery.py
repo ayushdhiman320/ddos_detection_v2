@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the exact Fold 1 retry approval after clearance and live metadata checks."""
+"""Prepare the exact Fold 1 retry approval after a policy check and live preflight."""
 import argparse
 from dataclasses import replace
 import os
@@ -16,11 +16,13 @@ STAGE = "phase66_b_fold1_operator_v2"
 
 
 def prepare(args):
+    if not args.confirm_resubmission_permitted:
+        raise ValueError("confirm that current cluster policy permits resubmission and no administrative prohibition is known")
     if os.name != "posix" or not sys.platform.startswith("linux"):
         raise ValueError("retry preparation requires the target Linux context")
-    if not all(value.strip() and value.isprintable() and len(value) <= 300
-               for value in (args.admin_clearance_ref, args.reviewed_by)):
-        raise ValueError("supply the actual administrator clearance reference and reviewer")
+    reviewer = args.reviewed_by.strip()
+    if not reviewer or not reviewer.isprintable() or len(reviewer) > 300:
+        raise ValueError("supply the actual person recording the owner approval")
 
     stage = Path.home().resolve(strict=True) / STAGE
     if not stage.is_dir() or stage.is_symlink() or stage.stat().st_uid != os.geteuid() or stage.stat().st_mode & 0o077:
@@ -70,8 +72,10 @@ def prepare(args):
     activation.require(activation.source_metadata(Path(context.dataset_root)) == args.source_metadata_sha,
                        "November stat inventory changed")
 
-    record = {**run, "reviewed_by": args.reviewed_by.strip(), "reviewed_at_utc": args.reviewed_at_utc,
-              "decision_reference": f"Owner-approved conditional Fold 1 retry {RUN_ID}; administrator clearance: {args.admin_clearance_ref.strip()}"}
+    record = {**run, "reviewed_by": reviewer, "reviewed_at_utc": args.reviewed_at_utc,
+              "decision_reference": f"Owner approved one controlled PBS retry: {RUN_ID}. "
+                                    "Operator confirmed current cluster policy permits resubmission "
+                                    "and no administrative prohibition is known."}
     raw = _json_bytes(record)
     complete = replace(context, approval_sha256=sha256(raw))
     activation.check_record(raw, complete.approval_sha256, run)
@@ -90,6 +94,8 @@ def prepare(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("project-root", "dataset-root", "lustre-mount", "freeze-sha", "source-metadata-sha",
-                 "admin-clearance-ref", "reviewed-by", "reviewed-at-utc"):
+                 "reviewed-by", "reviewed-at-utc"):
         parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--confirm-resubmission-permitted", action="store_true", required=True,
+                        help="Attest that current cluster policy permits resubmission and there is no known administrative prohibition.")
     prepare(parser.parse_args())
